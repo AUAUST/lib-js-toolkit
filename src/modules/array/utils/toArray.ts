@@ -1,7 +1,7 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { from } from "#modules/array/utils/from";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isString } from "#modules/string/guards/isString";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * The array `toArray` returns for `Input`, per union member: arrays as is,

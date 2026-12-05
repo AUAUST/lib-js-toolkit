@@ -1,8 +1,6 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { applyWith } from "#modules/function/utils/applyWith";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallSignature } from "#types/CallSignature";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import type { Callee, CallReturnType, CallSignature } from "#types";
 
 export type ResolvableValue<
   Result,

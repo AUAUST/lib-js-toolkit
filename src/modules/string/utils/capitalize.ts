@@ -1,5 +1,5 @@
-import { toUpperCase } from "#modules/string/utils/toUpperCase";
-import type { Maybe } from "#types/Maybe";
+import { toUpperCase } from "#modules/string/utils/toUpperCase.ts";
+import type { Maybe } from "#types";
 
 /**
  * Uppercases the first code point of the string, keeping an astral character

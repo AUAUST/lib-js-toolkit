@@ -1,8 +1,8 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { isArrayLike } from "#modules/array/guards/isArrayLike";
-import { from } from "#modules/array/utils/from";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isObject } from "#modules/object/guards/isObject";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { isArrayLike } from "#modules/array/guards/isArrayLike.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
 
 /**
  * Parses input to an array without mutation, or `undefined` when it is neither

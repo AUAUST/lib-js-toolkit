@@ -1,4 +1,4 @@
-import { assertNotString } from "#modules/assert/utils/assertNotString";
+import { assertNotString } from "#modules/assert/utils/assertNotString.ts";
 
 /**
  * Returns the candidate when it is not a string.

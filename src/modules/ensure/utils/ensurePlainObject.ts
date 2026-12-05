@@ -1,4 +1,4 @@
-import { assertPlainObject } from "#modules/assert/utils/assertPlainObject";
+import { assertPlainObject } from "#modules/assert/utils/assertPlainObject.ts";
 
 /**
  * Returns the candidate when it is a plain object.

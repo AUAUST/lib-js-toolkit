@@ -3,13 +3,13 @@ import { describe, expect, expectTypeOf, test, vi } from "vitest";
 import { transform } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
-import { mappingCases } from "#tests/fixtures/mapping";
+import { mappingCases } from "#tests/fixtures/mapping.ts";
 import {
   createKeyMapper,
   createTriple,
   createValueTransformer,
-} from "#tests/fixtures/objects";
-import { primitiveValues } from "#tests/fixtures/values";
+} from "#tests/fixtures/objects.ts";
+import { primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("transform", () => {
   test.for(primitiveValues)("preserves non-object input %s", (input) => {

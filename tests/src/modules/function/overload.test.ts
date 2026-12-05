@@ -5,8 +5,8 @@ import { otherObjectsLeaf, typeParents } from "@auaust/toolkit/guard/constants";
 import { keys } from "@auaust/toolkit/object";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { createTypeLeafValues } from "#tests/fixtures/values";
-import { typeChainOf } from "#tests/testutils/typeChainOf";
+import { createTypeLeafValues } from "#tests/fixtures/values.ts";
+import { typeChainOf } from "#tests/testutils/typeChainOf.ts";
 
 describe("overload", () => {
   test("calls the trap of each leaf", () => {

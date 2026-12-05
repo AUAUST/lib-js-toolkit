@@ -1,5 +1,5 @@
-import { isAsyncFunction } from "#modules/function/guards/isAsyncFunction";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isAsyncFunction } from "#modules/function/guards/isAsyncFunction.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isAsyncFunction` accepts the candidate,

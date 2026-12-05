@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isFunction } from "#modules/function/guards/isFunction";
-import type { UnknownFn } from "#types/UnknownFn";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import type { UnknownFn } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a function; narrows

@@ -1,3 +1,4 @@
+/** @confined */
 export function proto<Prototype = any>(target: {}): Prototype | null;
 export function proto<Prototype = any>(
   target: unknown,

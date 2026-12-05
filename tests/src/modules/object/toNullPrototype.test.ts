@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { assign, toNullPrototype } from "@auaust/toolkit/object";
 
-import { createObjects, primitiveValues } from "#tests/fixtures/values";
+import { createObjects, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("toNullPrototype", () => {
   test("creates a fresh null-prototype object", () => {

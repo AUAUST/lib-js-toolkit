@@ -1,4 +1,4 @@
-import { orderScalars } from "#modules/general/internals/orderScalars";
+import { orderScalars } from "#modules/general/internals/orderScalars.ts";
 
 /**
  * Options of `diamond` and `diamondBy`.

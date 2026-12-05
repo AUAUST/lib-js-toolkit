@@ -1,5 +1,5 @@
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { isInteger } from "#modules/number/guards/isInteger";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { isInteger } from "#modules/number/guards/isInteger.ts";
 
 /**
  * Returns whether the value is an odd integer; `false` for `NaN`, `±Infinity`

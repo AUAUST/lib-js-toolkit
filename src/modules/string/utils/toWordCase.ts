@@ -1,10 +1,9 @@
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { toLocaleLowerCase } from "#modules/string/utils/toLocaleLowerCase";
-import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase";
-import type { WordCased } from "#modules/string/types/WordCased";
-import type { WordCaseOptions } from "#modules/string/types/WordCaseOptions";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { toLocaleLowerCase } from "#modules/string/utils/toLocaleLowerCase.ts";
+import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
+import type { WordCased } from "#modules/string/types/WordCased.ts";
+import type { WordCaseOptions } from "#modules/string/types/WordCaseOptions.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Lowercases the string following `locale`, then uppercases its first code point

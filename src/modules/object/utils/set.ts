@@ -1,4 +1,4 @@
-import type { Assigned } from "#types/Assigned";
+import type { Assigned } from "#types";
 
 export function set<Target extends object, Key extends PropertyKey, Value>(
   target: Target,

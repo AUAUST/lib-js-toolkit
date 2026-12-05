@@ -1,6 +1,6 @@
-import { isConstructible } from "#modules/function/guards/isConstructible";
-import { thrower } from "#modules/function/utils/thrower";
-import type { Constructor } from "#types/Constructor";
+import { isConstructible } from "#modules/function/guards/isConstructible.ts";
+import { thrower } from "#modules/function/utils/thrower.ts";
+import type { Constructor } from "#types";
 
 /**
  * Throws `new Error(message, options)`. Usable as an expression, as in

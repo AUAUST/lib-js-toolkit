@@ -6,7 +6,7 @@ import {
   createFunctions,
   createObjects,
   primitiveValues,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 test("converts each conversion-table input", () => {
   for (const input of [

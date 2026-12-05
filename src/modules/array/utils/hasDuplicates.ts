@@ -1,5 +1,5 @@
-import { hasDuplicates as hasDuplicatesIterable } from "#modules/iterable/utils/hasDuplicates";
-import type { Maybe } from "#types/Maybe";
+import { hasDuplicates as hasDuplicatesIterable } from "#modules/iterable/utils/hasDuplicates.ts";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether an array holds an item twice, compared by SameValueZero so `NaN`

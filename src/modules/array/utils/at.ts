@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Returns the item at an index, a negative one counted from the end, or

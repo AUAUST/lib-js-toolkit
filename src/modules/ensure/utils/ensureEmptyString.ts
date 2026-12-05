@@ -1,5 +1,5 @@
-import { assertEmptyString } from "#modules/assert/utils/assertEmptyString";
-import type { EmptyString } from "#types/EmptyString";
+import { assertEmptyString } from "#modules/assert/utils/assertEmptyString.ts";
+import type { EmptyString } from "#types";
 
 /**
  * Returns the candidate when it is `""`.

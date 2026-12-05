@@ -1,6 +1,6 @@
-import { assertOccurrencePosition } from "#modules/string/internals/assertOccurrencePosition";
-import { nthIndexOf } from "#modules/string/utils/nthIndexOf";
-import type { Maybe } from "#types/Maybe";
+import { assertOccurrencePosition } from "#modules/string/internals/assertOccurrencePosition.ts";
+import { nthIndexOf } from "#modules/string/utils/nthIndexOf.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the part of the string after the needle's occurrence at the zero-based

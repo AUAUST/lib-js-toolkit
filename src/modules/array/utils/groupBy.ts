@@ -1,7 +1,7 @@
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { groupBy as groupByIterable } from "#modules/iterable/utils/groupBy";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { Maybe } from "#types/Maybe";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { groupBy as groupByIterable } from "#modules/iterable/utils/groupBy.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { Maybe } from "#types";
 
 /**
  * Groups the items of an array in a new null-prototype record of arrays, under

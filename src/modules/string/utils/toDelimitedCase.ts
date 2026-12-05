@@ -1,10 +1,9 @@
-import { join } from "#modules/array/utils/join";
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { splitWords } from "#modules/string/utils/splitWords";
-import type { CasingOptions } from "#modules/string/types/CasingOptions";
-import type { DelimitedCased } from "#modules/string/types/DelimitedCased";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { join } from "#modules/array/utils/join.ts";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { splitWords } from "#modules/string/utils/splitWords.ts";
+import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { DelimitedCased } from "#modules/string/types/DelimitedCased.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Splits the string through `splitWords`, dropping characters that are neither

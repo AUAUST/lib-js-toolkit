@@ -1,5 +1,5 @@
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { ToRecordKey } from "#types/ToRecordKey";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { ToRecordKey } from "#types";
 
 /**
  * Returns a new object holding the target's own properties under the given keys,

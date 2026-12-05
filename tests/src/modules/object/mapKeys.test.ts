@@ -8,7 +8,7 @@ import {
   type RecordMappedKey,
 } from "@auaust/toolkit/object";
 
-import { createKeyMapper } from "#tests/fixtures/objects";
+import { createKeyMapper } from "#tests/fixtures/objects.ts";
 
 describe("mapKeys", () => {
   test("returns a copy with unchanged values", () => {

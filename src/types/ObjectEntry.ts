@@ -1,4 +1,4 @@
-import type { ToRecordKey } from "#types/ToRecordKey";
+import type { ToRecordKey } from "#types/ToRecordKey.ts";
 
 export type ObjectEntry<Target> = Target extends readonly (infer Value)[]
   ? [`${number}`, Value]

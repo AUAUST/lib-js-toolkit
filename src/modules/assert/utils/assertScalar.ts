@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isScalar } from "#modules/guard/guards/isScalar";
-import type { TypeNames } from "#types/TypeNames";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isScalar } from "#modules/guard/guards/isScalar.ts";
+import type { TypeNames } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a scalar; narrows it in place.

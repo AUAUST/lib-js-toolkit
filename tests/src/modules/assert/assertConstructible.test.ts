@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertConstructible, type Constructor } from "@auaust/toolkit";
 import { isConstructible } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertConstructible", () => {
   testAssertion(assertConstructible, isConstructible, "Expected a constructor");

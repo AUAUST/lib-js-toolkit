@@ -1,1 +1,1 @@
-export { createBarrelsExtension } from "#tooling/barrels/operations/createBarrelsExtension";
+export { createBarrelsExtension } from "#tooling/barrels/operations/createBarrelsExtension.ts";

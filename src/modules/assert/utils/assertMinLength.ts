@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import type { MinLengthTuple } from "#types/MinLengthTuple";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import type { MinLengthTuple } from "#types";
 
 /**
  * @throws {AssertionError} unless the array holds at least `length` elements;

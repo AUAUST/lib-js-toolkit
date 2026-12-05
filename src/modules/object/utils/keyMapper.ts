@@ -1,12 +1,9 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { constant } from "#modules/general/utils/constant";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { Maybe } from "#types/Maybe";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { constant } from "#modules/general/utils/constant.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { Callee, CallParameters, CallReturnType, Maybe } from "#types";
 
 export type KeyMapping<NewKey extends PropertyKey = PropertyKey> = Maybe<
   NewKey | boolean

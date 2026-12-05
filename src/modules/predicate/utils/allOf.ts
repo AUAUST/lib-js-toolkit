@@ -1,7 +1,6 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Guarded } from "#modules/predicate/types/Guarded";
-import type { Callee } from "#types/Callee";
-import type { UnionToIntersection } from "#types/UnionToIntersection";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Guarded } from "#modules/predicate/types/Guarded.ts";
+import type { Callee, UnionToIntersection } from "#types";
 
 /**
  * Returns `function conjoined`, telling whether every predicate accepts its

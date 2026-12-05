@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { ensureContainer } from "@auaust/toolkit";
 import { isContainer } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureContainer", () => {
   testEnsure(ensureContainer, isContainer, "Expected an object or a function");

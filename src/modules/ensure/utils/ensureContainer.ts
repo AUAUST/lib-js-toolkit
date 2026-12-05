@@ -1,4 +1,4 @@
-import { assertContainer } from "#modules/assert/utils/assertContainer";
+import { assertContainer } from "#modules/assert/utils/assertContainer.ts";
 
 /**
  * Returns the candidate when it is an object or a function.

@@ -4,9 +4,9 @@ import type {
   StructureNode,
 } from "@auaust/engrenage/extensions";
 
-import { findModule } from "#tooling/barrels/operations/findModule";
-import { isOwnUtilsExport } from "#tooling/barrels/utils/isOwnUtilsExport";
-import { splitPrefix } from "#tooling/barrels/utils/splitPrefix";
+import { findModule } from "#tooling/barrels/operations/findModule.ts";
+import { isOwnUtilsExport } from "#tooling/barrels/utils/isOwnUtilsExport.ts";
+import { splitPrefix } from "#tooling/barrels/utils/splitPrefix.ts";
 
 /**
  * Renames each `utils/assert<Type>.ts`, `utils/ensure<Type>.ts` and

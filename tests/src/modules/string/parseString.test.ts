@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from "vitest";
 
 import { parseString } from "@auaust/toolkit/string";
 
-import { createFunctions, nullishValues } from "#tests/fixtures/values";
+import { createFunctions, nullishValues } from "#tests/fixtures/values.ts";
 
 test("interprets each conversion-table input", () => {
   for (const input of [

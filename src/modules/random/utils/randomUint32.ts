@@ -1,4 +1,4 @@
-import { uint32Source } from "#modules/random/internals/uint32Source";
+import { uint32Source } from "#modules/random/internals/uint32Source.ts";
 
 const draw = /* @__PURE__ */ uint32Source(() => 1);
 

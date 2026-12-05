@@ -1,4 +1,4 @@
-import { assertBigInt } from "#modules/assert/utils/assertBigInt";
+import { assertBigInt } from "#modules/assert/utils/assertBigInt.ts";
 
 /**
  * Returns the candidate when it is a bigint.

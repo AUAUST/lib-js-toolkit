@@ -1,8 +1,7 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { get } from "#modules/object/utils/get";
-import type { MethodName } from "#types/MethodName";
-import type { UnknownFn } from "#types/UnknownFn";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { get } from "#modules/object/utils/get.ts";
+import type { MethodName, UnknownFn } from "#types";
 
 /**
  * Checks for an object or function with a function-valued property, own or

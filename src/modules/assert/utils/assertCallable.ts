@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isCallable } from "#modules/function/guards/isCallable";
-import type { Callee } from "#types/Callee";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import type { Callee } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a callable; narrows

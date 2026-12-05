@@ -1,10 +1,10 @@
-import { compareStringForms } from "#modules/array/internals/compareStringForms";
-import { resolveComparator } from "#modules/array/internals/resolveComparator";
-import { isNotUndefined } from "#modules/guard/guards/isNotUndefined";
-import { isNaN } from "#modules/number/guards/isNaN";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
-import type { Maybe } from "#types/Maybe";
+import { compareStringForms } from "#modules/array/internals/compareStringForms.ts";
+import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
+import { isNotUndefined } from "#modules/guard/guards/isNotUndefined.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
+import type { Maybe } from "#types";
 
 function isOrdered<Item>(
   left: Item,

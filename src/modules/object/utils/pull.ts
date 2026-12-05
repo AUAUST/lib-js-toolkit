@@ -1,7 +1,6 @@
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { PropertyValue } from "#types/PropertyValue";
-import type { ToRecordKey } from "#types/ToRecordKey";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { PropertyValue, ToRecordKey } from "#types";
 
 /**
  * Deletes own properties from the target. A single key returns its value, or

@@ -1,5 +1,5 @@
-import { from } from "#modules/array/utils/from";
-import { isString } from "#modules/string/guards/isString";
+import { from } from "#modules/array/utils/from.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /*
  * A JavaScript implementation of the RSA Data Security, Inc. MD5 Message

@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { assign } from "@auaust/toolkit/object";
 
-import { createObjects } from "#tests/fixtures/values";
+import { createObjects } from "#tests/fixtures/values.ts";
 
 describe("assign", () => {
   test.for(createObjects())("accepts native target %s", (target) => {

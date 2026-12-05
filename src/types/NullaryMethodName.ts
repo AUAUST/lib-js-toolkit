@@ -1,4 +1,4 @@
-import type { Callee } from "#types/Callee";
+import type { Callee } from "#types/Callee.ts";
 
 // @debt The per-member check duplicates the one in `MethodName` with another function shape; a shared helper type would own it.
 type MemberHoldsNullaryMethod<

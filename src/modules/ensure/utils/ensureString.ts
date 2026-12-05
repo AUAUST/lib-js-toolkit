@@ -1,4 +1,4 @@
-import { assertString } from "#modules/assert/utils/assertString";
+import { assertString } from "#modules/assert/utils/assertString.ts";
 
 /**
  * Returns the candidate when it is a string.

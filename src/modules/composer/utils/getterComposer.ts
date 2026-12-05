@@ -1,4 +1,4 @@
-import { propertyComposer } from "#modules/composer/utils/propertyComposer";
+import { propertyComposer } from "#modules/composer/utils/propertyComposer.ts";
 
 export function getterComposer<
   Key extends PropertyKey,

@@ -1,5 +1,5 @@
-import { assertNumeric } from "#modules/assert/utils/assertNumeric";
-import type { TypeNames } from "#types/TypeNames";
+import { assertNumeric } from "#modules/assert/utils/assertNumeric.ts";
+import type { TypeNames } from "#types";
 
 /**
  * Returns the candidate when it is a number or bigint.

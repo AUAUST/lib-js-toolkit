@@ -1,4 +1,4 @@
-import type { RecordFromEntries } from "#types/RecordFromEntries";
+import type { RecordFromEntries } from "#types";
 
 /**
  * `Object.fromEntries`: builds an object from key-value entries, the last

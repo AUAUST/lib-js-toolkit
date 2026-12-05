@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { ensureScalar } from "@auaust/toolkit";
 import { isScalar } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureScalar", () => {
   testEnsure(ensureScalar, isScalar, "Expected a scalar");

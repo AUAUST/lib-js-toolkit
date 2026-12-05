@@ -5,7 +5,7 @@ import { isCallableMember } from "@auaust/toolkit/guard";
 import { callable } from "@auaust/toolkit/protocol";
 import type { Callee } from "@auaust/toolkit";
 
-import { primitiveValues } from "#tests/fixtures/values";
+import { primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("isCallableMember", () => {
   test("recognizes function and protocol members, own, inherited or symbol-keyed", () => {

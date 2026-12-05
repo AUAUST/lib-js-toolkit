@@ -4,11 +4,11 @@ import type {
   StructureNode,
 } from "@auaust/engrenage/extensions";
 
-import { findModule } from "#tooling/barrels/operations/findModule";
-import { listModules } from "#tooling/barrels/operations/listModules";
-import { listModuleUtils } from "#tooling/barrels/operations/listModuleUtils";
-import { lowerFirst } from "#tooling/barrels/utils/lowerFirst";
-import { splitPrefix } from "#tooling/barrels/utils/splitPrefix";
+import { findModule } from "#tooling/barrels/operations/findModule.ts";
+import { listModules } from "#tooling/barrels/operations/listModules.ts";
+import { listModuleUtils } from "#tooling/barrels/operations/listModuleUtils.ts";
+import { lowerFirst } from "#tooling/barrels/utils/lowerFirst.ts";
+import { splitPrefix } from "#tooling/barrels/utils/splitPrefix.ts";
 
 /**
  * Fills the `parse` entry with `export { parse<Type> as <type> }` for each

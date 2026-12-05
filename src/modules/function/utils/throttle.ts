@@ -1,10 +1,8 @@
-import { toDelay } from "#modules/function/internals/toDelay";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { max } from "#modules/math/utils/max";
-import { assign } from "#modules/object/utils/assign";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { toDelay } from "#modules/function/internals/toDelay.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { max } from "#modules/math/utils/max.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
 export type Throttled<Closure extends Callee> = ((
   this: CallThisParameterType<Closure>,

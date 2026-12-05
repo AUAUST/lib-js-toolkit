@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { randomFloat } from "@auaust/toolkit/random";
 
-import { mockRandomWords } from "#tests/testutils/mockRandomWords";
+import { mockRandomWords } from "#tests/testutils/mockRandomWords.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

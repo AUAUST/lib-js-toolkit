@@ -1,8 +1,8 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { matchesPredicate } from "#modules/general/internals/matchesPredicate";
-import { resolveMatchArguments } from "#modules/general/internals/resolveMatchArguments";
-import { value, type ResolvedValue } from "#modules/general/utils/value";
-import type { Callee } from "#types/Callee";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { matchesPredicate } from "#modules/general/internals/matchesPredicate.ts";
+import { resolveMatchArguments } from "#modules/general/internals/resolveMatchArguments.ts";
+import { value, type ResolvedValue } from "#modules/general/utils/value.ts";
+import type { Callee } from "#types";
 
 type Predicate<T> = Callee<unknown, [value: T]>;
 

@@ -1,4 +1,4 @@
-import { isNaN } from "#modules/number/guards/isNaN";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
 
 /**
  * Compares with the SameValueZero algorithm: `===`, except that `NaN`

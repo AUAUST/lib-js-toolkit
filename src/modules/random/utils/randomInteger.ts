@@ -1,6 +1,6 @@
-import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds";
-import { uniformInteger } from "#modules/random/internals/uniformInteger";
-import { randomUint32 } from "#modules/random/utils/randomUint32";
+import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds.ts";
+import { uniformInteger } from "#modules/random/internals/uniformInteger.ts";
+import { randomUint32 } from "#modules/random/utils/randomUint32.ts";
 
 /**
  * Returns a uniform integer in [min, max]. Draws from the host's

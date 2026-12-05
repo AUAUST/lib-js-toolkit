@@ -4,7 +4,7 @@ import { ensureEmptyString } from "@auaust/toolkit";
 import { isEmptyString } from "@auaust/toolkit/guard";
 import type { EmptyString } from "@auaust/toolkit/types";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureEmptyString", () => {
   testEnsure(ensureEmptyString, isEmptyString, "Expected an empty string");

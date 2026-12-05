@@ -1,6 +1,6 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isObject } from "#modules/object/guards/isObject";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
 
 export function toMembership(
   other: Iterable<unknown> | { has(value: unknown): unknown },

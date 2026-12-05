@@ -1,5 +1,5 @@
-import type { Callable } from "#modules/protocol/types/Callable";
-import type { Fn } from "#types/Fn";
+import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Fn } from "#types/Fn.ts";
 
 /**
  * A value that supports being called, either because it is a function or

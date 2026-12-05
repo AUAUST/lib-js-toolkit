@@ -1,5 +1,5 @@
-import { assertNonEmptyString } from "#modules/assert/utils/assertNonEmptyString";
-import type { NonEmptyString } from "#types/NonEmptyString";
+import { assertNonEmptyString } from "#modules/assert/utils/assertNonEmptyString.ts";
+import type { NonEmptyString } from "#types";
 
 /**
  * Returns the candidate when it is a string other than `""`.

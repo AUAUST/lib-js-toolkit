@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNumeric } from "#modules/guard/guards/isNumeric";
-import type { TypeNames } from "#types/TypeNames";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNumeric } from "#modules/guard/guards/isNumeric.ts";
+import type { TypeNames } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a number or bigint;

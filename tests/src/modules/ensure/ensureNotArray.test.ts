@@ -4,7 +4,7 @@ import { ensureNotArray } from "@auaust/toolkit";
 import { ensure } from "@auaust/toolkit/ensure";
 import { isNotArray } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureNotArray", () => {
   testEnsure(

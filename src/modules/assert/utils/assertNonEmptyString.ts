@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNonEmptyString } from "#modules/string/guards/isNonEmptyString";
-import type { NonEmptyString } from "#types/NonEmptyString";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNonEmptyString } from "#modules/string/guards/isNonEmptyString.ts";
+import type { NonEmptyString } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a string other than `""`;

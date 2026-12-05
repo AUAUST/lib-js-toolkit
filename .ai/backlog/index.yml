@@ -1,0 +1,39 @@
+# Generated from the backlog files by every backlog write. Do not edit.
+agent-instructions:
+  purpose: project rules in `AGENTS.md` and `.claude/rules/` that must change.
+  entries:
+    - BL-1a4134
+documentation:
+  purpose: the root README and other published package documentation.
+  entries:
+    - BL-9b48c5
+    - BL-77e389
+engrenage:
+  purpose: "`@auaust/engrenage` shared instructions, CLI commands and generated files."
+  entries:
+    - BL-6ae807
+    - BL-681bf9
+issue-workflow:
+  purpose: how GitHub issues record decisions and express readiness and blocking relations.
+  entries:
+    - BL-2f7c3c
+merge:
+  purpose: "Questions to settle before migration agents batch-import primitive-kit (AUAUST/lib-js-toolkit#103). #103, #112 and the plan #120 are closed (#103 and #112 as not planned) without settling these questions, so they have no owning issue left. Entries are ordered so earlier answers unblock later ones; remove an entry once answered."
+  entries:
+    - BL-356b56
+    - BL-abba16
+    - BL-93c815
+utils:
+  purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
+  entries:
+    - BL-693c63
+    - BL-e5853f
+    - BL-fd4dc1
+    - BL-84e3cb
+    - BL-299877
+    - BL-aba01c
+    - BL-f78ef9
+    - BL-8308f9
+    - BL-921c2f
+    - BL-53f221
+    - BL-0578df

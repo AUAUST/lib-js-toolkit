@@ -1,5 +1,5 @@
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { isIterable } from "#modules/iterable/guards/isIterable";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 
 export function isFlattenable(
   candidate: unknown,

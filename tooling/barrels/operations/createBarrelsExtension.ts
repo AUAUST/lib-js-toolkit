@@ -12,25 +12,25 @@ export function createBarrelsExtension() {
         {
           name: "shorthands",
           load() {
-            return import("#tooling/barrels/operations/exportShorthands");
+            return import("#tooling/barrels/operations/exportShorthands.ts");
           },
         },
         {
           name: "parsers",
           load() {
-            return import("#tooling/barrels/operations/exportParsers");
+            return import("#tooling/barrels/operations/exportParsers.ts");
           },
         },
         {
           name: "guard variants",
           load() {
-            return import("#tooling/barrels/operations/exportGuardVariants");
+            return import("#tooling/barrels/operations/exportGuardVariants.ts");
           },
         },
         {
           name: "root names",
           load() {
-            return import("#tooling/barrels/operations/exportRootNames");
+            return import("#tooling/barrels/operations/exportRootNames.ts");
           },
         },
       ],

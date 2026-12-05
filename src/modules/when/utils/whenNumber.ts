@@ -1,5 +1,5 @@
-import { isNumber } from "#modules/number/guards/isNumber";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isNumber` accepts the candidate, otherwise

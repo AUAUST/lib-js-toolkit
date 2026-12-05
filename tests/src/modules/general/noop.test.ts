@@ -4,7 +4,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { noop } from "@auaust/toolkit";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 describe("noop", () => {
   test.for(createValues())("preserves no result for %s", (input) => {

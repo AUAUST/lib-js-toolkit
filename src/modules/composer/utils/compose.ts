@@ -1,26 +1,28 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { flat } from "#modules/array/utils/flat";
-import { isPropertyComposer } from "#modules/composer/guards/isPropertyComposer";
-import { getterComposer } from "#modules/composer/utils/getterComposer";
-import { getterComposers } from "#modules/composer/utils/getterComposers";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { flat } from "#modules/array/utils/flat.ts";
+import { isPropertyComposer } from "#modules/composer/guards/isPropertyComposer.ts";
+import { getterComposer } from "#modules/composer/utils/getterComposer.ts";
+import { getterComposers } from "#modules/composer/utils/getterComposers.ts";
 import {
   propertyComposer,
   type PropertyComposer,
-} from "#modules/composer/utils/propertyComposer";
+} from "#modules/composer/utils/propertyComposer.ts";
 import {
   propertyComposers,
   type ComposedProperties,
   type PropertyComposers,
-} from "#modules/composer/utils/propertyComposers";
-import { valueComposer } from "#modules/composer/utils/valueComposer";
-import { valueComposers } from "#modules/composer/utils/valueComposers";
-import { create } from "#modules/object/utils/create";
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import { finalize } from "#modules/object/utils/finalize";
-import type { DefinedProperties } from "#types/DefinedProperties";
-import type { Extended } from "#types/Extended";
-import type { Fn } from "#types/Fn";
-import type { UnionToIntersection } from "#types/UnionToIntersection";
+} from "#modules/composer/utils/propertyComposers.ts";
+import { valueComposer } from "#modules/composer/utils/valueComposer.ts";
+import { valueComposers } from "#modules/composer/utils/valueComposers.ts";
+import { create } from "#modules/object/utils/create.ts";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { finalize } from "#modules/object/utils/finalize.ts";
+import type {
+  DefinedProperties,
+  Extended,
+  Fn,
+  UnionToIntersection,
+} from "#types";
 
 export type CompositionInput = PropertyComposer | readonly PropertyComposer[];
 

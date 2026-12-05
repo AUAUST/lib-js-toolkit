@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isPromiseLike } from "#modules/async/guards/isPromiseLike";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isPromiseLike } from "#modules/async/guards/isPromiseLike.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a promise-like value;

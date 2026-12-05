@@ -1,4 +1,4 @@
-import type { IsStringLiteral } from "#types/IsStringLiteral";
+import type { IsStringLiteral } from "#types/IsStringLiteral.ts";
 
 type IsUnion<Type, Whole = Type> = Type extends unknown
   ? [Whole] extends [Type]

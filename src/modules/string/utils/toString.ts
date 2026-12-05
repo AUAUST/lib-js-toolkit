@@ -1,12 +1,12 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { join } from "#modules/array/utils/join";
-import { map } from "#modules/array/utils/map";
-import { isString } from "#modules/string/guards/isString";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { join } from "#modules/array/utils/join.ts";
+import { map } from "#modules/array/utils/map.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
- * Converts input to a string without mutation; objects without conversion
- * hooks throw natively.
+ * Converts input to a string without mutation.
  *
+ * @throws {TypeError} When an object input has no conversion hook.
  * @shorthand s
  */
 export function toString<Input extends string>(input: Input): Input;

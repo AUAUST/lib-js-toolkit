@@ -1,8 +1,7 @@
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { isEnumerable } from "#modules/object/utils/isEnumerable";
-import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys";
-import type { DeepReadonly } from "#types/DeepReadonly";
-import type { Merged } from "#types/Merged";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { isEnumerable } from "#modules/object/utils/isEnumerable.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
+import type { DeepReadonly, Merged } from "#types";
 
 type Mergeable = Record<string | symbol, unknown>;
 

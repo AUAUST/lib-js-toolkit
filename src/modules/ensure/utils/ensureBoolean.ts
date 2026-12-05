@@ -1,4 +1,4 @@
-import { assertBoolean } from "#modules/assert/utils/assertBoolean";
+import { assertBoolean } from "#modules/assert/utils/assertBoolean.ts";
 
 /**
  * Returns the candidate when it is a boolean.

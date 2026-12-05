@@ -1,6 +1,6 @@
-import { join } from "#modules/array/utils/join";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import type { Maybe } from "#types/Maybe";
+import { join } from "#modules/array/utils/join.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Splits the string into parts of `size` code points; the last part holds the

@@ -1,5 +1,5 @@
-import { isConstructible } from "#modules/function/guards/isConstructible";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isConstructible } from "#modules/function/guards/isConstructible.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isConstructible` accepts the candidate,

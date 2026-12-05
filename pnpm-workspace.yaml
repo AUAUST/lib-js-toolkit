@@ -9,3 +9,4 @@ permissions:
     skills: true
   lefthook:
     build: true
+verifyDepsBeforeRun: error

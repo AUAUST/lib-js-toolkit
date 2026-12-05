@@ -1,11 +1,11 @@
-import { count } from "#modules/general/utils/count";
-import { memberValue } from "#modules/general/utils/memberValue";
-import { isNumber } from "#modules/number/guards/isNumber";
+import { count } from "#modules/general/utils/count.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
 import { emptiable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol";
-import { isString } from "#modules/string/guards/isString";
-import { trim } from "#modules/string/utils/trim";
-import type { EmptyValueOf } from "#types/EmptyValueOf";
+import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { trim } from "#modules/string/utils/trim.ts";
+import type { EmptyValueOf } from "#types";
 
 /**
  * Checks for nullish values, blank strings, empty containers, or custom emptiness.
@@ -30,5 +30,5 @@ export function empty<Value>(input: Value): input is EmptyValueOf<Value> {
   return count(input) === 0;
 }
 
-export type { EmptyValue } from "#types/EmptyValue";
-export type { EmptyValueOf } from "#types/EmptyValueOf";
+export type { EmptyValue } from "#types/EmptyValue.ts";
+export type { EmptyValueOf } from "#types/EmptyValueOf.ts";

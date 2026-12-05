@@ -1,5 +1,5 @@
-import { assertGeneratorFunction } from "#modules/assert/utils/assertGeneratorFunction";
-import type { Fn } from "#types/Fn";
+import { assertGeneratorFunction } from "#modules/assert/utils/assertGeneratorFunction.ts";
+import type { Fn } from "#types";
 
 /**
  * Returns the candidate when it is a generator function.

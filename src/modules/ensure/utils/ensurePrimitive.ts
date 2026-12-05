@@ -1,5 +1,5 @@
-import { assertPrimitive } from "#modules/assert/utils/assertPrimitive";
-import type { Primitive } from "#types/Primitive";
+import { assertPrimitive } from "#modules/assert/utils/assertPrimitive.ts";
+import type { Primitive } from "#types";
 
 /**
  * Returns the candidate when it is a primitive.

@@ -1,5 +1,5 @@
-import { assign } from "#modules/object/utils/assign";
-import type { ToRecordKey } from "#types/ToRecordKey";
+import { assign } from "#modules/object/utils/assign.ts";
+import type { ToRecordKey } from "#types";
 
 /**
  * Returns a new object holding the target's own enumerable properties, string

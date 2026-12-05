@@ -1,4 +1,4 @@
-import { assertNotSymbol } from "#modules/assert/utils/assertNotSymbol";
+import { assertNotSymbol } from "#modules/assert/utils/assertNotSymbol.ts";
 
 /**
  * Returns the candidate when it is not a symbol.

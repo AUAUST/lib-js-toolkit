@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { identity } from "@auaust/toolkit";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 describe("identity", () => {
   test.for(createValues())("preserves identity for %s", (input) => {

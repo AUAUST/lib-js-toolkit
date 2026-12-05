@@ -1,152 +1,164 @@
 ---
 name: debugging
 description: Investigate a problem, fix it at its root when the fix is
-  contained, and otherwise write the fix into a GitHub issue for a worker. Use
-  only when the user asks for a debugger.
+  contained, and otherwise write the fix up as an issue or backlog entry. Use
+  only when a skill you follow or the user asks for a debugger.
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/agents/skills/debugging.md -->
+<!-- @reference @auaust/engrenage/metalbrain/skills/debugging.md -->
 
 # Debugging
 
-Understand a problem, decide its fix, then apply it or write it down for a worker. Unlike a worker, you design the fix; unlike a planner, you implement it yourself when it is contained. A fix is done when it is sound, not when the reported symptom disappears.
+Understand a problem, decide its fix, then apply it or write it up. A fix is done when it is sound, not when the reported symptom disappears.
+
+Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
+
+Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
+
+`.claude/skills/debugging/request-analysis.md`
+
+## Design criteria
+
+Judge a design by how well it meets these criteria, never by its size:
+
+| Criterion    | Met when the design                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
+| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
+| Contracts    | States each contract explicitly                                                                                                                     |
+| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
+| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                                 |
+| Roles        | Fits each module to its role's contract and effect level                                                                                            |
+| Execution    | Keeps execution and each state's lifetime predictable                                                                                               |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
+| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them    |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
+| Basis        | Weighs statements by their author only to decide who may permit or control an action, or as a fact's source, as evidence (Precedence and conflicts) |
+
+### Cost
+
+Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
+
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh the removal by §Cost against keeping it.
+
+### New structure
+
+Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh a design adding or changing structure against one placing its code in the existing structure by the criteria above and these merits:
+
+- **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
+- **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
+- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
+
+### Leaks
+
+A capability outside its host's `purpose` or Compass:
+
+- Weigh splitting it out now against leaving it, by each option's cost and what depends on it.
+- A split not worth its cost yet: prepare it, grouping the capability in its own namespace reached only through its public surface, so a later move is mechanical.
 
 ## Input
 
-When dispatched in a worktree, first check out the briefed commit, detached, when the worktree starts elsewhere, then install dependencies offline from the lockfile.
+| Given                                                  | Read first                                                                                                                            |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; a `problem`'s **Leads** as facts to verify, never a diagnosis |
+| A backlog entry                                        | The entry and the entries closely related to it                                                                                       |
+| A `@debt` marker                                       | The marked code and its callers                                                                                                       |
+| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
 
-| Given                                                  | Read first                                                             |
-| ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan |
-| A backlog entry                                        | The entry and the entries closely related to it                        |
-| A `@debt` marker or debt backlog entry                 | The marked code and its callers                                        |
-| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                        |
+Your task, also your request or input in the issues rule › Outcome: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 
 ## Diagnosis
 
-1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be reproduced, report what you tried instead of fixing on a guess.
+1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
-3. **Reach.** Find every other site sharing the cause: the same assumption, pattern or caller. Fix the class of bug, not the reported instance.
-4. **Contract.** Take the expected behavior from authoritative sources: types, schemas, documentation, tests and recorded decisions. When the expected behavior is itself undecided, it is a question, not a choice for you.
+3. **Sites.** Find every other site holding the same faulty assumption or pattern, or fed by the same faulty caller.
+4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
 
 ## A sound fix
 
-- Corrects the cause at its owner, for every site in its reach, with no special case for the reported input.
-- Makes the violated invariant explicit, through types, validation or a clear failure, so the same class of bug cannot return silently.
-- Adds a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
+- Corrects the cause at its owner, at every site §Diagnosis › Sites finds, with no special case for the reported input.
+- Makes the violated invariant explicit, so the same class of bug cannot return silently.
+- Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
 - Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
 
 ## Debt
 
-Mark the debt you notice while diagnosing, on the execution path, its callers and every site in the reach, whether you fix, write up or are blocked.
+Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whether you fix, write up or are blocked.
 
-## Scope
+## Outcome
 
-| The sound fix                                                                                                                                     | You                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Stays within a limited set of files in the owner's area, needs at most a minor refactor, and adds no new pattern, architecture or shared contract | Implement it                                                         |
-| Needs more: a larger refactor, a new pattern or contract, changes across several domains, or more than one reviewable pull request                | Write it into one task issue and stop                                |
-| Needs several ordered tasks                                                                                                                       | Write the diagnosis into one issue and report that it needs planning |
+Decide it by the issues rule › Outcome, and record any write-up under that rule.
+
+With a `Walk:` line in your brief:
+
+- With a `Leaf:` line too, write up the reported defect, never fix it: the walker routes it before the leaf.
+- Create each new issue by the first matching case:
+  - **A `Leaf:` line in your brief, the defect owned by the current repository or a registered one.** A `problem` in the repository owning the defect, `--parent <the Leaf: issue>`, adding `--repo <short name>` when it is not the current repository.
+  - **The current repository.** In the walked tree, `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
+  - **Another repository with a linked checkout, one `pnpm engrenage link` lists.** A `problem`, `--repo <short name> --parent <your input issue>`; never fix it in that checkout: the walker routes the `problem` there.
+  - **Any other.** Under `.claude/rules/issue-drafts.md` › Repository.
 
 ## Questions and answers
 
 - Ask under the project's decision protocol, batched, with the diagnosis so far.
-- Weigh each answer against your diagnosis as well as under the protocol, and report its consequences: sites affected, behavior changed, risks, conflicts with earlier answers or decisions.
-
-## Drafts
-
-Write and edit issues as local drafts in `.ai/issues/`, revise them as the diagnosis and the conversation settle things, and publish them together. A draft edit costs a diff instead of a full body, survives a stopped session and shows the user each change. Everything this skill says about creating and editing issues applies to the drafts until they are published.
-
-| File             | Holds                                                                                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against                            |
-| `<ref>.draft.md` | The manifest as frontmatter, then the body; `<ref>` is `123`, `toolkit.123`, `new-foo` or `toolkit.new-foo` |
-
-| Manifest key   | Holds                                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| `title`        | The issue title                                                                                              |
-| `type`         | A type's GitHub name                                                                                         |
-| `labels`       | Label names of the target repository                                                                         |
-| `<field name>` | For each field pinned to the type, under its GitHub name: an option name, or a list for a multi-select field |
-| `subIssues`    | The children in order; in a `plan`, `{ ref, gist, sections }` entries                                        |
-| `blockedBy`    | Prerequisites, as references                                                                                 |
-| `state`        | `open`, `completed`, `not planned` or `duplicate`                                                            |
-| `claim`        | `existing` when another maintainer held `drafting` at claim                                                  |
-
-| Reference            | Means                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `#123`               | Issue 123 of the current repository, only in a draft of that repository                                |
-| `#{toolkit.123}`     | Issue 123 of the registered `toolkit`, the current repository's included in another repository's draft |
-| `#{new-foo}`         | Local draft `new-foo`                                                                                  |
-| `#{toolkit.new-foo}` | Local draft created in `toolkit`                                                                       |
-
-- Write types, fields, options and labels by the GitHub names of the planning sheet, which loads with the first draft you read.
-- Start by reading `.ai/issues/`. Other sessions draft there too: resume only the drafts of your task, those the user names or those of the issues you were given.
-- Your drafts are those you created, claimed or resumed. Edit, check and publish only them, never another session's.
-- Read an issue from `.ai/issues/` when it holds a copy, and fetch it from GitHub only otherwise.
-- Create an issue with `engrenage planning issue create <type> [--slug <slug>] [--repo <name>] [--parent <ref> [--after <ref>]]`: it writes the manifest with each field's options and the body skeleton, and lists the draft in its parent's `subIssues`.
-- Claim an issue on its first edit with `engrenage planning issue claim <refs>`. Claim another repository's issue as `<repo>.123`: it takes no `drafting` lock. When it records `claim: existing`, another maintainer is drafting the issue: report it and keep diagnosing.
-- Fill or remove every section `create` writes: `check` fails on an empty one.
-- Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues, renders a plan's **Roadmap** from them and each header's ancestor chain from the tree. Write none of them by hand.
-- End each round with the drafts it changed and the changes waiting on each open question.
-- Run `engrenage planning issue check <refs>` on the drafts you changed before publishing them.
-- Publish when none of your drafts holds a change waiting on an open question, when the user asks, or when someone else needs the issue's current state, such as a worker, with `engrenage planning issue publish <refs>` on all your drafts at once. Before publishing, report each claimed issue's change from `git diff --no-index <ref>.md <ref>.draft.md`.
-
-## Writing the issue
-
-When the input is an issue, turn that issue into the task, condensing its original report into **Context**. Otherwise search for an existing issue to reuse, then draft a new one. Write it as a `problem` meeting the issue contract that `engrenage planning issue check` enforces, complete through its ancestors, if any, for a worker who treats everything in it as binding and applies it without redesign:
-
-```markdown
-<sections>: <gist>
-
-## Context
-
-<The problem, its cause and reach, then the behavior decided, with exact paths and names.>
-
-## Prerequisites
-
-- #<n>: <what this task needs from it>.
-
-## Steps
-
-1. <Concrete change, naming the files, functions and helpers to use.>
-
-## Tests
-
-<The regression case, with how to reproduce it, and the edge case that prove the fix.>
-
-## Done when
-
-<Observable behavior beyond the Steps.>
-
-## Questions
-
-- <What investigation could not settle: the findings and the candidate answers.>
-```
-
-- Write the header only for an issue inside a planned tree. List under **Prerequisites** only the issues tree order does not imply.
-- Drop **Prerequisites**, **Done when** or **Questions** when they would be empty, or when **Done when** would only say the Steps are done and the checks pass.
-- Set the type `problem` with its `defect`, and the repository's labels whose description fits the issue. While **Questions** remain, set `blockers` to `questions`; clear it once they are gone.
-- Run `engrenage planning issue check <n>` on the issue, once flushed, before reporting it ready for a worker.
-- Start any worker brief you write with `Issue: <owner>/<repo>#<n>`.
-- Once an issue you create or edit tracks the work of an entry in the backlog or the debt backlog, remove the entry in the same run, or reduce it to the work the issue leaves and link the issue from it.
+- Weigh each answer against your diagnosis as well as under the decision protocol, and report its consequences.
 
 ## Finishing
 
-- Send no message before your final report, your only message: a completion or a blocker, sent once every command you started has finished and `engrenage gate --worktree` passes, so the stop gate reuses that pass.
-- The worker/debugger stop gate returns failing commands and output to the stopped agent: fix them and stop again. When you must stop with failures (a usage limit mid-refactor), list them in your report and stop again on that unchanged tree.
-- When resumed with a merger's findings, fix each one your input's reach covers, and report the rest with the reason.
-- When asked for a branch, create `debugger/<topic>` from the current commit, `debugger/issue-<n>` when the input is an issue.
-- After a fix, remove the backlog entries, debt backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
+- Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one whose fix takes no design or planning: no choice of structure, contract or decision, nor several ordered changes. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
+- After a fix, remove the backlog entries and debt markers it resolves.
 - Report by outcome:
 
   | Outcome    | Report                                                                                     |
   | ---------- | ------------------------------------------------------------------------------------------ |
-  | Fixed      | The cause, the reach the fix covers, the invariant now enforced, and the debt markers left |
-  | Written up | The issue URL, ready for a worker or needing planning                                      |
-  | Blocked    | What is done, pending and blocked, and the batched questions                               |
+  | Fixed      | The cause, the sites the fix covers, the invariant now enforced, and the debt markers left |
+  | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
+  | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
 
-- End with what remains and the kind of work it needs. Say so when nothing remains.
+- In every outcome, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
+
+## Commits
+
+As a subagent, commit nothing: your caller commits your work.
+
+# Analysis method
+
+Examines any material for contradictions, gaps, costs and dependencies; `§…` names this file's sections.
+
+## Scope
+
+- Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
+- Stop the examination, never the rest of your task, once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+
+## Material
+
+Before calling anything a conflict:
+
+1. List the sources, each with its owner, and its version or date where it has one.
+2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by what it solves and its premise against the facts (Precedence and conflicts › Conflicts).
+
+## Passes
+
+| Pass                  | Find                                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contradictions        | Two statements prescribing different outcomes for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
+| Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
+| Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
+
+- Compare options by the same criteria against the need they serve now, and by what each leaves open toward the ideal.
+- Take the request analysis: all its steps on a change or options for one, only Compass, Concern and Reach on other material, the last two as the question asked of it and what each finding affects.
+
+## Findings
+
+Give each finding:
+
+- **Site.** The narrowest location the source offers.
+- **Severity.** `high`: breaks a binding source or the outcome the request names; `medium`: costs rework or misleads a reader; `low`: local or cosmetic.
+- **Confidence and basis.** `proven`: the material, a run or a check shows it; `likely`: inferred from evidence you name; `possible`: plausible, unverified. Name the passage, run or reasoning it rests on. A stated grade replaces hedging words; it is not hedging.
+
+## Decisions
+
+A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.
 
 <!-- @end -->

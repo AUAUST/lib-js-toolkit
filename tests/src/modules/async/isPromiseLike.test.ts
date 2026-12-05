@@ -4,7 +4,7 @@ import { describe, expect, expectTypeOf, test, vi } from "vitest";
 import { isPromiseLike } from "@auaust/toolkit/guard";
 import { callable } from "@auaust/toolkit/protocol";
 
-import { createFunctions, primitiveValues } from "#tests/fixtures/values";
+import { createFunctions, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("isPromiseLike", () => {
   test("recognizes native promises", () => {

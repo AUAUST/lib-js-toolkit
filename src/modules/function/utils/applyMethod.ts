@@ -1,12 +1,14 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { applyWith } from "#modules/function/utils/applyWith";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { MethodName } from "#types/MethodName";
-import type { MethodParameters } from "#types/MethodParameters";
-import type { MethodReturnType } from "#types/MethodReturnType";
-import type { NullaryMethodName } from "#types/NullaryMethodName";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  MethodName,
+  MethodParameters,
+  MethodReturnType,
+  NullaryMethodName,
+} from "#types";
 
 export function applyMethod<
   Target extends object,

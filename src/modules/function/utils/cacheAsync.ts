@@ -1,18 +1,20 @@
-import { toPromise } from "#modules/async/utils/toPromise";
-import { isCallable } from "#modules/function/guards/isCallable";
+import { toPromise } from "#modules/async/utils/toPromise.ts";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
 import {
   cache,
   type CachedOptions,
   type CacheResolver,
   type KeyResolver,
-} from "#modules/function/utils/cache";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { identity } from "#modules/general/utils/identity";
-import { assign } from "#modules/object/utils/assign";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { MaybePromise } from "#types/MaybePromise";
+} from "#modules/function/utils/cache.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { identity } from "#modules/general/utils/identity.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  MaybePromise,
+} from "#types";
 
 export interface CachedAsync<
   Closure extends CacheResolver,

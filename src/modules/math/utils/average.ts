@@ -1,4 +1,4 @@
-import { sum } from "#modules/math/utils/sum";
+import { sum } from "#modules/math/utils/sum.ts";
 
 /**
  * Returns the arithmetic mean of `values`.

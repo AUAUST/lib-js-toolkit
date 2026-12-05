@@ -1,7 +1,7 @@
-import { flag } from "#modules/general/utils/flag";
-import { shiftCounter } from "#modules/string/internals/shiftCounter";
-import type { DecrementOptions } from "#modules/string/types/DecrementOptions";
-import type { Maybe } from "#types/Maybe";
+import { flag } from "#modules/general/utils/flag.ts";
+import { shiftCounter } from "#modules/string/internals/shiftCounter.ts";
+import type { DecrementOptions } from "#modules/string/types/DecrementOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Subtracts `decrement`, 1 by default, from the trailing ASCII digits of the

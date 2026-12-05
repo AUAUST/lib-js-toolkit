@@ -1,9 +1,8 @@
-import { isMethod } from "#modules/function/guards/isMethod";
-import { identity } from "#modules/general/utils/identity";
-import { when } from "#modules/when/utils/when";
-import type { WhenBranch } from "#modules/when/utils/createWhen";
-import type { MethodName } from "#types/MethodName";
-import type { UnknownFn } from "#types/UnknownFn";
+import { isMethod } from "#modules/function/guards/isMethod.ts";
+import { identity } from "#modules/general/utils/identity.ts";
+import { when } from "#modules/when/utils/when.ts";
+import type { WhenBranch } from "#modules/when/utils/createWhen.ts";
+import type { MethodName, UnknownFn } from "#types";
 
 /**
  * Resolves `whenTrue` when `isMethod` accepts the candidate with `method`,

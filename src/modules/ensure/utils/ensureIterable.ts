@@ -1,4 +1,4 @@
-import { assertIterable } from "#modules/assert/utils/assertIterable";
+import { assertIterable } from "#modules/assert/utils/assertIterable.ts";
 
 /**
  * Returns the candidate when it is iterable.

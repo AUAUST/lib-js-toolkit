@@ -1,12 +1,11 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import { isObject } from "#modules/object/guards/isObject";
-import { remapKeys } from "#modules/object/internals/remapKeys";
-import { keyMapper } from "#modules/object/utils/keyMapper";
-import { toNullPrototype } from "#modules/object/utils/toNullPrototype";
-import { transformKeys } from "#modules/object/utils/transformKeys";
-import { transformValues } from "#modules/object/utils/transformValues";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { remapKeys } from "#modules/object/internals/remapKeys.ts";
+import { keyMapper } from "#modules/object/utils/keyMapper.ts";
+import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
+import { transformKeys } from "#modules/object/utils/transformKeys.ts";
+import { transformValues } from "#modules/object/utils/transformValues.ts";
+import type { Callee, CallReturnType } from "#types";
 
 type RecordMappedKey<Key, Map> = Map extends object
   ? Key extends keyof Map

@@ -1,15 +1,14 @@
-import { filter } from "#modules/array/utils/filter";
+import { filter } from "#modules/array/utils/filter.ts";
 import {
   apostrophePattern,
   wordBoundaryPattern,
 } from "#modules/string/constants";
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { remove } from "#modules/string/utils/remove";
-import { unaccent } from "#modules/string/utils/unaccent";
-import type { CasingOptions } from "#modules/string/types/CasingOptions";
-import type { SplitWords } from "#modules/string/types/SplitWords";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { remove } from "#modules/string/utils/remove.ts";
+import { unaccent } from "#modules/string/utils/unaccent.ts";
+import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Splits the string into words on every run of characters that are neither

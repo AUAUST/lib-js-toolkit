@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Removes the holes of an array in place, keeping its items in order. Returns

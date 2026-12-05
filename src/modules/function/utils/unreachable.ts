@@ -1,4 +1,4 @@
-import { UnreachableError } from "#errors/UnreachableError";
+import { UnreachableError } from "#errors/UnreachableError.ts";
 
 /**
  * Throws `UnreachableError` with `message`, or its default message when omitted,

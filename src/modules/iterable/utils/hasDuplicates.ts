@@ -1,5 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether an iterable yields a value twice, compared by SameValueZero so

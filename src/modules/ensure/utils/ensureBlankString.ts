@@ -1,5 +1,5 @@
-import { assertBlankString } from "#modules/assert/utils/assertBlankString";
-import type { BlankString } from "#types/BlankString";
+import { assertBlankString } from "#modules/assert/utils/assertBlankString.ts";
+import type { BlankString } from "#types";
 
 /**
  * Returns the candidate when it is a string whose `trim()` is `""`.

@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 
 import { randomIntegerIterator } from "@auaust/toolkit/random";
 
-import { expectIntegersInRange } from "#tests/testutils/expectIntegersInRange";
+import { expectIntegersInRange } from "#tests/testutils/expectIntegersInRange.ts";
 
 test("yields integers within bounds lazily", () => {
   const values = randomIntegerIterator(1, 6).take(5).toArray();

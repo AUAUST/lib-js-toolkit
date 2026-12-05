@@ -1,8 +1,6 @@
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { DefinedProperties } from "#types/DefinedProperties";
-import type { Extended } from "#types/Extended";
-import type { PropertyDescriptor } from "#types/PropertyDescriptor";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { DefinedProperties, Extended, PropertyDescriptor } from "#types";
 
 /**
  * Defines a property on the target and returns the target, unless it already has

@@ -6,7 +6,7 @@ paths:
 # Project map: src
 
 ```
-src/  (global roles: errors types constants.ts symbols.ts)
+src/  (global roles: errors types *.d.ts *.config.ts constants.ts symbols.ts)
 └─ modules/  #modules/…  [domains]  One module per kind of value, each a package entry.
    ├─ array*  Helpers over arrays.
    ├─ assert*  Assertions throwing when a guard fails.

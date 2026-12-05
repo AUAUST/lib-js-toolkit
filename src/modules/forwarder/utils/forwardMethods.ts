@@ -1,13 +1,11 @@
-import { forward, type Forwarded } from "#modules/forwarder/utils/forward";
+import { forward, type Forwarded } from "#modules/forwarder/utils/forward.ts";
 import {
   methodForwarders,
   type KeyMethodForwarderFor,
   type MethodForwarderFor,
-} from "#modules/forwarder/utils/methodForwarders";
-import type { MethodForwardingInput } from "#modules/forwarder/utils/methodForwarder";
-import type { MaybeArray } from "#types/MaybeArray";
-import type { MaybeArrayElement } from "#types/MaybeArrayElement";
-import type { MethodName } from "#types/MethodName";
+} from "#modules/forwarder/utils/methodForwarders.ts";
+import type { MethodForwardingInput } from "#modules/forwarder/utils/methodForwarder.ts";
+import type { MaybeArray, MaybeArrayElement, MethodName } from "#types";
 
 /**
  * Forwards each method onto `target`, from an object `source` or from the `source`

@@ -1,8 +1,8 @@
-import { sameValueZero } from "#modules/general/utils/sameValueZero";
-import { max } from "#modules/math/utils/max";
-import { trunc } from "#modules/math/utils/trunc";
-import { isNaN } from "#modules/number/guards/isNaN";
-import type { Maybe } from "#types/Maybe";
+import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
+import { max } from "#modules/math/utils/max.ts";
+import { trunc } from "#modules/math/utils/trunc.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the first index of the value in an array, or `-1` when absent, compared

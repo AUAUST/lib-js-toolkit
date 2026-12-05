@@ -1,8 +1,8 @@
-import { isNaN } from "#modules/number/guards/isNaN";
-import { isString } from "#modules/string/guards/isString";
-import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive";
-import { inspectProbe } from "#modules/string/internals/inspectProbe";
-import { ownGetter } from "#modules/string/internals/ownGetter";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
+import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";
+import { ownGetter } from "#modules/string/internals/ownGetter.ts";
 
 const regExpFlags = [
   ["hasIndices", "d"],

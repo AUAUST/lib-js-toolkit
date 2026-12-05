@@ -1,7 +1,7 @@
 import type { otherObjectsLeaf, typeParents } from "#modules/guard/constants";
-import type { TypeChain } from "#types/TypeChain";
-import type { TypeLeaf } from "#types/TypeLeaf";
-import type { TypeLeafTypes } from "#types/TypeLeafTypes";
+import type { TypeChain } from "#types/TypeChain.ts";
+import type { TypeLeaf } from "#types/TypeLeaf.ts";
+import type { TypeLeafTypes } from "#types/TypeLeafTypes.ts";
 
 type TypeParents = typeof typeParents;
 

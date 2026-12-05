@@ -1,5 +1,5 @@
-import { pipeCompare } from "#modules/general/utils/pipeCompare";
-import type { Callee } from "#types/Callee";
+import { pipeCompare } from "#modules/general/utils/pipeCompare.ts";
+import type { Callee } from "#types";
 
 /**
  * Returns `pipeCompare` bound to `transform`, so one pre-processing serves

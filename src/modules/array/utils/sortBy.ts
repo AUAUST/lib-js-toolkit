@@ -1,8 +1,8 @@
-import { sortItemsBy } from "#modules/array/internals/sortItemsBy";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { Maybe } from "#types/Maybe";
+import { sortItemsBy } from "#modules/array/internals/sortItemsBy.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { Maybe } from "#types";
 
 // @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 

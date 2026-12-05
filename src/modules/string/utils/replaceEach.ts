@@ -1,8 +1,8 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { entries } from "#modules/object/utils/entries";
-import { isString } from "#modules/string/guards/isString";
-import type { ReplaceEachOptions } from "#modules/string/types/ReplaceEachOptions";
-import type { Maybe } from "#types/Maybe";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { entries } from "#modules/object/utils/entries.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import type { ReplaceEachOptions } from "#modules/string/types/ReplaceEachOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Applies each replacement in entry order, every one on the previous result.

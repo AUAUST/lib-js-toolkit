@@ -1,6 +1,9 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { diamond, type DiamondOptions } from "#modules/general/utils/diamond";
-import { memberValue } from "#modules/general/utils/memberValue";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import {
+  diamond,
+  type DiamondOptions,
+} from "#modules/general/utils/diamond.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
 
 /**
  * Compares the values `key` resolves from each side with `diamond`: a

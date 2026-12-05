@@ -1,11 +1,13 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { callMethod } from "#modules/function/utils/callMethod";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import type { Maybe } from "#types/Maybe";
-import type { MethodName } from "#types/MethodName";
-import type { MethodParameters } from "#types/MethodParameters";
-import type { MethodReturnType } from "#types/MethodReturnType";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { callMethod } from "#modules/function/utils/callMethod.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import type {
+  Maybe,
+  MethodName,
+  MethodParameters,
+  MethodReturnType,
+} from "#types";
 
 // @debt The implementation signature types items as method holders so `callMethod` accepts any property key; the overloads hold the real contract.
 type MethodHolder = Record<

@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { isNotNullish } from "@auaust/toolkit/guard";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 describe("isNotNullish", () => {
   test.for(createValues())("classifies case %# (%s)", (value) => {

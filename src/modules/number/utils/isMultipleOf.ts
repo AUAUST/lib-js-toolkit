@@ -1,4 +1,4 @@
-import { isFinite } from "#modules/number/guards/isFinite";
+import { isFinite } from "#modules/number/guards/isFinite.ts";
 
 // @debt No `bigint` support: its remainder differs from `number` and mixing both types is unsettled.
 /**

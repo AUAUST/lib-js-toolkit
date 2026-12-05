@@ -1,4 +1,4 @@
-import type { LocaleOptions } from "#modules/string/types/LocaleOptions";
+import type { LocaleOptions } from "#modules/string/types/LocaleOptions.ts";
 
 /**
  * Options of `toWordCase`.

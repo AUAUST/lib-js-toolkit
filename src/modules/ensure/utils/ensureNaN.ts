@@ -1,4 +1,4 @@
-import { assertNaN } from "#modules/assert/utils/assertNaN";
+import { assertNaN } from "#modules/assert/utils/assertNaN.ts";
 
 /**
  * Returns the candidate when it is NaN.

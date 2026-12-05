@@ -1,7 +1,6 @@
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { set } from "#modules/object/utils/set";
-import type { Constructor } from "#types/Constructor";
-import type { InitializedProperty } from "#types/InitializedProperty";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { set } from "#modules/object/utils/set.ts";
+import type { Constructor, InitializedProperty } from "#types";
 
 export function getOrCreate<
   Target extends object,

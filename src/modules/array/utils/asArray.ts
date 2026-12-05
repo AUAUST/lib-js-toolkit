@@ -1,5 +1,5 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { copyIterable } from "#modules/array/internals/copyIterable";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
 
 /**
  * Reads a non-string iterable as an array: an array is returned as is, any other

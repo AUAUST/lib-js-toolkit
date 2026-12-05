@@ -1,5 +1,5 @@
-import { isFinite } from "#modules/number/guards/isFinite";
-import { isNumber } from "#modules/number/guards/isNumber";
+import { isFinite } from "#modules/number/guards/isFinite.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
 
 /**
  * Lazily counts from `start`, `0` when only `end` is given, towards `end`,

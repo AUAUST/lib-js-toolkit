@@ -1,7 +1,7 @@
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { keyBy as keyByIterable } from "#modules/iterable/utils/keyBy";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { Maybe } from "#types/Maybe";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { keyBy as keyByIterable } from "#modules/iterable/utils/keyBy.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { Maybe } from "#types";
 
 /**
  * Indexes the items of an array in a new null-prototype record under the key

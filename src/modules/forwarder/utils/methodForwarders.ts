@@ -1,5 +1,5 @@
-import { flat } from "#modules/array/utils/flat";
-import { map } from "#modules/array/utils/map";
+import { flat } from "#modules/array/utils/flat.ts";
+import { map } from "#modules/array/utils/map.ts";
 import {
   methodForwarder,
   type AnyMethodForwarder,
@@ -7,11 +7,9 @@ import {
   type MethodForwarder,
   type MethodForwardingInput,
   type MethodForwardingOptions,
-} from "#modules/forwarder/utils/methodForwarder";
-import type { ForwardAs } from "#modules/forwarder/utils/forwardAs";
-import type { MaybeArray } from "#types/MaybeArray";
-import type { MaybeArrayElement } from "#types/MaybeArrayElement";
-import type { MethodName } from "#types/MethodName";
+} from "#modules/forwarder/utils/methodForwarder.ts";
+import type { ForwardAs } from "#modules/forwarder/utils/forwardAs.ts";
+import type { MaybeArray, MaybeArrayElement, MethodName } from "#types";
 
 export type MethodForwarderFor<
   Source extends object,

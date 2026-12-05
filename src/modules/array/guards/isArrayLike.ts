@@ -1,8 +1,8 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { isObject } from "#modules/object/guards/isObject";
-import { get } from "#modules/object/utils/get";
-import { isString } from "#modules/string/guards/isString";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { get } from "#modules/object/utils/get.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * Checks for a string, or a non-function object whose own or inherited `length`

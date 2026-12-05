@@ -1,5 +1,5 @@
-import { assertAsyncFunction } from "#modules/assert/utils/assertAsyncFunction";
-import type { AsyncFn } from "#types/AsyncFn";
+import { assertAsyncFunction } from "#modules/assert/utils/assertAsyncFunction.ts";
+import type { AsyncFn } from "#types";
 
 /**
  * Returns the candidate when it is an async function.

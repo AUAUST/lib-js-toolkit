@@ -1,6 +1,6 @@
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys";
-import type { Simplify } from "#types/Simplify";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
+import type { Simplify } from "#types";
 
 /**
  * Receives each entry with the object; a truthy return keeps the entry.

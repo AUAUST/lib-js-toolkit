@@ -1,5 +1,5 @@
-import { flat } from "#modules/array/utils/flat";
-import { map } from "#modules/array/utils/map";
+import { flat } from "#modules/array/utils/flat.ts";
+import { map } from "#modules/array/utils/map.ts";
 import {
   propertyForwarder,
   type AnyPropertyForwarder,
@@ -7,10 +7,9 @@ import {
   type PropertyForwarder,
   type PropertyForwardingInput,
   type PropertyForwardingOptions,
-} from "#modules/forwarder/utils/propertyForwarder";
-import type { ForwardAs } from "#modules/forwarder/utils/forwardAs";
-import type { MaybeArray } from "#types/MaybeArray";
-import type { MaybeArrayElement } from "#types/MaybeArrayElement";
+} from "#modules/forwarder/utils/propertyForwarder.ts";
+import type { ForwardAs } from "#modules/forwarder/utils/forwardAs.ts";
+import type { MaybeArray, MaybeArrayElement } from "#types";
 
 export type PropertyForwarderFor<
   Source extends object,

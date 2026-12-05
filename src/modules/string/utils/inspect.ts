@@ -1,27 +1,27 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isSymbol } from "#modules/guard/guards/isSymbol";
-import { min } from "#modules/math/utils/min";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { isObject } from "#modules/object/guards/isObject";
-import { isString } from "#modules/string/guards/isString";
-import { inspectCollection } from "#modules/string/internals/inspectCollection";
-import { inspectLeaf } from "#modules/string/internals/inspectLeaf";
-import { inspectList } from "#modules/string/internals/inspectList";
-import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive";
-import { ownDataValue } from "#modules/string/internals/ownDataValue";
-import type { InspectContext } from "#modules/string/internals/InspectContext";
-import type { InspectOptions } from "#modules/string/types/InspectOptions";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
+import { min } from "#modules/math/utils/min.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { inspectCollection } from "#modules/string/internals/inspectCollection.ts";
+import { inspectLeaf } from "#modules/string/internals/inspectLeaf.ts";
+import { inspectList } from "#modules/string/internals/inspectList.ts";
+import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
+import { ownDataValue } from "#modules/string/internals/ownDataValue.ts";
+import type { InspectContext } from "#modules/string/internals/InspectContext.ts";
+import type { InspectOptions } from "#modules/string/types/InspectOptions.ts";
 
 const identifierPattern = /^[A-Za-z_$][\w$]*$/;
 
 /**
  * Returns a one-line technical representation of any value for error messages.
- * Never throws, and runs no user code other than the traps of live proxies,
+ * Always returns, and runs no user code other than the traps of live proxies,
  * which cannot be detected and are read through: getters, conversion hooks and
  * `toJSON` are never invoked; accessors show as `[Getter]`/`[Setter]`, cycles as
  * `[Circular]`, revoked proxies as `Proxy (revoked)` and values whose inspection
- * throws, a throwing trap included, as `[Uninspectable]`.
+ * fails, a failing trap included, as `[Uninspectable]`.
  */
 export function inspect(value: unknown, options: InspectOptions = {}): string {
   const context: InspectContext = {

@@ -1,6 +1,6 @@
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { set } from "#modules/object/utils/set";
-import type { Assigned } from "#types/Assigned";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { set } from "#modules/object/utils/set.ts";
+import type { Assigned } from "#types";
 
 /**
  * Sets `value` under `key` and returns `target`. Only an own property makes the

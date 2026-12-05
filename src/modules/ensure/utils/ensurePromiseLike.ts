@@ -1,4 +1,4 @@
-import { assertPromiseLike } from "#modules/assert/utils/assertPromiseLike";
+import { assertPromiseLike } from "#modules/assert/utils/assertPromiseLike.ts";
 
 /**
  * Returns the candidate when it is a promise-like value.

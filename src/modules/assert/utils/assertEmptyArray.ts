@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { isEmptyArray } from "#modules/array/guards/isEmptyArray";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is an array of length `0`;

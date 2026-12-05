@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertNotNullish } from "@auaust/toolkit";
 import { isNotNullish } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertNotNullish", () => {
   testAssertion(

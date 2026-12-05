@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Returns an iterator over the indexes of an array, holes included, as with

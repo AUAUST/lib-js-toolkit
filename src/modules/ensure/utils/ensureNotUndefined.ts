@@ -1,4 +1,4 @@
-import { assertNotUndefined } from "#modules/assert/utils/assertNotUndefined";
+import { assertNotUndefined } from "#modules/assert/utils/assertNotUndefined.ts";
 
 /**
  * Returns the candidate when it is not undefined.

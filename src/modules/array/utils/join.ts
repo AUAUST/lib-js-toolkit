@@ -1,5 +1,4 @@
-import type { Joined } from "#types/Joined";
-import type { Maybe } from "#types/Maybe";
+import type { Joined, Maybe } from "#types";
 
 /**
  * Joins the items of an array into a string with a separator, `","` by default;

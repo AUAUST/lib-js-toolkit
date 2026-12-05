@@ -1,4 +1,4 @@
-import { assertArray } from "#modules/assert/utils/assertArray";
+import { assertArray } from "#modules/assert/utils/assertArray.ts";
 
 /**
  * Returns the candidate when it is an array.

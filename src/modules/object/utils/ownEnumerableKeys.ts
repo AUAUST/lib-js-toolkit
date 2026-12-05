@@ -1,5 +1,5 @@
-import { isEnumerable } from "#modules/object/utils/isEnumerable";
-import { ownKeys } from "#modules/object/utils/ownKeys";
+import { isEnumerable } from "#modules/object/utils/isEnumerable.ts";
+import { ownKeys } from "#modules/object/utils/ownKeys.ts";
 
 /**
  * Lists `target`'s own enumerable string and symbol keys, in `Reflect.ownKeys`

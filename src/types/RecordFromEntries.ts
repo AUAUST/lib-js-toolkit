@@ -1,6 +1,6 @@
-import type { Assigned } from "#types/Assigned";
-import type { IfAny } from "#types/IfAny";
-import type { ToRecordKey } from "#types/ToRecordKey";
+import type { Assigned } from "#types/Assigned.ts";
+import type { IfAny } from "#types/IfAny.ts";
+import type { ToRecordKey } from "#types/ToRecordKey.ts";
 
 type EntryRecord<Entry> = Entry extends readonly [PropertyKey, unknown]
   ? {

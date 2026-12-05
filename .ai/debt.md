@@ -93,7 +93,7 @@ Intake queue of `@debt` markers in the code, grouped by kind. Markers stay in th
 - `src/modules/general/internals/resolveMatchArguments.ts:18`
 - `src/modules/general/internals/resolveMatchArguments.ts:22`
 - why: the cases' shape is not validated at runtime.
-- done: the shape is validated under the validation policy of `utils.9`, or the trust is documented.
+- done: the shape is validated under the validation policy of `BL-921c2f`, or the trust is documented.
 
 ## 14. Lint rules force workarounds in helper internals
 

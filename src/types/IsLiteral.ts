@@ -1,6 +1,6 @@
-import type { IsNumberLiteral } from "#types/IsNumberLiteral";
-import type { IsStringLiteral } from "#types/IsStringLiteral";
-import type { IsSymbolLiteral } from "#types/IsSymbolLiteral";
+import type { IsNumberLiteral } from "#types/IsNumberLiteral.ts";
+import type { IsStringLiteral } from "#types/IsStringLiteral.ts";
+import type { IsSymbolLiteral } from "#types/IsSymbolLiteral.ts";
 
 export type IsLiteral<
   T,

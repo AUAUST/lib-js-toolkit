@@ -1,4 +1,4 @@
-import { assertObject } from "#modules/assert/utils/assertObject";
+import { assertObject } from "#modules/assert/utils/assertObject.ts";
 
 /**
  * Returns the candidate when it is an object.

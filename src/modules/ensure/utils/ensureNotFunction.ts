@@ -1,5 +1,5 @@
-import { assertNotFunction } from "#modules/assert/utils/assertNotFunction";
-import type { UnknownFn } from "#types/UnknownFn";
+import { assertNotFunction } from "#modules/assert/utils/assertNotFunction.ts";
+import type { UnknownFn } from "#types";
 
 /**
  * Returns the candidate when it is not a function.

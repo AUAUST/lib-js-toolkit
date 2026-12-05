@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { AssertionError } from "@auaust/toolkit";
 import { inspect } from "@auaust/toolkit/string";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 type Guard = (candidate: any) => boolean;
 

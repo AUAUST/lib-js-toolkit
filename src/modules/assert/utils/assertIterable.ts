@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isIterable } from "#modules/iterable/guards/isIterable";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is iterable; narrows it in place.

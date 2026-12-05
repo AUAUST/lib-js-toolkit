@@ -1,8 +1,8 @@
-import { toPromise } from "#modules/async/utils/toPromise";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { entries } from "#modules/object/utils/entries";
-import { fromEntries } from "#modules/object/utils/fromEntries";
-import type { Maybe } from "#types/Maybe";
+import { toPromise } from "#modules/async/utils/toPromise.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { entries } from "#modules/object/utils/entries.ts";
+import { fromEntries } from "#modules/object/utils/fromEntries.ts";
+import type { Maybe } from "#types";
 
 /**
  * Resolves once every value has settled, with `Promise.all` semantics: non-promise

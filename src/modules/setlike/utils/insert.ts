@@ -1,4 +1,4 @@
-import type { SetLike } from "#modules/setlike/types/SetLike";
+import type { SetLike } from "#modules/setlike/types/SetLike.ts";
 
 /**
  * Adds `value` to `set` and returns `set`.

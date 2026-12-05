@@ -1,5 +1,5 @@
-import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys";
-import type { FilterPredicate } from "#modules/object/utils/filter";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
+import type { FilterPredicate } from "#modules/object/utils/filter.ts";
 
 /**
  * Deletes `target`'s own enumerable keys, string and symbol keyed, whose value

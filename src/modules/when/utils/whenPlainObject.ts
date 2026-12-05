@@ -1,5 +1,5 @@
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isPlainObject` accepts the candidate, otherwise

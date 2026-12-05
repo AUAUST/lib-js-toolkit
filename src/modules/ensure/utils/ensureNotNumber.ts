@@ -1,4 +1,4 @@
-import { assertNotNumber } from "#modules/assert/utils/assertNotNumber";
+import { assertNotNumber } from "#modules/assert/utils/assertNotNumber.ts";
 
 /**
  * Returns the candidate when it is not a number.

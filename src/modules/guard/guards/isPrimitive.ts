@@ -1,4 +1,4 @@
-import type { Primitive } from "#types/Primitive";
+import type { Primitive } from "#types";
 
 export function isPrimitive(candidate: unknown): candidate is Primitive {
   return (

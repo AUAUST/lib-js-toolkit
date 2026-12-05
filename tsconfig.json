@@ -31,7 +31,9 @@
       "@auaust/toolkit/string/constants": ["./src/modules/string/constants.ts"],
       "@auaust/toolkit/time": ["./src/modules/time/entry.ts"],
       "@auaust/toolkit/when": ["./src/modules/when/entry.ts"]
-    }
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
   "files": [],
   "references": [
@@ -42,7 +44,7 @@
       "path": "./tsconfig.tests.json"
     },
     {
-      "path": "./tsconfig.scripts.json"
+      "path": "./tsconfig.tooling.json"
     }
   ]
 }

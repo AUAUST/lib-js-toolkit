@@ -1,5 +1,5 @@
-import type { Extended } from "#types/Extended";
-import type { IfAny } from "#types/IfAny";
+import type { Extended } from "#types/Extended.ts";
+import type { IfAny } from "#types/IfAny.ts";
 
 type RequiredTargetKey<Target, Source> = {
   [Key in keyof Source]-?: Key extends keyof Target

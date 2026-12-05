@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Returns the last item of an array, or `undefined` when it is empty; a hole

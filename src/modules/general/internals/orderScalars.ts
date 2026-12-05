@@ -1,5 +1,5 @@
-import { valueOf } from "#modules/general/utils/valueOf";
-import { isScalar } from "#modules/guard/guards/isScalar";
+import { valueOf } from "#modules/general/utils/valueOf.ts";
+import { isScalar } from "#modules/guard/guards/isScalar.ts";
 
 /**
  * Orders two values by their primitive values with the relational operators:

@@ -1,4 +1,4 @@
-import { assertNumber } from "#modules/assert/utils/assertNumber";
+import { assertNumber } from "#modules/assert/utils/assertNumber.ts";
 
 /**
  * Returns the candidate when it is a number.

@@ -1,5 +1,5 @@
-import { beforeSuffix } from "#modules/string/utils/beforeSuffix";
-import type { Maybe } from "#types/Maybe";
+import { beforeSuffix } from "#modules/string/utils/beforeSuffix.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the string without the suffix, or the string unchanged when it does

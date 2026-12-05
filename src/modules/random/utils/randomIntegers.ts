@@ -1,8 +1,8 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds";
-import { uint32Source } from "#modules/random/internals/uint32Source";
-import { uint32sPerInteger } from "#modules/random/internals/uint32sPerInteger";
-import { uniformInteger } from "#modules/random/internals/uniformInteger";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds.ts";
+import { uint32Source } from "#modules/random/internals/uint32Source.ts";
+import { uint32sPerInteger } from "#modules/random/internals/uint32sPerInteger.ts";
+import { uniformInteger } from "#modules/random/internals/uniformInteger.ts";
 
 /**
  * Returns `count` uniform integers in [min, max], filling a buffer from

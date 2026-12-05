@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test, vi } from "vitest";
 import { getOrSet } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
-import { createObjects } from "#tests/fixtures/values";
+import { createObjects } from "#tests/fixtures/values.ts";
 
 describe("getOrSet", () => {
   test.for(createObjects())("accepts native target %s", (target) => {

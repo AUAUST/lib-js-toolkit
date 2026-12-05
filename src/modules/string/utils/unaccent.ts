@@ -1,11 +1,11 @@
-import { join } from "#modules/array/utils/join";
-import { map } from "#modules/array/utils/map";
-import { getOwn } from "#modules/object/utils/getOwn";
+import { join } from "#modules/array/utils/join.ts";
+import { map } from "#modules/array/utils/map.ts";
+import { getOwn } from "#modules/object/utils/getOwn.ts";
 import {
   combiningMarkPattern,
   unaccentLigatures,
 } from "#modules/string/constants";
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Removes diacritics by decomposing the string to NFD and dropping combining

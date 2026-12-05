@@ -1,6 +1,6 @@
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { isBetween } from "#modules/number/utils/isBetween";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { isBetween } from "#modules/number/utils/isBetween.ts";
 
 /**
  * Returns `function bounded`, telling whether its candidate lies within `min` and

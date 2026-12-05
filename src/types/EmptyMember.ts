@@ -1,9 +1,9 @@
-import type { Countable } from "#modules/protocol/types/Countable";
-import type { Emptiable } from "#modules/protocol/types/Emptiable";
-import type { EmptyCountable } from "#modules/protocol/types/EmptyCountable";
-import type { BlankString } from "#types/BlankString";
-import type { EmptyContainer } from "#types/EmptyContainer";
-import type { EmptyValue } from "#types/EmptyValue";
+import type { Countable } from "#modules/protocol/types/Countable.ts";
+import type { Emptiable } from "#modules/protocol/types/Emptiable.ts";
+import type { EmptyCountable } from "#modules/protocol/types/EmptyCountable.ts";
+import type { BlankString } from "#types/BlankString.ts";
+import type { EmptyContainer } from "#types/EmptyContainer.ts";
+import type { EmptyValue } from "#types/EmptyValue.ts";
 
 export type EmptyMember<Value> = Value extends null | undefined
   ? Value

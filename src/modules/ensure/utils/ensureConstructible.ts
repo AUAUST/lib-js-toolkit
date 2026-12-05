@@ -1,5 +1,5 @@
-import { assertConstructible } from "#modules/assert/utils/assertConstructible";
-import type { Constructor } from "#types/Constructor";
+import { assertConstructible } from "#modules/assert/utils/assertConstructible.ts";
+import type { Constructor } from "#types";
 
 /**
  * Returns the candidate when it is a constructor.

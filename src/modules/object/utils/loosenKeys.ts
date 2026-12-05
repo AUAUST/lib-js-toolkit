@@ -1,5 +1,4 @@
-import type { LooseRecord } from "#types/LooseRecord";
-import type { Maybe } from "#types/Maybe";
+import type { LooseRecord, Maybe } from "#types";
 
 /**
  * Returns the object itself, typed as a record whose string and numeric keys

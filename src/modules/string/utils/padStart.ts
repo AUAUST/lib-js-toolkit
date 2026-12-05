@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Pads the start of the string with `filler`, a space by default, up to `length`

@@ -1,4 +1,4 @@
-import type { NonEmptyString } from "#types/NonEmptyString";
+import type { NonEmptyString } from "#types";
 
 export function isNonEmptyString<Candidate>(
   candidate: Candidate,

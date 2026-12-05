@@ -1,4 +1,4 @@
-import type { Whitespace } from "#types/Whitespace";
+import type { Whitespace } from "#types/Whitespace.ts";
 
 export type BlankString<Value extends string = string> = Value extends ""
   ? Value

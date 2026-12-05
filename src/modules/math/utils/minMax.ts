@@ -1,5 +1,5 @@
-import { max } from "#modules/math/utils/max";
-import { min } from "#modules/math/utils/min";
+import { max } from "#modules/math/utils/max.ts";
+import { min } from "#modules/math/utils/min.ts";
 
 /**
  * Returns the smallest and largest of `values`.

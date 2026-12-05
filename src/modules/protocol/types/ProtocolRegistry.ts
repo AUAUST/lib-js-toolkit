@@ -1,8 +1,8 @@
 import type { callable, countable, emptiable } from "#modules/protocol/symbols";
-import type { Callable } from "#modules/protocol/types/Callable";
-import type { Countable } from "#modules/protocol/types/Countable";
-import type { Emptiable } from "#modules/protocol/types/Emptiable";
-import type { Primitive } from "#types/Primitive";
+import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Countable } from "#modules/protocol/types/Countable.ts";
+import type { Emptiable } from "#modules/protocol/types/Emptiable.ts";
+import type { Primitive } from "#types";
 
 export interface ProtocolRegistry {
   [Symbol.asyncIterator]: AsyncIterable<any>;

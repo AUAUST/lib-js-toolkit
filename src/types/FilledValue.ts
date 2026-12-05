@@ -1,4 +1,4 @@
-import type { FilledMember } from "#types/FilledMember";
+import type { FilledMember } from "#types/FilledMember.ts";
 
 /**
  * Possible filled members of an input, preserving its properties and protocols.

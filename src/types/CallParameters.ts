@@ -1,5 +1,5 @@
-import type { Callable } from "#modules/protocol/types/Callable";
-import type { Callee } from "#types/Callee";
+import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callee } from "#types/Callee.ts";
 
 export type CallParameters<Target extends Callee> = Target extends Callable<
   any,

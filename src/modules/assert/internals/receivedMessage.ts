@@ -1,4 +1,4 @@
-import { inspect } from "#modules/string/utils/inspect";
+import { inspect } from "#modules/string/utils/inspect.ts";
 
 /**
  * Builds a default assertion message from its expectation, without the final

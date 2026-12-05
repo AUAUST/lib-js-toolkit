@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotSymbol } from "#modules/guard/guards/isNotSymbol";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotSymbol } from "#modules/guard/guards/isNotSymbol.ts";
 
 /**
  * @throws {AssertionError} when the candidate is a symbol; removes it from the

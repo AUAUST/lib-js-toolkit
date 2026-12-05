@@ -1,4 +1,4 @@
-import { assertNotNull } from "#modules/assert/utils/assertNotNull";
+import { assertNotNull } from "#modules/assert/utils/assertNotNull.ts";
 
 /**
  * Returns the candidate when it is not null.

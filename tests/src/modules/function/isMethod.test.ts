@@ -3,7 +3,7 @@ import { assertType, describe, expect, expectTypeOf, test } from "vitest";
 import { isMethod } from "@auaust/toolkit/guard";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { primitiveValues } from "#tests/fixtures/values";
+import { primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("isMethod", () => {
   test("recognizes own, inherited, symbol-keyed and function-held methods", () => {

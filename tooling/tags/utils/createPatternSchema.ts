@@ -1,6 +1,6 @@
 import type { TagDeclaration } from "@auaust/engrenage/docs";
 
-import { isString } from "#modules/string/guards/isString";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * Builds a tag body schema accepting the bodies `pattern` matches whole and

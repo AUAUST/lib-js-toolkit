@@ -1,5 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isIterable` accepts the candidate, otherwise

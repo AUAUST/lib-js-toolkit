@@ -8,7 +8,10 @@ import {
   type Emptiable,
 } from "@auaust/toolkit/protocol";
 
-import { createEmptyValues, createFilledValues } from "#tests/fixtures/values";
+import {
+  createEmptyValues,
+  createFilledValues,
+} from "#tests/fixtures/values.ts";
 
 describe("empty", () => {
   test.for(createEmptyValues())("recognizes empty value %s", (input) => {

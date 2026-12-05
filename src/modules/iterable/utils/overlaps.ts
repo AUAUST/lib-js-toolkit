@@ -1,6 +1,6 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { toMembership } from "#modules/iterable/internals/toMembership";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { toMembership } from "#modules/iterable/internals/toMembership.ts";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether any value of an iterable is among `candidates`, reading no

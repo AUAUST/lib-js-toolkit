@@ -1,0 +1,21 @@
+{
+  "agent:analyser": 7298,
+  "agent:debugger": 8212,
+  "agent:merger": 7547,
+  "agent:planner": 7733,
+  "agent:worker": 7895,
+  "main": 6384,
+  "rule:backlog": 32,
+  "rule:code-style": 292,
+  "rule:issue-drafts": 2337,
+  "rule:issues": 243,
+  "rule:naming": 540,
+  "rule:tests": 305,
+  "skill:analysis": 7298,
+  "skill:curation": 7779,
+  "skill:debugging": 8212,
+  "skill:implement": 7895,
+  "skill:merging": 7547,
+  "skill:planning": 7733,
+  "skill:walking": 9004
+}

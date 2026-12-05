@@ -1,4 +1,4 @@
-import { assertPropertyKey } from "#modules/assert/utils/assertPropertyKey";
+import { assertPropertyKey } from "#modules/assert/utils/assertPropertyKey.ts";
 
 /**
  * Returns the candidate when it is a property key.

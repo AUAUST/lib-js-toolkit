@@ -1,10 +1,9 @@
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { toDelimitedCase } from "#modules/string/utils/toDelimitedCase";
-import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase";
-import type { CasingOptions } from "#modules/string/types/CasingOptions";
-import type { ConstantCased } from "#modules/string/types/ConstantCased";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { toDelimitedCase } from "#modules/string/utils/toDelimitedCase.ts";
+import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
+import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { ConstantCased } from "#modules/string/types/ConstantCased.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Converts the string to CONSTANT_CASE, splitting through `splitWords`, which

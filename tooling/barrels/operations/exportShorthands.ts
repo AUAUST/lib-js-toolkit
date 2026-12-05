@@ -4,9 +4,9 @@ import type {
   StructureNode,
 } from "@auaust/engrenage/extensions";
 
-import { findModule } from "#tooling/barrels/operations/findModule";
-import { readShorthands } from "#tooling/barrels/operations/readShorthands";
-import { isOwnUtilsExport } from "#tooling/barrels/utils/isOwnUtilsExport";
+import { findModule } from "#tooling/barrels/operations/findModule.ts";
+import { readShorthands } from "#tooling/barrels/operations/readShorthands.ts";
+import { isOwnUtilsExport } from "#tooling/barrels/utils/isOwnUtilsExport.ts";
 
 /**
  * Adds `export { <helper> as <shorthand> }` to a module entry for each

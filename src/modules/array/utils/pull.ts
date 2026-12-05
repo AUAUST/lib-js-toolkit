@@ -1,6 +1,6 @@
-import { includes } from "#modules/array/utils/includes";
-import { pullBy } from "#modules/array/utils/pullBy";
-import type { Maybe } from "#types/Maybe";
+import { includes } from "#modules/array/utils/includes.ts";
+import { pullBy } from "#modules/array/utils/pullBy.ts";
+import type { Maybe } from "#types";
 
 /**
  * Removes in place every item of an array matching one of the values, compared

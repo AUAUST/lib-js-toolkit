@@ -1,6 +1,6 @@
-import { isObject } from "#modules/object/guards/isObject";
-import { entries } from "#modules/object/utils/entries";
-import { finalize } from "#modules/object/utils/finalize";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { entries } from "#modules/object/utils/entries.ts";
+import { finalize } from "#modules/object/utils/finalize.ts";
 
 let defaultTarget: Record<PropertyKey, any> | undefined;
 

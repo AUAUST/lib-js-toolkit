@@ -10,7 +10,7 @@ import {
 } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
 
-import { primitiveValues } from "#tests/fixtures/values";
+import { primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("cacheAsync", () => {
   test("names the returned function cached", () => {

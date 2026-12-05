@@ -1,7 +1,7 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { toMembership } from "#modules/iterable/internals/toMembership";
-import { filter } from "#modules/iterable/utils/filter";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { toMembership } from "#modules/iterable/internals/toMembership.ts";
+import { filter } from "#modules/iterable/utils/filter.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lazily yields the values of an iterable present in `other`, keeping their

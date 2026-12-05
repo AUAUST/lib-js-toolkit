@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { forwardAs, forwardMethods } from "@auaust/toolkit/forwarder";
 
-import { createKeyedCollections } from "#tests/fixtures/values";
+import { createKeyedCollections } from "#tests/fixtures/values.ts";
 
 describe("forwardMethods", () => {
   test.for(createKeyedCollections())("accepts native target %s", (target) => {

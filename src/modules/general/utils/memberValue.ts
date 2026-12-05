@@ -1,10 +1,12 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { applyWith } from "#modules/function/utils/applyWith";
-import type { Callee } from "#types/Callee";
-import type { IfNever } from "#types/IfNever";
-import type { MethodName } from "#types/MethodName";
-import type { MethodParameters } from "#types/MethodParameters";
-import type { MethodReturnType } from "#types/MethodReturnType";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import type {
+  Callee,
+  IfNever,
+  MethodName,
+  MethodParameters,
+  MethodReturnType,
+} from "#types";
 
 export type MemberValue<
   Target,

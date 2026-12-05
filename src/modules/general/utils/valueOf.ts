@@ -1,5 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isObject } from "#modules/object/guards/isObject";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
 
 /**
  * Returns `value.valueOf()` when the value is an object or function with

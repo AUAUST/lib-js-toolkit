@@ -9,7 +9,7 @@ import {
   createFunctions,
   createInstances,
   primitiveValues,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 describe("isPlainObject", () => {
   test.for([

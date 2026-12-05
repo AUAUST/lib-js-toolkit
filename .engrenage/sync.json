@@ -1,0 +1,22 @@
+{
+  "package.json#imports": [
+    "#errors",
+    "#errors/*",
+    "#modules/*",
+    "#modules/guard/constants",
+    "#modules/protocol/symbols",
+    "#modules/string/constants",
+    "#package.json",
+    "#tests/*",
+    "#tooling/*",
+    "#tooling/barrels",
+    "#tooling/tags",
+    "#types",
+    "#types/*"
+  ],
+  "tsconfig#stubs": [
+    "src/tsconfig.json",
+    "tests/tsconfig.json",
+    "tooling/tsconfig.json"
+  ]
+}

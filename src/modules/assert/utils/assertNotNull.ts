@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotNull } from "#modules/guard/guards/isNotNull";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotNull } from "#modules/guard/guards/isNotNull.ts";
 
 /**
  * @throws {AssertionError} when the candidate is null; removes it from the

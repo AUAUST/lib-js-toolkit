@@ -1,6 +1,6 @@
-import { from } from "#modules/array/utils/from";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isString } from "#modules/string/guards/isString";
+import { from } from "#modules/array/utils/from.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 // @debt Callers passing a plain `object` get `unknown[]` and rely on their overloads to restore the item type; typing them all with `Iterable<Item>` would keep it.
 export function copyIterable<Item>(iterable: Iterable<Item> & object): Item[];

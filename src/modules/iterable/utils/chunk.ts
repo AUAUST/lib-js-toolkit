@@ -1,6 +1,6 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lazily groups the values of an iterable into new arrays of `size` values,

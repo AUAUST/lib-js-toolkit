@@ -1,5 +1,5 @@
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isBoolean` accepts the candidate, otherwise

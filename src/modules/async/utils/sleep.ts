@@ -1,5 +1,5 @@
-import { after } from "#modules/function/utils/after";
-import { noop } from "#modules/general/utils/noop";
+import { after } from "#modules/function/utils/after.ts";
+import { noop } from "#modules/general/utils/noop.ts";
 
 /**
  * Resolves after the delay in milliseconds.

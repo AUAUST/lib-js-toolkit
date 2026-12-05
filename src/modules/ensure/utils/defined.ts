@@ -1,4 +1,4 @@
-import { ensureNotNullish } from "#modules/ensure/utils/ensureNotNullish";
+import { ensureNotNullish } from "#modules/ensure/utils/ensureNotNullish.ts";
 
 /**
  * Returns the value when it is neither null nor undefined.

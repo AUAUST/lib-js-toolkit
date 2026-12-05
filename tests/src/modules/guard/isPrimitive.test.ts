@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { isPrimitive } from "@auaust/toolkit/guard";
 import type { Primitive } from "@auaust/toolkit/types";
 
-import { createValues, primitiveValues } from "#tests/fixtures/values";
+import { createValues, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("isPrimitive", () => {
   test.for(createValues())("classifies case %# (%s)", (value) => {

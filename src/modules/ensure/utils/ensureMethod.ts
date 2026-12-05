@@ -1,6 +1,5 @@
-import { assertMethod } from "#modules/assert/utils/assertMethod";
-import type { MethodName } from "#types/MethodName";
-import type { UnknownFn } from "#types/UnknownFn";
+import { assertMethod } from "#modules/assert/utils/assertMethod.ts";
+import type { MethodName, UnknownFn } from "#types";
 
 /**
  * Returns the candidate when it has a function-valued property under `method`.

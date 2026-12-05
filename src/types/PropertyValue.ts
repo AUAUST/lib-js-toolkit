@@ -1,4 +1,4 @@
-import type { ToArrayKey } from "#types/ToArrayKey";
+import type { ToArrayKey } from "#types/ToArrayKey.ts";
 
 export type PropertyValue<
   Target,

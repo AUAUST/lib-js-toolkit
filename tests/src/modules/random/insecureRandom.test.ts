@@ -7,6 +7,8 @@ afterEach(() => {
 });
 
 test("calls Math.random", () => {
-  expect(insecureRandom()).toBeTypeOf("number");
-  expect(insecureRandom).toBe(Math.random);
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.25);
+
+  expect(insecureRandom()).toBe(0.25);
+  expect(random).toHaveBeenCalledOnce();
 });

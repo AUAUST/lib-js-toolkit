@@ -1,10 +1,10 @@
-import { remapKeys } from "#modules/object/internals/remapKeys";
-import { keyMapper } from "#modules/object/utils/keyMapper";
+import { remapKeys } from "#modules/object/internals/remapKeys.ts";
+import { keyMapper } from "#modules/object/utils/keyMapper.ts";
 import type {
   FunctionMappedKey,
   RecordMappedKey,
-} from "#modules/object/utils/mapKeys";
-import type { Callee } from "#types/Callee";
+} from "#modules/object/utils/mapKeys.ts";
+import type { Callee } from "#types";
 
 export function transformKeys<Target extends object>(target: Target): Target;
 export function transformKeys<

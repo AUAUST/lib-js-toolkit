@@ -1,5 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the last value of an iterable, reading it to its end, or `undefined`

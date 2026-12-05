@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from "vitest";
 
 import { n, toNumber } from "@auaust/toolkit/number";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 test.for(createValues())("matches native conversion on case %#", (input) => {
   if (typeof input === "symbol") {

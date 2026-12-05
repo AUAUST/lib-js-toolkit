@@ -1,4 +1,4 @@
-import { assertNotBoolean } from "#modules/assert/utils/assertNotBoolean";
+import { assertNotBoolean } from "#modules/assert/utils/assertNotBoolean.ts";
 
 /**
  * Returns the candidate when it is not a boolean.

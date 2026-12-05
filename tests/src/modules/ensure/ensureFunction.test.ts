@@ -4,7 +4,7 @@ import { ensureFunction } from "@auaust/toolkit";
 import { isFunction } from "@auaust/toolkit/guard";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureFunction", () => {
   testEnsure(ensureFunction, isFunction, "Expected a function");

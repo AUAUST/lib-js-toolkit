@@ -1,12 +1,14 @@
-import { attempt } from "#modules/function/utils/attempt";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { attempt } from "#modules/function/utils/attempt.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallThisParameterType,
+} from "#types";
 
 /**
- * Calls `fn` with the receiver and arguments, returning `undefined`
- * instead of throwing.
+ * Calls `fn` with the receiver and arguments, returning `undefined` when
+ * the call fails.
  */
 export function tryCall<Fn extends Callee>(
   this: CallThisParameterType<Fn>,

@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether an array holds the value, compared by SameValueZero so `NaN`

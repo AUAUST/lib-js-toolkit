@@ -1,4 +1,4 @@
-import type { Callee } from "#types/Callee";
+import type { Callee } from "#types/Callee.ts";
 
 type MemberHoldsMethod<
   Target,

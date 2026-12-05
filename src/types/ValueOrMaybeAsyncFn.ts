@@ -1,4 +1,4 @@
-import type { MaybeAsyncFn } from "#types/MaybeAsyncFn";
+import type { MaybeAsyncFn } from "#types/MaybeAsyncFn.ts";
 
 /**
  * A value, or a function returning the value or a promise of it. A bare promise

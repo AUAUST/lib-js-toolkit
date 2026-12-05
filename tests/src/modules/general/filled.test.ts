@@ -17,7 +17,7 @@ import {
   createEmptyValues,
   createFilledValues,
   createValues,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 describe("filled", () => {
   test.for(createEmptyValues())("recognizes empty value %s", (input) => {

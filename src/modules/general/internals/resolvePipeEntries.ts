@@ -1,8 +1,8 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { map } from "#modules/array/utils/map";
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { map } from "#modules/array/utils/map.ts";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Callee } from "#types";
 
 /**
  * Resolves `pipe` and `pipeAsync` entries once, each to its condition, its

@@ -1,7 +1,7 @@
-import { from } from "#modules/array/utils/from";
-import { flag } from "#modules/general/utils/flag";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { randomInteger } from "#modules/random/utils/randomInteger";
+import { from } from "#modules/array/utils/from.ts";
+import { flag } from "#modules/general/utils/flag.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { randomInteger } from "#modules/random/utils/randomInteger.ts";
 
 interface RandomStringLength {
   /**

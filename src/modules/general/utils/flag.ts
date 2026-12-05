@@ -1,4 +1,4 @@
-import { isObject } from "#modules/object/guards/isObject";
+import { isObject } from "#modules/object/guards/isObject.ts";
 
 /**
  * Normalizes an options parameter whose primitive shorthand sets `property`:

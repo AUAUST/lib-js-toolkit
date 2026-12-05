@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { isArray } from "@auaust/toolkit";
 import { mapValues } from "@auaust/toolkit/object";
 
-import { createPair, createValueTransformer } from "#tests/fixtures/objects";
+import { createPair, createValueTransformer } from "#tests/fixtures/objects.ts";
 
 describe("mapValues", () => {
   test("returns a copy with transformed values", () => {

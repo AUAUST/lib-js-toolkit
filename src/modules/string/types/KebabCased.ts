@@ -1,4 +1,4 @@
-import type { LowercaseJoinedWords } from "#modules/string/types/LowercaseJoinedWords";
+import type { LowercaseJoinedWords } from "#modules/string/types/LowercaseJoinedWords.ts";
 
 /**
  * The result of `toKebabCase` for `Value`; `string` when `Value` is

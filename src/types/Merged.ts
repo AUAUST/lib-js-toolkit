@@ -1,6 +1,6 @@
-import type { Assigned } from "#types/Assigned";
-import type { Extended } from "#types/Extended";
-import type { IfAny } from "#types/IfAny";
+import type { Assigned } from "#types/Assigned.ts";
+import type { Extended } from "#types/Extended.ts";
+import type { IfAny } from "#types/IfAny.ts";
 
 type IsMergeable<Value> = [Value] extends [object]
   ? [Value] extends [readonly unknown[]]

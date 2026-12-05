@@ -1,5 +1,5 @@
-import { afterPrefix } from "#modules/string/utils/afterPrefix";
-import type { Maybe } from "#types/Maybe";
+import { afterPrefix } from "#modules/string/utils/afterPrefix.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the string without the prefix, or the string unchanged when it does

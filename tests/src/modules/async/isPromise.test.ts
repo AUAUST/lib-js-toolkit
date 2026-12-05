@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { isPromise } from "@auaust/toolkit/guard";
 
-import { createFunctions, primitiveValues } from "#tests/fixtures/values";
+import { createFunctions, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("isPromise", () => {
   test("recognizes promises and subclasses ", () => {

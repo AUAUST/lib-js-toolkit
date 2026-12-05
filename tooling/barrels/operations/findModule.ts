@@ -1,6 +1,6 @@
 import type { LoadedConfig, StructureNode } from "@auaust/engrenage/extensions";
 
-import { listModules } from "#tooling/barrels/operations/listModules";
+import { listModules } from "#tooling/barrels/operations/listModules.ts";
 
 /**
  * Finds the module whose entry the barrel of `node` is, if any.

@@ -1,6 +1,5 @@
-import { assertCallableMember } from "#modules/assert/utils/assertCallableMember";
-import type { Callee } from "#types/Callee";
-import type { MethodName } from "#types/MethodName";
+import { assertCallableMember } from "#modules/assert/utils/assertCallableMember.ts";
+import type { Callee, MethodName } from "#types";
 
 /**
  * Returns the candidate when it has a callable property under `member`.

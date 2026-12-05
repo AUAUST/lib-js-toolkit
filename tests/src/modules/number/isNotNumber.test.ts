@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from "vitest";
 
 import { isNotNumber } from "@auaust/toolkit/guard";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 test.for(createValues())("detects non-numbers on case %#", (value) => {
   expect(isNotNumber(value)).toBe(typeof value !== "number");

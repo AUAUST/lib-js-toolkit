@@ -1,8 +1,8 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { entries } from "#modules/object/utils/entries";
-import type { Flattened } from "#types/Flattened";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { entries } from "#modules/object/utils/entries.ts";
+import type { Flattened } from "#types";
 
 type PathKeyer<Key extends PropertyKey> = (
   path: readonly string[],

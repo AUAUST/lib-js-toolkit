@@ -1,5 +1,5 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isSafeInteger` accepts the candidate, otherwise

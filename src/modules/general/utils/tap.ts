@@ -1,5 +1,5 @@
-import { callWith } from "#modules/function/utils/callWith";
-import type { Callee } from "#types/Callee";
+import { callWith } from "#modules/function/utils/callWith.ts";
+import type { Callee } from "#types";
 
 export function tap<V, This = any>(
   this: This,

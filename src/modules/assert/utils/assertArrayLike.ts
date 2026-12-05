@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { isArrayLike } from "#modules/array/guards/isArrayLike";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { isArrayLike } from "#modules/array/guards/isArrayLike.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is an array-like value;

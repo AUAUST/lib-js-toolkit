@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertRegisteredSymbol } from "@auaust/toolkit";
 import { isRegisteredSymbol } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertRegisteredSymbol", () => {
   testAssertion(

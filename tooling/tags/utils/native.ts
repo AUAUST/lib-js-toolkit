@@ -1,6 +1,6 @@
 import { createTagPreset } from "@auaust/engrenage/docs";
 
-import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema";
+import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema.ts";
 
 /**
  * Declares `@native`: the builtin a helper relates to, as `equal`, `nullsafe` or

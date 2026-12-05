@@ -1,5 +1,5 @@
-import { value, type ValueInput } from "#modules/general/utils/value";
-import type { MapLike } from "#modules/maplike/types/MapLike";
+import { value, type ValueInput } from "#modules/general/utils/value.ts";
+import type { MapLike } from "#modules/maplike/types/MapLike.ts";
 
 /**
  * Returns the value stored under `key` when `map.has(key)`, even `undefined`;

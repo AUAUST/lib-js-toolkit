@@ -1,11 +1,11 @@
-import { map } from "#modules/array/utils/map";
+import { map } from "#modules/array/utils/map.ts";
 import {
   propertyComposer,
   type PropertyComposer,
   type PropertyCompositionDescriptor,
-} from "#modules/composer/utils/propertyComposer";
-import { ownKeys } from "#modules/object/utils/ownKeys";
-import type { DefinedProperties } from "#types/DefinedProperties";
+} from "#modules/composer/utils/propertyComposer.ts";
+import { ownKeys } from "#modules/object/utils/ownKeys.ts";
+import type { DefinedProperties } from "#types";
 
 declare const descriptors: unique symbol;
 

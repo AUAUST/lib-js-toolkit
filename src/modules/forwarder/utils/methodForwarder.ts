@@ -1,9 +1,9 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { ownDescriptor } from "#modules/object/utils/ownDescriptor";
-import { toObject } from "#modules/object/utils/toObject";
-import type { ForwardAs } from "#modules/forwarder/utils/forwardAs";
-import type { MethodName } from "#types/MethodName";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { ownDescriptor } from "#modules/object/utils/ownDescriptor.ts";
+import { toObject } from "#modules/object/utils/toObject.ts";
+import type { ForwardAs } from "#modules/forwarder/utils/forwardAs.ts";
+import type { MethodName } from "#types";
 
 export type MethodForwardingInput<
   Method extends PropertyKey,

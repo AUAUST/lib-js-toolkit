@@ -1,6 +1,6 @@
 import { createTagPreset } from "@auaust/engrenage/docs";
 
-import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema";
+import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema.ts";
 
 /**
  * Declares `@relates`, repeatable: a toolkit helper the export relates to, as an

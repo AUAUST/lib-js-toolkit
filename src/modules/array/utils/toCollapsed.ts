@@ -1,6 +1,6 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { copyIterable } from "#modules/array/internals/copyIterable";
-import type { Maybe } from "#types/Maybe";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies any iterable but a string once into a new array without holes, keeping

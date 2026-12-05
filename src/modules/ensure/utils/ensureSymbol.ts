@@ -1,4 +1,4 @@
-import { assertSymbol } from "#modules/assert/utils/assertSymbol";
+import { assertSymbol } from "#modules/assert/utils/assertSymbol.ts";
 
 /**
  * Returns the candidate when it is a symbol.

@@ -4,7 +4,7 @@ import { assertFunction } from "@auaust/toolkit";
 import { isFunction } from "@auaust/toolkit/guard";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertFunction", () => {
   testAssertion(assertFunction, isFunction, "Expected a function");

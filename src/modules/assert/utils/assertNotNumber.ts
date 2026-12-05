@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotNumber } from "#modules/number/guards/isNotNumber";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotNumber } from "#modules/number/guards/isNotNumber.ts";
 
 /**
  * @throws {AssertionError} when the candidate is a number; removes it from the

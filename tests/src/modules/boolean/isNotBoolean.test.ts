@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from "vitest";
 
 import { isNotBoolean } from "@auaust/toolkit/guard";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 test.for(createValues())("detects non-booleans on case %#", (value) => {
   expect(isNotBoolean(value)).toBe(typeof value !== "boolean");

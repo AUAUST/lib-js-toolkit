@@ -1,4 +1,4 @@
-import type { Callee } from "#types/Callee";
+import type { Callee } from "#types";
 
 export class PipelineError<Input = unknown> extends Error {
   public readonly name = "PipelineError";

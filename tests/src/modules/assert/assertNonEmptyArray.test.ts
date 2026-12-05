@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertNonEmptyArray } from "@auaust/toolkit";
 import { isNonEmptyArray } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertNonEmptyArray", () => {
   testAssertion(

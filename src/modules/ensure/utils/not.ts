@@ -1,5 +1,5 @@
-import { AssertionError } from "#errors/AssertionError";
-import type { Guard } from "#modules/ensure/internals/Guard";
+import { AssertionError } from "#errors/AssertionError.ts";
+import type { Guard } from "#modules/ensure/internals/Guard.ts";
 
 /**
  * Returns the candidate when the guard fails.

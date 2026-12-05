@@ -1,8 +1,8 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { from } from "#modules/array/utils/from";
-import { pluck as pluckIterable } from "#modules/iterable/utils/pluck";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { pluck as pluckIterable } from "#modules/iterable/utils/pluck.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { Maybe } from "#types";
 
 /**
  * Reads the named member of each item of an array into a new array of the same

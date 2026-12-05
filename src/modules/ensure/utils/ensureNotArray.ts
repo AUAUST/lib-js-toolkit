@@ -1,4 +1,4 @@
-import { assertNotArray } from "#modules/assert/utils/assertNotArray";
+import { assertNotArray } from "#modules/assert/utils/assertNotArray.ts";
 
 /**
  * Returns the candidate when it is not an array.

@@ -1,5 +1,5 @@
-import { isSymbol } from "#modules/guard/guards/isSymbol";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isSymbol` accepts the candidate, otherwise

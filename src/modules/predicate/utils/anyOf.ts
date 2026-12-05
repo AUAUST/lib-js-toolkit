@@ -1,6 +1,6 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Guarded } from "#modules/predicate/types/Guarded";
-import type { Callee } from "#types/Callee";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Guarded } from "#modules/predicate/types/Guarded.ts";
+import type { Callee } from "#types";
 
 /**
  * Returns `function disjoined`, telling whether some predicate accepts its

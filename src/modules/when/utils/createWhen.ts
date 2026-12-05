@@ -1,6 +1,6 @@
-import { identity } from "#modules/general/utils/identity";
-import { when } from "#modules/when/utils/when";
-import type { ResolvableValue } from "#modules/general/utils/value";
+import { identity } from "#modules/general/utils/identity.ts";
+import { when } from "#modules/when/utils/when.ts";
+import type { ResolvableValue } from "#modules/general/utils/value.ts";
 
 /**
  * The part of `Candidate` a guard narrowing to `Guarded` accepts, `Guarded` when
@@ -56,6 +56,8 @@ export interface Conditional<Guarded> {
  * Builds a conditional resolving `whenTrue` with the candidate when `guard`
  * accepts it, otherwise `whenFalse`. An absent or `undefined` `whenTrue` resolves
  * to the candidate itself; an absent `whenFalse` to `undefined`.
+ *
+ * @confined
  */
 export function createWhen<Guarded>(
   guard: (candidate: any) => candidate is Guarded,

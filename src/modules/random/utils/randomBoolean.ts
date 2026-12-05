@@ -1,4 +1,4 @@
-import { random } from "#modules/random/utils/random";
+import { random } from "#modules/random/utils/random.ts";
 
 /**
  * Returns `true` with the given probability, drawn with `random`.

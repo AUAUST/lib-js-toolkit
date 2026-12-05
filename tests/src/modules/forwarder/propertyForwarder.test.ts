@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { propertyForwarder } from "@auaust/toolkit/forwarder";
 
-import { createDescriptorSource } from "#tests/fixtures/descriptors";
+import { createDescriptorSource } from "#tests/fixtures/descriptors.ts";
 
 describe("propertyForwarder", () => {
   test.each([

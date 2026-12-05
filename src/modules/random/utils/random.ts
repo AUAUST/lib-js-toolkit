@@ -1,4 +1,4 @@
-import { randomUint32 } from "#modules/random/utils/randomUint32";
+import { randomUint32 } from "#modules/random/utils/randomUint32.ts";
 
 /**
  * Returns a float in [0, 1). Draws from the host's cryptographically secure

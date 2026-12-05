@@ -1,5 +1,5 @@
-import { round } from "#modules/math/utils/round";
-import { isFinite } from "#modules/number/guards/isFinite";
+import { round } from "#modules/math/utils/round.ts";
+import { isFinite } from "#modules/number/guards/isFinite.ts";
 
 /**
  * Rounds a value to the nearest multiple of `step`.

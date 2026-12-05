@@ -1,6 +1,6 @@
-import { copyIterable } from "#modules/array/internals/copyIterable";
-import { shuffle } from "#modules/array/utils/shuffle";
-import type { Maybe } from "#types/Maybe";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import { shuffle } from "#modules/array/utils/shuffle.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies any iterable but a string once into a new array in a random order,

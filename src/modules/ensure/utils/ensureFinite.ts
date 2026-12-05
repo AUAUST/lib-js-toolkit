@@ -1,4 +1,4 @@
-import { assertFinite } from "#modules/assert/utils/assertFinite";
+import { assertFinite } from "#modules/assert/utils/assertFinite.ts";
 
 /**
  * Returns the candidate when it is a finite number.

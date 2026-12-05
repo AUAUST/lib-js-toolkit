@@ -1,0 +1,8 @@
+purpose: how GitHub issues record decisions and express readiness and blocking relations.
+entries:
+  - id: BL-2f7c3c
+    title: Agent role on decision issues
+    why: "Workflow settled in AUAUST/lib-js-toolkit#103 and plan #120 (Settled sections, plan ordering, parent links, branches and merges). On 2026-10-31, at the user request, an agent recorded decisions and closed decision issues (#106, #109, #143, #153, #154, #161). Open: whether agents record decisions by default or only when asked. Also concerns AUAUST/lib-js-codegen#4."
+    want: "The remaining workflow written in #103."
+    done: it is documented there.
+    created: 2026-12-05T20:11:38Z

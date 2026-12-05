@@ -1,4 +1,4 @@
-import { assertNonEmptyArray } from "#modules/assert/utils/assertNonEmptyArray";
+import { assertNonEmptyArray } from "#modules/assert/utils/assertNonEmptyArray.ts";
 
 /**
  * Returns the candidate when it is an array holding at least one slot.

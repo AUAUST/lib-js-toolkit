@@ -1,9 +1,7 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import { assign } from "#modules/object/utils/assign";
-import { defineGetters } from "#modules/object/utils/defineGetters";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import { defineGetters } from "#modules/object/utils/defineGetters.ts";
+import type { Callee, CallReturnType, CallThisParameterType } from "#types";
 
 export type OnceFn<Return> = (() => Return) & {
   /**

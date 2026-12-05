@@ -1,7 +1,7 @@
-import { resolveComparator } from "#modules/array/internals/resolveComparator";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
-import type { Maybe } from "#types/Maybe";
+import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Sorts an array in place with a comparator, by default in ascending order of the

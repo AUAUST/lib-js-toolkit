@@ -1,5 +1,5 @@
-import { isNull } from "#modules/guard/guards/isNull";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isNull } from "#modules/guard/guards/isNull.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isNull` accepts the candidate, otherwise `whenFalse`.

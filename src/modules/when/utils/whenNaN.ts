@@ -1,5 +1,5 @@
-import { isNaN } from "#modules/number/guards/isNaN";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isNaN` accepts the candidate, otherwise `whenFalse`.

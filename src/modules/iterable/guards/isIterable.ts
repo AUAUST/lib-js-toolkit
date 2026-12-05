@@ -1,5 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { get } from "#modules/object/utils/get";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { get } from "#modules/object/utils/get.ts";
 
 /**
  * Checks that the candidate has a callable `Symbol.iterator`; strings

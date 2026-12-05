@@ -1,7 +1,7 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { sameValueZero } from "#modules/general/utils/sameValueZero";
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { keys } from "#modules/object/utils/keys";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 
 type ComparedPairs = Map<object, Set<object>>;
 

@@ -1,5 +1,5 @@
-import { assertMinLength } from "#modules/assert/utils/assertMinLength";
-import type { MinLengthTuple } from "#types/MinLengthTuple";
+import { assertMinLength } from "#modules/assert/utils/assertMinLength.ts";
+import type { MinLengthTuple } from "#types";
 
 /**
  * Returns the array, typed as a tuple of at least `length` elements, when it

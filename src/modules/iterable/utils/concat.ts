@@ -1,5 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lazily yields the values of an iterable, then those of each other iterable

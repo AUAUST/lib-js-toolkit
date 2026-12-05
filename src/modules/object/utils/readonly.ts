@@ -1,7 +1,7 @@
-import { ReadonlyError } from "#errors/ReadonlyError";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { finalize } from "#modules/object/utils/finalize";
-import { hasOwn } from "#modules/object/utils/hasOwn";
+import { ReadonlyError } from "#errors/ReadonlyError.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { finalize } from "#modules/object/utils/finalize.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 
 const readonlySymbol = Symbol("readonly");
 

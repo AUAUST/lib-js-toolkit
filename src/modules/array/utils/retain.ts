@@ -1,9 +1,8 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { memberValue } from "#modules/general/utils/memberValue";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { BivariantTypeGuard } from "#types/BivariantTypeGuard";
-import type { Maybe } from "#types/Maybe";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 // @debt Unlike `clear`, `retain` does not reject a non-array at runtime and would shrink any object with a `length`.

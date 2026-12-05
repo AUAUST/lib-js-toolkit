@@ -1,4 +1,4 @@
-import { assertPromise } from "#modules/assert/utils/assertPromise";
+import { assertPromise } from "#modules/assert/utils/assertPromise.ts";
 
 /**
  * Returns the candidate when it is a promise.

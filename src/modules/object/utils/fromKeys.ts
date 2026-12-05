@@ -1,6 +1,6 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import { isString } from "#modules/string/guards/isString";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * Builds a new plain object from any iterable of keys but a string, storing

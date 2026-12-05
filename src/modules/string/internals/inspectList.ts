@@ -1,4 +1,4 @@
-import { join } from "#modules/array/utils/join";
+import { join } from "#modules/array/utils/join.ts";
 
 /**
  * Joins rendered items between the delimiters, appending `...skipped N` when

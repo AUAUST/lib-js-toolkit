@@ -7,7 +7,7 @@ import {
   createObjects,
   falsyValues,
   truthyPrimitives,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 test.for(falsyValues)("converts falsy case %# to false", (input) => {
   expect(toBoolean(input)).toBe(false);

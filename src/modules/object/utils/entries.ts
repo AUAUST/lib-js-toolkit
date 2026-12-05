@@ -1,4 +1,4 @@
-import type { ObjectEntry } from "#types/ObjectEntry";
+import type { ObjectEntry } from "#types";
 
 export const entries: <Target extends {}>(
   target: Target,

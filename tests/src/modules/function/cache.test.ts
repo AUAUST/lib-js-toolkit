@@ -15,13 +15,13 @@ import {
   genericIdentity,
   overloaded,
   signature,
-} from "#tests/fixtures/callbacks";
+} from "#tests/fixtures/callbacks.ts";
 import {
   createFunctions,
   createObjects,
   createValues,
   primitiveValues,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 describe("cache", () => {
   test("names the returned function cached", () => {

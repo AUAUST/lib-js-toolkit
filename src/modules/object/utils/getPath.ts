@@ -1,5 +1,5 @@
-import { get } from "#modules/object/utils/get";
-import type { PathValue } from "#types/PathValue";
+import { get } from "#modules/object/utils/get.ts";
+import type { PathValue } from "#types";
 
 /**
  * Reads the value at the end of a path of keys, each key reading a property of

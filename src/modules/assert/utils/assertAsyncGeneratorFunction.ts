@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isAsyncGeneratorFunction } from "#modules/function/guards/isAsyncGeneratorFunction";
-import type { Fn } from "#types/Fn";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isAsyncGeneratorFunction } from "#modules/function/guards/isAsyncGeneratorFunction.ts";
+import type { Fn } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is an async generator function;

@@ -1,4 +1,4 @@
-import { isObject } from "#modules/object/guards/isObject";
+import { isObject } from "#modules/object/guards/isObject.ts";
 
 /**
  * Checks that the candidate is not an object; functions are not objects here, and

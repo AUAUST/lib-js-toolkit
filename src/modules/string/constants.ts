@@ -1,4 +1,4 @@
-import { freeze } from "#modules/object/utils/freeze";
+import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
  * Splits a string around whitespace runs, keeping each run as a separate part.

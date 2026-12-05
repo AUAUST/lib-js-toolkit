@@ -27,7 +27,7 @@
     "lint:check": "engrenage eslint",
     "lint:fix": "engrenage eslint:fix",
     "lint:suppress": "engrenage eslint:suppress",
-    "prepare": "lefthook install",
+    "prepare": "lefthook install && pnpm engrenage link --restore",
     "ready": "pnpm install --frozen-lockfile && engrenage sync && pnpm run ci && echo 'Ready!'",
     "test": "engrenage vitest && engrenage typecheck",
     "typecheck": "engrenage typecheck",
@@ -36,13 +36,18 @@
   },
   "imports": {
     "#errors": "./src/errors/index.ts",
-    "#errors/*": "./src/errors/*.ts",
-    "#modules/*": "./src/modules/*.ts",
+    "#errors/*": "./src/errors/*",
+    "#modules/*": "./src/modules/*",
+    "#modules/guard/constants": "./src/modules/guard/constants.ts",
+    "#modules/protocol/symbols": "./src/modules/protocol/symbols.ts",
+    "#modules/string/constants": "./src/modules/string/constants.ts",
     "#package.json": "./package.json",
-    "#tests/*": "./tests/*.ts",
-    "#tooling/*": "./tooling/*.ts",
+    "#tests/*": "./tests/*",
+    "#tooling/*": "./tooling/*",
+    "#tooling/barrels": "./tooling/barrels/index.ts",
+    "#tooling/tags": "./tooling/tags/index.ts",
     "#types": "./src/types/index.ts",
-    "#types/*": "./src/types/*.ts"
+    "#types/*": "./src/types/*"
   },
   "exports": {
     ".": "./dist/index.mjs",
@@ -77,12 +82,13 @@
   },
   "files": [
     "dist",
-    "data",
-    "src"
+    "src",
+    "CHANGELOG.md",
+    "!src/tsconfig.json"
   ],
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@auaust/engrenage": "^0.14.1",
+    "@auaust/engrenage": "^0.22.4",
     "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.5",
     "@vitest/coverage-istanbul": "^5.0.5",
@@ -102,7 +108,7 @@
     "vitest": "^5.0.5"
   },
   "sideEffects": false,
-  "prettier": "@auaust/engrenage/prettier",
+  "prettier": "@auaust/engrenage/prettier/config",
   "engines": {
     "node": ">=22"
   },

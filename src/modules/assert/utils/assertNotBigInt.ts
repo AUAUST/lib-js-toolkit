@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotBigInt } from "#modules/guard/guards/isNotBigInt";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotBigInt } from "#modules/guard/guards/isNotBigInt.ts";
 
 /**
  * @throws {AssertionError} when the candidate is a bigint; removes it from the

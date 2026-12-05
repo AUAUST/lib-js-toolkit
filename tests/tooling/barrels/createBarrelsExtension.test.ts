@@ -1,5 +1,13 @@
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 
@@ -47,11 +55,9 @@ const baseFiles: Record<string, string> = {
 let fixture: string | undefined;
 
 async function createFixture(files: Record<string, string>): Promise<string> {
-  const cache = join(root, "node_modules/.cache");
+  const directory = await mkdtemp(join(tmpdir(), "barrels-"));
 
-  await mkdir(cache, { recursive: true });
-
-  const directory = await mkdtemp(join(cache, "barrels-"));
+  await symlink(join(root, "node_modules"), join(directory, "node_modules"));
 
   for (const [file, content] of Object.entries(files)) {
     const path = join(directory, file);
@@ -67,7 +73,7 @@ async function createFixture(files: Record<string, string>): Promise<string> {
 }
 
 async function sync(directory: string, ...flags: string[]) {
-  return run(engrenage, ["sync", "barrels", "barrel-blocks", ...flags], {
+  return run(engrenage, ["sync", "barrels", "blocks", ...flags], {
     cwd: directory,
   });
 }

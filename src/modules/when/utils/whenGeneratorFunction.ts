@@ -1,5 +1,5 @@
-import { isGeneratorFunction } from "#modules/function/guards/isGeneratorFunction";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isGeneratorFunction } from "#modules/function/guards/isGeneratorFunction.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isGeneratorFunction` accepts the candidate,

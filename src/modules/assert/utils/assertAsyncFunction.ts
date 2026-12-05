@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isAsyncFunction } from "#modules/function/guards/isAsyncFunction";
-import type { AsyncFn } from "#types/AsyncFn";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isAsyncFunction } from "#modules/function/guards/isAsyncFunction.ts";
+import type { AsyncFn } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is an async function;

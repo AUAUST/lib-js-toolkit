@@ -1,7 +1,6 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isString } from "#modules/string/guards/isString";
-import type { Joined } from "#types/Joined";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import type { Joined, Maybe } from "#types";
 
 // @debt `String` converts a symbol where `Array.prototype.join` throws; a conversion with the native ToString semantics would match it.
 

@@ -1,6 +1,6 @@
-import { join } from "#modules/array/utils/join";
-import { assertTruncation } from "#modules/string/internals/assertTruncation";
-import type { Maybe } from "#types/Maybe";
+import { join } from "#modules/array/utils/join.ts";
+import { assertTruncation } from "#modules/string/internals/assertTruncation.ts";
+import type { Maybe } from "#types";
 
 /**
  * Shortens the string to `length` code points by cutting its end, replacing the

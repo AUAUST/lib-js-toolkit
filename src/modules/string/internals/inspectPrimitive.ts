@@ -1,10 +1,10 @@
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { isSymbol } from "#modules/guard/guards/isSymbol";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { isString } from "#modules/string/guards/isString";
-import { ownDataValue } from "#modules/string/internals/ownDataValue";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { ownDataValue } from "#modules/string/internals/ownDataValue.ts";
 
 /**
  * Renders a primitive or a function for `inspect`; `undefined` for any

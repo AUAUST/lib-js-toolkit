@@ -1,6 +1,6 @@
-import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds";
-import { uint32Source } from "#modules/random/internals/uint32Source";
-import { uniformInteger } from "#modules/random/internals/uniformInteger";
+import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds.ts";
+import { uint32Source } from "#modules/random/internals/uint32Source.ts";
+import { uniformInteger } from "#modules/random/internals/uniformInteger.ts";
 
 /**
  * Returns an endless iterator of uniform integers in [min, max], drawn from

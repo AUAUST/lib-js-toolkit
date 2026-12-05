@@ -1,4 +1,4 @@
-import { assertArrayLike } from "#modules/assert/utils/assertArrayLike";
+import { assertArrayLike } from "#modules/assert/utils/assertArrayLike.ts";
 
 /**
  * Returns the candidate when it is an array-like value.

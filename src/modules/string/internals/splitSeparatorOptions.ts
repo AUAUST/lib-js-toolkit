@@ -1,5 +1,5 @@
-import { isString } from "#modules/string/guards/isString";
-import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions";
+import { isString } from "#modules/string/guards/isString.ts";
+import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions.ts";
 
 /**
  * Splits rest arguments ending with optional `SeparatorOptions` into the

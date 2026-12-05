@@ -1,5 +1,5 @@
-import { assertOccurrencePosition } from "#modules/string/internals/assertOccurrencePosition";
-import type { Maybe } from "#types/Maybe";
+import { assertOccurrencePosition } from "#modules/string/internals/assertOccurrencePosition.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the index of the needle's occurrence at the zero-based position,

@@ -1,6 +1,6 @@
-import type { LowercaseWords } from "#modules/string/types/LowercaseWords";
-import type { SplitWords } from "#modules/string/types/SplitWords";
-import type { Joined } from "#types/Joined";
+import type { LowercaseWords } from "#modules/string/types/LowercaseWords.ts";
+import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { Joined } from "#types";
 
 /**
  * The words of `Value`, split as `splitWords` splits them, lowercased and joined

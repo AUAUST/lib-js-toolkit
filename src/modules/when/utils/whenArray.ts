@@ -1,5 +1,5 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isArray` accepts the candidate, otherwise `whenFalse`.

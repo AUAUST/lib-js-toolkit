@@ -4,7 +4,7 @@ import { ensurePropertyComposer } from "@auaust/toolkit";
 import { isPropertyComposer } from "@auaust/toolkit/guard";
 import type { PropertyComposer } from "@auaust/toolkit/composer";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensurePropertyComposer", () => {
   testEnsure(

@@ -1,5 +1,5 @@
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import type { Extended } from "#types/Extended";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import type { Extended } from "#types";
 
 export function defineGetters<
   Target extends object,

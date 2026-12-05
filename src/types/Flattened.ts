@@ -1,6 +1,6 @@
-import type { IfNever } from "#types/IfNever";
-import type { Simplify } from "#types/Simplify";
-import type { UnionToIntersection } from "#types/UnionToIntersection";
+import type { IfNever } from "#types/IfNever.ts";
+import type { Simplify } from "#types/Simplify.ts";
+import type { UnionToIntersection } from "#types/UnionToIntersection.ts";
 
 type FlattenedEntries<
   Target,

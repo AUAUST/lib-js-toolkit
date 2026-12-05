@@ -1,17 +1,19 @@
 /* eslint-disable prefer-rest-params -- allows #113's allocation-free dispatch */
-import { isArray } from "#modules/array/guards/isArray";
-import { isFunction } from "#modules/function/guards/isFunction";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { otherObjectsLeaf, typeParents } from "#modules/guard/constants";
-import { assign } from "#modules/object/utils/assign";
-import { create } from "#modules/object/utils/create";
-import { entries } from "#modules/object/utils/entries";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { keys } from "#modules/object/utils/keys";
-import { values } from "#modules/object/utils/values";
-import type { TypeLeaf } from "#types/TypeLeaf";
-import type { TypeLeafTypes } from "#types/TypeLeafTypes";
-import type { TypeName } from "#types/TypeName";
-import type { UnionToIntersection } from "#types/UnionToIntersection";
+import { assign } from "#modules/object/utils/assign.ts";
+import { create } from "#modules/object/utils/create.ts";
+import { entries } from "#modules/object/utils/entries.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { keys } from "#modules/object/utils/keys.ts";
+import { values } from "#modules/object/utils/values.ts";
+import type {
+  TypeLeaf,
+  TypeLeafTypes,
+  TypeName,
+  UnionToIntersection,
+} from "#types";
 
 type TypeNode = keyof typeof typeParents;
 

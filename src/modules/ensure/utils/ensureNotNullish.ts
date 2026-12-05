@@ -1,4 +1,4 @@
-import { assertNotNullish } from "#modules/assert/utils/assertNotNullish";
+import { assertNotNullish } from "#modules/assert/utils/assertNotNullish.ts";
 
 /**
  * Returns the candidate when it is not null or undefined.

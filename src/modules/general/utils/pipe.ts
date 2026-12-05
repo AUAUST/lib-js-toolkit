@@ -1,7 +1,7 @@
-import { PipelineError } from "#errors/PipelineError";
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries";
-import type { Callee } from "#types/Callee";
+import { PipelineError } from "#errors/PipelineError.ts";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries.ts";
+import type { Callee } from "#types";
 
 export type TransformFn<This, In, Out> = Callee<Out, [value: In], This>;
 

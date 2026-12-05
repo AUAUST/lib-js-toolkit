@@ -1,5 +1,5 @@
-import { isNumeric } from "#modules/guard/guards/isNumeric";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isNumeric } from "#modules/guard/guards/isNumeric.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isNumeric` accepts the candidate, otherwise

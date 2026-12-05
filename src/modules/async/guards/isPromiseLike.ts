@@ -1,4 +1,4 @@
-import { isMethod } from "#modules/function/guards/isMethod";
+import { isMethod } from "#modules/function/guards/isMethod.ts";
 
 /**
  * Checks for an object or function with a function-valued `then` property.

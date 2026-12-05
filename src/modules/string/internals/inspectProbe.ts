@@ -1,6 +1,6 @@
 /**
  * Applies a built-in method or getter to the target, returning its result wrapped,
- * or `false` when it is missing or throws (a failed brand check).
+ * or `false` when it is missing or fails (a failed brand check).
  */
 export function inspectProbe(
   method: ((...args: never[]) => unknown) | undefined,

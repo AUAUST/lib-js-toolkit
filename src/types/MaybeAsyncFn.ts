@@ -1,5 +1,5 @@
-import type { Fn } from "#types/Fn";
-import type { MaybePromise } from "#types/MaybePromise";
+import type { Fn } from "#types/Fn.ts";
+import type { MaybePromise } from "#types/MaybePromise.ts";
 
 export type MaybeAsyncFn<
   Return = any,

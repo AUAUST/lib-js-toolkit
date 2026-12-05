@@ -1,8 +1,8 @@
-import { join } from "#modules/array/utils/join";
-import { map } from "#modules/array/utils/map";
+import { join } from "#modules/array/utils/join.ts";
+import { map } from "#modules/array/utils/map.ts";
 import { whitespaceRunPattern } from "#modules/string/constants";
-import { uncapitalize } from "#modules/string/utils/uncapitalize";
-import type { Maybe } from "#types/Maybe";
+import { uncapitalize } from "#modules/string/utils/uncapitalize.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lowercases the first code point of each whitespace-separated word, keeping

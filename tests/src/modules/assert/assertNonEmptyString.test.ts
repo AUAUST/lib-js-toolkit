@@ -4,7 +4,7 @@ import { assertNonEmptyString } from "@auaust/toolkit";
 import { isNonEmptyString } from "@auaust/toolkit/guard";
 import type { NonEmptyString } from "@auaust/toolkit/types";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertNonEmptyString", () => {
   testAssertion(

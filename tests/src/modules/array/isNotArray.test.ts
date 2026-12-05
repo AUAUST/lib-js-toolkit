@@ -3,7 +3,7 @@ import { expect, expectTypeOf, test } from "vitest";
 import * as array from "@auaust/toolkit/array";
 import * as guard from "@auaust/toolkit/guard";
 
-import { createValues, type FixtureValue } from "#tests/fixtures/values";
+import { createValues, type FixtureValue } from "#tests/fixtures/values.ts";
 
 test("rejects exactly arrays and shares its guard export", () => {
   expect(guard.isNotArray).toBe(array.isNotArray);

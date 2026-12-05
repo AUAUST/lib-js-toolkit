@@ -1,8 +1,8 @@
-import { PipelineError } from "#errors/PipelineError";
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries";
-import type { PipeCondition } from "#modules/general/utils/pipe";
-import type { MaybeAsyncCallee } from "#types/MaybeAsyncCallee";
+import { PipelineError } from "#errors/PipelineError.ts";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries.ts";
+import type { PipeCondition } from "#modules/general/utils/pipe.ts";
+import type { MaybeAsyncCallee } from "#types";
 
 export type AsyncTransformFn<This, In, Out> = MaybeAsyncCallee<
   Out,

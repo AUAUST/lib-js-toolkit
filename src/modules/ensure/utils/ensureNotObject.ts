@@ -1,4 +1,4 @@
-import { assertNotObject } from "#modules/assert/utils/assertNotObject";
+import { assertNotObject } from "#modules/assert/utils/assertNotObject.ts";
 
 /**
  * Returns the candidate when it is not an object.

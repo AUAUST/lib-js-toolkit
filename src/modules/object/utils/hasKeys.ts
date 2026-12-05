@@ -1,4 +1,4 @@
-import { hasOwn } from "#modules/object/utils/hasOwn";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 
 /**
  * Checks that every key is an own property of the target, ignoring inherited

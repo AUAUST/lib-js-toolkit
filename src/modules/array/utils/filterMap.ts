@@ -1,11 +1,10 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { from } from "#modules/array/utils/from";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { filterMap as filterMapIterable } from "#modules/iterable/utils/filterMap";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { BivariantTypeGuard } from "#types/BivariantTypeGuard";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { filterMap as filterMapIterable } from "#modules/iterable/utils/filterMap.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types items as records and branches on each argument's kind only to select an overload of `iterable.filterMap`.
 

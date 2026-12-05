@@ -14,11 +14,8 @@ bun.lockb
 # Coverage
 /coverage
 
-# Agent stats
-/.ai/stats
-
-# Codex
-/AGENTS.override.md
+# Sync record
+/.engrenage/sync.json
 
 # Changelog
 /**/CHANGELOG.md
@@ -29,7 +26,32 @@ bun.lockb
 # GitHub snapshot
 /.engrenage/github.json
 
+# Agent stats
+/.ai/stats
+
+# Agent records
+/.ai/friction.md
+/.ai/discarded.md
+/.ai/backlog/*.yml
+/.ai/friction.yml
+/.ai/discarded.yml
+/.ai/pending.yml
+/.ai/missing.yml
+/.ai/instruction-lapse.yml
+
+# Agent rules
+/.claude/rules/project-map.md
+/.claude/rules/project-map/**/*.md
+/.claude/rules/planning-sheet.md
+/.claude/rules/planning-sheet/**/*.md
+
 # pnpm
 /pnpm-lock.yaml
+
+# Linked checkouts
+/.engrenage/links.json
+
+# Build sources
+/.engrenage/build-sources.json
 
 # @end

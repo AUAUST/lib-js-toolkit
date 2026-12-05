@@ -1,4 +1,4 @@
-import { isContainer } from "#modules/guard/guards/isContainer";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
 
 export function ownNames<Target extends {}>(
   target: Target,

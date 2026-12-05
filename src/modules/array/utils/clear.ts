@@ -1,5 +1,5 @@
-import { isArray } from "#modules/array/guards/isArray";
-import type { Maybe } from "#types/Maybe";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import type { Maybe } from "#types";
 
 /**
  * Empties an array in place by setting its `length` to `0`, and returns it. A

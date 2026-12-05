@@ -1,7 +1,7 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { call } from "#modules/function/utils/call";
-import { sameValueZero } from "#modules/general/utils/sameValueZero";
-import { isString } from "#modules/string/guards/isString";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { call } from "#modules/function/utils/call.ts";
+import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * Tests one `match` predicate against the target: a callable's truthy result,

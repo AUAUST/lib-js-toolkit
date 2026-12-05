@@ -1,9 +1,9 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { copyIterable } from "#modules/array/internals/copyIterable";
-import { resolveComparator } from "#modules/array/internals/resolveComparator";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
-import type { Maybe } from "#types/Maybe";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies any iterable but a string once into a new sorted array with a comparator,

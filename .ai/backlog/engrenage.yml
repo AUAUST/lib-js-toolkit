@@ -1,0 +1,16 @@
+purpose: "`@auaust/engrenage` shared instructions, CLI commands and generated files."
+entries:
+  - id: BL-6ae807
+    title: Dist tests reject tooling's source imports
+    created: 2026-12-05T20:11:38Z
+    why: The matrix lets `*.test.ts` import `tooling` and `tooling` import internal aliases, but the dist source guard rejects transitive resolutions into `src/`, so `tests/tooling/tags/tags.test.src.ts` stays source-only. Still so in engrenage 0.14.1; no upstream issue.
+    want: Tooling tests run in source mode only, or lint forbids the chain; then file it in AUAUST/lib-js-engrenage.
+    done: such a `*.test.ts` passes both runs or fails lint.
+  - id: BL-681bf9
+    title: Guard companions unchecked since engrenage 0.22
+    sites:
+      - engrenage.config.ts
+    want: Restore the guards companions once engrenage can capture part of the module name
+    facts:
+      - engrenage 0.22 takes role companions as whole-name placeholder globs only (AUAUST/lib-js-engrenage BL-a9b5db), so the is<Rest> to assert, ensure and when check was removed
+    created: 2026-12-05T20:43:21Z

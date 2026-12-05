@@ -1,4 +1,4 @@
-import { sameValueZero } from "#modules/general/utils/sameValueZero";
+import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
 
 /**
  * Tells whether two arrays have the same length and equal items at each index,

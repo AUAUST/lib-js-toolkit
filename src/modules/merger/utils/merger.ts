@@ -1,6 +1,6 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import { mergeInto } from "#modules/merger/internals/mergeInto";
-import type { MergeRule } from "#types/MergeRule";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { mergeInto } from "#modules/merger/internals/mergeInto.ts";
+import type { MergeRule } from "#types";
 
 /**
  * Returns a `merge` whose value for each key the sources hold, at every depth,

@@ -1,6 +1,6 @@
 import type { otherObjectsLeaf } from "#modules/guard/constants";
-import type { TypeLeaf } from "#types/TypeLeaf";
-import type { UnknownFn } from "#types/UnknownFn";
+import type { TypeLeaf } from "#types/TypeLeaf.ts";
+import type { UnknownFn } from "#types/UnknownFn.ts";
 
 type CoveringLeaves<Types extends Record<TypeLeaf, unknown>> = Types;
 

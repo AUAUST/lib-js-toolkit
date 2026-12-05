@@ -12,8 +12,8 @@ import {
   utils,
 } from "@auaust/engrenage/roles";
 
-import { createBarrelsExtension } from "#tooling/barrels/index";
-import { native, relates, root, shorthand } from "#tooling/tags/index";
+import { createBarrelsExtension } from "#tooling/barrels";
+import { native, relates, root, shorthand } from "#tooling/tags";
 
 const guards = role({
   name: "guards",
@@ -25,21 +25,6 @@ const guards = role({
   effects: "confined",
   public: true,
   collected: true,
-  companions: {
-    resolve({ name }) {
-      const rest = name.slice("is".length);
-
-      const companions = [
-        `src/modules/assert/utils/assert${rest}.ts`,
-        `src/modules/ensure/utils/ensure${rest}.ts`,
-      ];
-
-      return /^isNot[A-Z]/u.test(name)
-        ? companions
-        : [...companions, `src/modules/when/utils/when${rest}.ts`];
-    },
-    description: "src/modules/assert/utils/assert<Rest>.ts, src/modules/ensure/utils/ensure<Rest>.ts, src/modules/when/utils/when<Rest>.ts (except isNot<Upper>…) for is<Rest>.ts",
-  },
 });
 
 const symbols = role({
@@ -55,7 +40,7 @@ const internals = role({
   name: "internals",
   purpose: "Helpers shared inside a module, never re-exported.",
   exports: "named-match",
-  effects: "confined",
+  effects: { evaluation: "confined", invocation: "effectful" },
   public: false,
 });
 
@@ -64,7 +49,7 @@ export default defineConfig({
   visibility: "private",
   extensions: [createBarrelsExtension()],
   agents: {
-    preferred: ["claude", "codex"],
+    preferred: ["claude"],
     attribution: false,
   },
   define: {
@@ -80,9 +65,15 @@ export default defineConfig({
       };
     },
   },
+  environments: {
+    src: {
+      execution: {
+        syntax: "2026-10",
+        apis: ["timers", "performance", "console", "crypto"],
+      },
+    },
+  },
   src: {
-    baseline: "2026-10",
-    apis: ["timers", "performance", "console", "crypto"],
     roles: [
       entry(),
       index(),
@@ -90,6 +81,8 @@ export default defineConfig({
         effects: "confined",
       }),
       utils({
+        purpose: "Functions, one per module.",
+        effects: { evaluation: "confined", invocation: "effectful" },
         public: true,
         collected: true,
       }),
@@ -124,6 +117,7 @@ export default defineConfig({
   tests: {
     roles: [testutils(), fixtures()],
     mirror: true,
+    optOut: ["src/types"],
   },
   tooling: {
     roles: [
@@ -131,7 +125,7 @@ export default defineConfig({
       utils(),
       operations({
         purpose: "Functions that read the project's files or structure, one per module.",
-        effects: "observing",
+        effects: { evaluation: "confined", invocation: "observing" },
         public: false,
       }),
     ],

@@ -1,9 +1,9 @@
-import { min } from "#modules/math/utils/min";
-import { isString } from "#modules/string/guards/isString";
-import { inspectList } from "#modules/string/internals/inspectList";
-import { inspectProbe } from "#modules/string/internals/inspectProbe";
-import { ownGetter } from "#modules/string/internals/ownGetter";
-import type { InspectContext } from "#modules/string/internals/InspectContext";
+import { min } from "#modules/math/utils/min.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { inspectList } from "#modules/string/internals/inspectList.ts";
+import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";
+import { ownGetter } from "#modules/string/internals/ownGetter.ts";
+import type { InspectContext } from "#modules/string/internals/InspectContext.ts";
 
 /**
  * Renders a map, set or typed array for `inspect`, collapsed to its type and

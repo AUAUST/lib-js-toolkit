@@ -1,5 +1,5 @@
-import { asArray } from "#modules/array/utils/asArray";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import type { Maybe } from "#types";
 
 type Spread<Values extends readonly unknown[]> = Values extends readonly [
   infer Head,

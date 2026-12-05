@@ -1,5 +1,5 @@
-import { isPromiseLike } from "#modules/async/guards/isPromiseLike";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isPromiseLike } from "#modules/async/guards/isPromiseLike.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isPromiseLike` accepts the candidate, otherwise

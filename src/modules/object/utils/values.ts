@@ -1,4 +1,4 @@
-import type { ObjectValue } from "#types/ObjectValue";
+import type { ObjectValue } from "#types";
 
 export const values: <Target extends {}>(
   target: Target,

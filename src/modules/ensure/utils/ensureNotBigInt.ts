@@ -1,4 +1,4 @@
-import { assertNotBigInt } from "#modules/assert/utils/assertNotBigInt";
+import { assertNotBigInt } from "#modules/assert/utils/assertNotBigInt.ts";
 
 /**
  * Returns the candidate when it is not a bigint.

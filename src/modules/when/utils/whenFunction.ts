@@ -1,5 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isFunction` accepts the candidate, otherwise

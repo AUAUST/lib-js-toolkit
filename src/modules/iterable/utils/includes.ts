@@ -1,6 +1,6 @@
-import { sameValueZero } from "#modules/general/utils/sameValueZero";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import type { Maybe } from "#types/Maybe";
+import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether an iterable yields the value, compared by SameValueZero so `NaN`

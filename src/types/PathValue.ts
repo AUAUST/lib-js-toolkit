@@ -1,4 +1,4 @@
-import type { PropertyValue } from "#types/PropertyValue";
+import type { PropertyValue } from "#types/PropertyValue.ts";
 
 /**
  * The value at the end of a path of keys: `undefined` once a key is missing,

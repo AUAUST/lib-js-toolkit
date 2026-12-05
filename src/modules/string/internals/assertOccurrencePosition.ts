@@ -1,7 +1,9 @@
-import { isInteger } from "#modules/number/guards/isInteger";
+import { isInteger } from "#modules/number/guards/isInteger.ts";
 
 /**
- * Throws a `RangeError` when the occurrence position is not an integer.
+ * Asserts the occurrence position is an integer.
+ *
+ * @throws {RangeError} When the occurrence position is not an integer.
  */
 export function assertOccurrencePosition(position: number): void {
   if (!isInteger(position)) {

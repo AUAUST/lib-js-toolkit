@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { callMethod } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
 
-import { createKeyedCollections } from "#tests/fixtures/values";
+import { createKeyedCollections } from "#tests/fixtures/values.ts";
 
 describe("callMethod", () => {
   test("calls a callable object with the target as receiver", () => {

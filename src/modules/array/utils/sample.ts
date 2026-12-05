@@ -1,9 +1,9 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { from } from "#modules/array/utils/from";
-import { min } from "#modules/math/utils/min";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { randomInteger } from "#modules/random/utils/randomInteger";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { min } from "#modules/math/utils/min.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { randomInteger } from "#modules/random/utils/randomInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the items at `count` distinct random positions, in draw order, drawing

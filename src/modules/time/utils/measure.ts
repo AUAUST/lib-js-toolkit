@@ -1,8 +1,10 @@
-import { applyWith } from "#modules/function/utils/applyWith";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallThisParameterType,
+} from "#types";
 
 export interface MeasureResult<Result> {
   readonly result: Result;

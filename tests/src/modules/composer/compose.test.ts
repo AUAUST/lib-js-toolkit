@@ -19,7 +19,7 @@ import {
   proto,
 } from "@auaust/toolkit/object";
 
-import { createInstances } from "#tests/fixtures/values";
+import { createInstances } from "#tests/fixtures/values.ts";
 
 describe("compose", () => {
   test.for(createInstances())("accepts native target %s", (target) => {

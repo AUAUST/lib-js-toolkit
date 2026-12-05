@@ -1,8 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isCallableMember } from "#modules/function/guards/isCallableMember";
-import type { Callee } from "#types/Callee";
-import type { MethodName } from "#types/MethodName";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isCallableMember } from "#modules/function/guards/isCallableMember.ts";
+import type { Callee, MethodName } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate has a callable property under

@@ -1,5 +1,5 @@
-import { randomInteger } from "#modules/random/utils/randomInteger";
-import type { Maybe } from "#types/Maybe";
+import { randomInteger } from "#modules/random/utils/randomInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Shuffles an array's items in place with a Fisher–Yates pass drawing

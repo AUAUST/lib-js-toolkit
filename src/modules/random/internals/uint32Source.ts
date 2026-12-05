@@ -1,8 +1,9 @@
-import { unreachable } from "#modules/function/utils/unreachable";
-import { clamp } from "#modules/math/utils/clamp";
+import { unreachable } from "#modules/function/utils/unreachable.ts";
+import { clamp } from "#modules/math/utils/clamp.ts";
 
 const maxSize = 16_384;
 
+/** @confined */
 export function uint32Source(fillSize: () => number): () => number {
   let storage = new Uint32Array(0);
   let buffer = storage;

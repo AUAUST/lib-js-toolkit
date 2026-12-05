@@ -1,4 +1,4 @@
-import type { PropertyDescriptor } from "#types/PropertyDescriptor";
+import type { PropertyDescriptor } from "#types/PropertyDescriptor.ts";
 
 export type DescriptorValue<
   Descriptor extends PropertyDescriptor,

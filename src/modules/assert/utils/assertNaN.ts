@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNaN } from "#modules/number/guards/isNaN";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is NaN; narrows it in place.

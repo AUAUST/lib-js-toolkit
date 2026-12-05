@@ -4,7 +4,7 @@ import { ensureNotString } from "@auaust/toolkit";
 import { ensure } from "@auaust/toolkit/ensure";
 import { isNotString } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureNotString", () => {
   testEnsure(

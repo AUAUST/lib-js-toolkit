@@ -1,8 +1,8 @@
-import { isCallableMember } from "#modules/function/guards/isCallableMember";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { isFlattenable } from "#modules/iterable/internals/isFlattenable";
-import type { Maybe } from "#types/Maybe";
+import { isCallableMember } from "#modules/function/guards/isCallableMember.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { isFlattenable } from "#modules/iterable/internals/isFlattenable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lazily maps each value of an iterable, passing it with its index, and yields

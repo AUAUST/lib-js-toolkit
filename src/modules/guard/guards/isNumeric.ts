@@ -1,4 +1,4 @@
-import type { TypeNames } from "#types/TypeNames";
+import type { TypeNames } from "#types";
 
 /**
  * Returns `true` for numbers and bigints. Numeric strings are rejected.

@@ -1,4 +1,4 @@
-import type { KeyAsString } from "#types/KeyAsString";
+import type { KeyAsString } from "#types/KeyAsString.ts";
 
 export type ObjectKey<Target> = Target extends readonly unknown[] | string
   ? `${number}`

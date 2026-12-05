@@ -1,7 +1,7 @@
-import { join } from "#modules/array/utils/join";
-import { splitSeparatorOptions } from "#modules/string/internals/splitSeparatorOptions";
-import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions";
-import type { Maybe } from "#types/Maybe";
+import { join } from "#modules/array/utils/join.ts";
+import { splitSeparatorOptions } from "#modules/string/internals/splitSeparatorOptions.ts";
+import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Prepends the prefixes, in order, to the string, joined by the `separator`

@@ -1,4 +1,4 @@
-import { assertRegisteredSymbol } from "#modules/assert/utils/assertRegisteredSymbol";
+import { assertRegisteredSymbol } from "#modules/assert/utils/assertRegisteredSymbol.ts";
 
 /**
  * Returns the candidate when it is a registered symbol.

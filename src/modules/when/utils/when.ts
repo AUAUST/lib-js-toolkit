@@ -1,4 +1,4 @@
-import { value, type ResolvableValue } from "#modules/general/utils/value";
+import { value, type ResolvableValue } from "#modules/general/utils/value.ts";
 
 /**
  * Resolves `callback` when `condition` resolves truthy, otherwise `fallback`,

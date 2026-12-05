@@ -1,4 +1,4 @@
-import { assertEmptyArray } from "#modules/assert/utils/assertEmptyArray";
+import { assertEmptyArray } from "#modules/assert/utils/assertEmptyArray.ts";
 
 /**
  * Returns the candidate when it is an array of length `0`.

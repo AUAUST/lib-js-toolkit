@@ -1,13 +1,11 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { call } from "#modules/function/utils/call";
-import { orderScalars } from "#modules/general/internals/orderScalars";
-import { resolveCustomOperator } from "#modules/general/internals/resolveCustomOperator";
-import { empty } from "#modules/general/utils/empty";
-import { filled } from "#modules/general/utils/filled";
-import { valueOf } from "#modules/general/utils/valueOf";
-import type { Callee } from "#types/Callee";
-import type { IsLiteral } from "#types/IsLiteral";
-import type { KeyAsString } from "#types/KeyAsString";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { call } from "#modules/function/utils/call.ts";
+import { orderScalars } from "#modules/general/internals/orderScalars.ts";
+import { resolveCustomOperator } from "#modules/general/internals/resolveCustomOperator.ts";
+import { empty } from "#modules/general/utils/empty.ts";
+import { filled } from "#modules/general/utils/filled.ts";
+import { valueOf } from "#modules/general/utils/valueOf.ts";
+import type { Callee, IsLiteral, KeyAsString } from "#types";
 
 export type Operator = BinaryOperator | UnaryOperator | OperatorFn;
 

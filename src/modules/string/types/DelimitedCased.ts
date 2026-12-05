@@ -1,5 +1,5 @@
-import type { SplitWords } from "#modules/string/types/SplitWords";
-import type { Joined } from "#types/Joined";
+import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { Joined } from "#types";
 
 /**
  * The result of `toDelimitedCase` for `Value` and `Delimiter`; `string` when

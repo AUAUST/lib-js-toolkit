@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { defer, type DeferPromise } from "@auaust/toolkit/async";
 
-import { primitiveValues } from "#tests/fixtures/values";
+import { primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("defer", () => {
   test.for(primitiveValues)("resolves externally to %s", async (value) => {

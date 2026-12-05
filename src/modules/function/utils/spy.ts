@@ -1,10 +1,12 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallSignature } from "#types/CallSignature";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallSignature,
+  CallThisParameterType,
+} from "#types";
 
 export type SafeReturnType<F> = [NonNullable<F>] extends [never]
   ? undefined

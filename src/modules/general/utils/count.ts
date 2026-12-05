@@ -1,12 +1,12 @@
-import { isNumber } from "#modules/number/guards/isNumber";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import { isObject } from "#modules/object/guards/isObject";
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { keys } from "#modules/object/utils/keys";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 import { countable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol";
-import { isString } from "#modules/string/guards/isString";
-import type { Countable } from "#modules/protocol/types/Countable";
+import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import type { Countable } from "#modules/protocol/types/Countable.ts";
 
 export function count(
   input: Countable | { length: number } | { size: number },

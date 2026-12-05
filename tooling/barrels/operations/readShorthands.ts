@@ -1,7 +1,7 @@
 import type { LoadedConfig } from "@auaust/engrenage/extensions";
 
-import { readJsdocTags } from "#tooling/barrels/operations/readJsdocTags";
-import { parseShorthands } from "#tooling/barrels/utils/parseShorthands";
+import { readJsdocTags } from "#tooling/barrels/operations/readJsdocTags.ts";
+import { parseShorthands } from "#tooling/barrels/utils/parseShorthands.ts";
 
 /**
  * Reads the `@shorthand` names of `binding` in `file`, failing on an empty tag

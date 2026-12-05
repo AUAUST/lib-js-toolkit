@@ -1,7 +1,7 @@
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { ownDescriptor } from "#modules/object/utils/ownDescriptor";
-import type { ForwardAs } from "#modules/forwarder/utils/forwardAs";
-import type { IsNever } from "#types/IsNever";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { ownDescriptor } from "#modules/object/utils/ownDescriptor.ts";
+import type { ForwardAs } from "#modules/forwarder/utils/forwardAs.ts";
+import type { IsNever } from "#types";
 
 export type PropertyForwardingInput<
   Property extends PropertyKey,

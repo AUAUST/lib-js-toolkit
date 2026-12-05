@@ -1,5 +1,5 @@
-import { asArray } from "#modules/array/utils/asArray";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import type { Maybe } from "#types";
 
 /**
  * Flattens nested arrays into a new array up to `depth` levels, one by default,

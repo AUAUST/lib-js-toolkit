@@ -1,5 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lazily yields each distinct value of an iterable once, at its first occurrence,

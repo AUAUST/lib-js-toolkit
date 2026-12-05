@@ -1,7 +1,5 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
 /**
  * Wraps `closure` as `function negated`, forwarding `this` and arguments

@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { ensureNullish } from "@auaust/toolkit";
 import { isNullish } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureNullish", () => {
   testEnsure(ensureNullish, isNullish, "Expected null or undefined");

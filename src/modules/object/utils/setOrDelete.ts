@@ -1,4 +1,4 @@
-import type { Assigned } from "#types/Assigned";
+import type { Assigned } from "#types";
 
 export type SetOrDeleted<Target, Key extends PropertyKey, Value> = [
   Value,

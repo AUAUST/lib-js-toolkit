@@ -1,4 +1,4 @@
-import { proto } from "#modules/object/utils/proto";
+import { proto } from "#modules/object/utils/proto.ts";
 
 export function isPlainObject(
   candidate: unknown,

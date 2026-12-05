@@ -1,11 +1,11 @@
-import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray";
-import { identity } from "#modules/general/utils/identity";
-import { when } from "#modules/when/utils/when";
+import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
+import { identity } from "#modules/general/utils/identity.ts";
+import { when } from "#modules/when/utils/when.ts";
 import type {
   WhenBranch,
   WhenGuarded,
   WhenRejected,
-} from "#modules/when/utils/createWhen";
+} from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isNonEmptyArray` accepts the candidate,

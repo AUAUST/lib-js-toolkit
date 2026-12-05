@@ -1,7 +1,7 @@
-import type { DescriptorValue } from "#types/DescriptorValue";
-import type { PropertyDescriptor } from "#types/PropertyDescriptor";
-import type { PropertyValue } from "#types/PropertyValue";
-import type { Simplify } from "#types/Simplify";
+import type { DescriptorValue } from "#types/DescriptorValue.ts";
+import type { PropertyDescriptor } from "#types/PropertyDescriptor.ts";
+import type { PropertyValue } from "#types/PropertyValue.ts";
+import type { Simplify } from "#types/Simplify.ts";
 
 type WritableDescriptorKey<
   Descriptors extends Record<PropertyKey, PropertyDescriptor>,

@@ -1,14 +1,12 @@
 ---
 paths:
-  - .ai/backlog/*.md
+  - .ai/backlog/*.yml
 ---
 
-<!-- @reference @auaust/engrenage/agents/rules/backlog.md -->
+<!-- @reference @auaust/engrenage/metalbrain/rules/backlog.md -->
 
 # Backlog
 
-- Read `.ai/backlog/index.md`; follow its category, entry and numbering instructions.
-- Open only categories whose indexed scope owns the work.
-- Keep category files, index links and entry references consistent after edits.
+- Leave the backlog files unedited: the `pnpm metalbrain backlog` commands (Backlog) write them, assigning entry IDs, checking the schema and regenerating `index.yml`.
 
 <!-- @end -->

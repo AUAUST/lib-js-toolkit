@@ -1,8 +1,8 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { toKeyer } from "#modules/iterable/internals/toKeyer";
-import { create } from "#modules/object/utils/create";
-import type { MemberValue } from "#modules/general/utils/memberValue";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { toKeyer } from "#modules/iterable/internals/toKeyer.ts";
+import { create } from "#modules/object/utils/create.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
+import type { Maybe } from "#types";
 
 /**
  * Indexes the values of an iterable in a new null-prototype record under the

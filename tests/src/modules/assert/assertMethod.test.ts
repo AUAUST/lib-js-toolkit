@@ -4,7 +4,7 @@ import { assertMethod } from "@auaust/toolkit";
 import { isMethod } from "@auaust/toolkit/guard";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertMethod", () => {
   testAssertion(

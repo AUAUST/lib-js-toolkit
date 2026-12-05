@@ -1,7 +1,7 @@
-import { map } from "#modules/array/utils/map";
-import { applyWith } from "#modules/function/utils/applyWith";
-import { value, type ResolvedValue } from "#modules/general/utils/value";
-import type { Callee } from "#types/Callee";
+import { map } from "#modules/array/utils/map.ts";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import { value, type ResolvedValue } from "#modules/general/utils/value.ts";
+import type { Callee } from "#types";
 
 export function on<Return, Arguments extends readonly any[], This = any>(
   this: This,

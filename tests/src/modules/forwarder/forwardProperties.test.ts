@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { forwardProperties } from "@auaust/toolkit/forwarder";
 
-import { createDescriptorSource } from "#tests/fixtures/descriptors";
+import { createDescriptorSource } from "#tests/fixtures/descriptors.ts";
 
 describe("forwardProperties", () => {
   test("reads and writes through the handler", () => {

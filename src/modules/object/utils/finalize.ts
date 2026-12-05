@@ -1,11 +1,12 @@
-import { assign } from "#modules/object/utils/assign";
-import { freeze } from "#modules/object/utils/freeze";
-import type { Assigned } from "#types/Assigned";
+import { assign } from "#modules/object/utils/assign.ts";
+import { freeze } from "#modules/object/utils/freeze.ts";
+import type { Assigned } from "#types";
 
 export type Finalized<Target> = Target extends Function
   ? Target
   : Readonly<Target>;
 
+/** @confined */
 export function finalize<
   Target extends object,
   Sources extends readonly unknown[],

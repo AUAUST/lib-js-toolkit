@@ -1,8 +1,7 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { get } from "#modules/object/utils/get";
-import type { Callee } from "#types/Callee";
-import type { MethodName } from "#types/MethodName";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { get } from "#modules/object/utils/get.ts";
+import type { Callee, MethodName } from "#types";
 
 /**
  * Checks for an object or function with a callable property, own or inherited,

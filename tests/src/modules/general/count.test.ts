@@ -4,7 +4,7 @@ import { count } from "@auaust/toolkit";
 import { assign, create, defineProperty } from "@auaust/toolkit/object";
 import { countable } from "@auaust/toolkit/protocol";
 
-import { createFunctions, primitiveValues } from "#tests/fixtures/values";
+import { createFunctions, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("count", () => {
   test.each([

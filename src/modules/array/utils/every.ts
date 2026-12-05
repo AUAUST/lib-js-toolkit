@@ -1,8 +1,7 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { memberValue } from "#modules/general/utils/memberValue";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import type { BivariantTypeGuard } from "#types/BivariantTypeGuard";
-import type { Maybe } from "#types/Maybe";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 // @debt A nullish-accepting array loses the type-predicate overload, since a type predicate cannot return `undefined`.

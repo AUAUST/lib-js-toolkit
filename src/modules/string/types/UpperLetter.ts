@@ -1,4 +1,4 @@
-import type { LowerLetter } from "#modules/string/types/LowerLetter";
+import type { LowerLetter } from "#modules/string/types/LowerLetter.ts";
 
 /**
  * An uppercase ASCII letter.

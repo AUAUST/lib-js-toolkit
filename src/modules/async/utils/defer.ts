@@ -1,4 +1,4 @@
-import { assign } from "#modules/object/utils/assign";
+import { assign } from "#modules/object/utils/assign.ts";
 
 export type PromiseResolver<Result = unknown> = (
   value: Result | PromiseLike<Result>,

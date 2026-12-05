@@ -1,7 +1,7 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { from } from "#modules/array/utils/from";
-import { intersection as intersectionIterable } from "#modules/iterable/utils/intersection";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { intersection as intersectionIterable } from "#modules/iterable/utils/intersection.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies the items of an array present in `other` into a new array, keeping

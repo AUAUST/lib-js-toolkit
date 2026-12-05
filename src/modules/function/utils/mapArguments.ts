@@ -1,8 +1,10 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallThisParameterType,
+} from "#types";
 
 /**
  * Returns a function passing its arguments through `mapper` before calling

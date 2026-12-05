@@ -1,12 +1,14 @@
-import { attemptAsync } from "#modules/function/utils/attemptAsync";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { attemptAsync } from "#modules/function/utils/attemptAsync.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallThisParameterType,
+} from "#types";
 
 /**
  * Calls `fn` with the receiver and arguments and awaits its result, resolving to
- * `undefined` when it throws or rejects.
+ * `undefined` when the call fails or its promise rejects.
  */
 export async function tryCallAsync<Fn extends Callee>(
   this: CallThisParameterType<Fn>,

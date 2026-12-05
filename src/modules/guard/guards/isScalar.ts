@@ -1,4 +1,4 @@
-import type { TypeNames } from "#types/TypeNames";
+import type { TypeNames } from "#types";
 
 /**
  * Returns `true` for strings, booleans, numbers and bigints: the primitives

@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { ensureNumeric } from "@auaust/toolkit";
 import { isNumeric } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureNumeric", () => {
   testEnsure(ensureNumeric, isNumeric, "Expected a number or bigint");

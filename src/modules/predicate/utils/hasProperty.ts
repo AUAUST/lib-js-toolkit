@@ -1,4 +1,4 @@
-import { has } from "#modules/object/utils/has";
+import { has } from "#modules/object/utils/has.ts";
 
 /**
  * Returns `function owned`, telling whether its candidate has `key`, own or

@@ -1,17 +1,19 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { identity } from "#modules/general/utils/identity";
-import { assign } from "#modules/object/utils/assign";
-import { defineGetter } from "#modules/object/utils/defineGetter";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { identity } from "#modules/general/utils/identity.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import { defineGetter } from "#modules/object/utils/defineGetter.ts";
 import type {
   CachedOptions,
   CacheResolver,
   KeyResolver,
-} from "#modules/function/utils/cache";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallSignature } from "#types/CallSignature";
+} from "#modules/function/utils/cache.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallSignature,
+} from "#types";
 
 // @debt Repeats most members of `Cached` from `cache.ts` (`call`, `keyFor`, `clear`, `value`); a shared base type in the function module could own them.
 export type Memoized<

@@ -1,4 +1,4 @@
-import { isArray } from "#modules/array/guards/isArray";
+import { isArray } from "#modules/array/guards/isArray.ts";
 
 /**
  * Tells whether the candidate is an array of length `0`; narrows it to an empty

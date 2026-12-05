@@ -1,0 +1,8 @@
+purpose: project rules in `AGENTS.md` and `.claude/rules/` that must change.
+entries:
+  - id: BL-1a4134
+    title: Rules made stale by the merge
+    created: 2026-12-05T20:11:38Z
+    why: "Lowercase short assertions (#115) conflict with the camelCase rule. The native `typeof` rule is amended by #255 (`typeLeafOf`)."
+    want: Both rules updated with the user's consent, and the matching engrenage rules upstream in one batch.
+    done: the rules match those helpers.

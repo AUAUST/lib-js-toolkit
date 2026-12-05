@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertPromise } from "@auaust/toolkit";
 import { isPromise } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertPromise", () => {
   testAssertion(assertPromise, isPromise, "Expected a promise");

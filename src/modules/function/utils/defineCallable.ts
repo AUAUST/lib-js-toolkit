@@ -1,10 +1,9 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { assign } from "#modules/object/utils/assign";
-import { defineGetter } from "#modules/object/utils/defineGetter";
-import { get } from "#modules/object/utils/get";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import { defineGetter } from "#modules/object/utils/defineGetter.ts";
+import { get } from "#modules/object/utils/get.ts";
 import { callable } from "#modules/protocol/symbols";
-import type { Fn } from "#types/Fn";
-import type { UnknownFn } from "#types/UnknownFn";
+import type { Fn, UnknownFn } from "#types";
 
 type MethodKey<Target> = {
   [Key in keyof Target]: Target[Key] extends Fn ? Key : never;
@@ -13,8 +12,10 @@ type MethodKey<Target> = {
 /**
  * Makes `object` callable under the `callable` protocol, mutating it. A method
  * name defines the protocol as a getter reading `this[method]` on every access,
- * so replacing the method changes what calling `object` does; it throws a
- * `TypeError` when the member is not a function. A function is assigned as is.
+ * so replacing the method changes what calling `object` does. A function
+ * is assigned as is.
+ *
+ * @throws {TypeError} When the named member is not a function.
  */
 export function defineCallable<
   Target extends object,

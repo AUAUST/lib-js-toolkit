@@ -1,5 +1,5 @@
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import type { OptionsOrField } from "#types";
 
 /**
  * Resolves an options object or its canonical `field` value alone into the

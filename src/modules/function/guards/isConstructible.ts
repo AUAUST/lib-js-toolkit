@@ -1,5 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import type { Constructor } from "#types/Constructor";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import type { Constructor } from "#types";
 
 const constructTrap: ProxyHandler<(...args: unknown[]) => unknown> = {
   construct() {

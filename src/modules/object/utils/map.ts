@@ -1,21 +1,23 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { isObject } from "#modules/object/guards/isObject";
-import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey";
-import { keyMapper } from "#modules/object/utils/keyMapper";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey.ts";
+import { keyMapper } from "#modules/object/utils/keyMapper.ts";
 import {
   mapKeys,
   type FunctionMappedKey,
   type MappedSource,
   type RecordMappedKey,
-} from "#modules/object/utils/mapKeys";
-import { mapValues } from "#modules/object/utils/mapValues";
-import { toNullPrototype } from "#modules/object/utils/toNullPrototype";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { ObjectKey } from "#types/ObjectKey";
-import type { ObjectValue } from "#types/ObjectValue";
-import type { ToRecordKey } from "#types/ToRecordKey";
+} from "#modules/object/utils/mapKeys.ts";
+import { mapValues } from "#modules/object/utils/mapValues.ts";
+import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
+import type {
+  Callee,
+  CallReturnType,
+  ObjectKey,
+  ObjectValue,
+  ToRecordKey,
+} from "#types";
 
 /**
  * Copies properties into a null-prototype record, optionally mapping keys and

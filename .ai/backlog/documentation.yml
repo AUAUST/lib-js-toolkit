@@ -1,0 +1,14 @@
+purpose: the root README and other published package documentation.
+entries:
+  - id: BL-9b48c5
+    title: README lacks domain overviews
+    created: 2026-12-05T20:11:38Z
+    why: The generalities of each domain (utils, types, errors, protocols, modules) are only discoverable by reading the source.
+    want: The root `README.md` documents each domain's purpose and conventions, ideally generated through engrenage's README sync (AUAUST/lib-js-engrenage#22).
+    done: every public domain has an overview in the README.
+  - id: BL-77e389
+    title: Examples derived from tests
+    created: 2026-12-05T20:11:38Z
+    why: "Settled in AUAUST/lib-js-toolkit#103: JSDoc never contains `@example`, because hand-written examples drift."
+    want: Each test file has a dedicated example suite showing illustrative usage; examples are generated from it, so they are correct by construction. Decide whether examples are generated, and where they appear (JSDoc, README, skill).
+    done: decided, or obsolete if examples are dropped for good.

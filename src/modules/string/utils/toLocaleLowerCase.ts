@@ -1,7 +1,6 @@
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import type { LocaleOptions } from "#modules/string/types/LocaleOptions";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import type { LocaleOptions } from "#modules/string/types/LocaleOptions.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Returns the string in lowercase following `locale`, locale-independently

@@ -1,5 +1,5 @@
-import { assertAsyncGeneratorFunction } from "#modules/assert/utils/assertAsyncGeneratorFunction";
-import type { Fn } from "#types/Fn";
+import { assertAsyncGeneratorFunction } from "#modules/assert/utils/assertAsyncGeneratorFunction.ts";
+import type { Fn } from "#types";
 
 /**
  * Returns the candidate when it is an async generator function.

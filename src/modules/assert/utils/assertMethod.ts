@@ -1,8 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isMethod } from "#modules/function/guards/isMethod";
-import type { MethodName } from "#types/MethodName";
-import type { UnknownFn } from "#types/UnknownFn";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isMethod } from "#modules/function/guards/isMethod.ts";
+import type { MethodName, UnknownFn } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate has a function-valued property

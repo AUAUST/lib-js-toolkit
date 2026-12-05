@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotBoolean } from "#modules/boolean/guards/isNotBoolean";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotBoolean } from "#modules/boolean/guards/isNotBoolean.ts";
 
 /**
  * @throws {AssertionError} when the candidate is a boolean; removes it from the

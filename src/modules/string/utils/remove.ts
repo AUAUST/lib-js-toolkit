@@ -1,6 +1,6 @@
-import { isString } from "#modules/string/guards/isString";
-import { toGlobalRegExp } from "#modules/string/internals/toGlobalRegExp";
-import type { Maybe } from "#types/Maybe";
+import { isString } from "#modules/string/guards/isString.ts";
+import { toGlobalRegExp } from "#modules/string/internals/toGlobalRegExp.ts";
+import type { Maybe } from "#types";
 
 /**
  * Removes every match of `pattern`, a substring or a regex applied as global

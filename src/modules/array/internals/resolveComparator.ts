@@ -1,7 +1,7 @@
-import { compareStringForms } from "#modules/array/internals/compareStringForms";
-import { isFunction } from "#modules/function/guards/isFunction";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
+import { compareStringForms } from "#modules/array/internals/compareStringForms.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
 
 /**
  * Resolves the `(comparator?, options?)` or `(options)` arguments of the ordering

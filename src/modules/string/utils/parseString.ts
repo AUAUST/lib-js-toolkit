@@ -1,11 +1,11 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { filterMap } from "#modules/array/utils/filterMap";
-import { join } from "#modules/array/utils/join";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { isSymbol } from "#modules/guard/guards/isSymbol";
-import { isNaN } from "#modules/number/guards/isNaN";
-import { isString } from "#modules/string/guards/isString";
-import { toString } from "#modules/string/utils/toString";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { filterMap } from "#modules/array/utils/filterMap.ts";
+import { join } from "#modules/array/utils/join.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { toString } from "#modules/string/utils/toString.ts";
 
 const defaultTagPattern = /^\[object [^\]]+\]$/;
 

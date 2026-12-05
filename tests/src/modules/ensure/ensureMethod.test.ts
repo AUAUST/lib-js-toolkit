@@ -4,7 +4,7 @@ import { ensureMethod } from "@auaust/toolkit";
 import { isMethod } from "@auaust/toolkit/guard";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureMethod", () => {
   testEnsure(

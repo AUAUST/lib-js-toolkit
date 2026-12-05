@@ -1,7 +1,7 @@
-import { flag } from "#modules/general/utils/flag";
-import { shiftCounter } from "#modules/string/internals/shiftCounter";
-import type { IncrementOptions } from "#modules/string/types/IncrementOptions";
-import type { Maybe } from "#types/Maybe";
+import { flag } from "#modules/general/utils/flag.ts";
+import { shiftCounter } from "#modules/string/internals/shiftCounter.ts";
+import type { IncrementOptions } from "#modules/string/types/IncrementOptions.ts";
+import type { Maybe } from "#types";
 
 /**
  * Adds `increment`, 1 by default, to the trailing ASCII digits of the string, or

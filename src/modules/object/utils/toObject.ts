@@ -1,4 +1,4 @@
-import type { ToObject } from "#types/ToObject";
+import type { ToObject } from "#types";
 
 /**
  * Converts any value to an object: objects and functions are returned as is,

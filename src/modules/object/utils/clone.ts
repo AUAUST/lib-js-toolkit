@@ -1,6 +1,6 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { entries } from "#modules/object/utils/entries";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { entries } from "#modules/object/utils/entries.ts";
 
 /**
  * Options of `clone`.

@@ -1,5 +1,5 @@
-import { assertPropertyComposer } from "#modules/assert/utils/assertPropertyComposer";
-import type { PropertyComposer } from "#modules/composer/utils/propertyComposer";
+import { assertPropertyComposer } from "#modules/assert/utils/assertPropertyComposer.ts";
+import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.ts";
 
 /**
  * Returns the candidate when it is a property composer.

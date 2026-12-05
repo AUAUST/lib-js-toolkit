@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertInteger } from "@auaust/toolkit";
 import { isInteger } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertInteger", () => {
   testAssertion(assertInteger, isInteger, "Expected an integer");

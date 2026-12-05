@@ -1,10 +1,8 @@
-import { isFunction } from "#modules/function/guards/isFunction";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { callable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol";
-import type { Callable } from "#modules/protocol/types/Callable";
-import type { Callee } from "#types/Callee";
-import type { CallSignature } from "#types/CallSignature";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callee, CallSignature, CallThisParameterType } from "#types";
 
 export function toFunction<Target extends Callable>(
   value: Target,

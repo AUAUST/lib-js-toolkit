@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isBlankString } from "#modules/string/guards/isBlankString";
-import type { BlankString } from "#types/BlankString";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isBlankString } from "#modules/string/guards/isBlankString.ts";
+import type { BlankString } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a string whose `trim()` is

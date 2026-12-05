@@ -1,4 +1,4 @@
-import type { BlankString } from "#types/BlankString";
+import type { BlankString } from "#types";
 
 /**
  * Matches a string whose `trim()` is `""`.

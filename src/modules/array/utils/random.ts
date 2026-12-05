@@ -1,5 +1,5 @@
-import { randomInteger } from "#modules/random/utils/randomInteger";
-import type { Maybe } from "#types/Maybe";
+import { randomInteger } from "#modules/random/utils/randomInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Returns the item at a uniformly random position, drawing from

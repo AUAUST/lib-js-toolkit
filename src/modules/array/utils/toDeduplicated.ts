@@ -1,9 +1,9 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { copyIterable } from "#modules/array/internals/copyIterable";
-import { deduplicate } from "#modules/array/utils/deduplicate";
-import { from } from "#modules/array/utils/from";
-import { unique } from "#modules/iterable/utils/unique";
-import type { Maybe } from "#types/Maybe";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import { deduplicate } from "#modules/array/utils/deduplicate.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { unique } from "#modules/iterable/utils/unique.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies the distinct items of any iterable but a string once into a new

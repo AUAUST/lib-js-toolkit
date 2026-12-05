@@ -1,5 +1,5 @@
-import type { IsNever } from "#types/IsNever";
-import type { StringToNumber } from "#types/StringToNumber";
+import type { IsNever } from "#types/IsNever.ts";
+import type { StringToNumber } from "#types/StringToNumber.ts";
 
 export type IsNumericString<
   T,

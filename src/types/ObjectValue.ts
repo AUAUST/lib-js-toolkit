@@ -1,4 +1,4 @@
-import type { IsNever } from "#types/IsNever";
+import type { IsNever } from "#types/IsNever.ts";
 
 export type ObjectValue<Target> = Target extends readonly (infer Value)[]
   ? Value

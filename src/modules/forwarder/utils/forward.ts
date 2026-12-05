@@ -1,27 +1,29 @@
-import { StateError } from "#errors/StateError";
-import { flat } from "#modules/array/utils/flat";
-import { forwardAs } from "#modules/forwarder/utils/forwardAs";
+import { StateError } from "#errors/StateError.ts";
+import { flat } from "#modules/array/utils/flat.ts";
+import { forwardAs } from "#modules/forwarder/utils/forwardAs.ts";
 import {
   methodForwarder,
   type AnyMethodForwarder,
   type ForwardedMethod,
-} from "#modules/forwarder/utils/methodForwarder";
-import { methodForwarders } from "#modules/forwarder/utils/methodForwarders";
+} from "#modules/forwarder/utils/methodForwarder.ts";
+import { methodForwarders } from "#modules/forwarder/utils/methodForwarders.ts";
 import {
   propertyForwarder,
   type AnyPropertyForwarder,
   type ForwardedProperty,
-} from "#modules/forwarder/utils/propertyForwarder";
-import { propertyForwarders } from "#modules/forwarder/utils/propertyForwarders";
-import { defineProperties } from "#modules/object/utils/defineProperties";
-import { finalize } from "#modules/object/utils/finalize";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { FlatEntries } from "#types/FlatEntries";
-import type { IsNever } from "#types/IsNever";
-import type { MaybeArray } from "#types/MaybeArray";
-import type { PropertyDescriptor } from "#types/PropertyDescriptor";
-import type { Simplify } from "#types/Simplify";
-import type { UnionToIntersection } from "#types/UnionToIntersection";
+} from "#modules/forwarder/utils/propertyForwarder.ts";
+import { propertyForwarders } from "#modules/forwarder/utils/propertyForwarders.ts";
+import { defineProperties } from "#modules/object/utils/defineProperties.ts";
+import { finalize } from "#modules/object/utils/finalize.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type {
+  FlatEntries,
+  IsNever,
+  MaybeArray,
+  PropertyDescriptor,
+  Simplify,
+  UnionToIntersection,
+} from "#types";
 
 export type Forwarded<
   Target extends object,

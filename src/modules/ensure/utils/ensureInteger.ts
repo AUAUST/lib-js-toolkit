@@ -1,4 +1,4 @@
-import { assertInteger } from "#modules/assert/utils/assertInteger";
+import { assertInteger } from "#modules/assert/utils/assertInteger.ts";
 
 /**
  * Returns the candidate when it is an integer.

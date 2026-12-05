@@ -1,4 +1,4 @@
-import type { CounterOptions } from "#modules/string/types/CounterOptions";
+import type { CounterOptions } from "#modules/string/types/CounterOptions.ts";
 
 /**
  * Options of `increment`.

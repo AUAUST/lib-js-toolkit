@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertUndefined } from "@auaust/toolkit";
 import { isUndefined } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertUndefined", () => {
   testAssertion(assertUndefined, isUndefined, "Expected undefined");

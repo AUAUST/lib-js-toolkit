@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 // @debt source-only because the dist guard rejects tooling's transitive source imports (engrenage.1)
 
-import { native, relates } from "#tooling/tags/index";
+import { native, relates } from "#tooling/tags";
 
 function validate(declaration: ReturnType<typeof native>, body: string) {
   return declaration.schema?.["~standard"].validate(body);

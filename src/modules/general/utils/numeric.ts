@@ -1,7 +1,7 @@
-import { valueOf } from "#modules/general/utils/valueOf";
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { isNaN } from "#modules/number/guards/isNaN";
-import { isNumber } from "#modules/number/guards/isNumber";
+import { valueOf } from "#modules/general/utils/valueOf.ts";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
 
 function isOrderedNumber(value: unknown): value is number | bigint {
   return (isNumber(value) && !isNaN(value)) || isBigInt(value);

@@ -1,5 +1,5 @@
-import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey";
-import { keys } from "#modules/object/utils/keys";
+import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 
 /**
  * Remaps `target`'s keys in place from the `originals` snapshot, optionally

@@ -1,4 +1,4 @@
-import { assertSafeInteger } from "#modules/assert/utils/assertSafeInteger";
+import { assertSafeInteger } from "#modules/assert/utils/assertSafeInteger.ts";
 
 /**
  * Returns the candidate when it is a safe integer.

@@ -1,4 +1,4 @@
-import { freeze } from "#modules/object/utils/freeze";
+import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
  * Key of the leaf holding every object other than arrays, which has no type name.

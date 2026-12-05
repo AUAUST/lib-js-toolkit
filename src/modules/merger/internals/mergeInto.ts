@@ -1,7 +1,7 @@
-import { isPlainObject } from "#modules/object/guards/isPlainObject";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys";
-import type { MergeRule } from "#types/MergeRule";
+import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
+import type { MergeRule } from "#types";
 
 type Mergeable = Record<PropertyKey, unknown>;
 

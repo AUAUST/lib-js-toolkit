@@ -1,5 +1,5 @@
-import { toLowerCase } from "#modules/string/utils/toLowerCase";
-import type { Maybe } from "#types/Maybe";
+import { toLowerCase } from "#modules/string/utils/toLowerCase.ts";
+import type { Maybe } from "#types";
 
 /**
  * Lowercases the first code point of the string, keeping an astral character

@@ -1,8 +1,8 @@
-import { join } from "#modules/array/utils/join";
-import { isString } from "#modules/string/guards/isString";
-import { toGlobalRegExp } from "#modules/string/internals/toGlobalRegExp";
-import { escapeRegExp } from "#modules/string/utils/escapeRegExp";
-import type { Maybe } from "#types/Maybe";
+import { join } from "#modules/array/utils/join.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { toGlobalRegExp } from "#modules/string/internals/toGlobalRegExp.ts";
+import { escapeRegExp } from "#modules/string/utils/escapeRegExp.ts";
+import type { Maybe } from "#types";
 
 /**
  * Keeps only the matches of `pattern`, a substring or a regex, joined in order.

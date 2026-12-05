@@ -2,122 +2,20 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Agent|Task|SendMessage",
         "hooks": [
           {
             "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook github || exit 2",
-            "if": "Bash(gh issue create *)",
-            "onFailure": "block"
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse guardToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse guardToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'"
           }
         ]
       },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook github || exit 2",
-            "if": "Bash(gh issue edit *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook github || exit 2",
-            "if": "Bash(gh issue comment *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook git || exit 2",
-            "if": "Bash(git commit *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook git || exit 2",
-            "if": "Bash(git -c *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook git || exit 2",
-            "if": "Bash(git -C *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook git || exit 2",
-            "if": "Bash(git config *)",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "Agent|Task",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook dispatch || exit 2",
-            "onFailure": "block"
-          }
-        ]
-      },
-      {
-        "matcher": "SendMessage",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook resume || exit 2",
-            "onFailure": "block"
-          }
-        ]
-      }
-    ],
-    "Stop": [
       {
         "matcher": "*",
         "hooks": [
           {
             "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook record || exit 2",
-            "async": true
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook record || exit 2",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -125,11 +23,31 @@
     ],
     "PostToolUse": [
       {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse limitOutput; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse limitOutput; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "async": true
+          }
+        ]
+      },
+      {
         "matcher": "Edit|MultiEdit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook lint || exit 2",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse lintEdit; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse lintEdit; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -141,7 +59,31 @@
         "hooks": [
           {
             "type": "command",
-            "command": "engrenage_hook_root=\"$(node -e 'const fs=require(\"node:fs\"),p=require(\"node:path\");let d=process.cwd();while(!fs.existsSync(p.join(d,\"package.json\"))){const n=p.dirname(d);if(n===d)throw Error(\"No consumer package found\");d=n}process.stdout.write(d)')\" && cd -- \"$engrenage_hook_root\" && pnpm --silent engrenage agents claude hook start || exit 2",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStart; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStart; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude Stop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude Stop; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStop; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -159,9 +101,10 @@
       "Bash(git commit -n*)",
       "Bash(LEFTHOOK=0 *)",
       "Bash(LEFTHOOK=false *)",
-      "Bash(git config core.hooksPath*)"
+      "Bash(git config core.hooksPath*)",
+      "Bash(git push*)"
     ],
     "allow": ["Bash(gh api *issue-field-values*)"]
   },
-  "subagentPromptCacheTtl": "1h"
+  "subagentPromptCacheTtl": "5m"
 }

@@ -1,6 +1,5 @@
-import { isArray } from "#modules/array/guards/isArray";
-import type { TypeName } from "#types/TypeName";
-import type { TypeNames } from "#types/TypeNames";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import type { TypeName, TypeNames } from "#types";
 
 function matchesType(candidate: unknown, type: TypeName): boolean {
   switch (type) {

@@ -1,12 +1,10 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { ownKeys } from "#modules/object/utils/ownKeys";
-import { toNullPrototype } from "#modules/object/utils/toNullPrototype";
-import type { MappedSource } from "#modules/object/utils/mapKeys";
-import type { Callee } from "#types/Callee";
-import type { ObjectKey } from "#types/ObjectKey";
-import type { ObjectValue } from "#types/ObjectValue";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { ownKeys } from "#modules/object/utils/ownKeys.ts";
+import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
+import type { MappedSource } from "#modules/object/utils/mapKeys.ts";
+import type { Callee, ObjectKey, ObjectValue } from "#types";
 
 /**
  * Copies every own string and symbol property, including non-enumerable ones,

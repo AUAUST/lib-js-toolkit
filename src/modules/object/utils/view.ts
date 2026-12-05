@@ -1,7 +1,7 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { callMethod } from "#modules/function/utils/callMethod";
-import { defineGetter } from "#modules/object/utils/defineGetter";
-import { ownKeys } from "#modules/object/utils/ownKeys";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { callMethod } from "#modules/function/utils/callMethod.ts";
+import { defineGetter } from "#modules/object/utils/defineGetter.ts";
+import { ownKeys } from "#modules/object/utils/ownKeys.ts";
 
 /**
  * Maps each view name to a key of the target, `true` for the same name, or a

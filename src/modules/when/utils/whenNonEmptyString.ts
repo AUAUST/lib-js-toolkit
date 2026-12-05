@@ -1,12 +1,12 @@
-import { identity } from "#modules/general/utils/identity";
-import { isNonEmptyString } from "#modules/string/guards/isNonEmptyString";
-import { when } from "#modules/when/utils/when";
+import { identity } from "#modules/general/utils/identity.ts";
+import { isNonEmptyString } from "#modules/string/guards/isNonEmptyString.ts";
+import { when } from "#modules/when/utils/when.ts";
 import type {
   WhenBranch,
   WhenGuarded,
   WhenRejected,
-} from "#modules/when/utils/createWhen";
-import type { NonEmptyString } from "#types/NonEmptyString";
+} from "#modules/when/utils/createWhen.ts";
+import type { NonEmptyString } from "#types";
 
 /**
  * Resolves `whenTrue` when `isNonEmptyString` accepts the candidate,

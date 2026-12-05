@@ -1,4 +1,4 @@
-import { isArray } from "#modules/array/guards/isArray";
+import { isArray } from "#modules/array/guards/isArray.ts";
 
 /**
  * Resolves `match`'s target, cases and fallback from its two call shapes:

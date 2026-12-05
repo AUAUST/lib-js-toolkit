@@ -1,4 +1,4 @@
-import type { PropertyValue } from "#types/PropertyValue";
+import type { PropertyValue } from "#types";
 
 export const ownDescriptor: <Target extends {}, Key extends PropertyKey>(
   target: Target,

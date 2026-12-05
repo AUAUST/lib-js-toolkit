@@ -1,5 +1,5 @@
-import { isFinite } from "#modules/number/guards/isFinite";
-import { random } from "#modules/random/utils/random";
+import { isFinite } from "#modules/number/guards/isFinite.ts";
+import { random } from "#modules/random/utils/random.ts";
 
 /**
  * Returns a float in [min, max), or min for equal bounds. Draws from the host's

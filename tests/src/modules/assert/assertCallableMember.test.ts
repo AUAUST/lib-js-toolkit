@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertCallableMember, type Callee } from "@auaust/toolkit";
 import { isCallableMember } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertCallableMember", () => {
   testAssertion(

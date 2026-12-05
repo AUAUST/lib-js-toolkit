@@ -1,7 +1,7 @@
-import { isPrimitive } from "#modules/guard/guards/isPrimitive";
-import { isSymbol } from "#modules/guard/guards/isSymbol";
-import { defineProperty } from "#modules/object/utils/defineProperty";
-import { keys } from "#modules/object/utils/keys";
+import { isPrimitive } from "#modules/guard/guards/isPrimitive.ts";
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
+import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 
 type InvertedKey<Value> = Value extends string | symbol
   ? Value

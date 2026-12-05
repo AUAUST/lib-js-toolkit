@@ -1,6 +1,5 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
-import type { CallSignature } from "#types/CallSignature";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Callee, CallSignature } from "#types";
 
 export interface DeprecateOptions {
   /**

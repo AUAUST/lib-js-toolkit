@@ -1,4 +1,4 @@
-import type { ObjectKey } from "#types/ObjectKey";
+import type { ObjectKey } from "#types";
 
 export const keys: <Target extends {}>(
   target: Target,

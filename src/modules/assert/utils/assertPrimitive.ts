@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isPrimitive } from "#modules/guard/guards/isPrimitive";
-import type { Primitive } from "#types/Primitive";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isPrimitive } from "#modules/guard/guards/isPrimitive.ts";
+import type { Primitive } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a primitive; narrows

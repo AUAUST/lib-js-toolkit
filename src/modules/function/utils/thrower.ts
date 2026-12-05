@@ -1,7 +1,7 @@
 /**
- * Returns `function thrown`, which ignores its arguments and `this` and throws
- * `new ErrorClass(...args)` on every call, a fresh error each time. Nothing is
- * constructed before the first call.
+ * Returns a function that ignores its arguments and `this` and, on every call,
+ * fails with a fresh instance of the given class constructed with `...args`.
+ * Nothing is constructed before the first call.
  */
 export function thrower<Args extends readonly unknown[]>(
   ErrorClass: new (...args: Args) => Error,

@@ -1,5 +1,6 @@
-import type { Assigned } from "#types/Assigned";
+import type { Assigned } from "#types";
 
+/** @confined */
 export const assign: <
   Target extends object,
   Sources extends readonly unknown[],

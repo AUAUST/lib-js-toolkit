@@ -1,7 +1,7 @@
-import { StateError } from "#errors/StateError";
-import { isBoolean } from "#modules/boolean/guards/isBoolean";
-import { call } from "#modules/function/utils/call";
-import type { CustomOperators } from "#modules/general/utils/compare";
+import { StateError } from "#errors/StateError.ts";
+import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
+import { call } from "#modules/function/utils/call.ts";
+import type { CustomOperators } from "#modules/general/utils/compare.ts";
 
 /**
  * Resolves `compare`'s custom operator to a comparison, or `undefined` when

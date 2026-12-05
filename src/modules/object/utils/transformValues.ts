@@ -1,6 +1,5 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Callee, CallReturnType } from "#types";
 
 export function transformValues<Target extends object>(target: Target): Target;
 export function transformValues<
@@ -10,9 +9,7 @@ export function transformValues<
     [
       value: Target[keyof Target],
       key: keyof Target,
-      /**
-       * @internal
-       */
+      /** @internal */
       sourceKey: keyof Target,
     ]
   >,

@@ -1,5 +1,5 @@
-import { mergeInto } from "#modules/merger/internals/mergeInto";
-import type { Merged } from "#types/Merged";
+import { mergeInto } from "#modules/merger/internals/mergeInto.ts";
+import type { Merged } from "#types";
 
 /**
  * Merges `sources` into a new ordinary object, as `merge({}, ...sources)`: the

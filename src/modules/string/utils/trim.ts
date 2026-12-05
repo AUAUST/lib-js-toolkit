@@ -1,8 +1,7 @@
-import { charRunPattern } from "#modules/string/internals/charRunPattern";
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import type { TrimOptions } from "#modules/string/types/TrimOptions";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { charRunPattern } from "#modules/string/internals/charRunPattern.ts";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import type { TrimOptions } from "#modules/string/types/TrimOptions.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Removes whitespace, or the `chars` characters, from both ends. A nullish

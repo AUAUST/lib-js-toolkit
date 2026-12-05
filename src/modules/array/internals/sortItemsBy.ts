@@ -1,11 +1,11 @@
-import { compareStringForms } from "#modules/array/internals/compareStringForms";
-import { resolveComparator } from "#modules/array/internals/resolveComparator";
-import { isFunction } from "#modules/function/guards/isFunction";
-import { memberValue } from "#modules/general/utils/memberValue";
-import { isNotUndefined } from "#modules/guard/guards/isNotUndefined";
-import { isUndefined } from "#modules/guard/guards/isUndefined";
-import type { Comparator } from "#modules/array/types/Comparator";
-import type { SortOptions } from "#modules/array/types/SortOptions";
+import { compareStringForms } from "#modules/array/internals/compareStringForms.ts";
+import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { isNotUndefined } from "#modules/guard/guards/isNotUndefined.ts";
+import { isUndefined } from "#modules/guard/guards/isUndefined.ts";
+import type { Comparator } from "#modules/array/types/Comparator.ts";
+import type { SortOptions } from "#modules/array/types/SortOptions.ts";
 
 interface KeyedItem<Item> {
   readonly key: unknown;

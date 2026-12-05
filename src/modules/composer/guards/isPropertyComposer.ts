@@ -1,7 +1,7 @@
-import { isObject } from "#modules/object/guards/isObject";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { ownKeys } from "#modules/object/utils/ownKeys";
-import type { PropertyComposer } from "#modules/composer/utils/propertyComposer";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { ownKeys } from "#modules/object/utils/ownKeys.ts";
+import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.ts";
 
 export function isPropertyComposer(value: unknown): value is PropertyComposer {
   if (!isObject(value) || !hasOwn(value, "name")) {

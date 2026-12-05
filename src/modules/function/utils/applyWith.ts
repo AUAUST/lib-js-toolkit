@@ -1,10 +1,12 @@
-import { isFunction } from "#modules/function/guards/isFunction";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { callable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallThisParameterType } from "#types/CallThisParameterType";
+import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallThisParameterType,
+} from "#types";
 
 /**
  * Calls `callback` with `thisArg` and the `args` list, like `Reflect.apply`, also

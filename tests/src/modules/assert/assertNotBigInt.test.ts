@@ -3,7 +3,7 @@ import { describe, expectTypeOf, test } from "vitest";
 import { assertNotBigInt } from "@auaust/toolkit";
 import { isNotBigInt } from "@auaust/toolkit/guard";
 
-import { testAssertion } from "#tests/fixtures/assertions";
+import { testAssertion } from "#tests/fixtures/assertions.ts";
 
 describe("assertNotBigInt", () => {
   testAssertion(

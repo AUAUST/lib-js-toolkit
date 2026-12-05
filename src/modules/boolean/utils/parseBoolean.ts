@@ -1,9 +1,9 @@
-import { toBoolean } from "#modules/boolean/utils/toBoolean";
-import { filled } from "#modules/general/utils/filled";
-import { isObject } from "#modules/object/guards/isObject";
-import { isString } from "#modules/string/guards/isString";
-import { toLowerCase } from "#modules/string/utils/toLowerCase";
-import { trim } from "#modules/string/utils/trim";
+import { toBoolean } from "#modules/boolean/utils/toBoolean.ts";
+import { filled } from "#modules/general/utils/filled.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { toLowerCase } from "#modules/string/utils/toLowerCase.ts";
+import { trim } from "#modules/string/utils/trim.ts";
 
 /**
  * Interprets a value as a boolean: `"false"`, `"0"`, blank strings, zero and

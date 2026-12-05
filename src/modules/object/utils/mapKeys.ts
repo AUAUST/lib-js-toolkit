@@ -1,11 +1,13 @@
-import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey";
-import { keyMapper } from "#modules/object/utils/keyMapper";
-import { toNullPrototype } from "#modules/object/utils/toNullPrototype";
-import type { Callee } from "#types/Callee";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { ObjectKey } from "#types/ObjectKey";
-import type { ObjectValue } from "#types/ObjectValue";
-import type { ToRecordKey } from "#types/ToRecordKey";
+import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey.ts";
+import { keyMapper } from "#modules/object/utils/keyMapper.ts";
+import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
+import type {
+  Callee,
+  CallReturnType,
+  ObjectKey,
+  ObjectValue,
+  ToRecordKey,
+} from "#types";
 
 /**
  * Projects copied properties into a record, excluding array methods and metadata.

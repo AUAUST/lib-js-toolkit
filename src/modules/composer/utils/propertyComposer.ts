@@ -1,5 +1,5 @@
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import type { PropertyDescriptor } from "#types/PropertyDescriptor";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { PropertyDescriptor } from "#types";
 
 export type PropertyComposer<
   Name extends PropertyKey = PropertyKey,

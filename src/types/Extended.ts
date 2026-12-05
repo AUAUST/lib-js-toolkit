@@ -1,5 +1,5 @@
-import type { IfAny } from "#types/IfAny";
-import type { Simplify } from "#types/Simplify";
+import type { IfAny } from "#types/IfAny.ts";
+import type { Simplify } from "#types/Simplify.ts";
 
 export type Extended<Target, Properties> = IfAny<
   Target | Properties,

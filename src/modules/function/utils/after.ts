@@ -1,6 +1,6 @@
-import { toDelay } from "#modules/function/internals/toDelay";
-import { applyWith } from "#modules/function/utils/applyWith";
-import type { MaybeAsyncCallee } from "#types/MaybeAsyncCallee";
+import { toDelay } from "#modules/function/internals/toDelay.ts";
+import { applyWith } from "#modules/function/utils/applyWith.ts";
+import type { MaybeAsyncCallee } from "#types";
 
 /**
  * Calls the callback after the delay in milliseconds, forwarding arguments

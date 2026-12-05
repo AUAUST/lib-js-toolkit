@@ -1,12 +1,11 @@
-import { forward, type Forwarded } from "#modules/forwarder/utils/forward";
+import { forward, type Forwarded } from "#modules/forwarder/utils/forward.ts";
 import {
   propertyForwarders,
   type KeyPropertyForwarderFor,
   type PropertyForwarderFor,
-} from "#modules/forwarder/utils/propertyForwarders";
-import type { PropertyForwardingInput } from "#modules/forwarder/utils/propertyForwarder";
-import type { MaybeArray } from "#types/MaybeArray";
-import type { MaybeArrayElement } from "#types/MaybeArrayElement";
+} from "#modules/forwarder/utils/propertyForwarders.ts";
+import type { PropertyForwardingInput } from "#modules/forwarder/utils/propertyForwarder.ts";
+import type { MaybeArray, MaybeArrayElement } from "#types";
 
 /**
  * Forwards each property onto `target`, from an object `source` or from the

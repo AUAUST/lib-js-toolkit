@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { transformKeys } from "@auaust/toolkit/object";
 
-import { createKeyMapper, createPair } from "#tests/fixtures/objects";
+import { createKeyMapper, createPair } from "#tests/fixtures/objects.ts";
 
 describe("transformKeys", () => {
   test("renames keys on the original object", () => {

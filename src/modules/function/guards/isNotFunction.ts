@@ -1,4 +1,4 @@
-import type { UnknownFn } from "#types/UnknownFn";
+import type { UnknownFn } from "#types";
 
 /**
  * Checks that the candidate is not a function; narrows a union by removing

@@ -1,12 +1,12 @@
-import { isArray } from "#modules/array/guards/isArray";
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { isNaN } from "#modules/number/guards/isNaN";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { toNumber } from "#modules/number/utils/toNumber";
-import { isObject } from "#modules/object/guards/isObject";
-import { isString } from "#modules/string/guards/isString";
-import { remove } from "#modules/string/utils/remove";
-import { trim } from "#modules/string/utils/trim";
+import { isArray } from "#modules/array/guards/isArray.ts";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { toNumber } from "#modules/number/utils/toNumber.ts";
+import { isObject } from "#modules/object/guards/isObject.ts";
+import { isString } from "#modules/string/guards/isString.ts";
+import { remove } from "#modules/string/utils/remove.ts";
+import { trim } from "#modules/string/utils/trim.ts";
 
 const invalidSeparatorPattern = /(?<!\d)_|_(?!\d)/;
 

@@ -1,12 +1,11 @@
-import { join } from "#modules/array/utils/join";
-import { map } from "#modules/array/utils/map";
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { splitWords } from "#modules/string/utils/splitWords";
-import { toWordCase } from "#modules/string/utils/toWordCase";
-import type { CamelCased } from "#modules/string/types/CamelCased";
-import type { CasingOptions } from "#modules/string/types/CasingOptions";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { join } from "#modules/array/utils/join.ts";
+import { map } from "#modules/array/utils/map.ts";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { splitWords } from "#modules/string/utils/splitWords.ts";
+import { toWordCase } from "#modules/string/utils/toWordCase.ts";
+import type { CamelCased } from "#modules/string/types/CamelCased.ts";
+import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Converts the string to camelCase, splitting through `splitWords`, which drops

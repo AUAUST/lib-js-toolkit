@@ -1,5 +1,5 @@
-import { unique } from "#modules/iterable/utils/unique";
-import type { Maybe } from "#types/Maybe";
+import { unique } from "#modules/iterable/utils/unique.ts";
+import type { Maybe } from "#types";
 
 /**
  * Removes the repeated items of an array in place, keeping each first occurrence

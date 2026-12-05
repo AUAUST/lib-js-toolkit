@@ -2,7 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { transformValues } from "@auaust/toolkit/object";
 
-import { createPair, createValueTransformer } from "#tests/fixtures/objects";
+import { createPair, createValueTransformer } from "#tests/fixtures/objects.ts";
 
 describe("transformValues", () => {
   test("transforms values on the original object", () => {

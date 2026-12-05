@@ -1,0 +1,181 @@
+entries:
+  - id: DS-03f521
+    subject: layers in src
+    need: order `src/utils` above `modules` (#187 Q1a)
+    reason: toolkit has no dependency direction; `getOrSet.ts` imports back
+    created: 2026-12-05T20:12:35Z
+  - id: DS-28de8d
+    subject: helper types in `types/`
+    need: satisfy `named-match`
+    reason: moves types away from their helper; fixed upstream instead
+    created: 2026-12-05T20:12:35Z
+  - id: DS-9a496a
+    subject: barrelsby
+    need: generated barrels
+    reason: single maintainer, no release in two years, no namespace or metadata re-exports
+    created: 2026-12-05T20:12:35Z
+  - id: DS-d95a1e
+    subject: "@microsoft/api-extractor"
+    need: API docs
+    reason: rollup assumes one entry point; TypeDoc fits module entries
+    created: 2026-12-05T20:12:35Z
+  - id: DS-a2a69e
+    subject: toolkit lint extension in `src`
+    need: ship conventions as a subpath
+    reason: puts ESLint and engrenage into the runtime package
+    created: 2026-12-05T20:12:35Z
+  - id: DS-e5d9ca
+    subject: "`defineMacro` runtime export"
+    need: helper metadata (#116)
+    reason: a real export to strip from the bundle and exempt from barrels; JSDoc tags carry it at no runtime cost
+    created: 2026-12-05T20:12:35Z
+  - id: DS-974fc7
+    subject: local tsdown tag-trimming plugin
+    need: internal JSDoc tags out of `.d.mts`
+    reason: engrenage owns the builder; requested upstream
+    created: 2026-12-05T20:12:35Z
+  - id: DS-aec3a8
+    subject: "`{@link}` relation references"
+    need: helper-to-native relations (#183)
+    reason: TypeScript resolves only names in scope and reports no broken link
+    created: 2026-12-05T20:12:35Z
+  - id: DS-b46942
+    subject: "`tooling/barrels` local extension"
+    need: toolkit barrels
+    reason: engrenage renders every barrel (AUAUST/lib-js-engrenage#441); at most `barrels.exports` contributions stay local
+    created: 2026-12-05T20:12:35Z
+  - id: DS-98a2b1
+    subject: "`symbols` role with `subpath"
+    need: "true`: `./protocol/symbols`"
+    reason: generated entry would stop re-exporting the symbols; no such subpath exists today
+    created: 2026-12-05T20:12:35Z
+  - id: DS-e807ed
+    subject: "`types` role with `index` and `subpath` in every module"
+    need: "`./types` from the global role"
+    reason: also exposes `./protocol/types` and drops its types from the `protocol` entry; `index`/`subpath` `"root"` instead (AUAUST/lib-js-engrenage#483, AUAUST/lib-js-engrenage#493)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-b9ee24
+    subject: one GitHub label per toolkit module
+    need: issue search by area
+    reason: stale when helpers relocate (#176), most modules under ~5 issues; value-kind labels instead
+    created: 2026-12-05T20:12:35Z
+  - id: DS-4d91f8
+    subject: "`Tooling` label in toolkit"
+    need: tooling issues findable
+    reason: implied by every narrower tooling label; retired in the label report
+    created: 2026-12-05T20:12:35Z
+  - id: DS-486602
+    subject: "`Formatting` and `Release` labels in toolkit"
+    need: engrenage parity
+    reason: "one toolkit issue each (#193, #112)"
+    created: 2026-12-05T20:12:35Z
+  - id: DS-919e6f
+    subject: cognitive-complexity limit 8 or lower
+    need: toolkit complexity limit
+    reason: forces splitting flat switches and single loops (`compare`, remapping loop, `pipeAsync` condition)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-4a4ec2
+    subject: "`TextEncoder` in `md5`"
+    need: UTF-8 encoding
+    reason: maps lone surrogates to U+FFFD, changing hashes
+    created: 2026-12-05T20:12:35Z
+  - id: DS-237de2
+    subject: "`src/types/Guard.ts`"
+    need: share the guard signature of `ensure` and `ensure.not`
+    reason: "adds a public type #172 keeps module-private; an `internals` module suffices"
+    created: 2026-12-05T20:12:35Z
+  - id: DS-645a70
+    subject: pure-rand
+    need: public secure 32-bit draw
+    reason: seeded PRNG contract adds no value over the existing host wrapper
+    created: 2026-12-05T20:12:35Z
+  - id: DS-9ecdce
+    subject: crypto-random-string
+    need: public secure 32-bit draw
+    reason: string generation adds dependencies for an existing numeric host wrapper
+    created: 2026-12-05T20:12:35Z
+  - id: DS-d99f68
+    subject: always-loaded helper list rule
+    need: agents writing toolkit helpers
+    reason: hundreds of lines in every TypeScript session; on-demand skill instead
+    created: 2026-12-05T20:12:35Z
+  - id: DS-6689f1
+    subject: MCP server for helper lookup
+    need: agents writing toolkit helpers
+    reason: running process and tool schema for data a skill file holds
+    created: 2026-12-05T20:12:35Z
+  - id: DS-6a02f6
+    subject: errors on generic helper calls (`map` → `pluck`)
+    need: specialisations agents miss
+    reason: fail legitimate code; non-failing edit-time hints instead
+    created: 2026-12-05T20:12:35Z
+  - id: DS-d846a8
+    subject: "`iterable/internals` argument validation"
+    need: shared nullish, iterable and callback prologue of `map` and `filter`
+    reason: "three guard lines with per-helper messages; #142 keeps validation inline in each helper"
+    created: 2026-12-05T20:12:35Z
+  - id: DS-5cb1fd
+    subject: "`@behavior` tag"
+    need: one-line helper behaviour for agents
+    reason: superseded by `@native` and `@relates` (#183)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-618862
+    subject: label channel into `after`
+    need: "`sleep` errors naming `sleep`"
+    reason: "#119 messages name the expectation, not the caller; changes `after`'s signature"
+    created: 2026-12-05T20:12:35Z
+  - id: DS-3741b6
+    subject: public delay validator in `function`
+    need: "`async` validating delays itself"
+    reason: "new public API for an error-wording need #119 already settles"
+    created: 2026-12-05T20:12:35Z
+  - id: DS-b111a1
+    subject: explicit type argument for loosening (`entries<string>(object)`)
+    need: opting out of precise types
+    reason: no partial type-argument inference in TS (#149)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-872862
+    subject: curried type argument for loosening (`entries.of<string>()(object)`)
+    need: opting out of precise types
+    reason: bundle size, complexity, readability (#149)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-21f254
+    subject: subagent 5-minute prompt cache TTL
+    need: cheaper writes for never-resumed walk agents
+    reason: resumes past five minutes rewrite whole contexts; ~4.5% gross saving, likely net loss (AUAUST/lib-js-engrenage#522)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-5eb3e7
+    subject: Set of type names in `is()`
+    need: early `unknown` return, deduplicated checks
+    reason: building the Set per call is ~6x slower than a switch loop (benchmark, 1–3 names)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-2aacd8
+    subject: shared in-place compaction for `array.retain` and `array.pullBy`
+    need: one write-pointer loop
+    reason: hole policies and return values differ by decision (#145)
+    created: 2026-12-05T20:12:35Z
+  - id: DS-240f7c
+    subject: rolldown output keepNames
+    need: keep Function.name in minified CI builds
+    reason: injects a __name runtime helper that declaration chunks import, failing the dist typecheck
+    created: 2026-12-05T20:12:35Z
+  - id: DS-c9468d
+    subject: shared array wrapper over iterable set helpers
+    need: one body for `array.difference`, `array.intersection` (and `pluck`)
+    reason: four-line bodies; a higher-order factory loses the per-helper overloads and JSDoc
+    created: 2026-12-05T20:12:35Z
+  - id: DS-1ee28c
+    subject: casing helper factory
+    need: one body for `toKebabCase`, `toSnakeCase`, `toPascalCase`, `toTitleCase`, `toConstantCase`, `toCamelCase`
+    reason: bodies are a nullish return plus one call; a factory loses the per-helper overloads and JSDoc
+    created: 2026-12-05T20:12:35Z
+  - id: DS-3c68bc
+    subject: shared trim and locale-case bodies
+    need: one internal for `trim`/`trimStart`/`trimEnd` and `toLocaleLowerCase`/`toLocaleUpperCase`
+    reason: each differs by one native call; the duplication jscpd sees is the overload set, which must stay per helper
+    created: 2026-12-05T20:12:35Z
+  - id: DS-133f3a
+    subject: no-restricted-syntax on `.call`/`.apply`
+    need: enforce canonical invocation forms
+    reason: the AST cannot tell a toolkit helper's typed `.call` from a native one
+    created: 2026-12-05T20:12:35Z

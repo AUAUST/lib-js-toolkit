@@ -1,7 +1,7 @@
-import { asArray } from "#modules/array/utils/asArray";
-import { from } from "#modules/array/utils/from";
-import { difference as differenceIterable } from "#modules/iterable/utils/difference";
-import type { Maybe } from "#types/Maybe";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { from } from "#modules/array/utils/from.ts";
+import { difference as differenceIterable } from "#modules/iterable/utils/difference.ts";
+import type { Maybe } from "#types";
 
 /**
  * Copies the items of an array absent from `other` into a new array, keeping

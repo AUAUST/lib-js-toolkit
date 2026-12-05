@@ -1,7 +1,7 @@
-import { isIterable } from "#modules/iterable/guards/isIterable";
-import { freeze } from "#modules/object/utils/freeze";
-import type { MemoizedIterable } from "#modules/iterable/types/MemoizedIterable";
-import type { Maybe } from "#types/Maybe";
+import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { freeze } from "#modules/object/utils/freeze.ts";
+import type { MemoizedIterable } from "#modules/iterable/types/MemoizedIterable.ts";
+import type { Maybe } from "#types";
 
 /**
  * Wraps an iterable so every pass replays the values already pulled before

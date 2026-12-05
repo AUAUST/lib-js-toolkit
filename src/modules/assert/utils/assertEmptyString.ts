@@ -1,7 +1,7 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isEmptyString } from "#modules/string/guards/isEmptyString";
-import type { EmptyString } from "#types/EmptyString";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isEmptyString } from "#modules/string/guards/isEmptyString.ts";
+import type { EmptyString } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is `""`; narrows it in place.

@@ -1,5 +1,5 @@
-import { assertCallable } from "#modules/assert/utils/assertCallable";
-import type { Callee } from "#types/Callee";
+import { assertCallable } from "#modules/assert/utils/assertCallable.ts";
+import type { Callee } from "#types";
 
 /**
  * Returns the candidate when it is a callable.

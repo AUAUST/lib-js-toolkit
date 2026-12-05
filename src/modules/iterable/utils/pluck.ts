@@ -1,10 +1,10 @@
 import {
   memberValue,
   type MemberValue,
-} from "#modules/general/utils/memberValue";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { map } from "#modules/iterable/utils/map";
-import type { Maybe } from "#types/Maybe";
+} from "#modules/general/utils/memberValue.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { map } from "#modules/iterable/utils/map.ts";
+import type { Maybe } from "#types";
 
 // @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 

@@ -1,12 +1,12 @@
-import { StateError } from "#errors/StateError";
-import { isNaN } from "#modules/number/guards/isNaN";
-import { isNumber } from "#modules/number/guards/isNumber";
-import { toNumber } from "#modules/number/utils/toNumber";
-import { defineGetters } from "#modules/object/utils/defineGetters";
-import { finalize } from "#modules/object/utils/finalize";
-import { freeze } from "#modules/object/utils/freeze";
-import { readonly } from "#modules/object/utils/readonly";
-import { toNullPrototype } from "#modules/object/utils/toNullPrototype";
+import { StateError } from "#errors/StateError.ts";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
+import { toNumber } from "#modules/number/utils/toNumber.ts";
+import { defineGetters } from "#modules/object/utils/defineGetters.ts";
+import { finalize } from "#modules/object/utils/finalize.ts";
+import { freeze } from "#modules/object/utils/freeze.ts";
+import { readonly } from "#modules/object/utils/readonly.ts";
+import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 
 /**
  * A utility for measuring elapsed time across one or more running periods.

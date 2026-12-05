@@ -1,5 +1,5 @@
-import { isBigInt } from "#modules/guard/guards/isBigInt";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isBigInt` accepts the candidate, otherwise

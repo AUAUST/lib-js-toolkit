@@ -1,6 +1,6 @@
-import { isFunction } from "#modules/function/guards/isFunction";
-import { memberValue } from "#modules/general/utils/memberValue";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
+import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 
 // @debt The values are typed as records so `memberValue` accepts any property key; the public overloads hold the real contract.
 

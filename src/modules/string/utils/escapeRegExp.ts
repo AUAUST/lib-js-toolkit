@@ -1,4 +1,4 @@
-import type { Maybe } from "#types/Maybe";
+import type { Maybe } from "#types";
 
 const syntaxCharacters = new Set("^$\\.*+?()[]{}|/");
 

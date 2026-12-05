@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { ensure, ensureIterable } from "@auaust/toolkit";
 import { isIterable } from "@auaust/toolkit/guard";
 
-import { testEnsure } from "#tests/fixtures/assertions";
+import { testEnsure } from "#tests/fixtures/assertions.ts";
 
 describe("ensureIterable", () => {
   testEnsure(ensureIterable, isIterable, "Expected an iterable");

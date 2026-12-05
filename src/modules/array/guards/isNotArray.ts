@@ -1,4 +1,4 @@
-import { isArray } from "#modules/array/guards/isArray";
+import { isArray } from "#modules/array/guards/isArray.ts";
 
 /**
  * Checks that the candidate is not an array; narrows a union by removing mutable

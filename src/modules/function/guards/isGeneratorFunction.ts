@@ -1,5 +1,5 @@
-import { hasTag } from "#modules/object/utils/hasTag";
-import type { Fn } from "#types/Fn";
+import { hasTag } from "#modules/object/utils/hasTag.ts";
+import type { Fn } from "#types";
 
 /**
  * Reads the `Object.prototype.toString` tag, so functions from other realms match

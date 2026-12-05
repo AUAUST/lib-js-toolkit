@@ -3,7 +3,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { ReadonlyError } from "@auaust/toolkit/errors";
 import { readonly } from "@auaust/toolkit/object";
 
-import { createValues } from "#tests/fixtures/values";
+import { createValues } from "#tests/fixtures/values.ts";
 
 describe("readonly", () => {
   test.each([

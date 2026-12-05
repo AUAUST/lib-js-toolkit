@@ -4,12 +4,12 @@ import type {
   StructureNode,
 } from "@auaust/engrenage/extensions";
 
-import { listModules } from "#tooling/barrels/operations/listModules";
-import { listModuleUtils } from "#tooling/barrels/operations/listModuleUtils";
-import { readJsdocTags } from "#tooling/barrels/operations/readJsdocTags";
-import { lowerFirst } from "#tooling/barrels/utils/lowerFirst";
-import { parseShorthands } from "#tooling/barrels/utils/parseShorthands";
-import { splitPrefix } from "#tooling/barrels/utils/splitPrefix";
+import { listModules } from "#tooling/barrels/operations/listModules.ts";
+import { listModuleUtils } from "#tooling/barrels/operations/listModuleUtils.ts";
+import { readJsdocTags } from "#tooling/barrels/operations/readJsdocTags.ts";
+import { lowerFirst } from "#tooling/barrels/utils/lowerFirst.ts";
+import { parseShorthands } from "#tooling/barrels/utils/parseShorthands.ts";
+import { splitPrefix } from "#tooling/barrels/utils/splitPrefix.ts";
 
 async function listModuleRootExports(
   config: LoadedConfig,

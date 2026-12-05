@@ -1,5 +1,5 @@
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isPropertyKey` accepts the candidate, otherwise

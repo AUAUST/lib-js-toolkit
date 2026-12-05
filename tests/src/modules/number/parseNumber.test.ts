@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from "vitest";
 
 import { parseNumber } from "@auaust/toolkit/number";
 
-import { createFunctions, nullishValues } from "#tests/fixtures/values";
+import { createFunctions, nullishValues } from "#tests/fixtures/values.ts";
 
 test("parses every conversion table category", () => {
   const cases = [

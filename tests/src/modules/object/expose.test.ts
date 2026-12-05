@@ -2,7 +2,7 @@ import { afterEach, describe, expect, expectTypeOf, test } from "vitest";
 
 import { expose } from "@auaust/toolkit/object";
 
-import { createObjects, primitiveValues } from "#tests/fixtures/values";
+import { createObjects, primitiveValues } from "#tests/fixtures/values.ts";
 
 describe("expose", () => {
   const key = Symbol("exposed");

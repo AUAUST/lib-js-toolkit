@@ -1,5 +1,5 @@
-import { isScalar } from "#modules/guard/guards/isScalar";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isScalar } from "#modules/guard/guards/isScalar.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isScalar` accepts the candidate, otherwise

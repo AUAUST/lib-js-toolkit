@@ -3,7 +3,7 @@ import { expect, expectTypeOf, test } from "vitest";
 import * as guard from "@auaust/toolkit/guard";
 import * as string from "@auaust/toolkit/string";
 
-import { createValues, type FixtureValue } from "#tests/fixtures/values";
+import { createValues, type FixtureValue } from "#tests/fixtures/values.ts";
 
 test("rejects exactly strings and shares its guard export", () => {
   expect(guard.isNotString).toBe(string.isNotString);

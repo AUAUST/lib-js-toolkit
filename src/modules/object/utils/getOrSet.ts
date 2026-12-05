@@ -2,10 +2,10 @@ import {
   value,
   type ResolvedValue,
   type ValueInput,
-} from "#modules/general/utils/value";
-import { hasOwn } from "#modules/object/utils/hasOwn";
-import { set } from "#modules/object/utils/set";
-import type { InitializedProperty } from "#types/InitializedProperty";
+} from "#modules/general/utils/value.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { set } from "#modules/object/utils/set.ts";
+import type { InitializedProperty } from "#types";
 
 export function getOrSet<Target extends object, Key extends PropertyKey, Value>(
   target: Target,

@@ -1,5 +1,5 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
-import type { Maybe } from "#types/Maybe";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import type { Maybe } from "#types";
 
 /**
  * Splits the items into new arrays of `size` items; the last one holds the

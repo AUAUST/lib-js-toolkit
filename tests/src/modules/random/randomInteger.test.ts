@@ -2,8 +2,8 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { randomInteger } from "@auaust/toolkit/random";
 
-import { expectIntegersInRange } from "#tests/testutils/expectIntegersInRange";
-import { mockRandomWords } from "#tests/testutils/mockRandomWords";
+import { expectIntegersInRange } from "#tests/testutils/expectIntegersInRange.ts";
+import { mockRandomWords } from "#tests/testutils/mockRandomWords.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

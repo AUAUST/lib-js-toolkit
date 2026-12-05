@@ -1,10 +1,9 @@
-import { joinCasedWords } from "#modules/string/internals/joinCasedWords";
-import { resolveOptions } from "#modules/string/internals/resolveOptions";
-import { splitWords } from "#modules/string/utils/splitWords";
-import type { CasingOptions } from "#modules/string/types/CasingOptions";
-import type { TitleCased } from "#modules/string/types/TitleCased";
-import type { Maybe } from "#types/Maybe";
-import type { OptionsOrField } from "#types/OptionsOrField";
+import { joinCasedWords } from "#modules/string/internals/joinCasedWords.ts";
+import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { splitWords } from "#modules/string/utils/splitWords.ts";
+import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { TitleCased } from "#modules/string/types/TitleCased.ts";
+import type { Maybe, OptionsOrField } from "#types";
 
 /**
  * Converts the string to Title Case, splitting through `splitWords`, which drops

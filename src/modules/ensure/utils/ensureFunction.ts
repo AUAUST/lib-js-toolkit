@@ -1,5 +1,5 @@
-import { assertFunction } from "#modules/assert/utils/assertFunction";
-import type { UnknownFn } from "#types/UnknownFn";
+import { assertFunction } from "#modules/assert/utils/assertFunction.ts";
+import type { UnknownFn } from "#types";
 
 /**
  * Returns the candidate when it is a function.

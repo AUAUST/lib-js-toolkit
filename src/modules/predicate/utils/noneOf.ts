@@ -1,5 +1,5 @@
-import { toFunction } from "#modules/function/utils/toFunction";
-import type { Callee } from "#types/Callee";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import type { Callee } from "#types";
 
 /**
  * Returns `function excluded`, telling whether no predicate accepts its arguments,

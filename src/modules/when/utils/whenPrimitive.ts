@@ -1,5 +1,5 @@
-import { isPrimitive } from "#modules/guard/guards/isPrimitive";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isPrimitive } from "#modules/guard/guards/isPrimitive.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isPrimitive` accepts the candidate, otherwise

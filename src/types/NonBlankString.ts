@@ -1,4 +1,4 @@
-import type { Whitespace } from "#types/Whitespace";
+import type { Whitespace } from "#types/Whitespace.ts";
 
 /**
  * String members that can contain non-whitespace characters.

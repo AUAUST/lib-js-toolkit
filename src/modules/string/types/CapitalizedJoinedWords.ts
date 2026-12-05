@@ -1,6 +1,6 @@
-import type { CapitalizedWords } from "#modules/string/types/CapitalizedWords";
-import type { SplitWords } from "#modules/string/types/SplitWords";
-import type { Joined } from "#types/Joined";
+import type { CapitalizedWords } from "#modules/string/types/CapitalizedWords.ts";
+import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { Joined } from "#types";
 
 /**
  * The words of `Value`, split as `splitWords` splits them, capitalized and joined

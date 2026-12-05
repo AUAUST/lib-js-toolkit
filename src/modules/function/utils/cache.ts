@@ -1,14 +1,16 @@
-import { isCallable } from "#modules/function/guards/isCallable";
-import { toFunction } from "#modules/function/utils/toFunction";
-import { identity } from "#modules/general/utils/identity";
-import { isContainer } from "#modules/guard/guards/isContainer";
-import { assign } from "#modules/object/utils/assign";
-import type { Callable } from "#modules/protocol/types/Callable";
-import type { Callee } from "#types/Callee";
-import type { CallParameters } from "#types/CallParameters";
-import type { CallReturnType } from "#types/CallReturnType";
-import type { CallSignature } from "#types/CallSignature";
-import type { Fn } from "#types/Fn";
+import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { identity } from "#modules/general/utils/identity.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { assign } from "#modules/object/utils/assign.ts";
+import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type {
+  Callee,
+  CallParameters,
+  CallReturnType,
+  CallSignature,
+  Fn,
+} from "#types";
 
 export type CacheResolver<
   Return = any,

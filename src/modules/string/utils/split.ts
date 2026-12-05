@@ -1,5 +1,4 @@
-import type { Maybe } from "#types/Maybe";
-import type { Split } from "#types/Split";
+import type { Maybe, Split } from "#types";
 
 /**
  * Splits the string around each match of the separator, keeping at most `limit`

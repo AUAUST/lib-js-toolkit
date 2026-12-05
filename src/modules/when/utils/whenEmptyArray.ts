@@ -1,5 +1,5 @@
-import { isEmptyArray } from "#modules/array/guards/isEmptyArray";
-import { createWhen } from "#modules/when/utils/createWhen";
+import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
+import { createWhen } from "#modules/when/utils/createWhen.ts";
 
 /**
  * Resolves `whenTrue` when `isEmptyArray` accepts the candidate, otherwise

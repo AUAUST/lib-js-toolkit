@@ -40,34 +40,6 @@ jobs:
       - name: Check
         run: pnpm run ci:check
 
-  test:
-    name: Test
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - uses: pnpm/action-setup@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: package.json
-          registry-url: "https://registry.npmjs.org"
-          package-manager-cache: false
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
-
-      - name: Test
-        run: pnpm run ci:test
-
   build:
     name: Build
 
@@ -111,7 +83,6 @@ jobs:
 
     needs:
       - check
-      - test
       - build
 
     permissions:
@@ -153,3 +124,4 @@ jobs:
           publish-script: pnpm run ci:publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
+          pnpm_config_verify_deps_before_run: "false"

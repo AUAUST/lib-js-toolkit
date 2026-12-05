@@ -7,7 +7,7 @@ import {
   createFunctions,
   createObjects,
   primitiveValues,
-} from "#tests/fixtures/values";
+} from "#tests/fixtures/values.ts";
 
 describe("isCallable", () => {
   test.for(createFunctions())("recognizes function %s", (input) => {

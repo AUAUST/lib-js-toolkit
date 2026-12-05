@@ -1,4 +1,4 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger";
+import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 
 /**
  * Checks the arguments of `truncateStart` and `truncateEnd`.

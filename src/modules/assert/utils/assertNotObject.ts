@@ -1,6 +1,6 @@
-import { AssertionError } from "#errors/AssertionError";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage";
-import { isNotObject } from "#modules/object/guards/isNotObject";
+import { AssertionError } from "#errors/AssertionError.ts";
+import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { isNotObject } from "#modules/object/guards/isNotObject.ts";
 
 /**
  * @throws {AssertionError} when the candidate is an object; removes it from the

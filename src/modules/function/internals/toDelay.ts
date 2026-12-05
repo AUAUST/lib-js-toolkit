@@ -1,5 +1,5 @@
-import { isNaN } from "#modules/number/guards/isNaN";
-import { toNumber } from "#modules/number/utils/toNumber";
+import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { toNumber } from "#modules/number/utils/toNumber.ts";
 
 /**
  * Coerces a timing argument to milliseconds.

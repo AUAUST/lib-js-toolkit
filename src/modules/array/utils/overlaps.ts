@@ -1,5 +1,5 @@
-import { overlaps as overlapsIterable } from "#modules/iterable/utils/overlaps";
-import type { Maybe } from "#types/Maybe";
+import { overlaps as overlapsIterable } from "#modules/iterable/utils/overlaps.ts";
+import type { Maybe } from "#types";
 
 /**
  * Tells whether any item of an array is among `candidates`, stopping at the

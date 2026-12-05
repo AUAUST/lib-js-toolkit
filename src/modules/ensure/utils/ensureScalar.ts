@@ -1,5 +1,5 @@
-import { assertScalar } from "#modules/assert/utils/assertScalar";
-import type { TypeNames } from "#types/TypeNames";
+import { assertScalar } from "#modules/assert/utils/assertScalar.ts";
+import type { TypeNames } from "#types";
 
 /**
  * Returns the candidate when it is a scalar.

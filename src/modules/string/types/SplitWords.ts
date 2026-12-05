@@ -1,5 +1,5 @@
-import type { LowerLetter } from "#modules/string/types/LowerLetter";
-import type { UpperLetter } from "#modules/string/types/UpperLetter";
+import type { LowerLetter } from "#modules/string/types/LowerLetter.ts";
+import type { UpperLetter } from "#modules/string/types/UpperLetter.ts";
 
 type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
 
