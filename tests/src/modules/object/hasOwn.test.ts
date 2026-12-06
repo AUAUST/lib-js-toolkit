@@ -22,4 +22,28 @@ describe("hasOwn", () => {
       return hasOwn(null, "value");
     }).toThrow(TypeError);
   });
+
+  test("narrows declared properties to their own value type", () => {
+    const optional: { a?: number } = { a: 1 };
+    const nullable: { a: number | undefined } = { a: undefined };
+    const record: Readonly<Record<string, boolean>> = { flag: true };
+    const [key = ""] = ["flag"];
+
+    if (hasOwn(optional, "a")) {
+      expectTypeOf(optional.a).toEqualTypeOf<number>();
+    }
+
+    if (hasOwn(nullable, "a")) {
+      expectTypeOf(nullable.a).toEqualTypeOf<number | undefined>();
+    }
+
+    expect(hasOwn(record, key)).toBe(true);
+
+    if (!hasOwn(record, key)) {
+      return;
+    }
+
+    expectTypeOf(key).toBeString();
+    expectTypeOf(record[key]).toEqualTypeOf<boolean>();
+  });
 });
