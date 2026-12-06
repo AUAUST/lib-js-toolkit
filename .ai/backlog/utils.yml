@@ -147,16 +147,6 @@ entries:
       - src/modules/general/internals/resolveMatchArguments.ts:18
     want: match validates its cases at the public boundary
     created: 2026-12-06T13:51:08Z
-  - id: BL-eeb14c
-    title: apply and call treat a receiver equal to themselves as none
-    sites:
-      - src/modules/function/utils/apply.ts:45
-      - src/modules/function/utils/call.ts:31
-    why: "Intent: call(method) equals method(), never the callee as its own receiver; keep the check only if it delivers that concretely (user, 2026-12-06)"
-    want: apply and call state their receiver contract
-    leads:
-      - called as a namespace member, this is the module namespace forwarded as receiver; the self-check may target that, unrun (2026-12-06)
-    created: 2026-12-06T13:51:09Z
   - id: BL-f6cc8d
     title: No toolkit-wide argument-validation policy
     sites:
@@ -190,3 +180,32 @@ entries:
       - src/modules/general/utils/compare.ts:150
     want: a string conversion that never throws for compare
     created: 2026-12-06T14:01:46Z
+  - id: BL-8d84a6
+    title: Factory helpers tag their returned function's effect instead of their own
+    sites:
+      - src/modules/function/utils/deprecate.ts
+      - src/modules/function/utils/once.ts
+      - src/modules/function/utils/cache.ts
+      - src/modules/function/utils/memoize.ts
+      - src/modules/async/utils/defer.ts
+    why: Done in 62d274c0 but once and defer, which wait on engrenage charging a confined callee on a caller-created value
+    want: Each factory carries its own call's level and each created function its own tag, clearing the escape hints
+    facts:
+      - "auaust/import-effect-hints escape message: a function created inside a tagged one runs above that tag; tag the created function at its level (engrenage src/tools/eslint/conventions/structure/importEffectHints.ts)"
+      - 64c04a6c tags pipeAsync pure for only building its function, but deprecate printing and once/cache/cacheAsync/memoize confined for what their returned function does
+    leads:
+      - defer is confined for calling assign on the promise it creates itself, a fresh value (64c04a6c)
+    created: 2026-12-06T14:47:02Z
+  - id: BL-557eb6
+    title: call and apply forward a module namespace as receiver when called as namespace members
+    sites:
+      - src/modules/function/utils/call.ts:27-34
+      - src/modules/function/utils/apply.ts:41-47
+    why: "Decision: call and apply ignore their own this, receivers coming only through callWith and applyWith (user, 2026-12-06); breaking, minor bump below 1.0.0"
+    want: call and apply ignore their own this, receivers coming only through callWith and applyWith; or a stated receiver contract excluding namespaces
+    facts:
+      - Under Vitest, t.call(fn) after import * as t gives fn the Module object as this, and a Callable gets it instead of itself (run, 2026-12-06)
+      - Native ESM calls a namespace member with the namespace as this (ECMAScript, MemberExpression call semantics)
+    leads:
+      - Bundlers rewriting namespace member access to direct bindings pass undefined instead, so behavior varies by build (unrun, 2026-12-06)
+    created: 2026-12-06T14:48:50Z

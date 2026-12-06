@@ -119,6 +119,7 @@ export function cache(
 
   const resolveValue = toFunction(closure, closure);
 
+  // @debt A const holder in place of `let` only because engrenage charges reading an enclosing `let` as `observing`; the state is the same.
   const objects = { cache: new WeakMap<any, unknown>() };
 
   /** @confined */

@@ -57,3 +57,24 @@ entries:
       - namespace.schema.json has no key for options applied to every child domain; only config domain globs like modules/* do (node_modules/@auaust/engrenage/data/schemas)
       - sync ignores every metafile of a mirrored tests environment, so its structure purpose stays in config (engrenage sync output)
     created: 2026-12-06T14:03:13Z
+  - id: BL-bb6f57
+    title: import-effects charges a confined callee writing a value the caller created at confined
+    sites:
+      - src/modules/function/utils/once.ts
+      - src/modules/async/utils/defer.ts
+    want: A confined callee writing only a caller-created value leaves the caller at its own level
+    facts:
+      - engrenage 0.24.0 errors when once or defer, which write only values they created, is tagged pure (62d274c0, 2026-12-06)
+    leads:
+      - toDeduplicated tagged pure calls confined deduplicate on its own copy and lint accepts it (64c04a6c)
+    created: 2026-12-06T14:55:53Z
+  - id: BL-0950e4
+    title: import-effects charges reading an enclosing let as observing while the same state in a const holder is confined
+    sites:
+      - src/modules/function/utils/once.ts
+      - src/modules/function/utils/cache.ts
+      - src/modules/function/utils/deprecate.ts
+    want: One level for closure state whatever binding holds it
+    facts:
+      - 62d274c0 moved let state into const holder objects to reach confined, keeping the same state and behavior
+    created: 2026-12-06T14:55:58Z

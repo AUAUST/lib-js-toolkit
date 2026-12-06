@@ -11,6 +11,7 @@ export interface DeferPromise<Result = unknown> extends Promise<Result> {
   reject: PromiseRejecter;
 }
 
+// @debt `confined` only because engrenage charges a `confined` callee writing a value this helper created; decision 3 of #337 makes it `pure`.
 /** @confined */
 export function defer<Result>(): DeferPromise<Result> {
   let resolve!: PromiseResolver<Result>;

@@ -27,6 +27,7 @@ export type OnceFn<Return> = (() => Return) & {
       }
   );
 
+// @debt `confined` only because engrenage charges a `confined` callee writing a value this helper created; decision 3 of #337 makes it `pure`.
 /**
  * Wraps `closure` so it runs on the first call only; later calls return the
  * first call's result.
@@ -40,6 +41,7 @@ export function once<Closure extends Callee<any, readonly []>>(
 ): OnceFn<CallReturnType<Closure>> {
   type Return = CallReturnType<Closure>;
 
+  // @debt A const holder in place of `let` only because engrenage charges reading an enclosing `let` as `observing`; the state is the same.
   const state: { value: Return | undefined; called: boolean } = {
     value: undefined,
     called: false,

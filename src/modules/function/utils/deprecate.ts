@@ -31,6 +31,7 @@ export function deprecate<Closure extends Callee>(
     ? `${name} is deprecated.`
     : `${name} is deprecated. ${options.message}`;
 
+  // @debt A const holder in place of `let` only because engrenage charges reading an enclosing `let` as `observing`; the state is the same.
   const state = { warned: false };
 
   /** @confined */
