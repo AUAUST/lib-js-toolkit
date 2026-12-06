@@ -68,34 +68,6 @@ entries:
       - utils and internals take an effectful invocation ceiling under engrenage 0.22 (engrenage.config.ts)
       - Only the 14 helpers lower-ceiling code invokes carry an effect tag; every other util is charged effectful (lint run)
     created: 2026-12-05T20:43:27Z
-  - id: BL-9a76e5
-    title: now() is not exported from the root
-    sites:
-      - src/modules/time/utils/now.ts
-      - src/entry.ts
-    want: now carries @root and is exported from the root
-    facts:
-      - the @root tag roots a helper, used by defined, range and asArray (tooling/tags/utils/root.ts)
-    leads:
-      - "#116 question 1 roots converters only; now is no converter (curation, 2026-12-06)"
-    created: 2026-12-06T13:49:45Z
-  - id: BL-6d6796
-    title: defined() wraps ensureNotNullish instead of aliasing it
-    sites:
-      - src/modules/ensure/utils/defined.ts
-      - src/modules/ensure/utils/ensureNotNullish.ts
-    want: defined is a bare alias of ensureNotNullish, its message moved there
-    facts:
-      - defined is a wrapper with its own message, JSDoc and @root placement (src/modules/ensure/utils/defined.ts)
-    created: 2026-12-06T13:49:46Z
-  - id: BL-166a8a
-    title: String.raw has no toolkit export
-    sites:
-      - src/modules/string
-    want: the string module exposes String.raw
-    leads:
-      - "BL-e5853f: native alias exports leave statements in bundles, bears on how to export it (curation, 2026-12-06)"
-    created: 2026-12-06T13:49:46Z
   - id: BL-d8906e
     title: String split and affix operators return generic tuples for literal inputs
     sites:
@@ -107,14 +79,6 @@ entries:
       - "split already returns Split<Input, Separator> from #types (src/modules/string/utils/split.ts)"
     leads:
       - which before/after/without operators qualify is unstated (scratchpad, 2026-12-06)
-    created: 2026-12-06T13:49:46Z
-  - id: BL-adcdb5
-    title: iterable.at() is missing
-    sites:
-      - src/modules/iterable
-    want: iterable.at iterates without allocating, a ring buffer of -index length serving negative indices
-    facts:
-      - iterable.last, array.last and array.at exist (src/modules/iterable/utils/last.ts, src/modules/array/utils)
     created: 2026-12-06T13:49:46Z
   - id: BL-c3b728
     title: No helper returns the only element of an array, object or iterable
@@ -133,22 +97,6 @@ entries:
     leads:
       - iterable.at would be its first consumer; Compass draft names data-structure primitives in scope (curation, 2026-12-06)
     created: 2026-12-06T13:49:46Z
-  - id: BL-0c2dca
-    title: isArray narrows to any[], rejecting readonly lists
-    sites:
-      - src/modules/array/guards/isArray.ts
-    want: isArray keeps the element type and readonly-ness of the input
-    facts:
-      - isArray is Array.isArray; readonly string[] | string narrows to any[] (curation probe, 2026-12-06)
-    created: 2026-12-06T13:50:30Z
-  - id: BL-8146fe
-    title: unaccent spreads and regex-tests every character
-    sites:
-      - src/modules/string/utils/unaccent.ts
-    want: unaccent strips combining marks in one pass over the string
-    facts:
-      - unaccent decomposes with NFD, then maps each spread character through a regex test (src/modules/string/utils/unaccent.ts)
-    created: 2026-12-06T13:50:30Z
   - id: BL-fabfbb
     title: "No error helpers: an isError guard, a rethrow keeping the cause, a thrown-value normalizer"
     sites:
@@ -160,12 +108,6 @@ entries:
       - "open: whether isError covers cross-realm errors; #152 owns the Error.isError fallback (engrenage feedback, 2026-11-25)"
       - engrenage repeats a rethrow-with-cause in 5 places and normalizes thrown unknown values (engrenage feedback, 2026-11-25)
     created: 2026-12-06T13:50:30Z
-  - id: BL-2509e3
-    title: No hasValue(object, key, value) helper
-    sites:
-      - src/modules/object
-    want: object.hasValue checks an own key holds a value
-    created: 2026-12-06T13:50:30Z
   - id: BL-029f79
     title: No natural-order string comparator
     sites:
@@ -174,16 +116,6 @@ entries:
     facts:
       - nothing in src uses Intl.Collator or localeCompare (curation grep, 2026-12-06)
     created: 2026-12-06T13:50:30Z
-  - id: BL-33ca53
-    title: every type-predicate overloads ignore nullish and single-use sources
-    sites:
-      - src/modules/array/utils/every.ts:7
-      - src/modules/iterable/utils/every.ts:9
-      - src/modules/iterable/utils/every.ts:11
-    done: both every families state a predicate overload per source kind, or accept the limits as contract
-    facts:
-      - a type predicate cannot return undefined; the iterable form narrows an iterator it has consumed (curation debt analyser, 2026-12-06)
-    created: 2026-12-06T13:50:54Z
   - id: BL-8e7709
     title: Non-string iterable argument checks repeat across array and object helpers
     sites:
@@ -230,25 +162,6 @@ entries:
     leads:
       - the setter calls Reflect.set on a primitive source, throwing while the getter reads it; unrun (2026-12-06)
     created: 2026-12-06T13:50:55Z
-  - id: BL-a38fb1
-    title: Native join calls outside array.join
-    sites:
-      - src/modules/function/utils/overload.ts:336
-      - src/modules/object/utils/flatten.ts:55
-    want: both call join from array
-    facts:
-      - these are the only native .join( calls left in src (curation grep, 2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-983e74
-    title: ObjectEntry<object> resolves to never
-    sites:
-      - src/types/ObjectEntry.ts
-      - src/modules/async/utils/awaitAll.ts:58
-      - src/modules/object/utils/flatten.ts:24
-    want: ObjectEntry<object> is [string, unknown]; the annotations working around it go
-    facts:
-      - ObjectEntry indexes by keyof Target, never for object (src/types/ObjectEntry.ts)
-    created: 2026-12-06T13:50:55Z
   - id: BL-330c52
     title: Timer delays above 2^31 - 1 ms fire at once
     sites:
@@ -258,12 +171,6 @@ entries:
     want: long delays chain timeouts or throw RangeError, decided once in toDelay
     leads:
       - sleep builds on after; throttle honors long delays (curation, 2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-9a8c08
-    title: pipeCompare compares with === and misses NaN
-    sites:
-      - src/modules/general/utils/pipeCompare.ts:4
-    want: pipeCompare uses sameValueZero, with a NaN test and changeset
     created: 2026-12-06T13:50:55Z
   - id: BL-6899ea
     title: Regex existence test reimplemented around unicorn/prefer-regexp-test
@@ -289,43 +196,6 @@ entries:
     leads:
       - called as a namespace member, this is the module namespace forwarded as receiver; the self-check may target that, unrun (2026-12-06)
     created: 2026-12-06T13:51:09Z
-  - id: BL-7dbef3
-    title: truncateStart and truncateEnd repeat their body
-    sites:
-      - src/modules/string/utils/truncateStart.ts:33
-      - src/modules/string/utils/truncateEnd.ts:33
-    want: one internal taking the slicing side
-    facts:
-      - the pair shares about ten body lines, unlike the four-line siblings DS-c9468d weighed (curation debt analyser, 2026-12-06)
-    created: 2026-12-06T13:51:09Z
-  - id: BL-8dc693
-    title: toWordCase repeats capitalize's first-code-point split
-    sites:
-      - src/modules/string/utils/toWordCase.ts:61
-    want: toWordCase builds on capitalize
-    leads:
-      - reusing capitalize needs a locale option on it, a public API change (2026-12-06)
-    created: 2026-12-06T13:51:09Z
-  - id: BL-3ee11d
-    title: MethodName and NullaryMethodName repeat the member check
-    sites:
-      - src/types/NullaryMethodName.ts:3
-    want: one helper type parameterized by callee shape serves both
-    created: 2026-12-06T13:51:09Z
-  - id: BL-e9fcd1
-    title: resolveOptions casts rest on unchecked invariants
-    sites:
-      - src/modules/string/internals/resolveOptions.ts:13
-    want: a type constraint or runtime check backs the cast
-    created: 2026-12-06T13:51:09Z
-  - id: BL-e9ab97
-    title: inspect keeps an unreachable fallback
-    sites:
-      - src/modules/string/utils/inspect.ts:44
-    want: an inspectPrimitive overload types non-objects as string; the fallback goes
-    facts:
-      - inspectPrimitive returns undefined only for non-function objects, which render's isObject branch takes first (src/modules/string/utils/inspect.ts)
-    created: 2026-12-06T13:51:09Z
   - id: BL-f6cc8d
     title: No toolkit-wide argument-validation policy
     sites:
@@ -333,10 +203,10 @@ entries:
       - src/modules/object/utils/readonly.ts:58
       - src/modules/string/utils/md5.ts:17
       - AUAUST/lib-js-toolkit#119
-    want: one policy on error classes, shared checks and messages that validation entries follow
+    want: one policy on check sharing and message wording that validation entries follow
     facts:
-      - "error class, check sharing, wording and whether to validate vary across BL-53f221, BL-921c2f, BL-299877 and #296 (curation debt analyser, 2026-12-06)"
-      - "readonly.ts:58 and md5.ts:17 throw TypeError by hand where #119 settled AssertionError for assertions (curation triage, 2026-12-06)"
+      - "#119 settles the class: invalid arguments throw native TypeError or RangeError, AssertionError only for assert and ensure (#119 Settled, 2026-10-31)"
+      - "readonly.ts:58 and md5.ts:17 hand-roll argument checks; using assert helpers there would contradict #119 unless this policy allows it (curation triage)"
     created: 2026-12-06T13:51:09Z
   - id: BL-53ffe4
     title: Debt markers may describe no shortfall
@@ -344,37 +214,18 @@ entries:
       - src/modules/ensure/utils/not.ts:18
       - src/modules/assert/utils/assertMinLength.ts:19
       - src/modules/iterable/utils/flat.ts:5
+      - src/modules/array/utils/every.ts:7
+      - src/modules/iterable/utils/every.ts:11
     want: each marker judged stale or live, stale ones removed
     facts:
       - not.ts, assertMinLength.ts and flat.ts markers describe no shortfall the ideal code removes (curation debt analysers, 2026-12-06)
     leads:
-      - "four sites cite utils.10 for BL-53f221; escapeRegExp.ts:35 may go once #106 lists RegExp.escape (2026-12-06)"
+      - "every nullish markers: a type predicate cannot return undefined, a language limit (curation triage, 2026-12-06)"
+      - "removal waits on the agent-records Debt rule conflict: tool-accepting changes vs ideal-code judgement (curation triage, 2026-12-06)"
     created: 2026-12-06T13:51:09Z
-  - id: BL-59b6d7
-    title: toSortedBy copies its input twice
-    sites:
-      - src/modules/array/utils/toSortedBy.ts:58-60
-    want: toSortedBy copies once
-    created: 2026-12-06T14:01:46Z
-  - id: BL-7170b3
-    title: copyIterable keeps an object overload no caller uses
-    sites:
-      - src/modules/array/internals/copyIterable.ts:5-7
-    want: overload and its marker removed once typecheck confirms
-    leads:
-      - all 7 copyIterable call sites, in array, pass iterable-typed values (curation triage, 2026-12-06)
-    created: 2026-12-06T14:01:46Z
   - id: BL-856084
     title: compare throws converting null-prototype objects with String()
     sites:
       - src/modules/general/utils/compare.ts:150
     want: a string conversion that never throws for compare
     created: 2026-12-06T14:01:46Z
-  - id: BL-1e441b
-    title: Debt markers cite retired backlog IDs
-    sites:
-      - tests/tooling/tags/tags.test.src.ts:3
-    want: citations point to live entries
-    leads:
-      - "four sites cite utils.10 for BL-53f221; escapeRegExp.ts:35 may go once #106 lists RegExp.escape (2026-12-06)"
-    created: 2026-12-06T14:01:47Z

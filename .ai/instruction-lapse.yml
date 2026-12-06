@@ -4,3 +4,13 @@ entries:
     happened: main session drafted a Compass naming owner, language, examples and lists
     expected: dense generalisable Compass without examples, lists, owner or obvious facts
     created: 2026-12-06T13:56:15Z
+  - id: IL-4f0ac4
+    subject: reports left after use
+    happened: nine consumed reports kept in .ai/reports across the session
+    expected: delete each report once its findings are applied
+    created: 2026-12-06T14:06:17Z
+  - id: IL-53d1d3
+    subject: curation work left uncommitted
+    happened: scratchpad trim and debt.md removal held out of two commits
+    expected: commit settled curation work with the next commit
+    created: 2026-12-06T14:06:17Z

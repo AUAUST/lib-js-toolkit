@@ -14,38 +14,6 @@ entries:
     facts:
       - engrenage 0.22 takes role companions as whole-name placeholder globs only (AUAUST/lib-js-engrenage BL-a9b5db), so the is<Rest> to assert, ensure and when check was removed
     created: 2026-12-05T20:43:21Z
-  - id: BL-8ca641
-    title: Toolkit does not weigh engrenage's build.sourceExports source condition
-    sites:
-      - engrenage.config.ts
-      - tsconfig.json
-    want: toolkit adopts sourceExports or records why not, and keeps tsconfig paths only if still needed
-    facts:
-      - engrenage 0.16.0 adds build.sourceExports, a source export condition resolving each built entry to its source (engrenage CHANGELOG.md:1219)
-      - tsconfig.json hand-declares 27 @auaust/toolkit/* paths that sync does not generate (engrenage-adoption gatherer, 2026-12-06)
-    leads:
-      - a source condition with customConditions might replace the hand-declared paths; unverified, 2026-12-06
-    created: 2026-12-06T13:44:33Z
-  - id: BL-33f02b
-    title: "@root tags stay in built declarations"
-    sites:
-      - tooling/tags/utils/root.ts
-    want: internal doc tags are trimmed from dist declarations, upstream or locally
-    facts:
-      - dist/*.d.mts holds @root, @shorthand and @relates tags (engrenage-adoption gatherer, 2026-12-06)
-    leads:
-      - DS-974fc7 discarded a local tsdown trimming plugin as requested upstream; no upstream issue found (curation, 2026-12-06)
-    created: 2026-12-06T13:50:30Z
-  - id: BL-f9b4df
-    title: Barrel tag metadata read locally instead of through engrenage declarations
-    sites:
-      - tooling/barrels/operations/readJsdocTags.ts:21
-      - tooling/tags/utils/root.ts:3
-      - tooling/tags/utils/shorthand.ts:3
-    want: tags read through declarations; root and shorthand contributed as a tag set; stale marker removed
-    facts:
-      - engrenage 0.24 exposes config.declarations.of(file) and a TagSetEntry slot; lib-js-engrenage#438 is closed (curation debt analyser, 2026-12-06)
-    created: 2026-12-06T13:51:09Z
   - id: BL-047ed4
     title: planning issue publish costs agents retries
     want: upstream request listing the publish failures agents hit
@@ -67,8 +35,8 @@ entries:
       - "friction: GitHub issue fields 6, engrenage github hook 5 (friction stats, 2026-12-06)"
     created: 2026-12-06T13:51:55Z
   - id: BL-fc1899
-    title: Agents fumble gate --worktree and single-file tsc runs
-    want: agents find the targeted check for a file without retries
+    title: No targeted single-file typecheck command
+    want: "upstream: a typecheck command scoped to given files"
     facts:
       - "friction: engrenage gate --worktree 3, tsc on a single file 3 (friction stats, 2026-12-06)"
     leads:
