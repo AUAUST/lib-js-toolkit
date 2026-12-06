@@ -5,9 +5,13 @@ taps:
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
+    sites:
+      - AUAUST/lib-js-toolkit#224
     why: Nothing flags a native method, such as `String.prototype.charAt`, no helper covers; missing helpers are listed in AUAUST/lib-js-toolkit#117. Runtime globals would tie the list to one runtime.
     want: A CI check mode script deriving methods from TypeScript `lib` declarations of the baseline ECMAScript versions (AUAUST/lib-js-toolkit#106), possibly with AUAUST/lib-js-codegen#13 AST tooling, reporting uncovered methods, with deliberate omissions marked.
     done: CI reports native methods without a helper, or obsolete if the module discussions (AUAUST/lib-js-toolkit#111) decide helpers do not mirror native APIs.
+    leads:
+      - "plan #224 generates helper-to-native relations from @native tags; this check would read them (analyser, 2026-12-06)"
     created: 2026-12-05T20:11:38Z
   - id: BL-fd4dc1
     title: "`json` module"
@@ -43,16 +47,20 @@ entries:
     done: a use needs it, or obsolete if none appears by the end of the merge.
   - id: BL-921c2f
     title: Array subject validation
-    created: 2026-12-05T20:11:38Z
     why: "`array.clear` rejects a non-array with a `TypeError` (user decision, AUAUST/lib-js-toolkit#145); `retain`, `pullBy`, `filter`, `some` accept any object and `overlaps` any iterable, so mutating helpers can shrink an array-like (`@debt` at `src/modules/array/utils/retain.ts:9` proposes rejecting non-arrays in `retain`, with a changeset). AUAUST/lib-js-toolkit#296 question 1 aligns keyer validation with this policy."
     want: One policy for non-array subjects across `array` helpers, at least the mutating ones.
     done: decided and applied, or the divergence is accepted.
+    leads:
+      - BL-f6cc8d's planned policy owns this choice; array.clear's TypeError is its precedent (analyser, 2026-12-06)
+    created: 2026-12-05T20:11:38Z
   - id: BL-53f221
     title: Size and count validation
-    created: 2026-12-05T20:11:38Z
     why: Positive safe-integer sizes (`array.chunk`, `iterable.chunk`, `string.chunk`) and non-negative safe-integer counts (`array.sample`, `general.count`, `random.randomIntegers`) are each checked inline, with diverging `RangeError` wording ("A chunk size must…", "Count must…", "A count must…"); `@debt` markers at each site.
     want: "Number guards (with their assert/ensure/when companions) or a shared assertion owning each check and its message; weigh against `.ai/discarded.md` (`iterable/internals` argument validation, #142 keeps prologues inline) and BL-299877 for wording."
     done: one owner serves every site, or inline checks are kept with one wording.
+    leads:
+      - BL-f6cc8d settles shared internal check helpers as owner; this entry becomes its size and count sweep (analyser, 2026-12-06)
+    created: 2026-12-05T20:11:38Z
   - id: BL-d8906e
     title: String split and affix operators return generic tuples for literal inputs
     sites:
@@ -104,15 +112,6 @@ entries:
       - fromKeys repeats copyIterable's non-string iterable checks and messages (curation debt analyser, 2026-12-06)
     leads:
       - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-4c4a52
-    title: join and compareStringForms diverge from native ToString on symbols
-    sites:
-      - src/modules/iterable/utils/join.ts:52
-      - src/modules/array/internals/compareStringForms.ts:6
-    want: both follow the native they mirror, which throws on symbols
-    facts:
-      - string.toString documents throwing on objects without hooks (src/modules/string/utils/toString.ts:4)
     created: 2026-12-06T13:50:55Z
   - id: BL-f9a4b8
     title: Forwarder implementation signatures type the source any
@@ -174,12 +173,6 @@ entries:
       - "every nullish markers: a type predicate cannot return undefined, a language limit (curation triage, 2026-12-06)"
       - "removal waits on the agent-records Debt rule conflict: tool-accepting changes vs ideal-code judgement (curation triage, 2026-12-06)"
     created: 2026-12-06T13:51:09Z
-  - id: BL-856084
-    title: compare throws converting null-prototype objects with String()
-    sites:
-      - src/modules/general/utils/compare.ts:150
-    want: a string conversion that never throws for compare
-    created: 2026-12-06T14:01:46Z
   - id: BL-8d84a6
     title: Factory helpers tag their returned function's effect instead of their own
     sites:
@@ -202,7 +195,10 @@ entries:
       - src/modules/object/utils/insert.ts
       - src/modules/forwarder/utils/forward.ts
       - src/modules/composer/utils/compose.ts
+      - AUAUST/lib-js-toolkit#136
     want: One error class for an owned-key conflict across helpers
     facts:
       - "Four owned-key conflict policies exist: redefine (compose), StateError (forward), TypeError (insert), skip (136 composition analysis, 2026-12-06)"
+    leads:
+      - "input to #136's composer and forwarder reconciliation, being designed (analyser, 2026-12-06)"
     created: 2026-12-06T15:03:32Z

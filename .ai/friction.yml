@@ -1,6 +1,8 @@
 taps:
   - {id: FR-e1d099, at: 2026-12-06T13:58:50Z, note: echo === separator in a read-only triage run}
   - {id: FR-ca636a, at: 2026-12-06T14:50:00Z, note: unquoted grep --include glob in zsh}
+  - {id: FR-e1d099, at: 2026-12-06T15:07:34Z, note: zsh word starting with =}
+  - {id: FR-e1d099, at: 2026-12-06T15:07:35Z, note: same echo separator slip}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -232,8 +234,3 @@ entries:
     tried: grep -rn --include=*.ts
     stopped: zsh no-match abort; dropped the flag, grepped by path
     created: 2026-12-06T15:01:30Z
-  - id: FR-9e7898
-    subject: echo ==== separator in shell
-    tried: echo ==== between outputs
-    stopped: "hook refused: zsh = expansion; quoted dashes instead"
-    created: 2026-12-06T15:01:31Z
