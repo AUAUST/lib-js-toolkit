@@ -1,5 +1,29 @@
 # @auaust/toolkit
 
+## 0.10.0
+
+### Minor Changes
+
+- Fix! `isArray`, `assertArray`, `ensureArray` and `whenArray` narrowing a union to `any[]`: they now narrow to its array members, keeping item types and readonly; `unknown` still narrows to `any[]` (d707f245a)
+  - Migrate: copy a readonly array before mutating it where a guard used to narrow it to `any[]`.
+- Add the `ArrayMember` type, the part of a type `isArray` narrows to (d707f245a)
+- Fix! `iterable.join` converting a symbol to a string: it now throws a `TypeError`, as `array.join` and `Array.prototype.join` do (77c127fca)
+  - Migrate: convert symbols with `String` before passing them to `iterable.join`.
+- Fix! `isSorted`, `sortBy`, `toSortedBy` and the `reverse` option comparing symbols by their string forms: they now throw a `TypeError` when comparing by string forms, as `Array.prototype.sort` does (77c127fca)
+  - Migrate: pass a comparator where items or keys may be symbols.
+- Fix `compare`'s `"="` throwing on an object without a conversion hook, such as a null-prototype object: it now compares as an ordinary object does (77c127fca)
+
+### Patch Changes
+
+- Add `array.deduplicateBy`, removing in place each item whose key, read by a function or a property name, an earlier item already gave (58f2e80c2)
+- Add `array.toDeduplicatedBy`, copying from any iterable but a string the first item per key, read by a function or a property name (58f2e80c2)
+- Add the `@auaust/toolkit/error` module (fae9164d3)
+- Add `isError`, telling native errors from any realm apart from any other value, error-shaped objects included; it is `Error.isError` itself where the runtime has it (fae9164d3)
+- Add `toError`, returning an error as is and wrapping any other thrown value in an `Error` whose message is its `string.toStringOrTag` conversion and whose `cause` is the value (fae9164d3)
+- Add `assertError`, `ensureError` and `whenError`, with their `assert.isError`, `ensure.isError` and `when` entry forms (fae9164d3)
+- Add `string.toStringOrTag`, converting any value with `String` after `valueOf`, giving its `Object.prototype.toString` tag instead of throwing when it has no conversion hook (fae9164d3)
+- Add `iterable.at`, reading the value at an index of an iterable, a negative one counted from the end, without copying it (c76a03b8f)
+
 ## 0.9.0
 
 ### Minor Changes
