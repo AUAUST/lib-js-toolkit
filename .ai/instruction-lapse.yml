@@ -29,3 +29,8 @@ entries:
     happened: merged deepFreeze into constant when user proposed constant as an extra helper
     expected: state the doubted reading before rewriting the issue
     created: 2026-12-06T15:46:38Z
+  - id: IL-ed53b3
+    subject: helper pair naming in issue drafts
+    happened: "#328 specced hasValue as own-only beside has/hasOwn pair"
+    expected: mirror the existing has/hasOwn scope pair
+    created: 2026-12-06T15:53:23Z

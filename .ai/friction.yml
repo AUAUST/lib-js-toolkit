@@ -3,6 +3,7 @@ taps:
   - {id: FR-ca636a, at: 2026-12-06T14:50:00Z, note: unquoted grep --include glob in zsh}
   - {id: FR-e1d099, at: 2026-12-06T15:07:34Z, note: zsh word starting with =}
   - {id: FR-e1d099, at: 2026-12-06T15:07:35Z, note: same echo separator slip}
+  - {id: FR-e1d099, at: 2026-12-06T15:50:42Z, note: zsh word starting with =}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -249,8 +250,3 @@ entries:
     tried: array literal of root namespaces in guard entry test
     stopped: TS2590 after composer grew; typed the array readonly object[]
     created: 2026-12-06T15:39:17Z
-  - id: FR-6aaf9b
-    subject: zsh word starting with =
-    tried: echo =====323 as a separator
-    stopped: Bash hook refused it; quoted the separator
-    created: 2026-12-06T15:50:30Z
