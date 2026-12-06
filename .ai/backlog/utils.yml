@@ -187,3 +187,13 @@ entries:
       - "needle: array and iterable twins where one delegates to the other through a copy"
       - "needle: eslint suppressions and lint-driven workarounds pointing at a missing helper"
     created: 2026-12-06T16:14:11Z
+  - id: BL-a6d10c
+    title: DeepReadonly maps primitives to never and functions to non-callable objects
+    sites:
+      - src/types/DeepReadonly.ts
+      - src/modules/object/utils/deepFreeze.ts
+    want: Non-objects and functions pass through DeepReadonly unchanged, nested ones included.
+    facts:
+      - DeepReadonly<number> is never and DeepReadonly<() => 1> loses its call signature (tsc probe, 2026-12-06).
+      - deepFreeze and the planned constant (#348) return DeepReadonly<Value>, so deepFreeze(1) types as never.
+    created: 2026-12-06T16:25:34Z
