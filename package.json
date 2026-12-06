@@ -56,7 +56,6 @@
     "./composer": "./dist/composer.mjs",
     "./ensure": "./dist/ensure.mjs",
     "./errors": "./dist/errors.mjs",
-    "./forwarder": "./dist/forwarder.mjs",
     "./function": "./dist/function.mjs",
     "./general": "./dist/general.mjs",
     "./guard": "./dist/guard.mjs",

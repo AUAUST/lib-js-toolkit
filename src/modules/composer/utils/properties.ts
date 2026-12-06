@@ -11,7 +11,7 @@ declare const descriptors: unique symbol;
 
 /**
  * The entries a plural factory returns, carrying the properties they define for
- * `compose` to type its result.
+ * `compose`; `Forwarded` holds those typed by the target.
  */
 export type PropertyComposers<
   Descriptors extends Record<PropertyKey, PropertyCompositionDescriptor>,
@@ -19,15 +19,20 @@ export type PropertyComposers<
     Descriptors,
     Record<PropertyKey, undefined>
   >,
+  Forwarded = never,
 > = {
   [Key in keyof Descriptors]-?: PropertyComposer<Key, Descriptors[Key]>;
 }[keyof Descriptors][] & {
-  [descriptors]?: { descriptors: Descriptors; properties: Properties };
+  [descriptors]?: {
+    descriptors: Descriptors;
+    properties: Properties;
+    forwarded: Forwarded;
+  };
 };
 
 /**
- * The properties a `properties` result defines, or `Otherwise` for any
- * other `Head`.
+ * The properties a plural factory's result defines, or `Otherwise` for
+ * any other `Head`.
  */
 export type ComposedProperties<
   Head,
@@ -39,6 +44,16 @@ export type ComposedProperties<
     ? Properties
     : never
   : Otherwise;
+
+/**
+ * The `Forwarded` members a plural factory's result carries, `never` for
+ * any other `Head`.
+ */
+export type ComposedForwarded<Head> = typeof descriptors extends keyof Head
+  ? Head extends { [descriptors]?: { forwarded: infer Forwarded } }
+    ? Forwarded
+    : never
+  : never;
 
 /**
  * Creates a `property` entry for each own member of `descriptors`.

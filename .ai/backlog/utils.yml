@@ -1,7 +1,6 @@
 purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
 taps:
   - {id: BL-f6cc8d, at: 2026-12-06T14:01:45Z, note: Hand-rolled assertions throw TypeError instead of AssertionError}
-  - {id: BL-fabfbb, at: 2026-12-06T14:01:46Z, note: No helper rethrows with a clearer message and the original as cause}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -74,34 +73,12 @@ entries:
     leads:
       - which before/after/without operators qualify is unstated (scratchpad, 2026-12-06)
     created: 2026-12-06T13:49:46Z
-  - id: BL-c3b728
-    title: No helper returns the only entry of an object
-    sites:
-      - src/modules/object
-    why: Follows first/last precedent (#306); decided (user, 2026-12-06)
-    want: object only() returns undefined unless exactly one entry, following array and iterable only()
-    leads:
-      - "open: which object key kinds count (scratchpad, 2026-12-06)"
-      - engrenage asks for the same exactly-one helper (engrenage feedback, 2026-11-25)
-    created: 2026-12-06T13:49:46Z
   - id: BL-e01767
     title: No data-structure primitives such as a ring buffer
     want: a small data-structure domain at the complexity of cache and pipe, placement settled
     leads:
       - iterable.at would be its first consumer; Compass draft names data-structure primitives in scope (curation, 2026-12-06)
     created: 2026-12-06T13:49:46Z
-  - id: BL-fabfbb
-    title: "No error helpers: an isError guard, a rethrow keeping the cause, a thrown-value normalizer"
-    sites:
-      - src/modules/guard
-      - AUAUST/lib-js-toolkit#119
-      - AUAUST/lib-js-toolkit#152
-    why: Decided as recommended (user, 2026-12-06); needs planning
-    want: A new error domain; isError uses Error.isError when present, object.getTag otherwise, with an ambient typing; then normalize and rethrow
-    leads:
-      - "open: whether isError covers cross-realm errors; #152 owns the Error.isError fallback (engrenage feedback, 2026-11-25)"
-      - engrenage repeats a rethrow-with-cause in 5 places and normalizes thrown unknown values (engrenage feedback, 2026-11-25)
-    created: 2026-12-06T13:50:30Z
   - id: BL-8e7709
     title: Non-string iterable argument checks repeat across array and object helpers
     sites:
@@ -112,15 +89,6 @@ entries:
       - fromKeys repeats copyIterable's non-string iterable checks and messages (curation debt analyser, 2026-12-06)
     leads:
       - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-6899ea
-    title: Regex existence test reimplemented around unicorn/prefer-regexp-test
-    sites:
-      - src/modules/general/internals/matchesPredicate.ts:20
-      - AUAUST/lib-js-toolkit#326
-    want: "a toolkit regex-test helper, shared with #326, or a justified rule exception"
-    facts:
-      - the rule rejects String#search, so matchesPredicate reimplements a lastIndex-safe test (@debt marker)
     created: 2026-12-06T13:50:55Z
   - id: BL-213f6b
     title: match trusts its overloads for the shape of its cases
@@ -175,7 +143,7 @@ entries:
     title: insert throws TypeError where forward throws StateError for the same owned-key conflict
     sites:
       - src/modules/object/utils/insert.ts
-      - src/modules/forwarder/utils/forward.ts
+      - src/modules/composer/utils/compose.ts
       - src/modules/composer/utils/compose.ts
       - AUAUST/lib-js-toolkit#136
     want: One error class for an owned-key conflict across helpers
@@ -184,3 +152,12 @@ entries:
     leads:
       - "input to #136's composer and forwarder reconciliation, being designed (analyser, 2026-12-06)"
     created: 2026-12-06T15:03:32Z
+  - id: BL-e8121a
+    title: No helper splits settled promise results into values and reasons
+    sites:
+      - src/modules/async/utils/awaitAll.ts
+      - AUAUST/lib-js-toolkit#344
+    want: "an allSettled counterpart of awaitAll, or a split of its results, after #344 lands"
+    leads:
+      - engrenage MI-6d327a writes splitSettled in src/nexus/cli/utils (curation gatherers, 2026-12-06)
+    created: 2026-12-06T15:25:04Z

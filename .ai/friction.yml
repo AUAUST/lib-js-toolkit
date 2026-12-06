@@ -234,3 +234,18 @@ entries:
     tried: grep -rn --include=*.ts
     stopped: zsh no-match abort; dropped the flag, grepped by path
     created: 2026-12-06T15:01:30Z
+  - id: FR-bb3431
+    subject: contextual any from Fn constraint
+    tried: Fn and UnknownFn constraints on methods
+    stopped: "default params inferred any; used (...args: never) => unknown"
+    created: 2026-12-06T15:39:16Z
+  - id: FR-690537
+    subject: gate autofix strips test casts
+    tried: 1 as number in defineProperty descriptor
+    stopped: fix step removed cast; wrote through Reflect.set
+    created: 2026-12-06T15:39:17Z
+  - id: FR-3cd9a8
+    subject: namespace union too complex
+    tried: array literal of root namespaces in guard entry test
+    stopped: TS2590 after composer grew; typed the array readonly object[]
+    created: 2026-12-06T15:39:17Z

@@ -2,11 +2,15 @@ import { StateError } from "#errors/StateError.ts";
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
-import type { ComposedProperties } from "#modules/composer/utils/properties.ts";
+import type {
+  ComposedForwarded,
+  ComposedProperties,
+} from "#modules/composer/utils/properties.ts";
 import type { PropertyComposer } from "#modules/composer/utils/property.ts";
 import type {
   DefinedProperties,
   Extended,
+  MethodName,
   Simplify,
   UnionToIntersection,
 } from "#types";
@@ -32,39 +36,121 @@ export type ComposedEntry<
 
 type Skipped = false | null | undefined;
 
-type DefinedMembers<Input> = ComposedProperties<
-  Input,
-  Input extends readonly PropertyComposer[]
-    ? UnionToIntersection<ComposedEntry<Input[number]>>
-    : Input extends PropertyComposer
-      ? ComposedEntry<Input>
-      : {}
+/**
+ * A member forwarded from the `sourceKey` property of the target it is composed
+ * on, typed once that target is known.
+ */
+export interface TargetForward<
+  SourceKey extends PropertyKey = PropertyKey,
+  Member extends PropertyKey = PropertyKey,
+  Readonly extends boolean = boolean,
+  Method extends boolean = boolean,
+> {
+  sourceKey: SourceKey;
+  member: Member;
+  readonly: Readonly;
+  method: Method;
+}
+
+type ForwardedMember<Target, Forward> = Forward extends TargetForward<
+  infer SourceKey,
+  infer Member,
+  boolean,
+  infer Method
+>
+  ? SourceKey extends keyof Target
+    ? Method extends true
+      ? Member extends MethodName<NonNullable<Target[SourceKey]>>
+        ? NonNullable<Target[SourceKey]>[Member]
+        : never
+      : Member extends keyof NonNullable<Target[SourceKey]>
+        ? NonNullable<Target[SourceKey]>[Member]
+        : never
+    : never
+  : never;
+
+type TargetForwarded<Target, Forwards> = Simplify<
+  {
+    -readonly [
+      Name in keyof Forwards as Forwards[Name] extends { readonly: true }
+        ? never
+        : Name
+    ]: ForwardedMember<Target, Forwards[Name]>;
+  } & {
+    readonly [
+      Name in keyof Forwards as Forwards[Name] extends { readonly: true }
+        ? Name
+        : never
+    ]: ForwardedMember<Target, Forwards[Name]>;
+  }
 >;
 
+type UnresolvedForwards<Target, Forwards> = {
+  [Name in keyof Forwards]: [ForwardedMember<Target, Forwards[Name]>] extends [
+    never,
+  ]
+    ? Name
+    : never;
+}[keyof Forwards];
+
 /**
- * The members an input defines: optional when the input may be a skipped
- * falsy entry.
+ * Maps each entry forwarding from a key `Target` lacks, or a member its source
+ * lacks, to `never`.
  */
-export type ComposedMembers<Input extends CompositionInput> = [
+export type CheckedEntries<
+  Target,
+  Entries extends readonly CompositionInput[],
+> = {
+  [Index in keyof Entries]: [
+    ComposedForwarded<Exclude<Entries[Index], Skipped>>,
+  ] extends [never]
+    ? Entries[Index]
+    : [
+          UnresolvedForwards<
+            Target,
+            ComposedForwarded<Exclude<Entries[Index], Skipped>>
+          >,
+        ] extends [never]
+      ? Entries[Index]
+      : never;
+};
+
+type DefinedMembers<Target, Input> = [ComposedForwarded<Input>] extends [never]
+  ? ComposedProperties<
+      Input,
+      Input extends readonly PropertyComposer[]
+        ? UnionToIntersection<ComposedEntry<Input[number]>>
+        : Input extends PropertyComposer
+          ? ComposedEntry<Input>
+          : {}
+    >
+  : TargetForwarded<Target, ComposedForwarded<Input>>;
+
+/**
+ * The members an input defines on `Target`: optional when the input may be
+ * a skipped falsy entry.
+ */
+export type ComposedMembers<Target, Input extends CompositionInput> = [
   Extract<Input, Skipped>,
 ] extends [never]
-  ? DefinedMembers<Input>
+  ? DefinedMembers<Target, Input>
   : [Exclude<Input, Skipped>] extends [never]
     ? {}
-    : Partial<DefinedMembers<Exclude<Input, Skipped>>>;
+    : Partial<DefinedMembers<Target, Exclude<Input, Skipped>>>;
 
 type EntriesMembers<
+  Target,
   Entries extends readonly CompositionInput[],
 > = Entries extends readonly [infer Only extends CompositionInput]
-  ? ComposedMembers<Only>
+  ? ComposedMembers<Target, Only>
   : Entries extends readonly [
         infer Head extends CompositionInput,
         ...infer Tail extends readonly CompositionInput[],
       ]
-    ? Simplify<ComposedMembers<Head> & EntriesMembers<Tail>>
+    ? Simplify<ComposedMembers<Target, Head> & EntriesMembers<Target, Tail>>
     : Entries extends readonly []
       ? {}
-      : Partial<UnionToIntersection<ComposedMembers<Entries[number]>>>;
+      : Partial<UnionToIntersection<ComposedMembers<Target, Entries[number]>>>;
 
 /**
  * `Target` extended with the members each entry defines.
@@ -74,9 +160,9 @@ export type Composed<
   Entries extends readonly CompositionInput[],
 > = keyof Target extends never
   ? Target extends Function
-    ? Target & EntriesMembers<Entries>
-    : EntriesMembers<Entries>
-  : Extended<Target, EntriesMembers<Entries>>;
+    ? Target & EntriesMembers<Target, Entries>
+    : EntriesMembers<Target, Entries>
+  : Extended<Target, EntriesMembers<Target, Entries>>;
 
 /**
  * Defines each entry on `target`, in order, and returns `target`. Skips `false`,
@@ -90,7 +176,10 @@ export type Composed<
 export function compose<
   Target extends object,
   const Entries extends readonly CompositionInput[],
->(target: Target, ...entries: Entries): Composed<Target, Entries>;
+>(
+  target: Target,
+  ...entries: Entries & CheckedEntries<Target, Entries>
+): Composed<Target, Entries>;
 export function compose(
   target: object,
   ...entries: readonly CompositionInput[]

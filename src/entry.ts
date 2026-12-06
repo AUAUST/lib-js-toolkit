@@ -195,7 +195,6 @@ export * as async from "#modules/async/entry.ts";
 export * as boolean from "#modules/boolean/entry.ts";
 export * as composer from "#modules/composer/entry.ts";
 export * as ensure from "#modules/ensure/entry.ts";
-export * as forwarder from "#modules/forwarder/entry.ts";
 export * as function from "#modules/function/entry.ts";
 export * from "#modules/general/entry.ts";
 export * from "#modules/guard/entry.ts";

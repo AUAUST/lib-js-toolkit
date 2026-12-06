@@ -2,6 +2,9 @@
 
 export { isPropertyComposer } from "#modules/composer/guards/isPropertyComposer.ts";
 export { compose } from "#modules/composer/utils/compose.ts";
+export { forwardAs } from "#modules/composer/utils/forwardAs.ts";
+export { forwardMethods } from "#modules/composer/utils/forwardMethods.ts";
+export { forwardProperties } from "#modules/composer/utils/forwardProperties.ts";
 export { getter } from "#modules/composer/utils/getter.ts";
 export { getters } from "#modules/composer/utils/getters.ts";
 export { method } from "#modules/composer/utils/method.ts";
@@ -12,6 +15,9 @@ export { value } from "#modules/composer/utils/value.ts";
 export { values } from "#modules/composer/utils/values.ts";
 export type * from "#modules/composer/guards/isPropertyComposer.ts";
 export type * from "#modules/composer/utils/compose.ts";
+export type * from "#modules/composer/utils/forwardAs.ts";
+export type * from "#modules/composer/utils/forwardMethods.ts";
+export type * from "#modules/composer/utils/forwardProperties.ts";
 export type * from "#modules/composer/utils/getter.ts";
 export type * from "#modules/composer/utils/getters.ts";
 export type * from "#modules/composer/utils/method.ts";

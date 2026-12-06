@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import { composer as rootComposer } from "@auaust/toolkit";
 import { sleep } from "@auaust/toolkit/async";
 import * as composer from "@auaust/toolkit/composer";
 import { StateError } from "@auaust/toolkit/errors";
@@ -15,6 +16,10 @@ import {
 import { createInstances } from "#tests/fixtures/values.ts";
 
 describe("compose", () => {
+  test("is exposed through the root's `composer` namespace", () => {
+    expect(rootComposer.compose).toBe(composer.compose);
+  });
+
   test.for(createInstances())("accepts native target %s", (target) => {
     const result = composer.compose(target, composer.value("fixture", "value"));
 

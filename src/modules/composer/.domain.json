@@ -1,1 +1,3 @@
-{ "purpose": "Compose objects from values, getters, methods and properties." }
+{
+  "purpose": "Compose objects from values, getters, methods, properties and forwarded members."
+}
