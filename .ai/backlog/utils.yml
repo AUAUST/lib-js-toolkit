@@ -63,7 +63,8 @@ entries:
     title: Only some utils declare their effect level
     sites:
       - engrenage.config.ts
-    want: Each util declares its real level, so a confined helper turning effectful fails lint
+    why: Tags serve consumers, not toolkit's own lint; a separate role or directory for effectful helpers is discarded (user, 2026-12-06)
+    want: Each util carries its effect tag, if engrenage lets toolkit's consumers read effect levels from its JSDoc
     facts:
       - utils and internals take an effectful invocation ceiling under engrenage 0.22 (engrenage.config.ts)
       - Only the 14 helpers lower-ceiling code invokes carry an effect tag; every other util is charged effectful (lint run)
@@ -74,7 +75,8 @@ entries:
       - src/modules/string/utils/splitFirst.ts
       - src/modules/string/utils/splitLast.ts
       - src/modules/string/utils/splitNth.ts
-    want: splitFirst and kin type literal and template inputs exactly, dropping undefined when the needle is known present
+    why: Decided as recommended (user, 2026-12-06); needs planning
+    want: Literal-typed results for single-needle split and affix operators, Nth forms excluded, one item per family
     facts:
       - "split already returns Split<Input, Separator> from #types (src/modules/string/utils/split.ts)"
     leads:
@@ -86,7 +88,8 @@ entries:
       - src/modules/array
       - src/modules/object
       - src/modules/iterable
-    want: only() for each owner kind, its missing and several-values contract settled
+    why: Follows first/last precedent (#306); decided (user, 2026-12-06)
+    want: only() per owner kind returns undefined unless exactly one value; a throwing variant only as its own helper when needed
     leads:
       - "open: throw or undefined, error class, object key kinds, naming shared with prefix/suffix missing-value variants (scratchpad, 2026-12-06)"
       - engrenage asks for the same exactly-one helper (engrenage feedback, 2026-11-25)
@@ -103,7 +106,8 @@ entries:
       - src/modules/guard
       - AUAUST/lib-js-toolkit#119
       - AUAUST/lib-js-toolkit#152
-    want: "error helpers placed and built in order: placement, guard, then normalize and rethrow"
+    why: Decided as recommended (user, 2026-12-06); needs planning
+    want: A new error domain; isError uses Error.isError when present, object.getTag otherwise, with an ambient typing; then normalize and rethrow
     leads:
       - "open: whether isError covers cross-realm errors; #152 owns the Error.isError fallback (engrenage feedback, 2026-11-25)"
       - engrenage repeats a rethrow-with-cause in 5 places and normalizes thrown unknown values (engrenage feedback, 2026-11-25)
@@ -112,7 +116,8 @@ entries:
     title: No natural-order string comparator
     sites:
       - src/modules/general/utils/compare.ts
-    want: a natural comparator alongside compare
+    why: Same result on every host, per the Compass; decided (user, 2026-12-06)
+    want: A locale-independent digit-run natural comparator beside numeric in general
     facts:
       - nothing in src uses Intl.Collator or localeCompare (curation grep, 2026-12-06)
     created: 2026-12-06T13:50:30Z
@@ -140,7 +145,8 @@ entries:
     title: roundTo returns floating-point artifacts
     sites:
       - src/modules/math/utils/roundTo.ts:14
-    want: roundTo(0.3, 0.1) returns 0.3
+    why: Decided over string rounding (user, 2026-12-06)
+    want: roundTo corrects to the step's decimal places from its string form; non-decimal steps keep the current result
     leads:
       - steps such as 1/3 defeat decimal scaling; string rounding or epsilon correction undecided (curation, 2026-12-06)
     created: 2026-12-06T13:50:55Z
@@ -168,9 +174,10 @@ entries:
       - src/modules/function/utils/debounce.ts:64
       - src/modules/function/utils/after.ts:22
       - src/modules/function/internals/toDelay.ts
-    want: long delays chain timeouts or throw RangeError, decided once in toDelay
+    why: RangeError chosen over chaining timeouts (user, 2026-12-06)
+    want: Delays a timer cannot hold throw RangeError
     leads:
-      - sleep builds on after; throttle honors long delays (curation, 2026-12-06)
+      - throttle compares timestamps, uses no timer, and toDelay serves it too (throttle.ts:42-61, 2026-12-06)
     created: 2026-12-06T13:50:55Z
   - id: BL-6899ea
     title: Regex existence test reimplemented around unicorn/prefer-regexp-test
@@ -192,6 +199,7 @@ entries:
     sites:
       - src/modules/function/utils/apply.ts:45
       - src/modules/function/utils/call.ts:31
+    why: "Intent: call(method) equals method(), never the callee as its own receiver; keep the check only if it delivers that concretely (user, 2026-12-06)"
     want: apply and call state their receiver contract
     leads:
       - called as a namespace member, this is the module namespace forwarded as receiver; the self-check may target that, unrun (2026-12-06)
@@ -203,7 +211,8 @@ entries:
       - src/modules/object/utils/readonly.ts:58
       - src/modules/string/utils/md5.ts:17
       - AUAUST/lib-js-toolkit#119
-    want: one policy on check sharing and message wording that validation entries follow
+    why: Decided as recommended (user, 2026-12-06); needs planning
+    want: Shared internal check helpers throwing native TypeError or RangeError, messages worded as toDelay's, then per-module sweeps
     facts:
       - "#119 settles the class: invalid arguments throw native TypeError or RangeError, AssertionError only for assert and ensure (#119 Settled, 2026-10-31)"
       - "readonly.ts:58 and md5.ts:17 hand-roll argument checks; using assert helpers there would contradict #119 unless this policy allows it (curation triage)"
@@ -211,12 +220,11 @@ entries:
   - id: BL-53ffe4
     title: Debt markers may describe no shortfall
     sites:
-      - src/modules/ensure/utils/not.ts:18
-      - src/modules/assert/utils/assertMinLength.ts:19
       - src/modules/iterable/utils/flat.ts:5
       - src/modules/array/utils/every.ts:7
       - src/modules/iterable/utils/every.ts:11
-    want: each marker judged stale or live, stale ones removed
+    why: At toolkit's level, casts, overloads and type tricks making helpers more helpful and factual are not debt; not.ts:18's cast is valid (user, 2026-12-06)
+    want: flat and every markers judged stale or live; not.ts and assertMinLength markers removed (2026-12-06)
     facts:
       - not.ts, assertMinLength.ts and flat.ts markers describe no shortfall the ideal code removes (curation debt analysers, 2026-12-06)
     leads:

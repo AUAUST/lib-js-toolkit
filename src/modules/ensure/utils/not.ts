@@ -15,6 +15,5 @@ export function not<Candidate, Guarded>(
     throw new AssertionError(message);
   }
 
-  // @debt A guard's `false` branch does not narrow a generic `Candidate` to `Exclude<Candidate, Guarded>`, hence the cast.
   return candidate as Exclude<Candidate, Guarded>;
 }

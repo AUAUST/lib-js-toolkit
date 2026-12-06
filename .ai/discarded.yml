@@ -174,3 +174,8 @@ entries:
     need: enforce canonical invocation forms
     reason: the AST cannot tell a toolkit helper's typed `.call` from a native one
     created: 2026-12-05T20:12:35Z
+  - id: DS-2a2de2
+    subject: separate role for effectful utils
+    need: lower the utils effect ceiling (BL-0578df)
+    reason: user rejects splitting effectful helpers into their own directory or role
+    created: 2026-12-06T14:23:00Z

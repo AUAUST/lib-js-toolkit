@@ -4,6 +4,7 @@ agent-instructions:
   entries:
     - BL-1a4134
     - BL-239258
+    - BL-5d2fcc
 documentation:
   purpose: the root README and other published package documentation.
   entries:
@@ -24,6 +25,11 @@ issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:
     - BL-2f7c3c
+machinery:
+  purpose: "Work for @auaust/machinery, toolkit's pending sibling: external formats, protocols, conventions and language parsers, project-agnostic"
+  entries:
+    - BL-ef0df6
+    - BL-08dfce
 merge:
   purpose: "Questions to settle before migration agents batch-import primitive-kit (AUAUST/lib-js-toolkit#103). #103, #112 and the plan #120 are closed (#103 and #112 as not planned) without settling these questions, so they have no owning issue left. Entries are ordered so earlier answers unblock later ones; remove an entry once answered."
   entries:

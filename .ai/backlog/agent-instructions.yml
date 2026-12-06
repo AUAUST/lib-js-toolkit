@@ -14,3 +14,13 @@ entries:
     leads:
       - "Writer for #327 (2026-12-06): engrenage leaves JSDoc to the documented lint rule; Implementation already allows the JSDoc lint asks for"
     created: 2026-12-06T13:58:22Z
+  - id: BL-5d2fcc
+    title: Debt rule counts toolkit's helpful type tricks as debt
+    sites:
+      - .claude/rules/agent-records.md
+    why: Awaits user consent for a writer
+    want: Toolkit's instructions exempt casts, overloads and type tricks that make helpers more helpful and factual from debt
+    facts:
+      - "User: at toolkit's level such tricks are not debt; they confine hard typing so consumers read well (user, 2026-12-06)"
+      - The Debt section counts any change making a tool accept the code as debt (agent-records rule › Debt)
+    created: 2026-12-06T14:23:27Z

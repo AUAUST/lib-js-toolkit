@@ -16,7 +16,6 @@ export function assertMinLength<Item, Length extends number>(
   array: readonly Item[],
   length: Length,
   message?: string,
-  // @debt Extract only makes TS accept the generic readonly predicate as assignable to its parameter.
 ): asserts array is Extract<
   Readonly<MinLengthTuple<Item, Length>>,
   readonly Item[]

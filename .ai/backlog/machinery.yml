@@ -1,0 +1,14 @@
+purpose: "Work for @auaust/machinery, toolkit's pending sibling: external formats, protocols, conventions and language parsers, project-agnostic"
+entries:
+  - id: BL-ef0df6
+    title: No semver helpers
+    want: A semver domain built on functions, in machinery
+    facts:
+      - Toolkit's Compass excludes external formats; machinery owns them (user, 2026-12-06)
+    created: 2026-12-06T14:23:00Z
+  - id: BL-08dfce
+    title: No tree painter for text output
+    want: A helper drawing hierarchies as text trees, in machinery
+    facts:
+      - Toolkit's Compass excludes external formats; machinery owns them (user, 2026-12-06)
+    created: 2026-12-06T14:23:00Z
