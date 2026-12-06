@@ -1,6 +1,5 @@
 import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { constant } from "#modules/general/utils/constant.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { Callee, CallParameters, CallReturnType, Maybe } from "#types";
@@ -51,7 +50,7 @@ export function keyMapper(
   mapper?: KeyMap | Callee<KeyMapping, [key: PropertyKey, value: any]>,
 ): KeyMapper<PropertyKey, any> {
   if (mapper == null) {
-    return constant(true);
+    return () => true;
   }
 
   if (isCallable(mapper)) {
