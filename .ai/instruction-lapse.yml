@@ -14,3 +14,8 @@ entries:
     happened: scratchpad trim and debt.md removal held out of two commits
     expected: commit settled curation work with the next commit
     created: 2026-12-06T14:06:17Z
+  - id: IL-0b2ddb
+    subject: one worker per trivial addition
+    happened: shape dispatched a worker per trivial helper, each barred from committing
+    expected: batch a few trivial changes per worker, each committed by the worker
+    created: 2026-12-06T14:26:44Z

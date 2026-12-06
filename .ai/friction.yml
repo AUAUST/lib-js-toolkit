@@ -221,3 +221,8 @@ entries:
     tried: tests/.namespace.json holding the environment purpose
     stopped: sync reported mirrored tests ignore metafiles; kept purpose in config
     created: 2026-12-06T14:03:17Z
+  - id: FR-9d3fcb
+    subject: commit gate on partly staged backlog file
+    tried: staged only own hunk of .ai/backlog/utils.yml with git apply --cached
+    stopped: gate sync --check saw unstaged index.yml against staged utils.yml; staged both backlog files whole
+    created: 2026-12-06T14:32:55Z

@@ -21,7 +21,6 @@ engrenage:
     - BL-fc1899
     - BL-8811da
     - BL-8e8f13
-    - BL-836bd2
 issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:
@@ -49,7 +48,6 @@ utils:
     - BL-8308f9
     - BL-921c2f
     - BL-53f221
-    - BL-0578df
     - BL-d8906e
     - BL-c3b728
     - BL-e01767
