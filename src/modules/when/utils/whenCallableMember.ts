@@ -8,6 +8,8 @@ import type { Callee, MethodName } from "#types";
  * Resolves `whenTrue` when `isCallableMember` accepts the candidate with `member`,
  * otherwise `whenFalse`. An absent or `undefined` `whenTrue` resolves to the
  * candidate itself; an absent `whenFalse` to `undefined`.
+ *
+ * @pure
  */
 export function whenCallableMember<
   Target extends object,

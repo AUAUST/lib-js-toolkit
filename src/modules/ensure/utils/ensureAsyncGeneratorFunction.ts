@@ -5,6 +5,7 @@ import type { Fn } from "#types";
  * Returns the candidate when it is an async generator function.
  *
  * @throws {AssertionError} when the candidate is not an async generator function.
+ * @pure
  */
 export function ensureAsyncGeneratorFunction<Candidate>(
   candidate: Candidate,

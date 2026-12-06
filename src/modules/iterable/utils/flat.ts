@@ -49,6 +49,7 @@ export type FlatIterableValue<Value, Depth extends number> = {
  * A nullish source returns `undefined`.
  *
  * @throws {TypeError} at call time when the source is not iterable.
+ * @pure
  */
 export function flat<Value, Depth extends number = 1>(
   iterable: Iterable<Value>,

@@ -6,6 +6,7 @@ import type {
 } from "#modules/object/utils/mapKeys.ts";
 import type { Callee } from "#types";
 
+/** @pure */
 export function transformKeys<Target extends object>(target: Target): Target;
 export function transformKeys<
   Target extends object,

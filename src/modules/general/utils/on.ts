@@ -3,6 +3,7 @@ import { applyWith } from "#modules/function/utils/applyWith.ts";
 import { value, type ResolvedValue } from "#modules/general/utils/value.ts";
 import type { Callee } from "#types";
 
+/** @pure */
 export function on<Return, Arguments extends readonly any[], This = any>(
   this: This,
   ...args: [

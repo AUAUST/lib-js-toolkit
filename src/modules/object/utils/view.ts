@@ -36,6 +36,8 @@ export type View<Target, Mapping extends ViewMapping<Target>> = {
  * or a function. Members are read live from `target`; callable members and
  * mapping functions are returned as functions created once per name that call
  * them with `target` as `this`.
+ *
+ * @pure
  */
 export function view<
   Target extends object,

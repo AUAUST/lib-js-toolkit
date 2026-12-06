@@ -12,6 +12,7 @@ import type { MaybeArray, MaybeArrayElement } from "#types";
  * `source` property of `target`, resolved on every access.
  *
  * @throws {StateError} When `target` already owns a forwarded name.
+ * @pure
  */
 export function forwardProperties<
   Target extends object,

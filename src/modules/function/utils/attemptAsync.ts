@@ -8,6 +8,7 @@ import type {
   CallThisParameterType,
 } from "#types";
 
+/** @pure */
 export async function attemptAsync<Fn extends Callee>(
   this: CallThisParameterType<Fn>,
   fn: Fn,

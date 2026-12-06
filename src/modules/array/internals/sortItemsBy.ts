@@ -17,6 +17,8 @@ interface KeyedItem<Item> {
  * `undefined` and `null` keys next in source order, never reaching the comparator,
  * then `undefined` items, as `Array.prototype.sort` places them. Holes are left
  * out, so the result is shorter than `items` by their count.
+ *
+ * @pure
  */
 export function sortItemsBy<Item extends Record<PropertyKey, unknown>>(
   items: readonly (Item | undefined)[],

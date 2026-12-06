@@ -18,6 +18,8 @@ import type { Maybe, OptionsOrField } from "#types";
  * `unaccent` is set. A nullish string returns `undefined`.
  *
  * `locale` may be passed alone in place of the options.
+ *
+ * @pure
  */
 export function splitWords<Value extends string>(
   string: Value,

@@ -5,6 +5,7 @@ import type { Guard } from "#modules/ensure/internals/Guard.ts";
  * Returns the candidate when the guard fails.
  *
  * @throws {AssertionError} when the guard passes.
+ * @pure
  */
 export function not<Candidate, Guarded>(
   guard: Guard<Guarded>,

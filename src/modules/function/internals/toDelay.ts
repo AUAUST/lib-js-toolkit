@@ -6,6 +6,7 @@ import { toNumber } from "#modules/number/utils/toNumber.ts";
  *
  * @throws {TypeError} when the delay is not a number
  * @throws {RangeError} when the delay is negative
+ * @pure
  */
 export function toDelay(delay: number): number {
   const milliseconds = toNumber(delay);

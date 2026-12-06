@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns whether the string starts with the search string at the position; a
  * nullish string returns `undefined`.
  *
+ * @pure
  * @native equal String.prototype.startsWith
  */
 export function startsWith(

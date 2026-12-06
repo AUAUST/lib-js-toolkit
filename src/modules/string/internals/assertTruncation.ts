@@ -5,6 +5,7 @@ import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
  *
  * @throws {RangeError} when the length is not a non-negative safe integer, or a
  * non-empty ellipsis is not shorter than it.
+ * @pure
  */
 export function assertTruncation(length: number, ellipsis: string): void {
   if (!isSafeInteger(length) || length < 0) {

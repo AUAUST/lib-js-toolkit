@@ -14,6 +14,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the source is not iterable or the keyer is neither a
  * function nor a property key.
+ * @pure
  */
 export function keyBy<Input, Key extends PropertyKey>(
   iterable: Iterable<Input>,

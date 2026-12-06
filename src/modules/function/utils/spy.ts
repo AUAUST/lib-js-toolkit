@@ -20,6 +20,7 @@ export type SafeParameters<F> = [NonNullable<F>] extends [never]
     ? Parameters<CallSignature<NonNullable<F>>>
     : [];
 
+/** @pure */
 export function spy<Closure extends Callee>(
   closure: Closure,
   beforeHook?: Callee<

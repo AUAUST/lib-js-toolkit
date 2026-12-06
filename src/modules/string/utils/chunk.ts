@@ -7,6 +7,7 @@ import type { Maybe } from "#types";
  * remainder. A nullish string returns `undefined`.
  *
  * @throws {RangeError} when the size is not a positive safe integer.
+ * @pure
  */
 export function chunk(string: string, size: number): string[];
 export function chunk(string: null | undefined, size: number): undefined;

@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @throws {TypeError} when `candidates` is neither iterable nor set-like.
+ * @pure
  */
 export function overlaps<Items extends readonly unknown[]>(
   array: Items,

@@ -11,6 +11,7 @@ import type { Maybe } from "#types";
  * when `undefined` or `NaN`, a negative one counted from the end; holes are
  * skipped. A nullish array returns `undefined`.
  *
+ * @pure
  * @native variant Array.prototype.lastIndexOf
  */
 export function lastIndexOf<Items extends readonly unknown[]>(

@@ -5,6 +5,7 @@ import { hasOwn } from "#modules/object/utils/hasOwn.ts";
  * properties; no keys gives `true`.
  *
  * @throws {TypeError} when keys are given and the target is nullish.
+ * @pure
  */
 export function hasKeys<Target, const Keys extends readonly PropertyKey[]>(
   target: Target,

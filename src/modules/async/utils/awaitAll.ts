@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  * any other object resolves to a record of its own enumerable string keys. A
  * nullish input resolves to `undefined`.
  *
+ * @pure
  * @shorthand concurrent
  * @native variant Promise.all
  */

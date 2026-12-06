@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * code units; an empty filler leaves the string unchanged. A nullish string
  * returns `undefined`.
  *
+ * @pure
  * @native equal String.prototype.padEnd
  */
 export function padEnd(string: string, length: number, filler?: string): string;

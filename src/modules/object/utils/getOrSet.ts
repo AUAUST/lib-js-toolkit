@@ -7,6 +7,7 @@ import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import { set } from "#modules/object/utils/set.ts";
 import type { InitializedProperty } from "#types";
 
+/** @pure */
 export function getOrSet<Target extends object, Key extends PropertyKey, Value>(
   target: Target,
   key: Key,

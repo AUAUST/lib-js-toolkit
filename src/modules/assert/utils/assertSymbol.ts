@@ -4,6 +4,7 @@ import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a symbol; narrows it in place.
+ * @pure
  */
 export function assertSymbol(
   candidate: unknown,

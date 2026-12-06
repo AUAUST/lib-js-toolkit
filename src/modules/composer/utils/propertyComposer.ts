@@ -27,6 +27,7 @@ export type PropertyCompositionDescriptor = Pick<
       }
   );
 
+/** @pure */
 export function propertyComposer<
   Key extends PropertyKey,
   const Descriptor extends PropertyCompositionDescriptor,

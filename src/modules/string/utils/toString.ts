@@ -7,6 +7,7 @@ import { isString } from "#modules/string/guards/isString.ts";
  * Converts input to a string without mutation.
  *
  * @throws {TypeError} When an object input has no conversion hook.
+ * @pure
  * @shorthand s
  */
 export function toString<Input extends string>(input: Input): Input;

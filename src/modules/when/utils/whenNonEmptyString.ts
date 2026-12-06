@@ -11,6 +11,8 @@ import type { NonEmptyString } from "#types";
 /**
  * Resolves `whenTrue` when `isNonEmptyString` accepts the candidate,
  * otherwise `whenFalse`.
+ *
+ * @pure
  */
 export function whenNonEmptyString<Candidate, IfFalse = undefined, This = any>(
   this: This,

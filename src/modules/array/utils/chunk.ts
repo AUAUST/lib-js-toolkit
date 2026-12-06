@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * remainder. Never mutates the source. A nullish array returns `undefined`.
  *
  * @throws {RangeError} when the size is not a positive safe integer.
+ * @pure
  */
 export function chunk<Item>(array: readonly Item[], size: number): Item[][];
 export function chunk(array: null | undefined, size: number): undefined;

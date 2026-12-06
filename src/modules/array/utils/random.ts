@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * `random.randomInteger`. A nullish array returns `undefined`.
  *
  * @throws {RangeError} when the array is empty.
+ * @observing
  */
 export function random<Items extends readonly unknown[]>(
   array: Items,

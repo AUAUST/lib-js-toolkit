@@ -10,6 +10,7 @@ import { uniformInteger } from "#modules/random/internals/uniformInteger.ts";
  *
  * @throws {RangeError} for unsafe bounds or spans, or a `count` that is not a
  * non-negative safe integer.
+ * @observing
  */
 export function randomIntegers(
   min: number,

@@ -113,6 +113,7 @@ export interface Assert {
 /**
  * @throws {AssertionError} when the condition is falsy; every assertion is
  * attached. Importing it bundles them all.
+ * @pure
  */
 export const assert: Assert = assign<
   (condition: unknown, message?: string) => asserts condition,

@@ -24,6 +24,7 @@ type MethodHolder = Record<
  *
  * @throws {TypeError} at call time when the source is not iterable or the mapper
  * is neither a function nor a property key.
+ * @pure
  * @native variant Iterator.prototype.map
  */
 export function map<Input, Output>(

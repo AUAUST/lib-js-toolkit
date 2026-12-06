@@ -4,6 +4,8 @@ import { value, type ResolvableValue } from "#modules/general/utils/value.ts";
  * Resolves `callback` when `condition` resolves truthy, otherwise `fallback`,
  * each with `args` and the caller's `this`. Unlike the `createWhen` conditionals,
  * it never narrows.
+ *
+ * @pure
  */
 export function when<
   IfTrue = void,

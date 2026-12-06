@@ -19,6 +19,8 @@ const regExpFlags = [
  * Renders the built-ins `inspect` shows as one token (dates, regular expressions,
  * boxed primitives, weak collections, promises, errors), each recognised by a
  * brand-checking built-in method; `undefined` for others.
+ *
+ * @pure
  */
 export function inspectLeaf(
   value: object,

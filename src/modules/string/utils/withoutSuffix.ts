@@ -4,6 +4,8 @@ import type { Maybe } from "#types";
 /**
  * Returns the string without the suffix, or the string unchanged when it does
  * not end with it. A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function withoutSuffix(string: string, suffix: string): string;
 export function withoutSuffix(

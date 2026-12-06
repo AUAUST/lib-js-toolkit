@@ -6,6 +6,8 @@ import type { Callee } from "#types";
  * Returns whether every value is `===` to the others once passed through
  * `transform`, each value transformed once. Fewer than two values compare as
  * equal. A failure of `transform` propagates.
+ *
+ * @pure
  */
 export function pipeCompare<T>(
   transform: Callee<unknown, [value: T]>,

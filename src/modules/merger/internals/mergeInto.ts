@@ -176,6 +176,8 @@ function mergeSources(
 /**
  * Merges `sources` into `target` in argument order under the merge rule, or under
  * `rule` for every key at every depth when given, and returns `target`.
+ *
+ * @confined
  */
 export function mergeInto(
   target: Mergeable,

@@ -2,6 +2,7 @@
  * Returns `function compared`, telling whether its candidate is greater than
  * `bound`, compared with `>`.
  *
+ * @pure
  * @shorthand gt
  */
 export function greaterThan(

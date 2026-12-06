@@ -84,6 +84,8 @@ export interface CachedOptions<Closure extends Callee = Callee, Key = unknown> {
  * key resolver can override the first argument; undefined bypasses the cache.
  * Passing a key resolver directly enables primitive caching. In options,
  * `resolveKey` leaves `cachePrimitives` false by default.
+ *
+ * @confined
  */
 export function cache<Closure extends CacheResolver, Key>(
   closure: Closure,

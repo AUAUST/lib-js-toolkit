@@ -11,6 +11,7 @@ import { memberValue } from "#modules/general/utils/memberValue.ts";
  * receives each value.
  *
  * @throws What `key`, a called member or a resolved value's `valueOf` throws.
+ * @pure
  */
 export function diamondBy<Value>(
   left: Value,

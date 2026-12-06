@@ -31,6 +31,7 @@ export type OnceFn<Return> = (() => Return) & {
  * Wraps `closure` so it runs on the first call only; later calls return the
  * first call's result.
  *
+ * @confined
  * @root
  */
 export function once<Closure extends Callee<any, readonly []>>(

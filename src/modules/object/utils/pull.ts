@@ -6,6 +6,8 @@ import type { PropertyValue, ToRecordKey } from "#types";
  * Deletes own properties from the target. A single key returns its value, or
  * `undefined` when it is not an own property; a list of keys returns a new object
  * of the pulled own entries, skipping missing and inherited keys.
+ *
+ * @confined
  */
 export function pull<Target extends object, const Key extends PropertyKey>(
   target: Target,

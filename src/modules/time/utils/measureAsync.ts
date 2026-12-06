@@ -8,6 +8,7 @@ import type {
   CallThisParameterType,
 } from "#types";
 
+/** @observing */
 export async function measureAsync<Callback extends Callee>(
   this: CallThisParameterType<Callback>,
   callback: Callback,

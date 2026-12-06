@@ -28,6 +28,7 @@ function resolveKey(sources: readonly Mergeable[], key: PropertyKey): unknown {
  * `Object.keys` and `for…in` see the merged keys.
  *
  * @throws {TypeError} When written to, defined on or deleted from, in strict code.
+ * @confined
  */
 export function lazyMerge<Sources extends readonly unknown[]>(
   ...sources: Sources

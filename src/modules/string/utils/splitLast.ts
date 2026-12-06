@@ -5,6 +5,8 @@ import type { Maybe } from "#types";
  * it is `undefined` when the needle is missing, leaving the whole string
  * after it, and `""` when the needle starts the string. A nullish string
  * returns `undefined`.
+ *
+ * @pure
  */
 export function splitLast(
   string: string,

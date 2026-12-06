@@ -19,6 +19,7 @@ export interface CloneOptions {
  * enumerable string keys; arrays are copied only with `{ arrays: true }`. Any
  * other value, class instances included, is kept by reference.
  *
+ * @pure
  * @native variant structuredClone
  */
 export function clone<Value>(value: Value, options?: CloneOptions): Value;

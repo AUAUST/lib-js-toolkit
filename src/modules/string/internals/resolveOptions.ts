@@ -5,6 +5,8 @@ import type { OptionsOrField } from "#types";
  * Resolves an options object or its canonical `field` value alone into the
  * options object: `{}` for `undefined`, the value itself when it is a plain
  * object, otherwise `{ [field]: value }`.
+ *
+ * @pure
  */
 export function resolveOptions<Options, Field extends keyof Options>(
   value: OptionsOrField<Options, Field> | undefined,

@@ -5,6 +5,7 @@ import type { Primitive } from "#types";
  * Returns the candidate when it is a primitive.
  *
  * @throws {AssertionError} when the candidate is not a primitive.
+ * @pure
  */
 export function ensurePrimitive<Candidate>(
   candidate: Candidate,

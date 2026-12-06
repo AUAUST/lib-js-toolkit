@@ -4,6 +4,8 @@ import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions.ts
 /**
  * Splits rest arguments ending with optional `SeparatorOptions` into the
  * strings and the separator.
+ *
+ * @pure
  */
 export function splitSeparatorOptions(
   parts: readonly (string | SeparatorOptions)[],

@@ -5,6 +5,7 @@ import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
 /**
  * @throws {AssertionError} unless the candidate is a plain object;
  * narrows it in place.
+ * @pure
  */
 export function assertPlainObject(
   candidate: unknown,

@@ -4,6 +4,7 @@ import { isNumber } from "#modules/number/guards/isNumber.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a number; narrows it in place.
+ * @pure
  */
 export function assertNumber(
   candidate: unknown,

@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * a nullish string returns `undefined`.
  *
  * @throws {RangeError} when the position is not an integer.
+ * @pure
  */
 export function nthIndexOf(
   string: string,

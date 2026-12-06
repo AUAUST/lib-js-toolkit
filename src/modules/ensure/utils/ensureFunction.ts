@@ -5,6 +5,7 @@ import type { UnknownFn } from "#types";
  * Returns the candidate when it is a function.
  *
  * @throws {AssertionError} when the candidate is not a function.
+ * @pure
  */
 export function ensureFunction<Candidate>(
   candidate: Candidate,

@@ -1,5 +1,6 @@
 import type { Assigned } from "#types";
 
+/** @confined */
 export function set<Target extends object, Key extends PropertyKey, Value>(
   target: Target,
   key: Key,

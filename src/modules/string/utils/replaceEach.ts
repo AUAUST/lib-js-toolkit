@@ -9,6 +9,8 @@ import type { Maybe } from "#types";
  * Replacements are a record of substrings, or pairs whose first item is a
  * substring or a regex; replacements are inserted literally, without `$` patterns.
  * A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function replaceEach(
   string: string,

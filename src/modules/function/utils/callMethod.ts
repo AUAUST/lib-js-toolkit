@@ -9,6 +9,7 @@ import type {
   MethodReturnType,
 } from "#types";
 
+/** @pure */
 export function callMethod<Target, const Key extends MethodName<Target>>(
   target: Target,
   method: Key,

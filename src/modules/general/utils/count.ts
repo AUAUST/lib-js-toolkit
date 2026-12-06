@@ -8,6 +8,7 @@ import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.t
 import { isString } from "#modules/string/guards/isString.ts";
 import type { Countable } from "#modules/protocol/types/Countable.ts";
 
+/** @pure */
 export function count(
   input: Countable | { length: number } | { size: number },
 ): number;

@@ -7,6 +7,7 @@ import type { Maybe } from "#types";
  * repeat. A nullish source returns `undefined`.
  *
  * @throws {TypeError} when the source is not iterable.
+ * @pure
  */
 export function hasDuplicates(iterable: Iterable<unknown>): boolean;
 export function hasDuplicates(

@@ -37,6 +37,7 @@ export interface Apply {
   ): CallReturnType<Target>;
 }
 
+/** @pure */
 export const apply: Apply = function apply(
   this: unknown,
   callback: Callee,

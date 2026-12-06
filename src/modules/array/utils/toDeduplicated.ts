@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
+ * @pure
  */
 export function toDeduplicated<Items extends readonly unknown[]>(
   iterable: Items,

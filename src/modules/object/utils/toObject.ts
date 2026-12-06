@@ -4,6 +4,7 @@ import type { ToObject } from "#types";
  * Converts any value to an object: objects and functions are returned as is,
  * primitives give their wrapper objects and nullish values a new empty object.
  *
+ * @pure
  * @native variant Object
  */
 export function toObject<const Input>(input: Input): ToObject<Input>;

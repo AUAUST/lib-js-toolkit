@@ -326,6 +326,7 @@ function resolveTraps(traps: Readonly<Record<string, unknown>>): TrapTable {
  * a trap that is no function, `default` beside `unknown`, or a group trap every
  * type of which has a deeper trap.
  * @throws {TypeError} at call, on a first argument whose type has no trap.
+ * @pure
  */
 export function overload<
   Names extends TrapName,

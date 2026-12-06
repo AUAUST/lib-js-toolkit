@@ -6,6 +6,7 @@ import type { Callee } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a callable; narrows
  * it in place.
+ * @pure
  */
 export function assertCallable(
   candidate: unknown,

@@ -95,6 +95,7 @@ function doForward(
  * or access; its key and member must exist on `target`'s type.
  *
  * @throws {StateError} When `target` already owns a forwarded name.
+ * @confined
  */
 export const forward = finalize(doForward, {
   properties: propertyForwarders,

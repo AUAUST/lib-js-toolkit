@@ -5,6 +5,7 @@ import { isNotNull } from "#modules/guard/guards/isNotNull.ts";
 /**
  * @throws {AssertionError} when the candidate is null; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotNull<Candidate>(
   candidate: Candidate,

@@ -21,6 +21,7 @@ function decimalPlacesOf(step: number): number {
  * `roundTo(0.3, 0.1)` is `0.3`.
  *
  * @throws {RangeError} unless `step` is positive and finite.
+ * @pure
  */
 export function roundTo(value: number, step: number): number {
   if (!isFinite(step) || step <= 0) {

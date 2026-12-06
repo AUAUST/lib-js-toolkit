@@ -39,6 +39,8 @@ export type DefinedEntries<Target> = Simplify<
  * symbol keyed, whose value the predicate accepts; without a predicate, the
  * entries whose value is neither `null` nor `undefined`. Entries are written as
  * own data properties, so a `__proto__` key stays a key. Never mutates `target`.
+ *
+ * @pure
  */
 export function filter<Target extends object>(
   target: Target,

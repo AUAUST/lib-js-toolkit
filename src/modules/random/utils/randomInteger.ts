@@ -8,6 +8,7 @@ import { randomUint32 } from "#modules/random/utils/randomUint32.ts";
  * guarantee beyond the host's.
  *
  * @throws {RangeError} for unsafe bounds or spans.
+ * @observing
  */
 export function randomInteger(min: number, max: number): number {
   assertIntegerBounds(min, max);

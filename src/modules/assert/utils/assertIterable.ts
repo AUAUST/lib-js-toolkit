@@ -4,6 +4,7 @@ import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is iterable; narrows it in place.
+ * @pure
  */
 export function assertIterable(
   candidate: unknown,

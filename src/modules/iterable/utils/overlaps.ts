@@ -10,6 +10,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the source is not iterable or `candidates` is neither
  * iterable nor set-like.
+ * @pure
  */
 export function overlaps<Input>(
   iterable: Iterable<Input>,

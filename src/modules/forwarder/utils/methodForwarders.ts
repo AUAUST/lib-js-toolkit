@@ -56,6 +56,8 @@ export type KeyMethodForwarderFor<
 /**
  * Creates a method forwarder for each method, from an object `source` or from
  * the `source` property of the object they are defined on, as `methodForwarder`.
+ *
+ * @pure
  */
 export function methodForwarders<
   const Source extends object,

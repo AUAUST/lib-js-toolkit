@@ -6,6 +6,7 @@ import type { Joined, Maybe } from "#types";
  * A tuple of literals joins into a literal type. A nullish array returns
  * `undefined`.
  *
+ * @pure
  * @native equal Array.prototype.join
  */
 export function join<

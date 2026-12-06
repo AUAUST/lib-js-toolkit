@@ -7,6 +7,7 @@ import { uniformInteger } from "#modules/random/internals/uniformInteger.ts";
  * buffered `crypto.getRandomValues` fills.
  *
  * @throws {RangeError} at call time for unsafe bounds or spans.
+ * @observing
  */
 export function randomIntegerIterator(
   min: number,

@@ -10,6 +10,7 @@ import type {
   NullaryMethodName,
 } from "#types";
 
+/** @pure */
 export function applyMethod<
   Target extends object,
   const Key extends NullaryMethodName<Target>,

@@ -16,6 +16,7 @@ type PathKeyer<Key extends PropertyKey> = (
  *
  * @throws {TypeError} when the keyer returns neither a property key
  * nor `undefined`.
+ * @pure
  */
 export function flatten<
   const Target extends object,

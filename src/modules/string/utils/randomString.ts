@@ -40,6 +40,7 @@ const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  *
  * @throws {RangeError} when `length` is not a non-negative safe integer
  * or `pool` is empty.
+ * @observing
  */
 export function randomString(options?: RandomStringOptions | number): string {
   const {

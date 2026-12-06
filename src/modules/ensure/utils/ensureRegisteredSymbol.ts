@@ -4,6 +4,7 @@ import { assertRegisteredSymbol } from "#modules/assert/utils/assertRegisteredSy
  * Returns the candidate when it is a registered symbol.
  *
  * @throws {AssertionError} when the candidate is not a registered symbol.
+ * @pure
  */
 export function ensureRegisteredSymbol<Candidate>(
   candidate: Candidate,

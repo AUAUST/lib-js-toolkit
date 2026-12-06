@@ -85,6 +85,8 @@ interface CacheEntry {
  * fulfilled values. Rejected entries are removed so calls can retry; synchronous
  * resolver errors propagate without creating an entry. Clearing or deleting
  * pending entries does not cancel or restore them.
+ *
+ * @confined
  */
 export function cacheAsync<Closure extends CacheResolver, Key>(
   closure: Closure,

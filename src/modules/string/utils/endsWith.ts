@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns whether the string, cut at the end position, ends with the search
  * string; a nullish string returns `undefined`.
  *
+ * @pure
  * @native equal String.prototype.endsWith
  */
 export function endsWith(

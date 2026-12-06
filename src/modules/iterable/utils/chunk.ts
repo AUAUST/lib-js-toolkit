@@ -10,6 +10,7 @@ import type { Maybe } from "#types";
  *
  * @throws {RangeError} when the size is not a positive safe integer.
  * @throws {TypeError} at call time when the source is not iterable.
+ * @pure
  */
 export function chunk<Item>(
   iterable: Iterable<Item>,

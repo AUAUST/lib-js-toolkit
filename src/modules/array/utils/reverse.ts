@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * `Array.prototype.reverse`. Returns the same array. A nullish array
  * returns `undefined`.
  *
+ * @confined
  * @native equal Array.prototype.reverse
  */
 export function reverse<Item>(array: Item[]): Item[];

@@ -11,6 +11,7 @@ export interface DeferPromise<Result = unknown> extends Promise<Result> {
   reject: PromiseRejecter;
 }
 
+/** @confined */
 export function defer<Result>(): DeferPromise<Result> {
   let resolve!: PromiseResolver<Result>;
   let reject!: PromiseRejecter;

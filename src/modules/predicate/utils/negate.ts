@@ -6,6 +6,7 @@ import type { Callee, CallParameters, CallThisParameterType } from "#types";
  * and returning the opposite boolean of its result. A callable `closure` is
  * resolved once, here.
  *
+ * @pure
  * @shorthand not
  */
 export function negate<Callback extends Callee>(

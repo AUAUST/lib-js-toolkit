@@ -1,5 +1,6 @@
 import { proto } from "#modules/object/utils/proto.ts";
 
+/** @pure */
 export function isPlainObject(
   candidate: unknown,
 ): candidate is Record<string, unknown> {

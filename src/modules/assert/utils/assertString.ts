@@ -4,6 +4,7 @@ import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a string; narrows it in place.
+ * @pure
  */
 export function assertString(
   candidate: unknown,

@@ -24,4 +24,5 @@ interface Create {
   ): Result;
 }
 
+/** @pure */
 export const create: Create = Object.create;

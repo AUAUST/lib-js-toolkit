@@ -9,6 +9,7 @@ import type { Maybe } from "#types";
  * `reverse` negates the order in the same pass. Returns the same array. A nullish
  * array returns `undefined`.
  *
+ * @confined
  * @native variant Array.prototype.sort
  */
 export function sort<Item>(

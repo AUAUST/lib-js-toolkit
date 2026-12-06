@@ -6,6 +6,7 @@ import type { Callee, CallParameters, CallThisParameterType } from "#types";
  * and returning the boolean of its result. A callable `closure` is
  * resolved once, here.
  *
+ * @pure
  * @shorthand notnot
  */
 export function affirm<Callback extends Callee>(

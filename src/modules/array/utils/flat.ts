@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * iterable returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
+ * @pure
  * @native equal Array.prototype.flat
  */
 export function flat<

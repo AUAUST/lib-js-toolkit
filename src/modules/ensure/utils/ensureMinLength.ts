@@ -6,6 +6,7 @@ import type { MinLengthTuple } from "#types";
  * holds that many. Element types are never checked.
  *
  * @throws {AssertionError} when the array holds fewer than `length` elements.
+ * @pure
  */
 export function ensureMinLength<Item, Length extends number>(
   array: Item[],

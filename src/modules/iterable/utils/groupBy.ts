@@ -13,6 +13,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the source is not iterable or the keyer is neither a
  * function nor a property key.
+ * @pure
  * @native variant Object.groupBy
  */
 export function groupBy<Input, Key extends PropertyKey>(

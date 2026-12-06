@@ -14,6 +14,7 @@ import type { Maybe } from "#types";
  * member has. A nullish array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
+ * @pure
  * @native equal Array.prototype.findLastIndex
  */
 export function findLastIndex<Items extends readonly unknown[]>(

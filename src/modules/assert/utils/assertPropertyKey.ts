@@ -5,6 +5,7 @@ import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 /**
  * @throws {AssertionError} unless the candidate is a property key;
  * narrows it in place.
+ * @pure
  */
 export function assertPropertyKey(
   candidate: unknown,

@@ -3,6 +3,8 @@ import { join } from "#modules/array/utils/join.ts";
 /**
  * Joins rendered items between the delimiters, appending `...skipped N` when
  * items were left out; braces pad a non-empty list with spaces.
+ *
+ * @pure
  */
 export function inspectList(
   items: readonly string[],

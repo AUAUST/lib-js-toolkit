@@ -9,6 +9,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @throws {RangeError} when the position is not an integer.
+ * @pure
  */
 export function splitNth(
   string: string,

@@ -9,6 +9,8 @@ import { ownDataValue } from "#modules/string/internals/ownDataValue.ts";
 /**
  * Renders a primitive or a function for `inspect`; `undefined` for any
  * other object.
+ *
+ * @pure
  */
 export function inspectPrimitive(
   value: unknown,

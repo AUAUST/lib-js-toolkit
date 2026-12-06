@@ -16,6 +16,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * are dropped without calling the predicate. A nullish array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
+ * @confined
  */
 export function retain<Items extends unknown[], Output extends Items[number]>(
   array: Items,

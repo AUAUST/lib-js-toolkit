@@ -9,6 +9,7 @@ import type { Merged } from "#types";
  * target lacks is copied, so sources never mutate. `__proto__` keys are skipped,
  * and an object pair met twice merges once, which ends cycles.
  *
+ * @confined
  * @native variant Object.assign
  */
 export function merge<

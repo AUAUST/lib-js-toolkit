@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * nullish array returns `undefined`.
  *
  * @throws {TypeError} when the array is neither nullish nor an array.
+ * @confined
  */
 export function clear<Items extends unknown[]>(array: Items): Items;
 export function clear(array: null | undefined): undefined;

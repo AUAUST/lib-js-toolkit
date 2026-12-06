@@ -4,6 +4,7 @@ import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a boolean; narrows it in place.
+ * @pure
  */
 export function assertBoolean(
   candidate: unknown,

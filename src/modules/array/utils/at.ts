@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * `undefined` when the index falls outside the array; a hole reads as `undefined`,
  * as with `Array.prototype.at`. A nullish array returns `undefined`.
  *
+ * @pure
  * @native equal Array.prototype.at
  */
 export function at<Items extends readonly unknown[]>(

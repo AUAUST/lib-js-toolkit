@@ -1,3 +1,4 @@
+/** @pure */
 export function has<Target, Key extends PropertyKey>(
   target: Target,
   key: Key,

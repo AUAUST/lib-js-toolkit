@@ -7,6 +7,7 @@ import type { Constructor } from "#types";
  * `value ?? fail("Message.")`.
  *
  * @throws {Error} on every call.
+ * @pure
  * @root
  */
 export function fail(message?: string, options?: ErrorOptions): never;

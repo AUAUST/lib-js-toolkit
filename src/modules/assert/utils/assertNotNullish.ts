@@ -4,6 +4,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 /**
  * @throws {AssertionError} when the candidate is null or undefined; removes it
  * from the candidate's type in place.
+ * @pure
  */
 export function assertNotNullish<Candidate>(
   candidate: Candidate,

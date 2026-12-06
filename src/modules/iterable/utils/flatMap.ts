@@ -13,6 +13,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} at call time when the source is not iterable or the
  * mapper is not a function.
+ * @pure
  */
 export function flatMap<Input, Output>(
   iterable: Iterable<Input>,

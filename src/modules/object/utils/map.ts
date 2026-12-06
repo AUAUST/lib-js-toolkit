@@ -25,6 +25,8 @@ import type {
  * only a value transformer, objects include every own string and symbol key,
  * including non-enumerables, and exclude inherited keys; arrays produce indexed
  * records. Without either mapper, copies own enumerable strings and symbols.
+ *
+ * @pure
  */
 export function map<Source extends Record<string, any>>(
   source: Source,

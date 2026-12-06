@@ -5,6 +5,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 /**
  * @throws {AssertionError} unless the candidate is an array of length `0`;
  * narrows it in place.
+ * @pure
  */
 export function assertEmptyArray(
   candidate: unknown[],

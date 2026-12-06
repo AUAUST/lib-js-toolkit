@@ -1,6 +1,7 @@
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import type { Extended } from "#types";
 
+/** @confined */
 export function defineGetters<
   Target extends object,
   Getters extends Record<string, (this: Target) => unknown>,

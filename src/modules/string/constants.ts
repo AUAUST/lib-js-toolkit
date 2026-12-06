@@ -37,5 +37,7 @@ export const apostrophePattern = freeze(/['’]/u);
 
 /**
  * Matches the run of ASCII digits ending a string.
+ *
+ * @pure
  */
 export const trailingDigitsPattern = freeze(/\d+$/u);

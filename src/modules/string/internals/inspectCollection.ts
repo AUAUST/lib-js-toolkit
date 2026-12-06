@@ -8,6 +8,8 @@ import type { InspectContext } from "#modules/string/internals/InspectContext.ts
 /**
  * Renders a map, set or typed array for `inspect`, collapsed to its type and
  * size when `collapsed`; `undefined` for any other object.
+ *
+ * @confined
  */
 export function inspectCollection(
   value: object,

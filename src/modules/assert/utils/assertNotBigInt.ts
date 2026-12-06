@@ -5,6 +5,7 @@ import { isNotBigInt } from "#modules/guard/guards/isNotBigInt.ts";
 /**
  * @throws {AssertionError} when the candidate is a bigint; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotBigInt<Candidate>(
   candidate: Candidate,

@@ -57,7 +57,7 @@ export interface Conditional<Guarded> {
  * accepts it, otherwise `whenFalse`. An absent or `undefined` `whenTrue` resolves
  * to the candidate itself; an absent `whenFalse` to `undefined`.
  *
- * @confined
+ * @pure
  */
 export function createWhen<Guarded>(
   guard: (candidate: any) => candidate is Guarded,

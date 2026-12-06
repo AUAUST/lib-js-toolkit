@@ -5,6 +5,8 @@ import type { PathValue } from "#types";
  * Reads the value at the end of a path of keys, each key reading a property of
  * the previous value, inherited ones included; a nullish value along the way
  * gives `undefined`. An empty path returns the target.
+ *
+ * @pure
  */
 export function getPath<
   const Target,

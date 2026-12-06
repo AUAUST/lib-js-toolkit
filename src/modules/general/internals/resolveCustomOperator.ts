@@ -8,6 +8,7 @@ import type { CustomOperators } from "#modules/general/utils/compare.ts";
  * `customOperators` does not define it.
  *
  * @throws {StateError} when the operator is disabled
+ * @pure
  */
 export function resolveCustomOperator(
   operator: string,

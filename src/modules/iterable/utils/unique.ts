@@ -7,6 +7,7 @@ import type { Maybe } from "#types";
  * iterator and never mutates the source. A nullish source returns `undefined`.
  *
  * @throws {TypeError} at call time when the source is not iterable.
+ * @pure
  */
 export function unique<Input>(
   iterable: Iterable<Input>,

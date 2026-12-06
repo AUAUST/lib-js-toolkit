@@ -6,6 +6,7 @@ import type { Callee, MethodName } from "#types";
 /**
  * @throws {AssertionError} unless the candidate has a callable property under
  * `member`; narrows it in place.
+ * @pure
  */
 export function assertCallableMember<Target extends object>(
   candidate: Target,

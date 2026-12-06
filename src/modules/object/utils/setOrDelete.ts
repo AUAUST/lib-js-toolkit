@@ -9,6 +9,7 @@ export type SetOrDeleted<Target, Key extends PropertyKey, Value> = [
       | Assigned<Target, [Record<Key, Exclude<Value, undefined>>]>
     : Assigned<Target, [Record<Key, Value>]>;
 
+/** @confined */
 export function setOrDelete<
   Target extends object,
   Key extends PropertyKey,

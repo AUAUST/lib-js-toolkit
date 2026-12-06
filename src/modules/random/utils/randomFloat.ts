@@ -7,6 +7,7 @@ import { random } from "#modules/random/utils/random.ts";
  * guarantee beyond the host's.
  *
  * @throws {RangeError} for nonfinite or reversed bounds.
+ * @observing
  */
 export function randomFloat(min: number, max: number): number {
   if (!isFinite(min) || !isFinite(max) || min > max) {

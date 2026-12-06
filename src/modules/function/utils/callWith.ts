@@ -10,6 +10,7 @@ import type {
  * Calls `callback` with `thisArg` and the rest `args`, like `applyWith`.
  *
  * @throws {TypeError} when `callback` is not callable.
+ * @pure
  */
 export function callWith<Target extends Callee>(
   callback: Target,

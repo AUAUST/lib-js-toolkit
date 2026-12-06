@@ -16,6 +16,7 @@ type MethodKey<Target> = {
  * is assigned as is.
  *
  * @throws {TypeError} When the named member is not a function.
+ * @confined
  */
 export function defineCallable<
   Target extends object,

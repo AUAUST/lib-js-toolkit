@@ -12,6 +12,7 @@ import type { Joined, Maybe } from "#types";
  *
  * @throws {TypeError} when the source is not iterable or the separator
  * is not a string.
+ * @pure
  */
 export function join<
   const Items extends readonly unknown[],

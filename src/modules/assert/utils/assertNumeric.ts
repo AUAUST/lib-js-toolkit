@@ -6,6 +6,7 @@ import type { TypeNames } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a number or bigint;
  * narrows it in place.
+ * @pure
  */
 export function assertNumeric(
   candidate: unknown,

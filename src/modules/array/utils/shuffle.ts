@@ -5,6 +5,8 @@ import type { Maybe } from "#types";
  * Shuffles an array's items in place with a Fisher–Yates pass drawing
  * from `random.randomInteger`. Returns the same array. A nullish array
  * returns `undefined`.
+ *
+ * @observing
  */
 export function shuffle<Item>(array: Item[]): Item[];
 export function shuffle<Item>(array: Maybe<Item[]>): Item[] | undefined;

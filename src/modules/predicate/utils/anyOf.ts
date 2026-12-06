@@ -7,6 +7,8 @@ import type { Callee } from "#types";
  * arguments, stopping at the first that does; with no predicate, it rejects
  * everything. Each predicate receives the same `this` and arguments, in order,
  * and a callable predicate is resolved once, here.
+ *
+ * @pure
  */
 export function anyOf<
   const Guards extends readonly [

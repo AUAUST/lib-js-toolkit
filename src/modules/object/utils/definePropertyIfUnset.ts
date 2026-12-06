@@ -5,6 +5,8 @@ import type { DefinedProperties, Extended, PropertyDescriptor } from "#types";
 /**
  * Defines a property on the target and returns the target, unless it already has
  * an own property under that key; an inherited property counts as unset.
+ *
+ * @confined
  */
 export function definePropertyIfUnset<
   Target extends object,

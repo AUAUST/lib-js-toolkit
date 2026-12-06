@@ -13,6 +13,7 @@ import type {
  * accepting a `Callable`, which receives itself when `thisArg` is `undefined`.
  *
  * @throws {TypeError} when `callback` is not callable.
+ * @pure
  */
 export function applyWith<Target extends Callee<any, readonly []>>(
   callback: Target,

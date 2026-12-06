@@ -24,6 +24,7 @@ type MethodHolder = Record<
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * mapper is neither a function nor a property key.
+ * @pure
  */
 export function map<Items extends readonly unknown[], Output>(
   iterable: Items,

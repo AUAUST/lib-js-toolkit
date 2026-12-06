@@ -1,5 +1,6 @@
 import { uint32sPerInteger } from "#modules/random/internals/uint32sPerInteger.ts";
 
+/** @pure */
 export function uniformInteger(
   min: number,
   max: number,

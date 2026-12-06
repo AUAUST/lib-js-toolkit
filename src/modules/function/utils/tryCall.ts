@@ -9,6 +9,8 @@ import type {
 /**
  * Calls `fn` with the receiver and arguments, returning `undefined` when
  * the call fails.
+ *
+ * @pure
  */
 export function tryCall<Fn extends Callee>(
   this: CallThisParameterType<Fn>,

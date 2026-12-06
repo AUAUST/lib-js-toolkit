@@ -5,6 +5,7 @@ import { isPromiseLike } from "#modules/async/guards/isPromiseLike.ts";
 /**
  * @throws {AssertionError} unless the candidate is a promise-like value;
  * narrows it in place.
+ * @pure
  */
 export function assertPromiseLike<Value>(
   candidate: Value | PromiseLike<Value>,

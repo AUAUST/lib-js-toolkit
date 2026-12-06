@@ -17,6 +17,8 @@ export interface DeprecateOptions {
  * Wraps `closure` as `function deprecated`, which warns through `console.warn`
  * on its first call only, then forwards `this`, arguments and the result. A
  * callable `closure` is resolved once, here.
+ *
+ * @printing
  */
 export function deprecate<Closure extends Callee>(
   closure: Closure,

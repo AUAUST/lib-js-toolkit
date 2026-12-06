@@ -6,6 +6,7 @@ import type { BlankString } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a string whose `trim()` is
  * `""`; narrows it in place.
+ * @pure
  */
 export function assertBlankString(
   candidate: unknown,

@@ -3,6 +3,7 @@
  * mapper is given. Unlike `toArray`, it always copies, even an array.
  *
  * @throws {TypeError} When the input is nullish.
+ * @pure
  * @native equal Array.from
  */
 export const from = Array.from;

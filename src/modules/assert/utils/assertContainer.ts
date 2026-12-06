@@ -5,6 +5,7 @@ import { isContainer } from "#modules/guard/guards/isContainer.ts";
 /**
  * @throws {AssertionError} unless the candidate is an object or a function;
  * narrows it in place.
+ * @pure
  */
 export function assertContainer(
   candidate: unknown,

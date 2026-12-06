@@ -7,6 +7,7 @@ import type { Maybe } from "#types";
  * Appends the parts to the string, joined by the `separator` of a last options
  * argument. Empty parts are kept. A nullish string returns `undefined`.
  *
+ * @pure
  * @native variant String.prototype.concat
  */
 export function concat(

@@ -4,6 +4,8 @@ import type { Maybe } from "#types";
 /**
  * Returns the string without the prefix, or the string unchanged when it does
  * not start with it. A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function withoutPrefix(string: string, prefix: string): string;
 export function withoutPrefix(

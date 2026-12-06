@@ -4,6 +4,8 @@ import type { Callee } from "#types";
 /**
  * Returns `pipeCompare` bound to `transform`, so one pre-processing serves
  * every comparison.
+ *
+ * @pure
  */
 export function pipeComparator<T>(
   transform: Callee<unknown, [value: T]>,

@@ -1,3 +1,4 @@
+/** @pure */
 export function sum(...addends: number[]): number {
   let value = 0;
 

@@ -6,6 +6,7 @@ import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.
 /**
  * @throws {AssertionError} unless the candidate is a property composer;
  * narrows it in place.
+ * @pure
  */
 export function assertPropertyComposer(
   candidate: unknown,

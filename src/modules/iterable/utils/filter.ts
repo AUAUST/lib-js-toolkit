@@ -17,6 +17,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  *
  * @throws {TypeError} at call time when the source is not iterable or the
  * predicate is neither a function nor a property key.
+ * @pure
  */
 export function filter<Input, Output extends Input>(
   iterable: Iterable<Input>,

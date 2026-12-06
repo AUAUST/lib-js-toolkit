@@ -5,6 +5,7 @@ import { isNotString } from "#modules/string/guards/isNotString.ts";
 /**
  * @throws {AssertionError} when the candidate is a string; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotString<Candidate>(
   candidate: Candidate,

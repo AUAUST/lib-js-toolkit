@@ -6,6 +6,7 @@ export interface ForwardAs<
   as: Alias;
 }
 
+/** @pure */
 export function forwardAs<
   const Property extends PropertyKey,
   const Alias extends PropertyKey,

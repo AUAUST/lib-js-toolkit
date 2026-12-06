@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, or
  * `other` is neither iterable nor set-like.
+ * @pure
  */
 export function intersection<Items extends readonly unknown[]>(
   iterable: Items,

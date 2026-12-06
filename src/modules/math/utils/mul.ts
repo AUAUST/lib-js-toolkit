@@ -1,3 +1,4 @@
+/** @pure */
 export function mul(...factors: number[]): number {
   let value = 1;
 

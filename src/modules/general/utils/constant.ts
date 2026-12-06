@@ -1,3 +1,4 @@
+/** @pure */
 export function constant(): () => undefined;
 export function constant<const Value>(
   value: Value,

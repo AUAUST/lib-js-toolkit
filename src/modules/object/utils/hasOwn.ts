@@ -3,5 +3,5 @@ type HasOwn = <Target, Key extends PropertyKey>(
   key: Key,
 ) => target is Target & Record<Key, unknown>;
 
-/** @confined */
+/** @pure */
 export const hasOwn = Object.hasOwn as HasOwn;

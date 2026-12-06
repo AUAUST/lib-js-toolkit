@@ -22,6 +22,8 @@ const identifierPattern = /^[A-Za-z_$][\w$]*$/;
  * `toJSON` are never invoked; accessors show as `[Getter]`/`[Setter]`, cycles as
  * `[Circular]`, revoked proxies as `Proxy (revoked)` and values whose inspection
  * fails, a failing trap included, as `[Uninspectable]`.
+ *
+ * @pure
  */
 export function inspect(value: unknown, options: InspectOptions = {}): string {
   const context: InspectContext = {

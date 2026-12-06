@@ -9,6 +9,8 @@ import type {
 /**
  * Returns a function passing its arguments through `mapper` before calling
  * `closure`, resolved once, with the returned function's receiver.
+ *
+ * @pure
  */
 export function mapArguments<
   Closure extends Callee,

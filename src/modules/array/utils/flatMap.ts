@@ -9,6 +9,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * mapper is not a function.
+ * @pure
  * @native equal Array.prototype.flatMap
  */
 export function flatMap<Items extends readonly unknown[], Output>(

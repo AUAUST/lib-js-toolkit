@@ -25,6 +25,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * @throws {TypeError} at call time when the source is not iterable, the mapper
  * is neither a function nor a property key, or the predicate is neither a
  * function nor a property key.
+ * @pure
  */
 export function filterMap<Input, Output>(
   iterable: Iterable<Input>,

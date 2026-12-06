@@ -9,6 +9,7 @@ import type { CounterOptions } from "#modules/string/types/CounterOptions.ts";
  *
  * @throws {RangeError} when `step` is not a safe integer or the counter
  * would go below zero.
+ * @pure
  */
 export function shiftCounter(
   string: string,

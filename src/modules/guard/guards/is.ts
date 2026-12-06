@@ -87,6 +87,8 @@ function matchesType(candidate: unknown, type: TypeName): boolean {
 /**
  * Returns `true` when the candidate matches any of the given type names, testing
  * them in order and stopping at the first match.
+ *
+ * @pure
  */
 export function is<const Names extends readonly TypeName[]>(
   candidate: unknown,

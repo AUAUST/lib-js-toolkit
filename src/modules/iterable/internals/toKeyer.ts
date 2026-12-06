@@ -4,6 +4,7 @@ import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 
 // @debt The values are typed as records so `memberValue` accepts any property key; the public overloads hold the real contract.
 
+/** @pure */
 export function toKeyer(
   keyer: ((value: unknown, index: number) => PropertyKey) | PropertyKey,
 ): (value: Record<PropertyKey, unknown>, index: number) => PropertyKey {

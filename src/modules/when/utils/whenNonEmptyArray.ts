@@ -10,6 +10,8 @@ import type {
 /**
  * Resolves `whenTrue` when `isNonEmptyArray` accepts the candidate,
  * otherwise `whenFalse`.
+ *
+ * @pure
  */
 export function whenNonEmptyArray<Item, IfFalse = undefined, This = any>(
   this: This,

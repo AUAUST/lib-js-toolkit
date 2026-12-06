@@ -5,6 +5,7 @@ import { isNotUndefined } from "#modules/guard/guards/isNotUndefined.ts";
 /**
  * @throws {AssertionError} when the candidate is undefined; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotUndefined<Candidate>(
   candidate: Candidate,

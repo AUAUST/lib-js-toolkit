@@ -7,6 +7,7 @@ import type { Assigned } from "#types";
  * key taken: an inherited one is shadowed.
  *
  * @throws {TypeError} When `target` already owns `key`, leaving it unchanged.
+ * @confined
  */
 export function insert<Target extends object, Key extends PropertyKey, Value>(
   target: Target,

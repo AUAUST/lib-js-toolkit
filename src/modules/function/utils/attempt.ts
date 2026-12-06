@@ -18,6 +18,7 @@ export type AttemptResult<Result> =
       error: unknown;
     };
 
+/** @pure */
 export function attempt<Fn extends Callee>(
   this: CallThisParameterType<Fn>,
   fn: Fn,

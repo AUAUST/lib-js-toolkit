@@ -4,6 +4,8 @@ import { isInteger } from "#modules/number/guards/isInteger.ts";
 /**
  * Returns whether the value is an even integer; `false` for `NaN`, `±Infinity`
  * and non-integers.
+ *
+ * @pure
  */
 export function isEven(value: number): boolean;
 export function isEven(value: bigint): boolean;

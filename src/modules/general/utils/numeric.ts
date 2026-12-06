@@ -26,6 +26,7 @@ function isNegativeZero(value: number | bigint): boolean {
  * Values past the first rank tie with their rank. Returns `-1`, `0` or `1`.
  *
  * @throws What an operand's `valueOf` throws.
+ * @pure
  */
 export function numeric(left: unknown, right: unknown): -1 | 0 | 1 {
   const leftValue = valueOf(left);

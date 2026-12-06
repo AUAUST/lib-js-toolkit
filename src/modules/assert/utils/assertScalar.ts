@@ -5,6 +5,7 @@ import type { TypeNames } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is a scalar; narrows it in place.
+ * @pure
  */
 export function assertScalar(
   candidate: unknown,

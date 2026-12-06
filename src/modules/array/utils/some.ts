@@ -14,6 +14,7 @@ import type { Maybe } from "#types";
  * array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
+ * @pure
  * @native equal Array.prototype.some
  */
 export function some<Items extends readonly unknown[]>(

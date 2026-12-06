@@ -3,6 +3,8 @@ import type { Maybe } from "#types";
 /**
  * Surrounds the string with `around` on both sides, or with `before` and `after`.
  * A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function wrap(string: string, around: string): string;
 export function wrap(string: string, before: string, after: string): string;

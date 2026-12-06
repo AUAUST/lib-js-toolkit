@@ -7,6 +7,8 @@ import type { SortOptions } from "#modules/array/types/SortOptions.ts";
  * Resolves the `(comparator?, options?)` or `(options)` arguments of the ordering
  * helpers to the comparator to sort with, negated when reversed; `undefined`
  * keeps the native string order.
+ *
+ * @pure
  */
 export function resolveComparator<Item>(
   comparatorOrOptions: Comparator<Item> | SortOptions | undefined,

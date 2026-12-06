@@ -11,6 +11,8 @@ type ComparedPairs = Map<object, Set<object>>;
  * them are. Every other value, class instances included, is compared with
  * `sameValueZero`. A pair of containers already under comparison counts as equal,
  * so cyclic structures compare without looping.
+ *
+ * @pure
  */
 export function deepEquals(a: unknown, b: unknown): boolean {
   return compareDeeply(a, b, new Map());

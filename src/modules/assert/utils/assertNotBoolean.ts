@@ -5,6 +5,7 @@ import { isNotBoolean } from "#modules/boolean/guards/isNotBoolean.ts";
 /**
  * @throws {AssertionError} when the candidate is a boolean; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotBoolean<Candidate>(
   candidate: Candidate,

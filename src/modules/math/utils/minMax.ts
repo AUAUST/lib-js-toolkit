@@ -5,6 +5,7 @@ import { min } from "#modules/math/utils/min.ts";
  * Returns the smallest and largest of `values`.
  *
  * @throws {RangeError} without values.
+ * @pure
  */
 export function minMax(...values: number[]): [min: number, max: number] {
   if (values.length === 0) {

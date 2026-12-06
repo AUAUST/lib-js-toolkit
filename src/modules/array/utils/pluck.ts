@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * property is not a property key.
+ * @pure
  */
 export function pluck<
   Items extends readonly unknown[],

@@ -4,6 +4,7 @@ import { isNaN } from "#modules/number/guards/isNaN.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is NaN; narrows it in place.
+ * @pure
  */
 export function assertNaN(
   candidate: unknown,

@@ -15,6 +15,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * An empty array gives `true`; a nullish array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
+ * @pure
  * @native equal Array.prototype.every
  */
 export function every<

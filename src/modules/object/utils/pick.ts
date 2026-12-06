@@ -4,6 +4,8 @@ import type { ToRecordKey } from "#types";
 /**
  * Returns a new object holding the target's own properties under the given keys,
  * skipping missing and inherited keys. Numeric keys match their string form.
+ *
+ * @pure
  */
 export function pick<
   Target extends object,

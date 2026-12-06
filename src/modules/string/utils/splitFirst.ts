@@ -4,6 +4,8 @@ import type { Maybe } from "#types";
  * Splits the string around the first occurrence of the needle. The part after it
  * is `undefined` when the needle is missing and `""` when the needle ends the
  * string. A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function splitFirst(
   string: string,

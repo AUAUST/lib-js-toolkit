@@ -5,6 +5,7 @@ import { UnreachableError } from "#errors/UnreachableError.ts";
  * at a code path the types cannot rule out.
  *
  * @throws {UnreachableError} on every call.
+ * @pure
  * @root
  */
 export function unreachable(message?: string): never {

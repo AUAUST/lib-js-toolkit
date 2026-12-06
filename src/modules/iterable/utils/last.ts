@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * when it yields none. A nullish source returns `undefined`.
  *
  * @throws {TypeError} when the source is not iterable.
+ * @pure
  */
 export function last<Input>(
   iterable: Maybe<Iterable<Input>>,

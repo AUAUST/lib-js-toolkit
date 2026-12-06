@@ -5,6 +5,7 @@ import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.
  * Returns the candidate when it is a property composer.
  *
  * @throws {AssertionError} when the candidate is not a property composer.
+ * @pure
  */
 export function ensurePropertyComposer<Candidate>(
   candidate: Candidate,

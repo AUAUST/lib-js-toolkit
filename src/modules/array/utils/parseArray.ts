@@ -7,6 +7,8 @@ import { isObject } from "#modules/object/guards/isObject.ts";
 /**
  * Parses input to an array without mutation, or `undefined` when it is neither
  * an array, an iterable object nor an array-like.
+ *
+ * @pure
  */
 export function parseArray<Input extends readonly unknown[]>(
   input: Input,

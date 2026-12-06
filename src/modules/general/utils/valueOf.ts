@@ -5,6 +5,8 @@ import { isObject } from "#modules/object/guards/isObject.ts";
  * Returns `value.valueOf()` when the value is an object or function with
  * a callable `valueOf`; returns any other value, null-prototype objects
  * included, as is.
+ *
+ * @pure
  */
 export function valueOf<Value>(
   value: Value,

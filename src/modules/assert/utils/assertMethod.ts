@@ -6,6 +6,7 @@ import type { MethodName, UnknownFn } from "#types";
 /**
  * @throws {AssertionError} unless the candidate has a function-valued property
  * under `method`; narrows it in place.
+ * @pure
  */
 export function assertMethod<Target extends object>(
   candidate: Target,

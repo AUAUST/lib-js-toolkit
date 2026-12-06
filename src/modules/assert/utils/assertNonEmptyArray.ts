@@ -5,6 +5,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 /**
  * @throws {AssertionError} unless the candidate is an array holding at least one
  * slot; narrows it in place.
+ * @pure
  */
 export function assertNonEmptyArray<Item>(
   candidate: Item[],

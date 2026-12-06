@@ -7,6 +7,8 @@ import type { Maybe } from "#types";
  * Prepends the prefixes, in order, to the string, joined by the `separator`
  * of a last options argument. Empty prefixes are kept. A nullish string
  * returns `undefined`.
+ *
+ * @pure
  */
 export function prepend(
   string: string,

@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns the string in lowercase, locale-independently; a nullish string
  * returns `undefined`.
  *
+ * @pure
  * @shorthand lower
  * @native nullsafe String.prototype.toLowerCase
  */

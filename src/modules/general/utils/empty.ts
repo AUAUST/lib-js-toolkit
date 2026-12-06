@@ -9,6 +9,8 @@ import type { EmptyValueOf } from "#types";
 
 /**
  * Checks for nullish values, blank strings, empty containers, or custom emptiness.
+ *
+ * @pure
  */
 export function empty<Value>(input: Value): input is EmptyValueOf<Value> {
   if (input == null) {

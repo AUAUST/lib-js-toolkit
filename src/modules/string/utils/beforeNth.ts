@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * does not exist. A nullish string returns `undefined`.
  *
  * @throws {RangeError} when the position is not an integer.
+ * @pure
  */
 export function beforeNth(
   string: string,

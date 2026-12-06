@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * matches `NaN`, from `fromIndex` on, a negative one counted from the end, as
  * with `Array.prototype.includes`. A nullish array returns `undefined`.
  *
+ * @pure
  * @native equal Array.prototype.includes
  */
 export function includes<Items extends readonly unknown[]>(

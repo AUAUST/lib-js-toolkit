@@ -5,6 +5,7 @@ import type { Callee } from "#types";
  * Returns the candidate when it is a callable.
  *
  * @throws {AssertionError} when the candidate is not a callable.
+ * @pure
  */
 export function ensureCallable<Candidate>(
   candidate: Candidate,

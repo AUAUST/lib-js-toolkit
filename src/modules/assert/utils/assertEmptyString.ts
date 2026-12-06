@@ -5,6 +5,7 @@ import type { EmptyString } from "#types";
 
 /**
  * @throws {AssertionError} unless the candidate is `""`; narrows it in place.
+ * @pure
  */
 export function assertEmptyString(
   candidate: unknown,

@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns an iterator over the indexes of an array, holes included, as with
  * `Array.prototype.keys`. A nullish array returns `undefined`.
  *
+ * @pure
  * @native equal Array.prototype.keys
  */
 export function keys(array: readonly unknown[]): ArrayIterator<number>;

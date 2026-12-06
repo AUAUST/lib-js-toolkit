@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * returns nothing. A nullish array calls nothing.
  *
  * @throws {TypeError} when the function is not callable.
+ * @pure
  * @native equal Array.prototype.forEach
  */
 export function forEach<Items extends readonly unknown[]>(

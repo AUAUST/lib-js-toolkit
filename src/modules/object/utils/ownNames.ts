@@ -1,5 +1,6 @@
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 
+/** @pure */
 export function ownNames<Target extends {}>(
   target: Target,
 ): (keyof Target & string)[] {

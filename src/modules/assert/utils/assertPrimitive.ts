@@ -6,6 +6,7 @@ import type { Primitive } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a primitive; narrows
  * it in place.
+ * @pure
  */
 export function assertPrimitive(
   candidate: unknown,

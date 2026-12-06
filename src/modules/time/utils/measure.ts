@@ -13,6 +13,7 @@ export interface MeasureResult<Result> {
   readonly duration: number;
 }
 
+/** @observing */
 export function measure<Callback extends Callee>(
   this: CallThisParameterType<Callback>,
   callback: Callback,

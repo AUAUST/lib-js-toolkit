@@ -7,6 +7,8 @@ import type { MergeRule } from "#types";
  * is `closure`'s return value, assigned to the target. `closure`, resolved once,
  * receives the key's own values in argument order, the target's first when it
  * holds the key, and a context whose `merge` applies the default rule.
+ *
+ * @pure
  */
 export function merger(
   closure: MergeRule,

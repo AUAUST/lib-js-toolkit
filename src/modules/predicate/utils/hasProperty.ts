@@ -3,6 +3,8 @@ import { has } from "#modules/object/utils/has.ts";
 /**
  * Returns `function owned`, telling whether its candidate has `key`, own or
  * inherited, as `object.has` does.
+ *
+ * @pure
  */
 export function hasProperty<Key extends PropertyKey>(
   key: Key,

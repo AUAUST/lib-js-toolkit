@@ -5,6 +5,8 @@ import { isBetween } from "#modules/number/utils/isBetween.ts";
 /**
  * Returns `function bounded`, telling whether its candidate lies within `min` and
  * `max` as `number.isBetween` does; mixing numbers and bigints gives `false`.
+ *
+ * @pure
  */
 export function between(
   min: number,

@@ -4,6 +4,8 @@ import type { ToRecordKey } from "#types";
 /**
  * Returns a new object holding the target's own enumerable properties, string
  * and symbol keyed, except the given keys. Numeric keys match their string form.
+ *
+ * @pure
  */
 export function omit<
   Target extends object,

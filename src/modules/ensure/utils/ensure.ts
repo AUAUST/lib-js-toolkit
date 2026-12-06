@@ -120,6 +120,7 @@ export interface Ensure {
  * importing it bundles them all.
  *
  * @throws {AssertionError} when the guard fails.
+ * @pure
  */
 export const ensure: Ensure = assign(
   function ensure<Candidate, Guarded>(

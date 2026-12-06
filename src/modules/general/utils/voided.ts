@@ -8,6 +8,8 @@ export type Voided<Closure extends Callee> = (
 
 /**
  * Returns the resolved `closure` as a function that ignores its return value.
+ *
+ * @pure
  */
 export function voided<Closure extends Callee>(
   closure: Closure,

@@ -20,6 +20,7 @@ type CaseResult<C> = C extends readonly [any, infer V]
 
 type CasesResult<Cases extends readonly unknown[]> = CaseResult<Cases[number]>;
 
+/** @confined */
 export function match<
   V,
   Cases extends readonly FunctionalCase<undefined, V>[],

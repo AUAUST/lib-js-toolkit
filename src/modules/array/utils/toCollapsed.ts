@@ -7,6 +7,7 @@ import type { Maybe } from "#types";
  * the order. A nullish iterable returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
+ * @pure
  */
 export function toCollapsed<Items extends readonly unknown[]>(
   iterable: Items,

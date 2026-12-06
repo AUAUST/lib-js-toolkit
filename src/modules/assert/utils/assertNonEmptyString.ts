@@ -6,6 +6,7 @@ import type { NonEmptyString } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a string other than `""`;
  * narrows it in place.
+ * @pure
  */
 export function assertNonEmptyString<Candidate>(
   candidate: Candidate,

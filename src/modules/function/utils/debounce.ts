@@ -39,6 +39,7 @@ export type Debounced<Closure extends Callee> = ((
  * @throws {TypeError} when the delay is not a number
  * @throws {RangeError} when the delay is negative or exceeds 2^31 - 1,
  * `Infinity` included
+ * @effectful
  * @root
  */
 export function debounce<Closure extends Callee>(

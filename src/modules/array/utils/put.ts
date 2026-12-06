@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * A nullish array returns `undefined`.
  *
  * @throws {RangeError} when the index falls outside the array.
+ * @pure
  * @native equal Array.prototype.with
  */
 export function put<Items extends readonly unknown[]>(

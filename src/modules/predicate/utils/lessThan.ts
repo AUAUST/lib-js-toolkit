@@ -2,6 +2,7 @@
  * Returns `function compared`, telling whether its candidate is less than
  * `bound`, compared with `<`.
  *
+ * @pure
  * @shorthand lt
  */
 export function lessThan(

@@ -9,6 +9,8 @@ const constructTrap: ProxyHandler<(...args: unknown[]) => unknown> = {
 
 /**
  * Tests whether `new` accepts the candidate, without running it.
+ *
+ * @pure
  */
 export function isConstructible(candidate: unknown): candidate is Constructor {
   if (!isFunction(candidate)) {

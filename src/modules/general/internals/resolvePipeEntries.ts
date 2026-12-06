@@ -7,6 +7,8 @@ import type { Callee } from "#types";
 /**
  * Resolves `pipe` and `pipeAsync` entries once, each to its condition, its
  * callback as a function and the callback it was given.
+ *
+ * @pure
  */
 export function resolvePipeEntries(
   entries: readonly (Callee | [boolean | Callee, Callee])[],

@@ -4,6 +4,7 @@ import type { Falsy } from "#types";
 
 /**
  * @throws {AssertionError} when the condition is truthy.
+ * @pure
  */
 export function not(
   condition: unknown,

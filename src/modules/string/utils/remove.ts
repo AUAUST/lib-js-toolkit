@@ -6,6 +6,7 @@ import type { Maybe } from "#types";
  * Removes every match of `pattern`, a substring or a regex applied as global
  * even without the `g` flag. A nullish string returns `undefined`.
  *
+ * @pure
  * @native variant String.prototype.replaceAll
  */
 export function remove(string: string, pattern: string | RegExp): string;

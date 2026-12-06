@@ -3,6 +3,8 @@ import type { Maybe } from "#types";
 /**
  * Removes the holes of an array in place, keeping its items in order. Returns
  * the same array. A nullish array returns `undefined`.
+ *
+ * @confined
  */
 export function collapse<Item>(array: Item[]): Item[];
 export function collapse<Item>(array: Maybe<Item[]>): Item[] | undefined;

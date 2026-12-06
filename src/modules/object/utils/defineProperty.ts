@@ -10,4 +10,5 @@ type DefineProperty = <
   descriptor: Descriptor & ThisType<Target & Record<PropertyKey, any>>,
 ) => Extended<Target, DefinedProperties<Record<Key, Descriptor>, Target>>;
 
+/** @confined */
 export const defineProperty = Object.defineProperty as DefineProperty;

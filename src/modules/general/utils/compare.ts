@@ -47,6 +47,7 @@ export type AvailableOperators<C extends CustomOperators> =
     >
   | OperatorFn;
 
+/** @pure */
 export function compare<Operators extends CustomOperators>(
   a: unknown,
   operator: AvailableOperators<Operators>,

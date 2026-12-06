@@ -6,6 +6,7 @@ import type { AsyncFn } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is an async function;
  * narrows it in place.
+ * @pure
  */
 export function assertAsyncFunction(
   candidate: unknown,

@@ -7,6 +7,7 @@ import type { FilterPredicate } from "#modules/object/utils/filter.ts";
  * whose value is `null` or `undefined`. Keys are collected before any deletion.
  *
  * @throws {TypeError} When a rejected key is non-configurable.
+ * @confined
  */
 export function retain<Target extends object>(
   target: Target,

@@ -16,6 +16,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * predicate is neither a function nor a property key.
+ * @pure
  * @native equal Array.prototype.filter
  */
 export function filter<

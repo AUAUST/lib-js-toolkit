@@ -8,6 +8,8 @@ import { isString } from "#modules/string/guards/isString.ts";
  * Checks for a string, or a non-function object whose own or inherited `length`
  * is a safe integer of at least `0`. Reads `length`, running any getter; never
  * reads indexed entries.
+ *
+ * @pure
  */
 export function isArrayLike(
   candidate: unknown,

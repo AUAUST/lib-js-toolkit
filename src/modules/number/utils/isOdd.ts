@@ -4,6 +4,8 @@ import { isInteger } from "#modules/number/guards/isInteger.ts";
 /**
  * Returns whether the value is an odd integer; `false` for `NaN`, `±Infinity`
  * and non-integers.
+ *
+ * @pure
  */
 export function isOdd(value: number): boolean;
 export function isOdd(value: bigint): boolean;

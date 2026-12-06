@@ -14,6 +14,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * member has. A nullish array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
+ * @pure
  * @native equal Array.prototype.find
  */
 export function find<

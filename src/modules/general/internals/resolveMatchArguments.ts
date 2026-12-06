@@ -3,6 +3,8 @@ import { isArray } from "#modules/array/guards/isArray.ts";
 /**
  * Resolves `match`'s target, cases and fallback from its two call shapes:
  * `(cases, fallback?)` matches against `undefined`.
+ *
+ * @pure
  */
 export function resolveMatchArguments<Cases extends readonly unknown[]>(
   argumentCount: number,

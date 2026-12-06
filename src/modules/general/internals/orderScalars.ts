@@ -5,6 +5,8 @@ import { isScalar } from "#modules/guard/guards/isScalar.ts";
  * Orders two values by their primitive values with the relational operators:
  * `-1` when `left < right`, `1` when `left > right`, `0` when `left <= right`
  * otherwise, and `undefined` when they are unordered, nullish or not scalars.
+ *
+ * @pure
  */
 export function orderScalars(
   left: unknown,

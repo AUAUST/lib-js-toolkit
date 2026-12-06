@@ -12,6 +12,7 @@ import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * @see https://github.com/enyo/md5/blob/master/index.js
+ * @pure
  */
 export function md5(input: string): string {
   // @debt Hand-rolls `assertString`; adopting it throws an `AssertionError` (still a `TypeError`), an observable change for a changeset.

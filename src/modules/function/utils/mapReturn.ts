@@ -10,6 +10,8 @@ import type {
  * Returns a function calling `closure`, resolved once, with its receiver
  * and arguments, and returning `mapper` applied to the result as returned,
  * a promise included.
+ *
+ * @pure
  */
 export function mapReturn<Closure extends Callee, Result>(
   closure: Closure,

@@ -7,6 +7,7 @@ const maxTimerDelay = 2 ** 31 - 1;
  *
  * @throws {TypeError} when the delay is not a number
  * @throws {RangeError} when the delay is negative or exceeds 2^31 - 1
+ * @pure
  */
 export function toTimerDelay(delay: number): number {
   const milliseconds = toDelay(delay);

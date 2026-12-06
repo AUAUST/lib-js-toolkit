@@ -5,6 +5,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 /**
  * @throws {AssertionError} when the candidate is an array; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotArray<Candidate>(
   candidate: Candidate,

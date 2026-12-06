@@ -1,6 +1,7 @@
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallReturnType } from "#types";
 
+/** @confined */
 export function transformValues<Target extends object>(target: Target): Target;
 export function transformValues<
   Target extends object,

@@ -13,6 +13,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
+ * @pure
  */
 export function toSortedBy<Item, const Name extends keyof Item>(
   iterable: Iterable<Item> & object,

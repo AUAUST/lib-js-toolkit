@@ -32,6 +32,7 @@ export type ToArrayResult<Input> =
  * Converts input to an array without mutation; an array input is returned
  * as is, not copied.
  *
+ * @pure
  * @shorthand a
  */
 export function toArray<Input extends readonly unknown[]>(input: Input): Input;

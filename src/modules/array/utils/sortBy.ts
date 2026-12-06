@@ -14,6 +14,8 @@ import type { Maybe } from "#types";
  * or `null` key follow in source order and their keys never reach the comparator;
  * `undefined` items and holes go last, as with `sort`, without reaching `key`.
  * Returns the same array. A nullish array returns `undefined`.
+ *
+ * @confined
  */
 export function sortBy<Item, const Name extends keyof Item>(
   array: Item[],

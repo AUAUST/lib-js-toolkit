@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is not a function.
+ * @confined
  */
 export function pullBy<Item>(
   array: Item[],

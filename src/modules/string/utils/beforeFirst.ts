@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns the part of the string before the first occurrence of the needle, or
  * `undefined` when the needle is missing. A nullish string returns `undefined`.
  *
+ * @pure
  * @shorthand before
  */
 export function beforeFirst(string: string, needle: string): string | undefined;

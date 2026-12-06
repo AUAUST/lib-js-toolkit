@@ -9,6 +9,7 @@ import type { Maybe, OptionsOrField } from "#types";
  *
  * `chars` may be passed alone in place of the options.
  *
+ * @pure
  * @native nullsafe String.prototype.trimEnd
  */
 export function trimEnd(

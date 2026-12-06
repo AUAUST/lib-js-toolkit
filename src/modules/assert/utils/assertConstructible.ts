@@ -6,6 +6,7 @@ import type { Constructor } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a constructor; narrows
  * it in place.
+ * @pure
  */
 export function assertConstructible(
   candidate: unknown,

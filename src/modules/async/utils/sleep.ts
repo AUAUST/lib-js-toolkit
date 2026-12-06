@@ -7,6 +7,7 @@ import { noop } from "#modules/general/utils/noop.ts";
  * @throws {TypeError} synchronously when the delay is not a number
  * @throws {RangeError} synchronously when the delay is negative or exceeds
  * 2^31 - 1, `Infinity` included
+ * @effectful
  * @root
  */
 export function sleep(delay: number): Promise<void> {

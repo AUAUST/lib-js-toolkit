@@ -10,6 +10,8 @@ import type { Callee, ObjectKey, ObjectValue } from "#types";
  * Copies every own string and symbol property, including non-enumerable ones,
  * into a null-prototype record of writable transformed values. Inherited object
  * properties are excluded. Arrays and strings produce indexed records.
+ *
+ * @pure
  */
 export function mapValues<Source extends readonly unknown[] | string>(
   source: Source,

@@ -4,6 +4,8 @@ import type { Fn } from "#types";
 /**
  * Reads the `Object.prototype.toString` tag, so functions from other realms match
  * and functions merely returning the same result do not.
+ *
+ * @pure
  */
 export function isGeneratorFunction(
   candidate: unknown,

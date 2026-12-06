@@ -11,6 +11,7 @@ import type { Maybe } from "#types";
  *
  * @throws {RangeError} when `decrement` is not a safe integer or the counter
  * would go below zero.
+ * @pure
  */
 export function decrement(
   string: string,

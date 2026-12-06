@@ -5,6 +5,7 @@ import type { AsyncFn } from "#types";
  * Returns the candidate when it is an async function.
  *
  * @throws {AssertionError} when the candidate is not an async function.
+ * @pure
  */
 export function ensureAsyncFunction<Candidate>(
   candidate: Candidate,

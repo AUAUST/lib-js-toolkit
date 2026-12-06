@@ -5,6 +5,7 @@ import { isRegisteredSymbol } from "#modules/guard/guards/isRegisteredSymbol.ts"
 /**
  * @throws {AssertionError} unless the candidate is a registered symbol;
  * narrows it in place.
+ * @pure
  */
 export function assertRegisteredSymbol(
   candidate: unknown,

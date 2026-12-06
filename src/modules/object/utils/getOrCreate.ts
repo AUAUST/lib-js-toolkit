@@ -2,6 +2,7 @@ import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import { set } from "#modules/object/utils/set.ts";
 import type { Constructor, InitializedProperty } from "#types";
 
+/** @pure */
 export function getOrCreate<
   Target extends object,
   Key extends PropertyKey,

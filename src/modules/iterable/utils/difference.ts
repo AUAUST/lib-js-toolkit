@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} at call time when the source is not iterable or `other` is
  * neither iterable nor set-like.
+ * @pure
  */
 export function difference<Input>(
   iterable: Iterable<Input>,

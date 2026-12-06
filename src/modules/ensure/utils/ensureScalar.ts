@@ -5,6 +5,7 @@ import type { TypeNames } from "#types";
  * Returns the candidate when it is a scalar.
  *
  * @throws {AssertionError} when the candidate is not a scalar.
+ * @pure
  */
 export function ensureScalar<Candidate>(
   candidate: Candidate,

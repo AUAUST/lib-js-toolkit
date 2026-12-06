@@ -26,6 +26,7 @@ export type NormalizedKeyMapping<Mapping> = Mapping extends number
   ? `${Mapping}`
   : Mapping;
 
+/** @pure */
 export function keyMapper(): (key: PropertyKey, value: unknown) => true;
 export function keyMapper<Mapper extends Callee<KeyMapping>>(
   mapper: Mapper,

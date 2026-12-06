@@ -3,6 +3,7 @@ import { getterComposer } from "#modules/composer/utils/getterComposer.ts";
 import { ownKeys } from "#modules/object/utils/ownKeys.ts";
 import type { PropertyComposers } from "#modules/composer/utils/propertyComposers.ts";
 
+/** @pure */
 export function getterComposers<
   Getters extends Record<PropertyKey, (this: any) => unknown>,
 >(

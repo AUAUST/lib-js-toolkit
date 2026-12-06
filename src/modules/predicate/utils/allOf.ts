@@ -7,6 +7,8 @@ import type { Callee, UnionToIntersection } from "#types";
  * arguments, stopping at the first that rejects them; with no predicate, it
  * accepts everything. Each predicate receives the same `this` and arguments, in
  * order, and a callable predicate is resolved once, here.
+ *
+ * @pure
  */
 export function allOf<
   const Guards extends readonly [

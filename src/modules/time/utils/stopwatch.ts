@@ -154,6 +154,7 @@ function resolveOptions(options: StopwatchOptions) {
   };
 }
 
+/** @observing */
 export function stopwatch<Identifier>(
   options: StopwatchOptions | Date | number = {},
 ): Stopwatch<Identifier> {

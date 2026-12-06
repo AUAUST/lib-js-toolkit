@@ -5,6 +5,7 @@ import { isFinite } from "#modules/number/guards/isFinite.ts";
 /**
  * @throws {AssertionError} unless the candidate is a finite number;
  * narrows it in place.
+ * @pure
  */
 export function assertFinite(
   candidate: unknown,

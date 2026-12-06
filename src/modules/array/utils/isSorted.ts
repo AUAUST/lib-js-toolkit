@@ -30,6 +30,8 @@ function isOrdered<Item>(
  * compared by UTF-16 code units. `undefined` items and holes come last and
  * never reach the comparator. An empty array is sorted; a nullish array returns
  * `undefined`. `reverse` checks the order `sort` gives with it.
+ *
+ * @pure
  */
 export function isSorted<Item>(
   array: readonly Item[],

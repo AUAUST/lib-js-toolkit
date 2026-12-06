@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns the part of the string after the first occurrence of the needle, or
  * `undefined` when the needle is missing. A nullish string returns `undefined`.
  *
+ * @pure
  * @shorthand after
  */
 export function afterFirst(string: string, needle: string): string | undefined;

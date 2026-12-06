@@ -9,6 +9,7 @@ import type { Maybe } from "#types";
  *
  * @throws {RangeError} when the length is not a non-negative safe integer, or a
  * non-empty ellipsis is not shorter than it.
+ * @pure
  */
 export function truncateEnd(
   string: string,

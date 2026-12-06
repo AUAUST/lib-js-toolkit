@@ -7,6 +7,8 @@ import type { Maybe } from "#types";
 /**
  * Lowercases the first code point of each whitespace-separated word, keeping
  * whitespace as given; a nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function uncapitalizeWords(string: string): string;
 export function uncapitalizeWords(string: null | undefined): undefined;

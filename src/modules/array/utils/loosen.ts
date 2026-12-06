@@ -4,6 +4,8 @@ import type { Maybe } from "#types";
  * Returns the array itself, typed as an array of the union of its element types,
  * of unknown length; a readonly array stays readonly. Only the type changes. A
  * nullish array returns `undefined`.
+ *
+ * @pure
  */
 export function loosen<Items extends unknown[]>(array: Items): Items[number][];
 export function loosen<Items extends unknown[]>(

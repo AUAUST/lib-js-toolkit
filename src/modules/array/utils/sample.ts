@@ -13,6 +13,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @throws {RangeError} when `count` is negative or not an integer.
+ * @observing
  */
 export function sample<Items extends readonly unknown[]>(
   iterable: Items,

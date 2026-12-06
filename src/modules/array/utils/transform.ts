@@ -24,6 +24,7 @@ type MethodHolder = Record<
  *
  * @throws {TypeError} when the array is neither nullish nor an array.
  * @throws {TypeError} when the mapper is neither a function nor a property key.
+ * @confined
  */
 export function transform<Items extends unknown[], Output>(
   array: Items,

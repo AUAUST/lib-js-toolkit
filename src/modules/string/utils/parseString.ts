@@ -12,6 +12,8 @@ const defaultTagPattern = /^\[object [^\]]+\]$/;
 /**
  * Returns a human-readable string or undefined when input has no interpretation;
  * never mutates input.
+ *
+ * @pure
  */
 export function parseString(input: unknown): string | undefined {
   return parse(input, new Set());

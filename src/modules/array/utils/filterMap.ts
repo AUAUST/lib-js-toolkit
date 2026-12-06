@@ -22,6 +22,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * @throws {TypeError} when the iterable is a string or is not iterable, the
  * mapper is neither a function nor a property key, or the predicate is neither
  * a function nor a property key.
+ * @pure
  */
 export function filterMap<Items extends readonly unknown[], Output>(
   iterable: Items,

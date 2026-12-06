@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  * same pass. A nullish iterable returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
+ * @pure
  * @native variant Array.prototype.toSorted
  */
 export function toSorted<Items extends readonly unknown[]>(

@@ -5,6 +5,7 @@ import { isInteger } from "#modules/number/guards/isInteger.ts";
 /**
  * @throws {AssertionError} unless the candidate is an integer; narrows
  * it in place.
+ * @pure
  */
 export function assertInteger(
   candidate: unknown,

@@ -6,6 +6,8 @@ import type { Callee } from "#types";
  * stopping at the first that does; with no predicate, it accepts everything. Each
  * predicate receives the same `this` and arguments, in order, and a callable
  * predicate is resolved once, here.
+ *
+ * @pure
  */
 export function noneOf(
   ...predicates: readonly Callee[]

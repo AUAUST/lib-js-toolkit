@@ -4,6 +4,7 @@ import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.t
 import type { Callable } from "#modules/protocol/types/Callable.ts";
 import type { Callee, CallSignature, CallThisParameterType } from "#types";
 
+/** @pure */
 export function toFunction<Target extends Callable>(
   value: Target,
   thisArg?: CallThisParameterType<Target>,

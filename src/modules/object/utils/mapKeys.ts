@@ -63,6 +63,8 @@ export type FunctionMappedKey<Source, Mapper extends Callee> =
  * Copies properties into a null-prototype record. Without a mapper, copies own
  * enumerable strings and symbols. With a mapper, visits enumerable string keys,
  * including inherited keys. Arrays produce records of indexed values.
+ *
+ * @pure
  */
 export function mapKeys<Source extends object>(
   source: Source,

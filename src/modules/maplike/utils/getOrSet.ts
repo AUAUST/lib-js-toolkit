@@ -5,6 +5,8 @@ import type { MapLike } from "#modules/maplike/types/MapLike.ts";
  * Returns the value stored under `key` when `map.has(key)`, even `undefined`;
  * otherwise resolves `fallback`, a value or a factory called with `key`, stores
  * it under `key` and returns it.
+ *
+ * @confined
  */
 export function getOrSet<Key, Value>(
   map: MapLike<Key, Value>,

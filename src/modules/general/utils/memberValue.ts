@@ -13,6 +13,7 @@ export type MemberValue<
   Name extends keyof Target,
 > = Target[Name] extends infer M ? (M extends Callee<infer R> ? R : M) : never;
 
+/** @pure */
 export function memberValue<Target, const Name extends keyof Target>(
   target: Target,
   property: Name,

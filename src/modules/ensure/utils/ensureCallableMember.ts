@@ -6,6 +6,7 @@ import type { Callee, MethodName } from "#types";
  *
  * @throws {AssertionError} when the candidate has no callable property
  * under `member`.
+ * @pure
  */
 export function ensureCallableMember<Target extends object>(
   candidate: Target,

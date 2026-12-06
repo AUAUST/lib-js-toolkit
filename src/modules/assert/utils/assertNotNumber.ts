@@ -5,6 +5,7 @@ import { isNotNumber } from "#modules/number/guards/isNotNumber.ts";
 /**
  * @throws {AssertionError} when the candidate is a number; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotNumber<Candidate>(
   candidate: Candidate,

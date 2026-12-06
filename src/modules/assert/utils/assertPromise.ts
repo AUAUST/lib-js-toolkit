@@ -4,6 +4,7 @@ import { isPromise } from "#modules/async/guards/isPromise.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a promise; narrows it in place.
+ * @pure
  */
 export function assertPromise<Value>(
   candidate: Value | Promise<Value>,

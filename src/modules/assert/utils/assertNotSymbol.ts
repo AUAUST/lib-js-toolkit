@@ -5,6 +5,7 @@ import { isNotSymbol } from "#modules/guard/guards/isNotSymbol.ts";
 /**
  * @throws {AssertionError} when the candidate is a symbol; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotSymbol<Candidate>(
   candidate: Candidate,

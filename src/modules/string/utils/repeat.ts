@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns the string repeated `count` times. A nullish string returns `undefined`.
  *
  * @throws {RangeError} when the count is negative or infinite.
+ * @pure
  * @native nullsafe String.prototype.repeat
  */
 export function repeat(string: string, count: number): string;

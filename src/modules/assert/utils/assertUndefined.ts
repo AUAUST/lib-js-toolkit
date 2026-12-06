@@ -3,6 +3,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is undefined; narrows it in place.
+ * @pure
  */
 export function assertUndefined(
   candidate: unknown,

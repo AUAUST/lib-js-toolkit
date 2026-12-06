@@ -4,6 +4,7 @@ import type { Maybe } from "#types";
  * Returns whether the string contains the search string from the position on; a
  * nullish string returns `undefined`.
  *
+ * @pure
  * @native equal String.prototype.includes
  */
 export function includes(

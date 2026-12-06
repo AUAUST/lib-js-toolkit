@@ -62,6 +62,7 @@ export interface ValueResolver {
   ): ResolvedValue<Input>;
 }
 
+/** @pure */
 export const value: ValueResolver = function value(
   this: any,
   input: unknown,

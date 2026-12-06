@@ -8,6 +8,8 @@ import { trim } from "#modules/string/utils/trim.ts";
 /**
  * Interprets a value as a boolean: `"false"`, `"0"`, blank strings, zero and
  * empty containers are `false`; never mutates its input.
+ *
+ * @pure
  */
 export function parseBoolean(input: unknown): boolean {
   if (input == null) {

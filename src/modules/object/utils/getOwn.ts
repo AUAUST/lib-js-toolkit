@@ -1,6 +1,7 @@
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { PropertyValue } from "#types";
 
+/** @pure */
 export function getOwn<Target extends {}, Key extends PropertyKey>(
   target: Target,
   key: Key,

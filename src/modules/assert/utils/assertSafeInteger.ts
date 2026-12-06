@@ -5,6 +5,7 @@ import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 /**
  * @throws {AssertionError} unless the candidate is a safe integer;
  * narrows it in place.
+ * @pure
  */
 export function assertSafeInteger(
   candidate: unknown,

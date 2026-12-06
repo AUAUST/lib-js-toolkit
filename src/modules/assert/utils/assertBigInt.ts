@@ -4,6 +4,7 @@ import { isBigInt } from "#modules/guard/guards/isBigInt.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a bigint; narrows it in place.
+ * @pure
  */
 export function assertBigInt(
   candidate: unknown,

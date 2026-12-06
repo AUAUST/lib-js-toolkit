@@ -63,6 +63,8 @@ export type KeyPropertyForwarderFor<
 /**
  * Creates a property forwarder for each property, from an object `source` or from
  * the `source` property of the object they are defined on, as `propertyForwarder`.
+ *
+ * @pure
  */
 export function propertyForwarders<
   const Source extends object,

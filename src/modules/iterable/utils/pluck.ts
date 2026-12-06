@@ -17,6 +17,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} at call time when the source is not iterable or the
  * property is not a property key.
+ * @pure
  */
 export function pluck<Input, const Name extends keyof Input>(
   iterable: Iterable<Input>,

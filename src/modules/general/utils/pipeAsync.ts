@@ -14,6 +14,7 @@ export type AsyncPipeEntry<This, In, Out> =
   | AsyncTransformFn<This, In, Out>
   | [when: PipeCondition<This, In>, then: AsyncTransformFn<This, In, Out>];
 
+/** @pure */
 export function pipeAsync(): <T>(this: unknown, value: T) => Promise<T>;
 export function pipeAsync<This, A, B>(
   fn: AsyncPipeEntry<This, A, B>,

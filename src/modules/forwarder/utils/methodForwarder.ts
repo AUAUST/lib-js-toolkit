@@ -86,6 +86,7 @@ export type ForwardedMethod<
  *
  * @throws {TypeError} When a key source resolves to `null` or `undefined`
  * at call time.
+ * @pure
  */
 export function methodForwarder<
   const Source extends object,

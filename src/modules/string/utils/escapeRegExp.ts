@@ -21,6 +21,8 @@ const leadingAlphanumericPattern = /^[\dA-Za-z]/u;
 /**
  * Escapes a string for literal use in a `RegExp`, with the output of
  * `RegExp.escape`.
+ *
+ * @pure
  */
 export function escapeRegExp(string: string): string;
 /**

@@ -17,6 +17,7 @@ export interface DiamondOptions {
  * nullish and non-scalar operands give `0`.
  *
  * @throws What an operand's `valueOf` throws.
+ * @pure
  */
 export function diamond(
   left: unknown,

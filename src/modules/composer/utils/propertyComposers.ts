@@ -29,6 +29,7 @@ export type ComposedProperties<Head> = typeof descriptors extends keyof Head
     : never
   : never;
 
+/** @pure */
 export function propertyComposers<
   const Descriptors extends Record<PropertyKey, PropertyCompositionDescriptor>,
 >(descriptors: Descriptors): PropertyComposers<Descriptors> {

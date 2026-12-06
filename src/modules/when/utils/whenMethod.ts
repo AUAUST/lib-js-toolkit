@@ -8,6 +8,8 @@ import type { MethodName, UnknownFn } from "#types";
  * Resolves `whenTrue` when `isMethod` accepts the candidate with `method`,
  * otherwise `whenFalse`. An absent or `undefined` `whenTrue` resolves to the
  * candidate itself; an absent `whenFalse` to `undefined`.
+ *
+ * @pure
  */
 export function whenMethod<
   Target extends object,

@@ -6,6 +6,7 @@ import type { UnknownFn } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a function; narrows
  * it in place.
+ * @pure
  */
 export function assertFunction(
   candidate: unknown,

@@ -5,6 +5,7 @@ import { assertNonEmptyArray } from "#modules/assert/utils/assertNonEmptyArray.t
  *
  * @throws {AssertionError} when the candidate is not an array holding
  * at least one slot.
+ * @pure
  */
 export function ensureNonEmptyArray<Item>(
   candidate: Item[],

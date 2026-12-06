@@ -4,6 +4,8 @@ import type { Maybe } from "#types";
  * Returns the part of the string between the first occurrence of the start needle
  * and the last occurrence of the end needle after it, or `undefined` when either
  * needle is missing. A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function between(
   string: string,

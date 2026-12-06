@@ -4,6 +4,7 @@ import type { RecordFromEntries } from "#types";
  * `Object.fromEntries`: builds an object from key-value entries, the last
  * duplicate key winning, typed with literal keys and values.
  *
+ * @pure
  * @shorthand record
  * @native equal Object.fromEntries
  */

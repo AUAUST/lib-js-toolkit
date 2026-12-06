@@ -4,6 +4,8 @@ import { createWhen } from "#modules/when/utils/createWhen.ts";
 /**
  * Resolves `whenTrue` when `isAsyncGeneratorFunction` accepts the candidate,
  * otherwise `whenFalse`.
+ *
+ * @pure
  */
 export const whenAsyncGeneratorFunction = /* @__PURE__ */ createWhen(
   isAsyncGeneratorFunction,

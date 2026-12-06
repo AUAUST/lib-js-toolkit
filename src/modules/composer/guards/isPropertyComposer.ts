@@ -3,6 +3,7 @@ import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import { ownKeys } from "#modules/object/utils/ownKeys.ts";
 import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.ts";
 
+/** @pure */
 export function isPropertyComposer(value: unknown): value is PropertyComposer {
   if (!isObject(value) || !hasOwn(value, "name")) {
     return false;

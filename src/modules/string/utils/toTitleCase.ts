@@ -13,6 +13,7 @@ import type { Maybe, OptionsOrField } from "#types";
  *
  * `locale` may be passed alone in place of the options.
  *
+ * @pure
  * @shorthand title
  * @root
  */

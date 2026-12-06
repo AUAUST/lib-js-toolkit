@@ -101,6 +101,7 @@ export type ForwardedProperty<
  *
  * @throws {TypeError} When a key source resolves to `null` or `undefined`
  * at access time.
+ * @pure
  */
 export function propertyForwarder<
   const Source extends object,

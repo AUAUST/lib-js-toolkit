@@ -23,6 +23,7 @@ export type Inverted<Target> = {
  * skipped. When two values give the same key, the last wins.
  *
  * @throws {TypeError} When a value is an object or a function.
+ * @pure
  */
 export function invert<Target extends object>(target: Target): Inverted<Target>;
 export function invert(

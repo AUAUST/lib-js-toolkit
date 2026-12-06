@@ -11,6 +11,7 @@ import type { Maybe } from "#types";
  *
  * @throws {RangeError} when `increment` is not a safe integer or the counter
  * would go below zero.
+ * @pure
  */
 export function increment(
   string: string,

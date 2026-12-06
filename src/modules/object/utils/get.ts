@@ -1,6 +1,6 @@
 import type { PropertyValue } from "#types";
 
-/** @confined */
+/** @pure */
 export function get<Target, Key extends PropertyKey>(
   target: Target,
   key: Key,

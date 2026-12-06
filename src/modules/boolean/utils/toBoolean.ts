@@ -2,6 +2,7 @@
  * Converts any value to a boolean by truthiness, as `!!value`; never
  * mutates its input.
  *
+ * @pure
  * @shorthand b
  */
 export function toBoolean<Input extends boolean>(input: Input): Input;

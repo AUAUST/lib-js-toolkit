@@ -69,6 +69,8 @@ export type MemoizedOptions<
  * undefined from a key resolver bypasses cache reads and writes. Caller receivers
  * are ignored; callable resolvers retain their holders. Both resolvers are
  * resolved once at setup.
+ *
+ * @confined
  */
 export function memoize<Closure extends CacheResolver, Key>(
   closure: Closure,

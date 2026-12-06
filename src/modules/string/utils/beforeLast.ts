@@ -3,6 +3,8 @@ import type { Maybe } from "#types";
 /**
  * Returns the part of the string before the last occurrence of the needle, or
  * `undefined` when the needle is missing. A nullish string returns `undefined`.
+ *
+ * @pure
  */
 export function beforeLast(string: string, needle: string): string | undefined;
 export function beforeLast(string: null | undefined, needle: string): undefined;

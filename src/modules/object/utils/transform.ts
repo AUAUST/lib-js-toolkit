@@ -21,6 +21,7 @@ type FunctionMappedKey<Target, Mapper extends Callee> =
   | Exclude<CallReturnType<Mapper>, boolean | undefined>
   | (true extends CallReturnType<Mapper> ? keyof Target : never);
 
+/** @pure */
 export function transform<Target extends Record<string, any>>(
   target: Target,
 ): Target;

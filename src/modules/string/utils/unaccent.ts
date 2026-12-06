@@ -12,6 +12,7 @@ import type { Maybe } from "#types";
  * marks, and spells out ligatures such as `Œ` and `ß`; a nullish string
  * returns `undefined`.
  *
+ * @pure
  * @native variant String.prototype.normalize
  */
 export function unaccent(string: string): string;

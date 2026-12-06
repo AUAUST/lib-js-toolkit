@@ -10,6 +10,7 @@ import type { MaybeAsyncCallee } from "#types";
  * @throws {TypeError} synchronously when the delay is not a number
  * @throws {RangeError} synchronously when the delay is negative or exceeds
  * 2^31 - 1, `Infinity` included
+ * @effectful
  */
 export function after<Result, Arguments extends readonly any[], This>(
   this: This,

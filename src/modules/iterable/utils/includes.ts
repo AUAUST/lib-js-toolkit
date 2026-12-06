@@ -8,6 +8,7 @@ import type { Maybe } from "#types";
  * source returns `undefined`.
  *
  * @throws {TypeError} when the source is not iterable.
+ * @pure
  */
 export function includes<Input>(
   iterable: Iterable<Input>,

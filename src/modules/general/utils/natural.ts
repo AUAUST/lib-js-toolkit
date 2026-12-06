@@ -113,6 +113,7 @@ function orderStrings(left: string, right: string): -1 | 0 | 1 {
  * anything else ties after.
  *
  * @throws What an operand's `valueOf` throws.
+ * @pure
  */
 export function natural(left: unknown, right: unknown): -1 | 0 | 1 {
   const leftValue = valueOf(left);

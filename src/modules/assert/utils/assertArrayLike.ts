@@ -5,6 +5,7 @@ import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 /**
  * @throws {AssertionError} unless the candidate is an array-like value;
  * narrows it in place.
+ * @pure
  */
 export function assertArrayLike(
   candidate: unknown,

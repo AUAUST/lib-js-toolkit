@@ -10,6 +10,7 @@ import type { Maybe } from "#types";
  * search starts at `fromIndex`, `0` by default, a negative one counted from the
  * end; holes are skipped. A nullish array returns `undefined`.
  *
+ * @pure
  * @native variant Array.prototype.indexOf
  */
 export function indexOf<Items extends readonly unknown[]>(

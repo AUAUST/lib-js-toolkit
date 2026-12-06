@@ -5,6 +5,7 @@ import type { Constructor } from "#types";
  * Returns the candidate when it is a constructor.
  *
  * @throws {AssertionError} when the candidate is not a constructor.
+ * @pure
  */
 export function ensureConstructible<Candidate>(
   candidate: Candidate,

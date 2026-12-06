@@ -4,6 +4,7 @@ import { isObject } from "#modules/object/guards/isObject.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is an object; narrows it in place.
+ * @pure
  */
 export function assertObject(
   candidate: unknown,

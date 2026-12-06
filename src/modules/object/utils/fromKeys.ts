@@ -8,6 +8,7 @@ import { isString } from "#modules/string/guards/isString.ts";
  * again and the last result wins.
  *
  * @throws {TypeError} When `keys` is a string or is not iterable.
+ * @pure
  */
 export function fromKeys<const Key extends PropertyKey, Value>(
   keys: Iterable<Key> & object,

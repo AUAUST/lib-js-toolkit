@@ -9,6 +9,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @throws {TypeError} at call time when a source is not iterable.
+ * @pure
  */
 export function concat<Input, Iterables extends readonly Iterable<unknown>[]>(
   iterable: Iterable<Input>,

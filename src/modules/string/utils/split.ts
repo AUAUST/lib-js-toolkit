@@ -5,6 +5,7 @@ import type { Maybe, Split } from "#types";
  * parts. A literal string split by a literal string separator without a limit
  * returns the tuple of its parts. A nullish string returns `undefined`.
  *
+ * @pure
  * @native equal String.prototype.split
  */
 export function split<

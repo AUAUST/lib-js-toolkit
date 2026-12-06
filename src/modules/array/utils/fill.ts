@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * place, negative indices counted from the end, as with `Array.prototype.fill`.
  * Returns the same array. A nullish array returns `undefined`.
  *
+ * @confined
  * @native equal Array.prototype.fill
  */
 export function fill<Item>(

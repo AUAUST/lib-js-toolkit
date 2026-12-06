@@ -7,6 +7,7 @@ import { copyIterable } from "#modules/array/internals/copyIterable.ts";
  * Unlike `toArray`, it never wraps scalars or strings nor maps nullish to `[]`.
  *
  * @throws {TypeError} when the input is a string or not iterable.
+ * @pure
  * @root
  */
 export function asArray<Input extends readonly unknown[]>(

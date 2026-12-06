@@ -1,5 +1,6 @@
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 
+/** @pure */
 export function assertIntegerBounds(min: number, max: number): void {
   if (
     !isSafeInteger(min) ||

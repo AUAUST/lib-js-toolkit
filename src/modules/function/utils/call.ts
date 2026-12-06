@@ -23,6 +23,7 @@ export interface Call {
   ): CallReturnType<Target>;
 }
 
+/** @pure */
 export const call: Call = function call(
   this: unknown,
   callback: Callee,

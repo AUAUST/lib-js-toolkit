@@ -6,6 +6,8 @@ import { isString } from "#modules/string/guards/isString.ts";
 /**
  * Tests one `match` predicate against the target: a callable's truthy result,
  * SameValueZero equality, or a `RegExp` tested from the start of a string target.
+ *
+ * @confined
  */
 export function matchesPredicate(predicate: unknown, target: unknown): boolean {
   return (

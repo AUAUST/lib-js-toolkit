@@ -6,6 +6,7 @@ import type { Fn } from "#types";
 /**
  * @throws {AssertionError} unless the candidate is a generator function;
  * narrows it in place.
+ * @pure
  */
 export function assertGeneratorFunction(
   candidate: unknown,

@@ -5,6 +5,7 @@ import { isNotObject } from "#modules/object/guards/isNotObject.ts";
 /**
  * @throws {AssertionError} when the candidate is an object; removes it from the
  * candidate's type in place.
+ * @pure
  */
 export function assertNotObject<Candidate>(
   candidate: Candidate,
