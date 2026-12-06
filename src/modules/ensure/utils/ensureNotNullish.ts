@@ -5,6 +5,7 @@ import { assertNotNullish } from "#modules/assert/utils/assertNotNullish.ts";
  *
  * @throws {AssertionError} when the candidate is null or undefined.
  * @pure
+ * @shorthand defined
  */
 export function ensureNotNullish<Candidate>(
   candidate: Candidate,

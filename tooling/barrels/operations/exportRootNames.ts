@@ -35,13 +35,9 @@ async function listModuleRootExports(
         return [];
       }
 
-      const shorthands = converter || root
-        ? parseShorthands(tags, file, binding)
-        : [];
-
       return [
         { file, binding },
-        ...shorthands.map((name) => {
+        ...parseShorthands(tags, file, binding).map((name) => {
           return {
             file,
             binding,
@@ -56,9 +52,9 @@ async function listModuleRootExports(
 }
 
 /**
- * Adds to the root `domains` block each converter with its shorthands, each
- * `assert<Type>`, `ensure<Type>` and `when<Type>`, and each helper tagged `@root`
- * with its shorthands, under their own names.
+ * Adds to the root `domains` block each converter, each `assert<Type>`,
+ * `ensure<Type>` and `when<Type>`, and each helper tagged `@root`, under their
+ * own names and their shorthands.
  */
 export async function exportRootNames(
   node: StructureNode,

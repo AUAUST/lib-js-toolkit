@@ -44,7 +44,6 @@ describe("toolkit", () => {
     "measure",
     "measureAsync",
     "memoized",
-    "now",
     "plain",
     "readonly",
     "resolveCallable",

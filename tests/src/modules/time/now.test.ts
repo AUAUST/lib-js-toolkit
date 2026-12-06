@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 
+import * as toolkit from "@auaust/toolkit";
 import { now } from "@auaust/toolkit/time";
 
 describe("now", () => {
@@ -15,5 +16,9 @@ describe("now", () => {
     expectTypeOf(result).toEqualTypeOf<Date>();
     expect(result.getTime()).toBe(Date.now());
     expect(now()).not.toBe(result);
+  });
+
+  test("is exported from the root", () => {
+    expect(toolkit.now).toBe(now);
   });
 });
