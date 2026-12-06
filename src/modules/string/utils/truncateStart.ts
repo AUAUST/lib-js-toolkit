@@ -1,5 +1,4 @@
-import { join } from "#modules/array/utils/join.ts";
-import { assertTruncation } from "#modules/string/internals/assertTruncation.ts";
+import { truncate } from "#modules/string/internals/truncate.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -31,23 +30,5 @@ export function truncateStart(
   length: number,
   ellipsis = "",
 ): string | undefined {
-  // @debt Repeats `truncateEnd`'s nullish return, code-point split and length check; one internal could own the truncation and leave only the slicing here.
-  assertTruncation(length, ellipsis);
-
-  if (string == null) {
-    return;
-  }
-
-  const codePoints = [...string];
-
-  if (codePoints.length <= length) {
-    return string;
-  }
-
-  const ellipsisLength = [...ellipsis].length;
-
-  return (
-    ellipsis +
-    join(codePoints.slice(codePoints.length - length + ellipsisLength), "")
-  );
+  return truncate(string, length, ellipsis, "start");
 }

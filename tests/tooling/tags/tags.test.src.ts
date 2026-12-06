@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-// @debt source-only because the dist guard rejects tooling's transitive source imports (engrenage.1)
+// @debt source-only because the dist guard rejects tooling's transitive source imports (BL-6ae807)
 
 import { native, relates } from "#tooling/tags";
 

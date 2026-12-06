@@ -1,5 +1,6 @@
 /* eslint-disable prefer-rest-params -- allows #113's allocation-free dispatch */
 import { isArray } from "#modules/array/guards/isArray.ts";
+import { join } from "#modules/array/utils/join.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { otherObjectsLeaf, typeParents } from "#modules/guard/constants";
 import { assign } from "#modules/object/utils/assign.ts";
@@ -334,8 +335,7 @@ export function overload<
 >(traps: Traps & Record<Names, unknown>): Overloaded<Traps>;
 export function overload(traps: Readonly<Record<string, unknown>>): unknown {
   const table = resolveTraps(traps);
-  // @debt Joins the trap names with native `Array.prototype.join` instead of the array module's `join`, which the #317 sweep adopted elsewhere.
-  const names = keys(traps).join(", ");
+  const names = join(keys(traps), ", ");
 
   function overloaded(this: unknown): unknown {
     const leaf = typeLeafOf(arguments[0]);

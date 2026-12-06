@@ -20,7 +20,7 @@ export function randomIntegers(
   assertIntegerBounds(min, max);
 
   if (!isSafeInteger(count) || count < 0) {
-    // @debt The count check and message duplicate `array.sample` and `general.count`; a shared non-negative count assertion would own them (backlog utils.10).
+    // @debt The count check and message duplicate `array.sample` and `general.count`; a shared non-negative count assertion would own them (BL-53f221).
     throw new RangeError("Count must be a non-negative safe integer.");
   }
 

@@ -1,4 +1,5 @@
 import { sortItemsBy } from "#modules/array/internals/sortItemsBy.ts";
+import { toCollapsed } from "#modules/array/utils/toCollapsed.ts";
 import type { Comparator } from "#modules/array/types/Comparator.ts";
 import type { SortOptions } from "#modules/array/types/SortOptions.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
@@ -61,7 +62,12 @@ export function sortBy(
     return;
   }
 
-  const sorted = sortItemsBy(array, key, comparatorOrOptions, options);
+  const sorted = sortItemsBy(
+    toCollapsed(array),
+    key,
+    comparatorOrOptions,
+    options,
+  );
 
   for (const [index, item] of sorted.entries()) {
     array[index] = item;

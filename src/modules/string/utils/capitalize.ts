@@ -1,4 +1,4 @@
-import { toUpperCase } from "#modules/string/utils/toUpperCase.ts";
+import { uppercaseFirst } from "#modules/string/internals/uppercaseFirst.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -13,11 +13,7 @@ export function capitalize<Value extends string>(
 export function capitalize(string: null | undefined): undefined;
 export function capitalize(string: Maybe<string>): string | undefined;
 export function capitalize(string: Maybe<string>): string | undefined {
-  if (string == null) {
-    return;
+  if (string != null) {
+    return uppercaseFirst(string);
   }
-
-  const [first = ""] = string;
-
-  return toUpperCase(first) + string.slice(first.length);
 }

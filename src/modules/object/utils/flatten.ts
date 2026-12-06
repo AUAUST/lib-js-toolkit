@@ -1,3 +1,4 @@
+import { join } from "#modules/array/utils/join.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
@@ -52,10 +53,9 @@ function collectLeaves(
       continue;
     }
 
-    // @debt Joins `leafPath` with native `Array.prototype.join` instead of the array module's `join`, which the #317 sweep adopted elsewhere.
     const leafKey = isFunction(separator)
       ? separator(leafPath)
-      : leafPath.join(separator);
+      : join(leafPath, separator);
 
     if (leafKey === undefined) {
       continue;

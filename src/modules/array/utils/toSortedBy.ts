@@ -1,4 +1,4 @@
-import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import { assertNonStringIterable } from "#modules/array/internals/assertNonStringIterable.ts";
 import { sortItemsBy } from "#modules/array/internals/sortItemsBy.ts";
 import type { Comparator } from "#modules/array/types/Comparator.ts";
 import type { SortOptions } from "#modules/array/types/SortOptions.ts";
@@ -55,13 +55,11 @@ export function toSortedBy(
   comparatorOrOptions?: Comparator<unknown> | SortOptions,
   options?: SortOptions,
 ): unknown[] | undefined {
-  if (iterable != null) {
-    // @debt `copyIterable` copies the iterable only to validate it before `sortItemsBy` copies it again into keyed entries; validating without copying would save a pass.
-    return sortItemsBy(
-      copyIterable(iterable),
-      key,
-      comparatorOrOptions,
-      options,
-    );
+  if (iterable == null) {
+    return;
   }
+
+  assertNonStringIterable(iterable);
+
+  return sortItemsBy(iterable, key, comparatorOrOptions, options);
 }

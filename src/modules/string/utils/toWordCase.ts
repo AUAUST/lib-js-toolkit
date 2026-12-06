@@ -1,6 +1,6 @@
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { uppercaseFirst } from "#modules/string/internals/uppercaseFirst.ts";
 import { toLocaleLowerCase } from "#modules/string/utils/toLocaleLowerCase.ts";
-import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
 import type { WordCased } from "#modules/string/types/WordCased.ts";
 import type { WordCaseOptions } from "#modules/string/types/WordCaseOptions.ts";
 import type { Maybe, OptionsOrField } from "#types";
@@ -59,8 +59,5 @@ export function toWordCase(
     return lowered;
   }
 
-  // @debt Repeats `capitalize`'s first-code-point split because `capitalize` takes no locale; a locale-aware `capitalize` would own it.
-  const [first = ""] = lowered;
-
-  return toLocaleUpperCase(first, options) + lowered.slice(first.length);
+  return uppercaseFirst(lowered, options);
 }
