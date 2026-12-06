@@ -1,10 +1,5 @@
 import { applyWith } from "#modules/function/utils/applyWith.ts";
-import type {
-  Callee,
-  CallParameters,
-  CallReturnType,
-  CallThisParameterType,
-} from "#types";
+import type { Callee, CallParameters, CallReturnType } from "#types";
 
 export interface Apply {
   <Target extends Callee<any, readonly []>>(
@@ -16,21 +11,21 @@ export interface Apply {
     args: CallParameters<Target>,
   ): CallReturnType<Target>;
   call<Target extends Callee<any, readonly []>>(
-    thisArg: CallThisParameterType<Target>,
+    thisArg: unknown,
     callback: Target,
     args?: CallParameters<Target>,
   ): CallReturnType<Target>;
   call<Target extends Callee>(
-    thisArg: CallThisParameterType<Target>,
+    thisArg: unknown,
     callback: Target,
     args: CallParameters<Target>,
   ): CallReturnType<Target>;
   apply<Target extends Callee<any, readonly []>>(
-    thisArg: CallThisParameterType<Target>,
+    thisArg: unknown,
     args: readonly [callback: Target, args?: CallParameters<Target>],
   ): CallReturnType<Target>;
   apply<Target extends Callee>(
-    thisArg: CallThisParameterType<Target>,
+    thisArg: unknown,
     args: readonly [callback: Target, args: CallParameters<Target>],
   ): CallReturnType<Target>;
 }

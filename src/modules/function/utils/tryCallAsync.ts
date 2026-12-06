@@ -1,23 +1,17 @@
 import { attemptAsync } from "#modules/function/utils/attemptAsync.ts";
-import type {
-  Callee,
-  CallParameters,
-  CallReturnType,
-  CallThisParameterType,
-} from "#types";
+import type { Callee, CallParameters, CallReturnType } from "#types";
 
 /**
- * Calls `fn` with the receiver and arguments and awaits its result, resolving to
- * `undefined` when the call fails or its promise rejects.
+ * Calls `fn` with `args` and an `undefined` receiver and awaits its result,
+ * resolving to `undefined` when the call fails or its promise rejects.
  *
  * @pure
  */
 export async function tryCallAsync<Fn extends Callee>(
-  this: CallThisParameterType<Fn>,
   fn: Fn,
   ...args: CallParameters<Fn>
 ): Promise<Awaited<CallReturnType<Fn>> | undefined> {
-  const { result } = await attemptAsync.call(this, fn, ...args);
+  const { result } = await attemptAsync(fn, ...args);
 
   return result;
 }

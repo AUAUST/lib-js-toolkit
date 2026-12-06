@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import * as namespace from "@auaust/toolkit/function";
 import { tryCallAsync } from "@auaust/toolkit/function";
-import { callable } from "@auaust/toolkit/protocol";
 
 describe("tryCallAsync", () => {
   test("resolves to the awaited result", async () => {
@@ -26,14 +26,15 @@ describe("tryCallAsync", () => {
     ).resolves.toBeUndefined();
   });
 
-  test("forwards the receiver to callables", async () => {
-    const counter = {
-      value: 2,
-      [callable]() {
-        return this.value;
-      },
-    };
+  test("ignores its own receiver", async () => {
+    function fn(this: unknown) {
+      return this;
+    }
 
-    await expect(tryCallAsync.call({ value: 3 }, counter)).resolves.toBe(3);
+    await expect(tryCallAsync.call({}, fn)).resolves.toBeUndefined();
+
+    await expect({ invoke: tryCallAsync }.invoke(fn)).resolves.toBeUndefined();
+
+    await expect(namespace.tryCallAsync(fn)).resolves.toBeUndefined();
   });
 });

@@ -1,21 +1,15 @@
 import { toPromise } from "#modules/async/utils/toPromise.ts";
-import { applyWith } from "#modules/function/utils/applyWith.ts";
+import { apply } from "#modules/function/utils/apply.ts";
 import type { AttemptResult } from "#modules/function/utils/attempt.ts";
-import type {
-  Callee,
-  CallParameters,
-  CallReturnType,
-  CallThisParameterType,
-} from "#types";
+import type { Callee, CallParameters, CallReturnType } from "#types";
 
 /** @pure */
 export async function attemptAsync<Fn extends Callee>(
-  this: CallThisParameterType<Fn>,
   fn: Fn,
   ...args: CallParameters<Fn>
 ): Promise<AttemptResult<Awaited<CallReturnType<Fn>>>> {
   try {
-    const result = await toPromise(applyWith(fn, this, args));
+    const result = await toPromise(apply(fn, args));
 
     return {
       success: true,

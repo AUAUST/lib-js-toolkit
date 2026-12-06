@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
+import * as namespace from "@auaust/toolkit/function";
 import { attempt, type AttemptResult } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
 
@@ -49,7 +50,7 @@ describe("attempt", () => {
     }
   });
 
-  test("invokes callable objects with their receiver and full arguments", () => {
+  test("invokes callable objects with themselves and full arguments", () => {
     const callback = {
       factor: 2,
       [callable](count: number, ...extra: number[]) {
@@ -61,16 +62,16 @@ describe("attempt", () => {
 
     expectTypeOf(result.result).toEqualTypeOf<number | undefined>();
     expect(result.result).toBe(9);
+  });
 
-    expect(
-      attempt.call(
-        {
-          factor: 3,
-        },
-        callback,
-        4,
-      ).result,
-    ).toBe(12);
+  test("ignores its own receiver", () => {
+    function fn(this: unknown) {
+      return this;
+    }
+
+    expect(attempt.call({}, fn).result).toBeUndefined();
+    expect({ invoke: attempt }.invoke(fn).result).toBeUndefined();
+    expect(namespace.attempt(fn).result).toBeUndefined();
   });
 
   test("captures errors thrown by callable objects", () => {

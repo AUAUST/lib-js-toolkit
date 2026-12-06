@@ -1,10 +1,5 @@
-import { applyWith } from "#modules/function/utils/applyWith.ts";
-import type {
-  Callee,
-  CallParameters,
-  CallReturnType,
-  CallThisParameterType,
-} from "#types";
+import { apply } from "#modules/function/utils/apply.ts";
+import type { Callee, CallParameters, CallReturnType } from "#types";
 
 export type AttemptResult<Result> =
   | {
@@ -20,12 +15,11 @@ export type AttemptResult<Result> =
 
 /** @pure */
 export function attempt<Fn extends Callee>(
-  this: CallThisParameterType<Fn>,
   fn: Fn,
   ...args: CallParameters<Fn>
 ): AttemptResult<CallReturnType<Fn>> {
   try {
-    const result = applyWith(fn, this, args);
+    const result = apply(fn, args);
 
     return {
       success: true,

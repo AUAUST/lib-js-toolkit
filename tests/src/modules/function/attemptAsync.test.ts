@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
+import * as namespace from "@auaust/toolkit/function";
 import { attemptAsync, type AttemptResult } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
 
@@ -43,6 +44,16 @@ describe("attemptAsync", () => {
 
     expectTypeOf(result).toEqualTypeOf<Promise<AttemptResult<"entry">>>();
     expect((await result).result).toBe("entry");
+  });
+
+  test("ignores its own receiver", async () => {
+    function fn(this: unknown) {
+      return this;
+    }
+
+    expect((await attemptAsync.call({}, fn)).result).toBeUndefined();
+    expect((await { invoke: attemptAsync }.invoke(fn)).result).toBeUndefined();
+    expect((await namespace.attemptAsync(fn)).result).toBeUndefined();
   });
 
   test("accepts a sync callback", async () => {

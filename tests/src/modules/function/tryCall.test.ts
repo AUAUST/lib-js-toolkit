@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import * as namespace from "@auaust/toolkit/function";
 import { tryCall } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
 
@@ -17,9 +18,9 @@ describe("tryCall", () => {
     ).toBeUndefined();
   });
 
-  test("forwards the receiver to functions and callables", () => {
-    function read(this: { value: number }) {
-      return this.value;
+  test("ignores its own receiver", () => {
+    function fn(this: unknown) {
+      return this;
     }
 
     const counter = {
@@ -29,8 +30,9 @@ describe("tryCall", () => {
       },
     };
 
-    expect(tryCall.call({ value: 1 }, read)).toBe(1);
-    expect(tryCall(counter)).toBe(2);
-    expect(tryCall.call({ value: 3 }, counter)).toBe(3);
+    expect(tryCall.call({}, fn)).toBeUndefined();
+    expect({ invoke: tryCall }.invoke(fn)).toBeUndefined();
+    expect(namespace.tryCall(fn)).toBeUndefined();
+    expect(tryCall.call({ value: 3 }, counter)).toBe(2);
   });
 });
