@@ -305,3 +305,8 @@ entries:
     tried: template literal for ToString semantics on symbols
     stopped: rule flags it; replaced with isSymbol check plus String
     created: 2026-12-06T17:48:59Z
+  - id: FR-025534
+    subject: doc-length lint on new helper JSDoc
+    tried: JSDoc modeled on sibling detail
+    stopped: auaust/doc-length warned past 30 words; shortened docs
+    created: 2026-12-06T17:53:39Z
