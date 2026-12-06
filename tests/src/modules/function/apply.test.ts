@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { apply, call } from "@auaust/toolkit/function";
+import * as namespace from "@auaust/toolkit/function";
+import { apply, applyWith, call } from "@auaust/toolkit/function";
 import { assign, freeze } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 import type { Callee } from "@auaust/toolkit/types";
@@ -12,7 +13,7 @@ describe("apply", () => {
       callback: Callee<Result, Arguments, This>,
       args: Readonly<Arguments>,
     ): Result {
-      return apply.call(receiver, callback, args);
+      return applyWith(callback, receiver, args);
     }
 
     const receiver = {
@@ -34,7 +35,7 @@ describe("apply", () => {
     expectTypeOf(result).toEqualTypeOf<string>();
     expect(result).toBe("hello worldhello world");
     expect(invoke(receiver, callback, args)).toBe(result);
-    expect(apply.apply(receiver, [protocol, args] as const)).toBe(result);
+    expect(applyWith(protocol, receiver, args)).toBe(result);
     expect(args).toEqual(["world", 2]);
   });
 
@@ -62,10 +63,9 @@ describe("apply", () => {
       prefix: "goodbye",
     };
 
-    const result = apply.call(context, input, ["world", 1]);
-
-    expect(result).toBe("goodbye world");
-    expectTypeOf(result).toEqualTypeOf<string>();
+    expectTypeOf(
+      apply.call(context, input, ["world", 1]),
+    ).toEqualTypeOf<string>();
 
     expectTypeOf(
       apply.apply(context, [input, ["world", 1]]),
@@ -87,52 +87,28 @@ describe("apply", () => {
     apply.apply(context, [input, ["world"]]);
   });
 
-  test("defaults helper receivers to the holder and preserves explicit receivers", () => {
-    const input = {
-      [callable](this: unknown) {
-        return this;
-      },
-    };
-
-    expect(apply.call(undefined, input)).toBe(input);
-
-    for (const receiver of [
-      null,
-      false,
-      0,
-      {},
-      apply,
-      input[callable],
-      input,
-    ]) {
-      expect(apply.call(receiver, input)).toBe(receiver);
+  test("ignores its own receiver", () => {
+    function fn(this: unknown) {
+      return this;
     }
 
     const holder = {
       invoke: apply,
     };
 
-    expect(holder.invoke(input)).toBe(holder);
+    expect(apply(fn)).toBeUndefined();
+    expect(apply.call({}, fn)).toBeUndefined();
+    expect(apply.call(apply, fn)).toBeUndefined();
+    expect(holder.invoke(fn)).toBeUndefined();
+    expect(namespace.apply(fn)).toBeUndefined();
 
-    const detached = holder.invoke;
-
-    expect(detached(input, [])).toBe(input);
-  });
-
-  test("forwards receivers to ordinary functions", () => {
-    function fn(this: unknown) {
-      return this;
-    }
-
-    const context = {
-      value: 42,
+    const input = {
+      [callable](this: unknown) {
+        return this;
+      },
     };
 
-    expect(apply.call(context, fn)).toBe(context);
-    expect(apply(fn)).toBeUndefined();
-    expect(apply.call(call, fn)).toBe(call);
-    expect(apply.call(apply, fn)).toBe(apply);
-    expect(apply.call(null, fn)).toBeNull();
+    expect(holder.invoke(input)).toBe(input);
   });
 
   test("prefers the protocol when a function implements it", () => {

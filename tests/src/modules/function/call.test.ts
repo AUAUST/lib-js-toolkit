@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
-import { apply, call } from "@auaust/toolkit/function";
+import * as namespace from "@auaust/toolkit/function";
+import { call } from "@auaust/toolkit/function";
 import { callable, type Callable } from "@auaust/toolkit/protocol";
 
 describe("call", () => {
@@ -17,16 +18,14 @@ describe("call", () => {
     expect(() => call(42)).toThrow(TypeError);
   });
 
-  test("uses the provided this context when calling the function", () => {
-    const context = {
-      value: 42,
-    };
-
-    function fn(this: typeof context) {
-      return this.value;
+  test("ignores its own receiver", () => {
+    function fn(this: unknown) {
+      return this;
     }
 
-    expect(call.call(context, fn)).toBe(42);
+    expect(call(fn)).toBeUndefined();
+    expect(call.call({}, fn)).toBeUndefined();
+    expect(call.call(call, fn)).toBeUndefined();
   });
 
   test("supports the `Callable` protocol", () => {
@@ -37,7 +36,7 @@ describe("call", () => {
     };
 
     expect(call(object)).toBe(object);
-    expect(call.call(1, object)).toBe(1);
+    expect(call.call(1, object)).toBe(object);
   });
 
   test("a function that also implements `Callable` uses the `Callable` protocol first", () => {
@@ -99,38 +98,24 @@ describe("call", () => {
     call.apply(null, [input, false, "!"]);
   });
 
-  test("defaults helper receivers to the holder and preserves explicit receivers", () => {
-    const input = {
-      [callable](this: unknown) {
-        return this;
-      },
-    };
-
-    expect(call.call(undefined, input)).toBe(input);
-
-    for (const receiver of [null, false, 0, {}, call, input[callable], input]) {
-      expect(call.call(receiver, input)).toBe(receiver);
+  test("ignores a method-style or namespace receiver", () => {
+    function fn(this: unknown) {
+      return this;
     }
 
     const holder = {
       invoke: call,
     };
 
-    expect(holder.invoke(input)).toBe(holder);
+    expect(holder.invoke(fn)).toBeUndefined();
 
-    const detached = holder.invoke;
+    const input = {
+      [callable](this: unknown) {
+        return this;
+      },
+    };
 
-    expect(detached(input)).toBe(input);
-  });
-
-  test("forwards receivers to ordinary functions", () => {
-    function fn(this: unknown) {
-      return this;
-    }
-
-    expect(call(fn)).toBeUndefined();
-    expect(call.call(call, fn)).toBe(call);
-    expect(call.call(apply, fn)).toBe(apply);
-    expect(call.call(null, fn)).toBeNull();
+    expect(holder.invoke(input)).toBe(input);
+    expect(namespace.call(fn)).toBeUndefined();
   });
 });

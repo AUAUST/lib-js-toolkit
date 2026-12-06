@@ -8,12 +8,10 @@ import type {
 
 export interface Apply {
   <Target extends Callee<any, readonly []>>(
-    this: CallThisParameterType<Target>,
     callback: Target,
     args?: CallParameters<Target>,
   ): CallReturnType<Target>;
   <Target extends Callee>(
-    this: CallThisParameterType<Target>,
     callback: Target,
     args: CallParameters<Target>,
   ): CallReturnType<Target>;
@@ -37,11 +35,16 @@ export interface Apply {
   ): CallReturnType<Target>;
 }
 
-/** @pure */
+/**
+ * Calls `callback` with the `args` list and an `undefined` receiver, whatever
+ * receiver `apply` itself gets; a `Callable` receives itself. Use `applyWith`
+ * for an explicit receiver.
+ *
+ * @pure
+ */
 export const apply: Apply = function apply(
-  this: unknown,
   callback: Callee,
   args: readonly unknown[] = [],
 ): unknown {
-  return applyWith(callback, this, args);
+  return applyWith(callback, undefined, args);
 };

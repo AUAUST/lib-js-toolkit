@@ -8,7 +8,6 @@ import type {
 
 export interface Call {
   <Target extends Callee>(
-    this: CallThisParameterType<Target>,
     callback: Target,
     ...args: CallParameters<Target>
   ): CallReturnType<Target>;
@@ -23,11 +22,16 @@ export interface Call {
   ): CallReturnType<Target>;
 }
 
-/** @pure */
+/**
+ * Calls `callback` with `args` and an `undefined` receiver, whatever receiver
+ * `call` itself gets; a `Callable` receives itself. Use `callWith` for an
+ * explicit receiver.
+ *
+ * @pure
+ */
 export const call: Call = function call(
-  this: unknown,
   callback: Callee,
   ...args: unknown[]
 ): unknown {
-  return applyWith(callback, this, args);
+  return applyWith(callback, undefined, args);
 } as Call;
