@@ -13,10 +13,5 @@
     "#tooling/tags",
     "#types",
     "#types/*"
-  ],
-  "tsconfig#stubs": [
-    "src/tsconfig.json",
-    "tests/tsconfig.json",
-    "tooling/tsconfig.json"
   ]
 }

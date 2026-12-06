@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["**/*.test.ts", "**/*.test.dist.ts", "setup.ts", "**/*.d.ts"],
+  "compilerOptions": {
+    "paths": {},
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo",
+    "skipLibCheck": false
+  }
+}

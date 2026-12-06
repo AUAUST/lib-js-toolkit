@@ -38,13 +38,13 @@
   "files": [],
   "references": [
     {
-      "path": "./tsconfig.src.json"
+      "path": "./src/tsconfig.json"
     },
     {
-      "path": "./tsconfig.tests.json"
+      "path": "./tests/tsconfig.json"
     },
     {
-      "path": "./tsconfig.tooling.json"
+      "path": "./tooling/tsconfig.json"
     }
   ]
 }

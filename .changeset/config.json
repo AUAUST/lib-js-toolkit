@@ -3,7 +3,7 @@
   "baseBranch": "main",
   "access": "restricted",
   "format": "auto",
-  "changelog": "@changesets/cli/changelog",
+  "changelog": "@auaust/engrenage/changesets/changelog",
   "commit": false,
   "ignore": [],
   "fixed": [],

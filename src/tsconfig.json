@@ -1,3 +1,33 @@
 {
-  "extends": "../tsconfig.src.json"
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts"],
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/typescript/tsconfig.src.tsbuildinfo",
+    "rootDir": "..",
+    "target": "ESNext",
+    "lib": [
+      "es2021",
+      "es2022.array",
+      "es2022.error",
+      "es2022.object",
+      "es2022.regexp",
+      "es2022.string",
+      "es2023.array",
+      "es2023.intl",
+      "es2024.collection",
+      "es2024.object",
+      "es2024.promise",
+      "es2024.regexp",
+      "es2024.string"
+    ],
+    "types": [
+      "@auaust/engrenage/apis/timers",
+      "@auaust/engrenage/apis/performance",
+      "@auaust/engrenage/apis/console",
+      "@auaust/engrenage/apis/crypto"
+    ]
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "extends": "../tsconfig.tests.json"
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts", "../src/env.d.ts"],
+  "exclude": ["**/fixtures/**"],
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/typescript/tsconfig.tests.tsbuildinfo",
+    "rootDir": "..",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "types": ["node"]
+  }
 }

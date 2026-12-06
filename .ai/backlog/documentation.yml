@@ -12,3 +12,13 @@ entries:
     why: "Settled in AUAUST/lib-js-toolkit#103: JSDoc never contains `@example`, because hand-written examples drift."
     want: Each test file has a dedicated example suite showing illustrative usage; examples are generated from it, so they are correct by construction. Decide whether examples are generated, and where they appear (JSDoc, README, skill).
     done: decided, or obsolete if examples are dropped for good.
+  - id: BL-881db5
+    title: Past CHANGELOG.md releases predate the change line format
+    sites:
+      - CHANGELOG.md
+    want: every release in `- <Verb> <change> (<hash>)` lines, breaking changes marked `!`
+    done: engrenage migrations @auaust/toolkit lists each past breaking change
+    facts:
+      - engrenage 0.23 migration note asks each CHANGELOG.md rewritten to `- <Verb> <change> (<hash>)` lines (pnpm engrenage migrations --from 0.22.4)
+      - engrenage parseChangelog reads 0 changes from every release 0.0.1-0.8.0 of this file (scratch parse, 2026-12-06)
+    created: 2026-12-06T10:43:58Z

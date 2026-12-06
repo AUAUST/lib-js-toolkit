@@ -1,3 +1,12 @@
 {
-  "extends": "../tsconfig.tooling.json"
+  "extends": "../tsconfig.json",
+  "include": ["../*.config.ts", "../.*.ts", "**/*.ts", "../src/env.d.ts"],
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/typescript/tsconfig.tooling.tsbuildinfo",
+    "rootDir": "..",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "types": ["node"]
+  }
 }

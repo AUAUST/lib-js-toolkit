@@ -3,16 +3,19 @@ agent-instructions:
   purpose: project rules in `AGENTS.md` and `.claude/rules/` that must change.
   entries:
     - BL-1a4134
+    - BL-840756
 documentation:
   purpose: the root README and other published package documentation.
   entries:
     - BL-9b48c5
     - BL-77e389
+    - BL-881db5
 engrenage:
   purpose: "`@auaust/engrenage` shared instructions, CLI commands and generated files."
   entries:
     - BL-6ae807
     - BL-681bf9
+    - BL-970541
 issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:
