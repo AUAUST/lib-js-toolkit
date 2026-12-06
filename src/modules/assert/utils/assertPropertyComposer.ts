@@ -1,7 +1,7 @@
 import { AssertionError } from "#errors/AssertionError.ts";
 import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isPropertyComposer } from "#modules/composer/guards/isPropertyComposer.ts";
-import type { PropertyComposer } from "#modules/composer/utils/propertyComposer.ts";
+import type { PropertyComposer } from "#modules/composer/utils/property.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a property composer;

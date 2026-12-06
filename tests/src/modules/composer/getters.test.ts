@@ -1,16 +1,16 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, getterComposers } from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
 
-describe("getterComposers", () => {
+describe("getters", () => {
   test("preserves symbol keys and receiver binding", () => {
     const token = Symbol("token");
 
-    const result = compose(
+    const result = composer.compose(
       {
         count: 2,
       },
-      getterComposers({
+      composer.getters({
         [token](this: { count: number }) {
           return this.count;
         },
@@ -24,6 +24,6 @@ describe("getterComposers", () => {
       readonly [token]: number;
     }>();
 
-    expect(compose(getterComposers({}))).toEqual({});
+    expect(composer.compose({}, composer.getters({}))).toEqual({});
   });
 });

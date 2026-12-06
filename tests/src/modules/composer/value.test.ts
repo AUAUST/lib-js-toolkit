@@ -1,16 +1,17 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, valueComposer } from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
 import { ownDescriptor } from "@auaust/toolkit/object";
 
-describe("valueComposer", () => {
+describe("value", () => {
   test("defines writable values, including special keys", () => {
     const token = Symbol("token");
 
-    const result = compose(
-      valueComposer("__proto__", null),
-      valueComposer(token, undefined),
-      valueComposer(0, false),
+    const result = composer.compose(
+      {},
+      composer.value("__proto__", null),
+      composer.value(token, undefined),
+      composer.value(0, false),
     );
 
     expect(ownDescriptor(result, "__proto__")).toEqual({
@@ -35,7 +36,7 @@ describe("valueComposer", () => {
       return value;
     }
 
-    const result = compose(valueComposer("identity", identity));
+    const result = composer.compose({}, composer.value("identity", identity));
 
     expect(result.identity).toBe(identity);
     expectTypeOf(result.identity).toEqualTypeOf<typeof identity>();

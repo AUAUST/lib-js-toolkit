@@ -1,9 +1,9 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, valueComposers } from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
 import { create, ownKeys } from "@auaust/toolkit/object";
 
-describe("valueComposers", () => {
+describe("values", () => {
   test("includes own symbols and hidden keys but omits inherited keys", () => {
     const token = Symbol("token");
 
@@ -21,15 +21,16 @@ describe("valueComposers", () => {
       },
     );
 
-    const result = compose(valueComposers(values));
+    const result = composer.compose({}, composer.values(values));
 
     expect(ownKeys(result)).toEqual(["hidden", token]);
     expect(result.hidden).toBe(2);
     expect(result[token]).toBe(false);
-    expect(compose(valueComposers({}))).toEqual({});
+    expect(composer.compose({}, composer.values({}))).toEqual({});
 
-    const inferred = compose(
-      valueComposers({
+    const inferred = composer.compose(
+      {},
+      composer.values({
         value: 1,
         empty: null,
       }),
@@ -48,11 +49,11 @@ describe("valueComposers", () => {
       },
     };
 
-    const result = compose(valueComposers(methods));
+    const result = composer.compose({}, composer.values(methods));
 
     expect(result.collect).toBe(methods.collect);
     expect(result.collect("a", "b")).toEqual(["a", "b"]);
     expectTypeOf(result.collect).toEqualTypeOf<typeof methods.collect>();
-    expect(compose(valueComposers({}))).toEqual({});
+    expect(composer.compose({}, composer.values({}))).toEqual({});
   });
 });

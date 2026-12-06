@@ -1,6 +1,9 @@
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { PropertyDescriptor } from "#types";
 
+/**
+ * An entry `compose` defines: a property descriptor and its `name`.
+ */
 export type PropertyComposer<
   Name extends PropertyKey = PropertyKey,
   Descriptor extends PropertyDescriptor = PropertyDescriptor,
@@ -8,6 +11,9 @@ export type PropertyComposer<
   name: Name;
 };
 
+/**
+ * A data or accessor descriptor, never mixing their attributes.
+ */
 export type PropertyCompositionDescriptor = Pick<
   PropertyDescriptor,
   "enumerable" | "configurable"
@@ -27,8 +33,13 @@ export type PropertyCompositionDescriptor = Pick<
       }
   );
 
-/** @pure */
-export function propertyComposer<
+/**
+ * Creates an entry defining `key` with `descriptor`. Omitted attributes default
+ * to enumerable and configurable, and a data property to read-only.
+ *
+ * @pure
+ */
+export function property<
   Key extends PropertyKey,
   const Descriptor extends PropertyCompositionDescriptor,
 >(key: Key, descriptor: Descriptor): PropertyComposer<Key, Descriptor> {

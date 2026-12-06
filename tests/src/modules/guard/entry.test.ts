@@ -17,7 +17,7 @@ describe("guard", () => {
     expect(string.isString).toBe(guard.isString);
     expect(composer.isPropertyComposer).toBe(guard.isPropertyComposer);
 
-    for (const domain of [
+    const domains: readonly object[] = [
       toolkit.array,
       toolkit.async,
       toolkit.boolean,
@@ -26,7 +26,9 @@ describe("guard", () => {
       toolkit.number,
       toolkit.object,
       toolkit.string,
-    ]) {
+    ];
+
+    for (const domain of domains) {
       for (const [name, candidate] of Object.entries(domain)) {
         if (name in guard) {
           expect(guard).toHaveProperty(name, candidate);

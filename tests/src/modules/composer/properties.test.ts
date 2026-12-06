@@ -1,14 +1,15 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, propertyComposers } from "@auaust/toolkit/composer";
-import { ownDescriptor, proto } from "@auaust/toolkit/object";
+import * as composer from "@auaust/toolkit/composer";
+import { create, ownDescriptor, proto } from "@auaust/toolkit/object";
 
-describe("propertyComposers", () => {
+describe("properties", () => {
   test("infers data and accessor descriptors independently", () => {
     let stored = 1;
 
-    const result = compose(
-      compose.properties({
+    const result = composer.compose(
+      {},
+      composer.properties({
         fixed: {
           value: "fixed",
         },
@@ -52,7 +53,7 @@ describe("propertyComposers", () => {
     // @ts-expect-error Getter-only descriptors produce readonly properties.
     result.doubled = 1;
 
-    propertyComposers({
+    composer.properties({
       // @ts-expect-error Data descriptors cannot contain accessors.
       invalid: {
         value: 1,
@@ -64,8 +65,9 @@ describe("propertyComposers", () => {
   test("preserves symbol keys and descriptor flags", () => {
     const token = Symbol("token");
 
-    const result = compose(
-      propertyComposers({
+    const result = composer.compose(
+      {},
+      composer.properties({
         [token]: {
           value: true,
           enumerable: false,
@@ -85,20 +87,14 @@ describe("propertyComposers", () => {
     expectTypeOf(result).toEqualTypeOf<{ [token]: true }>();
   });
 
-  test("applies descriptor maps in order to the supplied base", () => {
+  test("defines descriptor maps on the supplied target", () => {
     const base = {
-      value: false,
+      kept: false,
     };
 
-    const result = compose(
+    const result = composer.compose(
       base,
-      compose.properties({
-        value: {
-          value: 1,
-          writable: true,
-        },
-      }),
-      compose.properties({
+      composer.properties({
         value: {
           get() {
             return "last" as const;
@@ -109,24 +105,15 @@ describe("propertyComposers", () => {
 
     expect(result).toBe(base);
     expect(result.value).toBe("last");
-    expectTypeOf(result).toEqualTypeOf<{ readonly value: "last" }>();
 
-    if (false) {
-      // @ts-expect-error A known non-configurable property cannot be overwritten.
-      compose(
-        compose.properties({
-          fixed: {
-            value: 1,
-            configurable: false,
-          },
-        }),
-        compose.value("fixed", 2),
-      );
-    }
+    expectTypeOf(result).toEqualTypeOf<{
+      kept: boolean;
+      readonly value: "last";
+    }>();
   });
 
   test("accepts an empty descriptor map", () => {
-    const result = compose(propertyComposers({}));
+    const result = composer.compose(create<{}>(null), composer.properties({}));
 
     expect(proto(result)).toBeNull();
     expect(result).toEqual({});

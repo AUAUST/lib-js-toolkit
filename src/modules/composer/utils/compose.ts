@@ -1,165 +1,117 @@
+import { StateError } from "#errors/StateError.ts";
 import { isArray } from "#modules/array/guards/isArray.ts";
-import { flat } from "#modules/array/utils/flat.ts";
-import { isPropertyComposer } from "#modules/composer/guards/isPropertyComposer.ts";
-import { getterComposer } from "#modules/composer/utils/getterComposer.ts";
-import { getterComposers } from "#modules/composer/utils/getterComposers.ts";
-import {
-  propertyComposer,
-  type PropertyComposer,
-} from "#modules/composer/utils/propertyComposer.ts";
-import {
-  propertyComposers,
-  type ComposedProperties,
-  type PropertyComposers,
-} from "#modules/composer/utils/propertyComposers.ts";
-import { valueComposer } from "#modules/composer/utils/valueComposer.ts";
-import { valueComposers } from "#modules/composer/utils/valueComposers.ts";
-import { create } from "#modules/object/utils/create.ts";
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
-import { finalize } from "#modules/object/utils/finalize.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import type { ComposedProperties } from "#modules/composer/utils/properties.ts";
+import type { PropertyComposer } from "#modules/composer/utils/property.ts";
 import type {
   DefinedProperties,
   Extended,
-  Fn,
+  Simplify,
   UnionToIntersection,
 } from "#types";
 
-export type CompositionInput = PropertyComposer | readonly PropertyComposer[];
+/**
+ * An entry `compose` defines, a list of entries, or a skipped falsy entry.
+ */
+export type CompositionInput =
+  | PropertyComposer
+  | readonly PropertyComposer[]
+  | false
+  | null
+  | undefined;
 
-type FirstEntry<
-  Entries extends readonly CompositionInput[],
-> = Entries extends readonly [
-  infer First extends PropertyComposer,
-  ...unknown[],
-]
-  ? Exclude<keyof First, keyof PropertyDescriptor | "name"> extends never
-    ? Entries
-    : never
-  : Entries;
-
-type EntryDescriptors<
-  Entry extends PropertyComposer,
-> = Entry extends PropertyComposer<infer Name, infer Descriptor>
-  ? Record<Name, Descriptor>
-  : never;
-
+/**
+ * The member a single entry defines.
+ */
 export type ComposedEntry<
   Entry extends PropertyComposer,
-> = Entry extends PropertyComposer
-  ? DefinedProperties<EntryDescriptors<Entry>, Record<PropertyKey, undefined>>
+> = Entry extends PropertyComposer<infer Name, infer Descriptor>
+  ? DefinedProperties<Record<Name, Descriptor>, Record<PropertyKey, undefined>>
   : never;
 
-export type Composed<
-  Base extends object,
+type Skipped = false | null | undefined;
+
+type DefinedMembers<Input> = ComposedProperties<
+  Input,
+  Input extends readonly PropertyComposer[]
+    ? UnionToIntersection<ComposedEntry<Input[number]>>
+    : Input extends PropertyComposer
+      ? ComposedEntry<Input>
+      : {}
+>;
+
+/**
+ * The members an input defines: optional when the input may be a skipped
+ * falsy entry.
+ */
+export type ComposedMembers<Input extends CompositionInput> = [
+  Extract<Input, Skipped>,
+] extends [never]
+  ? DefinedMembers<Input>
+  : [Exclude<Input, Skipped>] extends [never]
+    ? {}
+    : Partial<DefinedMembers<Exclude<Input, Skipped>>>;
+
+type EntriesMembers<
   Entries extends readonly CompositionInput[],
-> = Entries extends readonly [
-  infer Head extends CompositionInput,
-  ...infer Tail extends CompositionInput[],
-]
-  ? Composed<
-      Exclude<
-        keyof PropertyComposers<{}>,
-        keyof PropertyComposer[]
-      > extends keyof Head
-        ? Base extends Fn
-          ? Extended<Base, ComposedProperties<Head>>
-          : keyof Base extends never
-            ? ComposedProperties<Head>
-            : Extended<Base, ComposedProperties<Head>>
-        : Head extends readonly PropertyComposer[]
-          ? Composed<Base, Head>
-          : Head extends PropertyComposer
-            ? Extended<Base, ComposedEntry<Head>>
-            : never,
-      Tail
-    >
-  : Entries extends readonly []
-    ? Base
-    : Extended<
-        Base,
-        UnionToIntersection<
-          ComposedEntry<Extract<Entries[number], PropertyComposer>>
-        >
-      >;
-
-type InputEntry<
-  Input extends CompositionInput,
-> = Input extends readonly PropertyComposer[] ? Input[number] : Input;
-
-type LockedNames<Entry> = Entry extends PropertyComposer<
-  infer Name,
-  infer Descriptor
->
-  ? Descriptor extends { configurable: false }
-    ? Name
-    : never
-  : never;
-
-type ValidEntries<
-  Entries extends readonly CompositionInput[],
-  Locked extends PropertyKey = never,
-> = Entries extends readonly [
-  infer Head extends CompositionInput,
-  ...infer Tail extends CompositionInput[],
-]
-  ? Extract<InputEntry<Head>["name"], Locked> extends never
-    ? readonly [
-        Head,
-        ...ValidEntries<Tail, Locked | LockedNames<InputEntry<Head>>>,
+> = Entries extends readonly [infer Only extends CompositionInput]
+  ? ComposedMembers<Only>
+  : Entries extends readonly [
+        infer Head extends CompositionInput,
+        ...infer Tail extends readonly CompositionInput[],
       ]
-    : never
-  : Entries;
+    ? Simplify<ComposedMembers<Head> & EntriesMembers<Tail>>
+    : Entries extends readonly []
+      ? {}
+      : Partial<UnionToIntersection<ComposedMembers<Entries[number]>>>;
 
-function doCompose<
-  Base extends Fn,
+/**
+ * `Target` extended with the members each entry defines.
+ */
+export type Composed<
+  Target extends object,
+  Entries extends readonly CompositionInput[],
+> = keyof Target extends never
+  ? Target extends Function
+    ? Target & EntriesMembers<Entries>
+    : EntriesMembers<Entries>
+  : Extended<Target, EntriesMembers<Entries>>;
+
+/**
+ * Defines each entry on `target`, in order, and returns `target`. Skips `false`,
+ * `null` and `undefined` entries, so `condition && entry` composes conditional
+ * members, typed optional.
+ *
+ * @throws {StateError} When `target` already owns an entry's name, an earlier
+ * entry's included.
+ * @confined
+ */
+export function compose<
+  Target extends object,
   const Entries extends readonly CompositionInput[],
->(
-  base: Base,
-  ...entries: Entries & ValidEntries<Entries>
-): Base & Composed<{}, Entries>;
-function doCompose<const Entries extends readonly CompositionInput[]>(
-  ...entries: Entries & FirstEntry<Entries> & ValidEntries<Entries>
-): Composed<{}, Entries>;
-function doCompose<
-  Base extends object,
-  const Entries extends readonly CompositionInput[],
->(
-  base: Base extends readonly PropertyComposer[]
-    ? never
-    : Base extends { name: PropertyKey }
-      ? Exclude<keyof Base, keyof PropertyDescriptor | "name"> extends never
-        ? never
-        : Base
-      : Base,
-  ...entries: Entries & ValidEntries<Entries>
-): Composed<Base, Entries>;
-function doCompose(...inputs: readonly object[]): object {
-  const [first, ...rest] = inputs;
+>(target: Target, ...entries: Entries): Composed<Target, Entries>;
+export function compose(
+  target: object,
+  ...entries: readonly CompositionInput[]
+): object {
+  for (const input of entries) {
+    if (input == null || input === false) {
+      continue;
+    }
 
-  const hasBase = first && !isArray(first) && !isPropertyComposer(first);
+    for (const entry of isArray(input) ? input : [input]) {
+      const { name, ...descriptor } = entry;
 
-  const target = hasBase ? first : create(null);
+      if (hasOwn(target, name)) {
+        throw new StateError(
+          `Existing property ${String(name)} cannot be composed on target.`,
+        );
+      }
 
-  const entries = flat(hasBase ? rest : inputs) as PropertyComposer[];
-
-  for (const entry of entries) {
-    const { name, ...descriptor } = entry;
-
-    defineProperty(target, name, descriptor);
+      defineProperty(target, name, descriptor);
+    }
   }
 
   return target;
 }
-
-// @debt The module-level `finalize(...)` call carries no `/* @__PURE__ */` annotation, unlike `createWhen` and `uint32Source` sites, so bundlers keep it in shared chunks when the export is unused.
-/** @confined */
-export const compose = finalize(doCompose, {
-  getter: getterComposer,
-  getters: getterComposers,
-  property: propertyComposer,
-  properties: propertyComposers,
-  value: valueComposer,
-  values: valueComposers,
-  method: valueComposer,
-  methods: valueComposers,
-});

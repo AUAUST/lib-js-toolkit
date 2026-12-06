@@ -1,20 +1,13 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { sleep } from "@auaust/toolkit/async";
-import {
-  compose,
-  getterComposer,
-  getterComposers,
-  propertyComposer,
-  propertyComposers,
-  valueComposer,
-  valueComposers,
-} from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
+import { StateError } from "@auaust/toolkit/errors";
 import {
   create,
   defineProperty,
-  entries,
   hasOwn,
+  keys,
   ownDescriptor,
   proto,
 } from "@auaust/toolkit/object";
@@ -23,72 +16,50 @@ import { createInstances } from "#tests/fixtures/values.ts";
 
 describe("compose", () => {
   test.for(createInstances())("accepts native target %s", (target) => {
-    const result = compose(target, compose.value("fixture", "value"));
+    const result = composer.compose(target, composer.value("fixture", "value"));
 
     expect(result).toBe(target);
     expect(result.fixture).toBe("value");
     expectTypeOf(result.fixture).toEqualTypeOf<"value">();
   });
 
-  describe.each(
-    entries({
-      getter: getterComposer,
-      getters: getterComposers,
-      method: valueComposer,
-      methods: valueComposers,
-      property: propertyComposer,
-      properties: propertyComposers,
-      value: valueComposer,
-      values: valueComposers,
-    }),
-  )("%s", (name, helper) => {
-    test("exposes the standalone helper with its signature", () => {
-      expect(compose[name]).toBe(helper);
-      expectTypeOf(compose[name]).toEqualTypeOf<typeof helper>();
-    });
+  test("keeps the target's prototype", () => {
+    const empty = composer.compose(create<{}>(null));
+
+    const result = composer.compose(
+      create<{}>(null),
+      composer.value("value", 1),
+    );
+
+    expect(proto(empty)).toBeNull();
+    expect(proto(result)).toBeNull();
+    expect(proto(composer.compose({}))).toBe(proto({}));
+    expect(result.value).toBe(1);
+    expectTypeOf(result).toEqualTypeOf<{ value: 1 }>();
   });
 
-  test("preserves generic getter maps", () => {
+  test("types generic getter and value maps without a cast", () => {
     function fromGetters<Getters extends Record<PropertyKey, () => unknown>>(
       getters: Getters,
     ): { readonly [Key in keyof Getters]: ReturnType<Getters[Key]> } {
-      return compose(compose.getters(getters));
+      return composer.compose({}, composer.getters(getters));
     }
 
-    function fromGettersWithBase<
-      Getters extends Record<PropertyKey, () => unknown>,
-    >(
-      getters: Getters,
-    ): { readonly [Key in keyof Getters]: ReturnType<Getters[Key]> } {
-      return compose({}, compose.getters(getters));
-    }
-
-    expect(fromGetters({ answer: () => 42 }).answer).toBe(42);
-    expect(fromGettersWithBase({ answer: () => 42 }).answer).toBe(42);
-  });
-
-  test("preserves generic value maps", () => {
     function fromValues<Values extends object>(
       values: Values,
     ): { -readonly [Key in keyof Values]: Values[Key] } {
-      return compose(compose.values(values));
+      return composer.compose({}, composer.values(values));
     }
 
-    function fromValuesWithBase<Values extends object>(
-      values: Values,
-    ): { -readonly [Key in keyof Values]: Values[Key] } {
-      return compose({}, compose.values(values));
-    }
-
+    expect(fromGetters({ answer: () => 42 }).answer).toBe(42);
     expect(fromValues({ answer: 42 }).answer).toBe(42);
-    expect(fromValuesWithBase({ answer: 42 }).answer).toBe(42);
   });
 
   test("preserves readonly maps and declared numeric and symbol keys", () => {
     const token = Symbol("token");
 
     const getters = { 1: () => 42, [token]: () => "token" } as const;
-    const result = compose(compose.getters(getters));
+    const result = composer.compose({}, composer.getters(getters));
 
     expect(result[1]).toBe(42);
     expect(result[token]).toBe("token");
@@ -99,7 +70,7 @@ describe("compose", () => {
     }>();
 
     const values = { answer: 42 } as const;
-    const writable = compose(compose.values(values));
+    const writable = composer.compose({}, composer.values(values));
 
     expectTypeOf(writable).toEqualTypeOf<{ answer: 42 }>();
   });
@@ -111,7 +82,7 @@ describe("compose", () => {
       computed: { get: () => true },
     } as const;
 
-    const result = compose(compose.properties(descriptors));
+    const result = composer.compose({}, composer.properties(descriptors));
 
     expect(result.fixed).toBe("fixed");
     expect(result.mutable).toBe(42);
@@ -124,86 +95,18 @@ describe("compose", () => {
     }>();
   });
 
-  test("composes hand-built property composer arrays", () => {
+  test("composes hand-built entry arrays", () => {
     const entries: ReturnType<
-      typeof compose.value<"answer", number>
-    >[] = [compose.value("answer", 42)];
+      typeof composer.value<"answer", number>
+    >[] = [composer.value("answer", 42)];
 
-    const result = compose(entries);
+    const result = composer.compose({}, entries);
 
     expect(result.answer).toBe(42);
     expectTypeOf(result).toEqualTypeOf<{ answer: number }>();
   });
 
-  test("creates null-prototype objects without a base", () => {
-    const empty = compose();
-    const result = compose(compose.value("value", 1));
-
-    expect(proto(empty)).toBeNull();
-    expect(proto(result)).toBeNull();
-    expect(result.value).toBe(1);
-    expectTypeOf(empty).toEqualTypeOf<{}>();
-    expectTypeOf(result).toEqualTypeOf<{ value: 1 }>();
-  });
-
-  test("distinguishes a first descriptor from a base using its keys", () => {
-    const descriptor = {
-      name: "answer" as const,
-      value: 42,
-    };
-
-    const result = compose(descriptor);
-
-    const base = {
-      name: "base",
-      extra: true,
-    };
-
-    const extended = compose(base, compose.value("added", 1));
-    const empty = {};
-
-    expect(proto(result)).toBeNull();
-    expect(result.answer).toBe(42);
-    expect(extended).toBe(base);
-    expect(extended.name).toBe("base");
-    expect(compose(empty)).toBe(empty);
-
-    expectTypeOf(extended).toEqualTypeOf<{
-      name: string;
-      extra: boolean;
-      added: 1;
-    }>();
-  });
-
-  test("handles later entries as descriptors without applying the heuristic", () => {
-    const result = compose(
-      {},
-      {
-        ...compose.value("answer", 42),
-        extra: true,
-      },
-    );
-
-    expect(result.answer).toBe(42);
-    expect(hasOwn(result, "extra")).toBe(false);
-    expectTypeOf(result).toEqualTypeOf<{ answer: 42 }>();
-  });
-
-  test("accepts a plural helper first without a base", () => {
-    const result = compose(
-      compose.values({
-        answer: 42,
-        ready: true,
-      }),
-    );
-
-    expect(proto(result)).toBeNull();
-    expect(result.answer).toBe(42);
-    expect(result.ready).toBe(true);
-    expectTypeOf(result).toEqualTypeOf<{ answer: 42; ready: true }>();
-  });
-
-  test("extends the base in place without reading existing getters", () => {
+  test("extends the target in place without reading existing getters", () => {
     let reads = 0;
 
     const prototype = {
@@ -225,7 +128,7 @@ describe("compose", () => {
       },
     });
 
-    const result = compose(base, compose.value("value", 2));
+    const result = composer.compose(base, composer.value("value", 2));
 
     expect(result).toBe(base);
     expect(reads).toBe(0);
@@ -239,37 +142,117 @@ describe("compose", () => {
     expect(hasOwn(base, "value")).toBe(true);
   });
 
-  test("applies overrides sequentially in values and types", () => {
-    const base = {
-      value: "base",
-      untouched: true,
-    };
+  test("throws on a name the target already owns", () => {
+    const base = { a: 1 };
 
-    const result = compose(
-      base,
-      compose.value("value", 1),
-      compose.getter("value", () => false),
-      compose.values({
-        value: "last",
-      }),
+    expect(() => {
+      return composer.compose(base, composer.value("a", 2));
+    }).toThrow(StateError);
+
+    expect(() => {
+      return composer.compose(
+        {},
+        composer.value("b", 1),
+        composer.getter("b", () => 2),
+      );
+    }).toThrow(StateError);
+
+    const locked = defineProperty({}, "value", {
+      value: 1,
+    });
+
+    expect(() => {
+      return composer.compose(locked, composer.value("value", 2));
+    }).toThrow(StateError);
+
+    expect(base.a).toBe(1);
+    expect(ownDescriptor(locked, "value")?.value).toBe(1);
+  });
+
+  test("shadows inherited members", () => {
+    class Base {
+      greet() {
+        return "base";
+      }
+    }
+
+    const result = composer.compose(
+      new Base(),
+      composer.method("greet", () => "own"),
     );
 
-    expect(result.value).toBe("last");
-    expect(base.value).toBe("last");
+    expect(result.greet()).toBe("own");
+  });
+
+  test("gives members the descriptors of a class instance", () => {
+    function run() {
+      return 1;
+    }
+
+    const result = composer.compose(
+      {},
+      composer.method("run", run),
+      composer.value("x", 1),
+      composer.getter("size", () => 1),
+    );
+
+    expect(keys(result)).toEqual(["x"]);
+
+    expect(ownDescriptor(result, "run")).toEqual({
+      value: run,
+      writable: true,
+      enumerable: false,
+      configurable: true,
+    });
+
+    expect(ownDescriptor(result, "x")).toEqual({
+      value: 1,
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
+
+    expect(ownDescriptor(result, "size")).toEqual({
+      get: expect.any(Function),
+      set: undefined,
+      enumerable: false,
+      configurable: true,
+    });
+  });
+
+  test("skips falsy entries and types their members optional", () => {
+    const flag = Boolean(Math.random() < 2);
+
+    const result = composer.compose(
+      {},
+      flag && composer.getters({ size: () => 1 }),
+      null,
+      undefined,
+      false,
+      composer.value("x", 1),
+    );
+
+    expect(result.size).toBe(1);
+    expect(hasOwn(result, "x")).toBe(true);
 
     expectTypeOf(result).toEqualTypeOf<{
-      untouched: boolean;
-      value: "last";
+      readonly size?: number;
+      x: 1;
     }>();
+
+    const skipped = composer.compose({}, !flag && composer.value("x", 1));
+
+    expect(hasOwn(skipped, "x")).toBe(false);
+    expectTypeOf(skipped).toEqualTypeOf<{ x?: 1 }>();
   });
 
   test("infers mixed entries and preserves function signatures", async () => {
     const token = Symbol("token");
 
-    const result = compose(
+    const result = composer.compose(
       {},
-      compose.value(token, undefined),
-      compose.getters({
+      composer.value(token, undefined),
+      composer.getters({
         bar() {
           return 2;
         },
@@ -277,12 +260,12 @@ describe("compose", () => {
           return true;
         },
       }),
-      compose.method("async", async (value: string) => {
+      composer.method("async", async (value: string) => {
         await sleep(0);
 
         return value.length;
       }),
-      compose.methods({
+      composer.methods({
         meep(value = 0) {
           return value;
         },
@@ -305,14 +288,14 @@ describe("compose", () => {
   });
 
   test("reuses entries and preserves receivers", () => {
-    const getter = compose.getter(
+    const getter = composer.getter(
       "doubled",
       function (this: { count: number }) {
         return this.count * 2;
       },
     );
 
-    const method = compose.method(
+    const method = composer.method(
       "add",
       function (this: { count: number }, amount: number) {
         this.count += amount;
@@ -321,21 +304,8 @@ describe("compose", () => {
       },
     );
 
-    const first = compose(
-      {
-        count: 2,
-      },
-      getter,
-      method,
-    );
-
-    const second = compose(
-      {
-        count: 10,
-      },
-      getter,
-      method,
-    );
+    const first = composer.compose({ count: 2 }, getter, method);
+    const second = composer.compose({ count: 10 }, getter, method);
 
     expect(first.add(3)).toBe(5);
     expect(first.doubled).toBe(10);
@@ -343,80 +313,30 @@ describe("compose", () => {
     expect(first.add.call(second, 1)).toBe(11);
   });
 
-  test("rejects redefinitions of non-configurable properties", () => {
-    const locked = compose.property("value", {
-      value: 1,
-      configurable: false,
-    });
-
-    expect(() => {
-      // @ts-expect-error A known non-configurable property cannot be overwritten.
-      compose(locked, compose.value("value", 2));
-    }).toThrow(TypeError);
-
-    const base = defineProperty({}, "value", {
-      value: 1,
-    });
-
-    expect(() => {
-      return compose(base, compose.value("value", 2));
-    }).toThrow(TypeError);
-
-    expect(ownDescriptor(base, "value")?.value).toBe(1);
-  });
-
-  test("accepts only a base followed by composer entries", () => {
+  test("accepts only entries after the target", () => {
     if (!false) {
       return;
     }
 
-    // @ts-expect-error Only the first argument may be a base object.
-    compose({}, {});
-    // @ts-expect-error A helper cannot be followed by a base object.
-    compose(compose.value("value", 1), {});
+    // @ts-expect-error Only the first argument is the target.
+    composer.compose({}, {});
+    // @ts-expect-error The target is required.
+    composer.compose();
   });
 
-  test("resets descriptor defaults when replacing earlier properties", () => {
-    const writable = compose(
-      compose.value("value", 1),
-      compose.property("value", {
-        value: "readonly",
-      }),
-    );
-
-    const getter = compose(
-      compose.property("value", {
-        get() {
-          return 1;
-        },
-        set(ignored: number) {},
-      }),
-      compose.getters({
-        value() {
-          return "getter";
-        },
-      }),
-    );
-
-    expect(ownDescriptor(writable, "value")?.writable).toBe(false);
-    expect(ownDescriptor(getter, "value")?.set).toBeUndefined();
-    expectTypeOf(writable).toEqualTypeOf<{ readonly value: "readonly" }>();
-    expectTypeOf(getter).toEqualTypeOf<{ readonly value: string }>();
-  });
-
-  test("supports functions as base", () => {
-    function baseFunction(this: any, repeat: number) {
-      if (this && "str" in this) {
+  test("supports functions as target", () => {
+    function baseFunction(this: unknown, repeat: number) {
+      if (this != null && hasOwn(this, "str")) {
         return String(this.str).repeat(repeat);
       }
 
       return "x".repeat(repeat);
     }
 
-    const composed = compose(
+    const composed = composer.compose(
       baseFunction,
-      compose.value("count", 5),
-      compose.methods({
+      composer.value("count", 5),
+      composer.methods({
         pow2(value: number) {
           return value * value;
         },
@@ -424,17 +344,9 @@ describe("compose", () => {
     );
 
     expect(composed(3)).toBe("xxx");
-
-    expect(
-      composed.call(
-        {
-          str: "y",
-        },
-        2,
-      ),
-    ).toBe("yy");
-
+    expect(composed.call({ str: "y" }, 2)).toBe("yy");
     expect(composed.count).toBe(5);
     expect(composed.pow2(4)).toBe(16);
+    expectTypeOf(composed).parameter(0).toEqualTypeOf<number>();
   });
 });

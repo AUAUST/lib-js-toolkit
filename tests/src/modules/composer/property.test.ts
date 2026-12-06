@@ -1,14 +1,15 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, propertyComposer } from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
 import { ownDescriptor } from "@auaust/toolkit/object";
 
-describe("propertyComposer", () => {
+describe("property", () => {
   test("preserves accessors and descriptor flags", () => {
     let stored = 1;
 
-    const result = compose(
-      propertyComposer("value", {
+    const result = composer.compose(
+      {},
+      composer.property("value", {
         get() {
           return stored;
         },
@@ -27,11 +28,12 @@ describe("propertyComposer", () => {
   });
 
   test("infers readonly and writable data descriptors", () => {
-    const result = compose(
-      propertyComposer("fixed", {
+    const result = composer.compose(
+      {},
+      composer.property("fixed", {
         value: "fixed",
       }),
-      propertyComposer("mutable", {
+      composer.property("mutable", {
         value: 1,
         writable: true,
       }),
@@ -54,13 +56,13 @@ describe("propertyComposer", () => {
     }
 
     // @ts-expect-error Data descriptors cannot contain accessors.
-    propertyComposer("invalid", {
+    composer.property("invalid", {
       value: 1,
       get: () => 1,
     });
 
     // @ts-expect-error Accessor descriptors cannot specify writability.
-    propertyComposer("invalid", {
+    composer.property("invalid", {
       writable: true,
       get: () => 1,
     });

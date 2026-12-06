@@ -1,18 +1,18 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { compose, getterComposer } from "@auaust/toolkit/composer";
+import * as composer from "@auaust/toolkit/composer";
 
-describe("getterComposer", () => {
+describe("getter", () => {
   test("stays lazy and produces a readonly property", () => {
     let reads = 0;
 
-    const entry = getterComposer("value", () => {
+    const entry = composer.getter("value", () => {
       reads += 1;
 
       return "value" as const;
     });
 
-    const result = compose(entry);
+    const result = composer.compose({}, entry);
 
     expect(reads).toBe(0);
     expect(result.value).toBe("value");
