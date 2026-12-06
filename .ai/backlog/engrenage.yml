@@ -14,11 +14,3 @@ entries:
     facts:
       - engrenage 0.22 takes role companions as whole-name placeholder globs only (AUAUST/lib-js-engrenage BL-a9b5db), so the is<Rest> to assert, ensure and when check was removed
     created: 2026-12-05T20:43:21Z
-  - id: BL-970541
-    title: Environments src, tests and tooling lack a structure purpose
-    sites:
-      - engrenage.config.ts
-    want: each environment states its purpose, confirmed by the user
-    facts:
-      - "gate warns `src has no purpose: set one on its environment structure`, same for tests and tooling (engrenage 0.23.0 gate)"
-    created: 2026-12-06T10:43:59Z

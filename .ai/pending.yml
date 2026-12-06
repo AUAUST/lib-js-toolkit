@@ -1,0 +1,7 @@
+entries:
+  - id: PD-645e53
+    subject: pre-0.15 .ai debt and scratchpad files
+    what: "triage .ai/debt.md and .ai/scratchpad.md into backlog and #327, then delete them"
+    why: curation pass, apart from the config cleanup worker
+    owner: engrenage migration review
+    created: 2026-12-06T13:41:29Z
