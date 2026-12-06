@@ -1,5 +1,5 @@
 import { StateError } from "#errors/StateError.ts";
-import { isArray } from "#modules/array/guards/isArray.ts";
+import { toArray } from "#modules/array/utils/toArray.ts";
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type {
@@ -189,7 +189,7 @@ export function compose(
       continue;
     }
 
-    for (const entry of isArray(input) ? input : [input]) {
+    for (const entry of toArray(input)) {
       const { name, ...descriptor } = entry;
 
       if (hasOwn(target, name)) {

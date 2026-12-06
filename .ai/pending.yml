@@ -11,9 +11,3 @@ entries:
     why: runs after the current batches land so the audit covers them
     owner: user request 2026-12-06
     created: 2026-12-06T16:03:19Z
-  - id: PD-6e0fa3
-    subject: compose uses toArray
-    what: replace isArray ternary in compose.ts:192 with toArray; match keeps ternary
-    why: "worker on #330 changes files in main checkout"
-    owner: shape session request
-    created: 2026-12-06T17:35:50Z
