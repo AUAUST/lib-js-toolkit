@@ -1,5 +1,66 @@
 # @auaust/toolkit
 
+## 0.9.0
+
+### Minor Changes
+
+- Change! `call`, `apply`, `attempt`, `attemptAsync`, `tryCall` and `tryCallAsync` ignore their own receiver and invoke the callback with an `undefined` receiver, like `callback(...args)` (05771a86b)
+  - Migrate: Replace `call.call(thisArg, fn, ...args)`, `apply.call(thisArg, fn, args)`, `attempt.call(thisArg, fn)` and methods stored on a holder with `callWith` or `applyWith`.
+- Change! `compose` requires its target as first argument (aeaaa06ad)
+  - Migrate: Replace `compose(...entries)` with `compose({}, ...entries)`, or `compose(create(null), ...entries)` for a null-prototype object.
+- Change! `compose` throws a `StateError` when its target already owns an entry's name (aeaaa06ad)
+  - Migrate: Define each name once; assign over an existing member after composing.
+- Change! The `composer` entry factories are named `value`, `values`, `getter`, `getters`, `property` and `properties` (aeaaa06ad)
+  - Migrate: Rename `valueComposer(s)`, `getterComposer(s)` and `propertyComposer(s)`; import `* as composer` to read them as `composer.value`.
+- Remove! The factories on `compose` (`compose.value`, `compose.getters` and the others) (aeaaa06ad)
+  - Migrate: Call the `composer` entry's factories, `compose.method(s)` becoming `composer.method(s)`.
+- Change! Composed getters are non-enumerable, as class getters (aeaaa06ad)
+  - Migrate: Use `composer.property` with `enumerable: true` where a getter must stay enumerable.
+- Add `composer.method` and `composer.methods`, defining non-enumerable methods as a class does (aeaaa06ad)
+- Add skipping of `false`, `null` and `undefined` entries in `compose`, their members typed optional (aeaaa06ad)
+- Change! The getters and methods `once`, `memoize`, `cache`, `stopwatch` and `defer` add to their result are non-enumerable, as class members (4cbcde192)
+  - Migrate: Read these members by name instead of enumerating them with `Object.keys` or a spread.
+- Change! `constant(x)` to return `x` deeply frozen instead of a function returning `x`, accepting only primitives, arrays, plain objects and already frozen objects, and throwing a `TypeError` naming the first rejected path (625c65af6)
+  - Migrate: replace each `constant(x)` call with `() => x`.
+- Add `object.traverse`, visiting a value and, depth-first, the own properties of each object its visitor enters, each object once, without invoking accessors (625c65af6)
+- Remove! The `forwarder` module, its `@auaust/toolkit/forwarder` entry and the root `forwarder` namespace (158abad0d)
+  - Migrate: Replace `forward(target, ...)` with `composer.compose(target, ...)`, and `forwardMethods(target, source, ...)` with `composer.compose(target, composer.forwardMethods(source, ...))`, likewise for properties; `forward.as` becomes `composer.forwardAs`.
+- Remove! The singular `methodForwarder` and `propertyForwarder`, array inputs and the `enumerable` and `configurable` forwarding options (158abad0d)
+  - Migrate: Pass each member as its own argument to `composer.forwardMethods` or `composer.forwardProperties`.
+- Change! Forwarded methods are non-enumerable, writable data properties always calling the source as `this`; key-sourced ones need the target as `this`, as class methods do (158abad0d)
+  - Migrate: Call a key-sourced forwarded method on its target instead of a detached reference.
+- Change! Forwarded members are configurable, and forwarded properties throw a `TypeError` when the source rejects a write (158abad0d)
+- Fix forwarded properties to throw a `TypeError` when their key source is `null` or `undefined` (158abad0d)
+
+### Patch Changes
+
+- Add `object.deepFreeze`, freezing a value and every object reachable through its own data properties (e83591799)
+- Fix `DeepReadonly` turning primitives into `never` and functions into objects that cannot be called, keeping both as they are at every level (41a2bc274)
+- Fix `hasOwn` narrowing a declared or indexed property to `unknown`: the narrowed property now keeps the target's value type, without `undefined` for an optional property (acdef90d3)
+- Fix `ObjectEntry<object>` resolving to `never`: an object with no known keys now gives `[string, unknown]` entries, so `entries` on an `object` is typed (08c9ff6a9)
+- Change the keyer overload of `flatten` to accept any `object` target (08c9ff6a9)
+- Add an optional `Method` parameter to `MethodName`, keeping only the names of methods fitting that callee shape (08c9ff6a9)
+- Change `every` from `@auaust/toolkit/iterable` to return a plain `boolean` over a one-shot iterator, a type predicate no longer narrowing a source the call consumes (08c9ff6a9)
+- Change `insecureRandom` to call `Math.random` on each call instead of aliasing it, so it follows a later replacement of `Math.random` (142807988)
+- Add `natural`, a comparator ordering strings in natural order, so `"file2"` sorts before `"file10"`, with the same result on every host (e791032d8)
+- Add `only` to `@auaust/toolkit/array`, returning an array's single item, or `undefined` when it holds none or several (642323000)
+- Add `only` to `@auaust/toolkit/iterable`, returning an iterable's single value, or `undefined` when it yields none or several, reading at most two values and closing the source (642323000)
+- Add `partition` to `@auaust/toolkit/array`, splitting items into those a predicate accepts and the rest, a type guard narrowing both sides (6fbc6b42f)
+- Add `partition` to `@auaust/toolkit/iterable`, splitting values into arrays of those a predicate accepts and the rest, a type guard narrowing both sides (6fbc6b42f)
+- Fix `pipeCompare` to compare transformed values by SameValueZero, so values both transformed to `NaN` are equal (b20cfa0c4)
+- Add `matches` to `@auaust/toolkit/predicate`, building a type guard telling whether a string matches a regular expression, never reading or changing its `lastIndex` (d662afecf)
+- Fix `roundTo` returning floating-point artifacts for a decimal step: `roundTo(0.3, 0.1)` now returns `0.3` (71ba99cb6)
+- Add `single` to `@auaust/toolkit/array`, returning an array's only item and throwing a `RangeError` when it holds none or several (8da2abb5d)
+- Add `single` to `@auaust/toolkit/iterable`, returning an iterable's only value and throwing a `RangeError` when it yields none or several, reading at most two values and closing the source (8da2abb5d)
+- Add `only` to `@auaust/toolkit/object`, returning an object's only own enumerable string-keyed entry as a `[key, value]` pair, or `undefined` when it has none or several (8da2abb5d)
+- Add `single` to `@auaust/toolkit/object`, returning an object's only own enumerable string-keyed entry as a `[key, value]` pair and throwing a `RangeError` when it has none or several (8da2abb5d)
+- Add `now` to the root entry (08466df72)
+- Change `defined` to be the same function as `ensureNotNullish`, its default error message now ending with the received value (08466df72)
+- Add `string.raw`, the native `String.raw` (08466df72)
+- Add `object.hasValue` and `object.hasOwnValue`, checking that a key, inherited or own, holds a value by SameValueZero (08466df72)
+- Fix `after`, `debounce` and `sleep` firing almost at once on a delay above 2^31 - 1 milliseconds, `Infinity` included: they now throw a `RangeError` (33b0dc27b)
+- Add `uniqueBy` to `@auaust/toolkit/iterable`, lazily yielding the first value per key a function or property name derives, keys compared by SameValueZero (4a8e0f62b)
+
 ## 0.8.0
 
 ### Minor Changes
