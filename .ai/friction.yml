@@ -250,3 +250,8 @@ entries:
     tried: array literal of root namespaces in guard entry test
     stopped: TS2590 after composer grew; typed the array readonly object[]
     created: 2026-12-06T15:39:17Z
+  - id: FR-b1540d
+    subject: commit gate output truncated
+    tried: piped git commit through tail
+    stopped: related backlog lines lost; saved later hook output to a log
+    created: 2026-12-06T15:59:33Z

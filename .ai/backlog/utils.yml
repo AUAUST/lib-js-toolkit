@@ -153,11 +153,12 @@ entries:
       - "input to #136's composer and forwarder reconciliation, being designed (analyser, 2026-12-06)"
     created: 2026-12-06T15:03:32Z
   - id: BL-e8121a
-    title: No helper splits settled promise results into values and reasons
+    title: No helper extracts settled promise values and reasons
     sites:
       - src/modules/async/utils/awaitAll.ts
-      - AUAUST/lib-js-toolkit#344
-    want: "an allSettled counterpart of awaitAll, or a split of its results, after #344 lands"
+    want: an allSettled counterpart of awaitAll yielding values and reasons
+    facts:
+      - partition with a status guard splits settled results into typed fulfilled and rejected objects (#344, 6fbc6b42)
     leads:
       - engrenage MI-6d327a writes splitSettled in src/nexus/cli/utils (curation gatherers, 2026-12-06)
     created: 2026-12-06T15:25:04Z

@@ -11,12 +11,6 @@
 
 ===
 
-Feedback from engrenage, 2026-11-25, awaiting the Compass (#327) on scope
-
-- A `successful()` wrapper: semantics unstated; overlaps `attempt`, `attemptAsync`, `tryCall`.
-
-===
-
 `compose.when(condition, property, value)` and `compose.when(condition, assignable)`
 
 `condition` = `!!value(condition)` -> a callable is resolved
@@ -24,9 +18,3 @@ Feedback from engrenage, 2026-11-25, awaiting the Compass (#327) on scope
 `compose.when(condition, property, value)` = `if (condition) { target[propery] = value }`
 
 `compose.when(condition, assignable)` = `if (condition) { assign(target, assignable) }`
-
-===
-
-The composer creates property descriptors and "bundles" objects by the end. It might make sense to have a simple version that has roughly the same interface but instead changes the object directly. This way, the above `.when` examples could quite literally be implemented as the example snippet instead of going through the overhead of descriptors + assignments.
-
-- Open: `doCompose` already defines properties on a given base (`compose.ts:136-150`), so the overhead is descriptors, not bundling; does a mutating variant still pay off, and does `when` belong in #136?
