@@ -290,3 +290,13 @@ entries:
     tried: pnpm exec tsc with file args
     stopped: TS5112 refused while tsconfig exists; passed --ignoreConfig
     created: 2026-12-06T17:39:24Z
+  - id: FR-0d5490
+    subject: dispatch base sha typed from short hash
+    tried: wrote full sha from memory in brief
+    stopped: wrong sha; read git rev-parse HEAD and messaged worker
+    created: 2026-12-06T17:41:15Z
+  - id: FR-ea8377
+    subject: engrenage effect lint on closure let
+    tried: tagging inner functions @confined over a let cursor
+    stopped: let read charged observing; const holder per once.ts
+    created: 2026-12-06T17:44:32Z
