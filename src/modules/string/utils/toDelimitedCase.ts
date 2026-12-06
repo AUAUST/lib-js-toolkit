@@ -1,8 +1,7 @@
 import { join } from "#modules/array/utils/join.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
-import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
-import type { DelimitedCased } from "#modules/string/types/DelimitedCased.ts";
+import type { CasingOptions, DelimitedCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

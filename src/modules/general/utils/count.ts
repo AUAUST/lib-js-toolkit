@@ -6,7 +6,7 @@ import { keys } from "#modules/object/utils/keys.ts";
 import { countable } from "#modules/protocol/symbols";
 import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
 import { isString } from "#modules/string/guards/isString.ts";
-import type { Countable } from "#modules/protocol/types/Countable.ts";
+import type { Countable } from "#modules/protocol/types";
 
 /** @pure */
 export function count(

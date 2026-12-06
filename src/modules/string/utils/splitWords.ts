@@ -6,8 +6,7 @@ import {
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { remove } from "#modules/string/utils/remove.ts";
 import { unaccent } from "#modules/string/utils/unaccent.ts";
-import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
-import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { CasingOptions, SplitWords } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

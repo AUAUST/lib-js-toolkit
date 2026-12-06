@@ -4,7 +4,7 @@ import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { identity } from "#modules/general/utils/identity.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
-import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callable } from "#modules/protocol/types";
 import type {
   Callee,
   CallParameters,

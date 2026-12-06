@@ -1,8 +1,7 @@
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { uppercaseFirst } from "#modules/string/internals/uppercaseFirst.ts";
 import { toLocaleLowerCase } from "#modules/string/utils/toLocaleLowerCase.ts";
-import type { WordCased } from "#modules/string/types/WordCased.ts";
-import type { WordCaseOptions } from "#modules/string/types/WordCaseOptions.ts";
+import type { WordCased, WordCaseOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

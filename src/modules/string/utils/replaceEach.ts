@@ -1,7 +1,7 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { entries } from "#modules/object/utils/entries.ts";
 import { isString } from "#modules/string/guards/isString.ts";
-import type { ReplaceEachOptions } from "#modules/string/types/ReplaceEachOptions.ts";
+import type { ReplaceEachOptions } from "#modules/string/types";
 import type { Maybe } from "#types";
 
 /**

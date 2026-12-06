@@ -1,5 +1,5 @@
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import type { Guarded } from "#modules/predicate/types/Guarded.ts";
+import type { Guarded } from "#modules/predicate/types";
 import type { Callee, UnionToIntersection } from "#types";
 
 /**

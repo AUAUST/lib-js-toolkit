@@ -3,8 +3,7 @@ import { map } from "#modules/array/utils/map.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
 import { toWordCase } from "#modules/string/utils/toWordCase.ts";
-import type { CamelCased } from "#modules/string/types/CamelCased.ts";
-import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
+import type { CamelCased, CasingOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

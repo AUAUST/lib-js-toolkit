@@ -1,5 +1,5 @@
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
-import type { ProtocolRegistry } from "#modules/protocol/types/ProtocolRegistry.ts";
+import type { ProtocolRegistry } from "#modules/protocol/types";
 
 /** @pure */
 export function implementsProtocol<Protocol extends keyof ProtocolRegistry>(

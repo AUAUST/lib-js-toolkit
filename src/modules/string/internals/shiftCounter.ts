@@ -1,7 +1,7 @@
 import { max } from "#modules/math/utils/max.ts";
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { trailingDigitsPattern } from "#modules/string/constants";
-import type { CounterOptions } from "#modules/string/types/CounterOptions.ts";
+import type { CounterOptions } from "#modules/string/types";
 
 /**
  * Adds `step` to the trailing counter of `string`, or appends one after

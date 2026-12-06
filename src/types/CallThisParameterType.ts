@@ -1,4 +1,4 @@
-import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callable } from "#modules/protocol/types";
 
 export type CallThisParameterType<Target> = Target extends Callable<
   any,

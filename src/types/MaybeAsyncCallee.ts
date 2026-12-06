@@ -1,4 +1,4 @@
-import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callable } from "#modules/protocol/types";
 import type { Fn } from "#types/Fn.ts";
 import type { MaybePromise } from "#types/MaybePromise.ts";
 

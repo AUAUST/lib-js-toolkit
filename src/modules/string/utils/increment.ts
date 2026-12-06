@@ -1,6 +1,6 @@
 import { flag } from "#modules/general/utils/flag.ts";
 import { shiftCounter } from "#modules/string/internals/shiftCounter.ts";
-import type { IncrementOptions } from "#modules/string/types/IncrementOptions.ts";
+import type { IncrementOptions } from "#modules/string/types";
 import type { Maybe } from "#types";
 
 /**

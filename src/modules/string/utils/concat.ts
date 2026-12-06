@@ -1,6 +1,6 @@
 import { join } from "#modules/array/utils/join.ts";
 import { splitSeparatorOptions } from "#modules/string/internals/splitSeparatorOptions.ts";
-import type { SeparatorOptions } from "#modules/string/types/SeparatorOptions.ts";
+import type { SeparatorOptions } from "#modules/string/types";
 import type { Maybe } from "#types";
 
 /**

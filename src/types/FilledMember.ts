@@ -1,6 +1,8 @@
-import type { Countable } from "#modules/protocol/types/Countable.ts";
-import type { Emptiable } from "#modules/protocol/types/Emptiable.ts";
-import type { EmptyCountable } from "#modules/protocol/types/EmptyCountable.ts";
+import type {
+  Countable,
+  Emptiable,
+  EmptyCountable,
+} from "#modules/protocol/types";
 import type { FilledContainer } from "#types/FilledContainer.ts";
 import type { NonBlankString } from "#types/NonBlankString.ts";
 

@@ -275,3 +275,8 @@ entries:
     tried: committing .ai/handoffs file
     stopped: commit gate refuses local files; left it uncommitted
     created: 2026-12-06T16:27:20Z
+  - id: FR-fd805e
+    subject: worktree gate lints changed files only
+    tried: gate --worktree after generating domain type barrels
+    stopped: 51 untouched importers failed import-type-barrels; found by full eslint run
+    created: 2026-12-06T16:50:13Z

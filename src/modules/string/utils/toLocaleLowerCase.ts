@@ -1,5 +1,5 @@
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
-import type { LocaleOptions } from "#modules/string/types/LocaleOptions.ts";
+import type { LocaleOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

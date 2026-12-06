@@ -1,5 +1,5 @@
 import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
-import type { LocaleOptions } from "#modules/string/types/LocaleOptions.ts";
+import type { LocaleOptions } from "#modules/string/types";
 
 /**
  * Uppercases the first code point of the string following `locale`, keeping an

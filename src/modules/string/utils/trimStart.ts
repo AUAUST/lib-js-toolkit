@@ -1,6 +1,6 @@
 import { charRunPattern } from "#modules/string/internals/charRunPattern.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
-import type { TrimOptions } from "#modules/string/types/TrimOptions.ts";
+import type { TrimOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

@@ -1,8 +1,7 @@
 import { joinCasedWords } from "#modules/string/internals/joinCasedWords.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
-import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
-import type { KebabCased } from "#modules/string/types/KebabCased.ts";
+import type { CasingOptions, KebabCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

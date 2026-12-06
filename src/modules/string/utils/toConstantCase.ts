@@ -1,8 +1,7 @@
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { toDelimitedCase } from "#modules/string/utils/toDelimitedCase.ts";
 import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
-import type { CasingOptions } from "#modules/string/types/CasingOptions.ts";
-import type { ConstantCased } from "#modules/string/types/ConstantCased.ts";
+import type { CasingOptions, ConstantCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
 /**

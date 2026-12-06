@@ -1,8 +1,7 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { copyIterable } from "#modules/array/internals/copyIterable.ts";
 import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
-import type { Comparator } from "#modules/array/types/Comparator.ts";
-import type { SortOptions } from "#modules/array/types/SortOptions.ts";
+import type { Comparator, SortOptions } from "#modules/array/types";
 import type { Maybe } from "#types";
 
 /**

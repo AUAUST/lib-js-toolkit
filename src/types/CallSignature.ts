@@ -1,5 +1,5 @@
 import type { callable } from "#modules/protocol/symbols";
-import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callable } from "#modules/protocol/types";
 
 export type CallSignature<Target> = Target extends Callable
   ? Target[typeof callable]

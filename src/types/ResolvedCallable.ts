@@ -1,4 +1,4 @@
-import type { Callable } from "#modules/protocol/types/Callable.ts";
+import type { Callable } from "#modules/protocol/types";
 import type { Callee } from "#types/Callee.ts";
 
 export type ResolvedCallable<T extends Callee> = T extends Callable<

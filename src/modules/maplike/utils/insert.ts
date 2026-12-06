@@ -1,4 +1,4 @@
-import type { MapLike } from "#modules/maplike/types/MapLike.ts";
+import type { MapLike } from "#modules/maplike/types";
 
 /**
  * Stores `value` under `key` and returns `map`.

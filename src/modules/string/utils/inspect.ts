@@ -11,7 +11,7 @@ import { inspectList } from "#modules/string/internals/inspectList.ts";
 import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
 import { ownDataValue } from "#modules/string/internals/ownDataValue.ts";
 import type { InspectContext } from "#modules/string/internals/InspectContext.ts";
-import type { InspectOptions } from "#modules/string/types/InspectOptions.ts";
+import type { InspectOptions } from "#modules/string/types";
 
 const identifierPattern = /^[A-Za-z_$][\w$]*$/;
 

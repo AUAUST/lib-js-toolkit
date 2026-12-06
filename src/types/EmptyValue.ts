@@ -1,4 +1,4 @@
-import type { Emptiable } from "#modules/protocol/types/Emptiable.ts";
+import type { Emptiable } from "#modules/protocol/types";
 
 export type EmptyValue =
   | ""

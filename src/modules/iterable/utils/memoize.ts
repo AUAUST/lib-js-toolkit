@@ -1,6 +1,6 @@
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { freeze } from "#modules/object/utils/freeze.ts";
-import type { MemoizedIterable } from "#modules/iterable/types/MemoizedIterable.ts";
+import type { MemoizedIterable } from "#modules/iterable/types";
 import type { Maybe } from "#types";
 
 /**
