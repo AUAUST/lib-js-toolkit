@@ -196,16 +196,13 @@ entries:
     leads:
       - defer is confined for calling assign on the promise it creates itself, a fresh value (64c04a6c)
     created: 2026-12-06T14:47:02Z
-  - id: BL-557eb6
-    title: call and apply forward a module namespace as receiver when called as namespace members
+  - id: BL-23921e
+    title: insert throws TypeError where forward throws StateError for the same owned-key conflict
     sites:
-      - src/modules/function/utils/call.ts:27-34
-      - src/modules/function/utils/apply.ts:41-47
-    why: "Decision: call and apply ignore their own this, receivers coming only through callWith and applyWith (user, 2026-12-06); breaking, minor bump below 1.0.0"
-    want: call and apply ignore their own this, receivers coming only through callWith and applyWith; or a stated receiver contract excluding namespaces
+      - src/modules/object/utils/insert.ts
+      - src/modules/forwarder/utils/forward.ts
+      - src/modules/composer/utils/compose.ts
+    want: One error class for an owned-key conflict across helpers
     facts:
-      - Under Vitest, t.call(fn) after import * as t gives fn the Module object as this, and a Callable gets it instead of itself (run, 2026-12-06)
-      - Native ESM calls a namespace member with the namespace as this (ECMAScript, MemberExpression call semantics)
-    leads:
-      - Bundlers rewriting namespace member access to direct bindings pass undefined instead, so behavior varies by build (unrun, 2026-12-06)
-    created: 2026-12-06T14:48:50Z
+      - "Four owned-key conflict policies exist: redefine (compose), StateError (forward), TypeError (insert), skip (136 composition analysis, 2026-12-06)"
+    created: 2026-12-06T15:03:32Z

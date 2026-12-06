@@ -78,3 +78,11 @@ entries:
     facts:
       - 62d274c0 moved let state into const holder objects to reach confined, keeping the same state and behavior
     created: 2026-12-06T14:55:58Z
+  - id: BL-0b08e3
+    title: import-effects accepts a pure tag on helpers writing their target argument
+    sites:
+      - src/modules/object/utils/defineProperties.ts
+    want: A write to a parameter charges confined
+    facts:
+      - defineProperties, forwardMethods and forwardProperties were tagged pure while writing their target, and lint reported nothing (64c04a6c)
+    created: 2026-12-06T15:03:33Z

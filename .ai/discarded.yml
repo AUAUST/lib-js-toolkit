@@ -179,3 +179,24 @@ entries:
     need: lower the utils effect ceiling (BL-0578df)
     reason: user rejects splitting effectful helpers into their own directory or role
     created: 2026-12-06T14:23:00Z
+  - id: DS-238c5e
+    subject: fluent builder for object composition
+    need: "readable typed multi-kind object building, #136"
+    reason: bundles every kind, no toolkit chain precedent; descriptor entries meet the needs
+    leads:
+      - "Koa delegates and zod extend are the prior art, weighed 2026-12-06 for #136"
+    created: 2026-12-06T15:01:31Z
+  - id: DS-afb200
+    subject: function steps as compose entries
+    need: "unified composer and forwarder entries, #136"
+    reason: named descriptors already express every needed kind; callable steps break when() resolution
+    facts:
+      - when() resolves callable branches through value() (src/modules/when/utils/when.ts)
+    created: 2026-12-06T15:01:31Z
+  - id: DS-fab3f3
+    subject: per-kind define helpers replacing composer
+    need: "creating and mutating objects of several member kinds, #136"
+    reason: nesting or statements per kind; loses readable single-call builds consumers use
+    facts:
+      - 12 compose call sites in engrenage and INTSCR clients mix values, getters and methods
+    created: 2026-12-06T15:01:31Z

@@ -19,3 +19,8 @@ entries:
     happened: shape dispatched a worker per trivial helper, each barred from committing
     expected: batch a few trivial changes per worker, each committed by the worker
     created: 2026-12-06T14:26:44Z
+  - id: IL-6b4ed9
+    subject: batch split ignoring cross-module dependencies
+    happened: "shape split #337 by module; batch 1 failed the gate on untagged callees elsewhere"
+    expected: check dependencies between batches before splitting a sweep
+    created: 2026-12-06T14:43:25Z

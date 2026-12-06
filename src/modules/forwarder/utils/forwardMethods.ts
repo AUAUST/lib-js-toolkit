@@ -12,7 +12,7 @@ import type { MaybeArray, MaybeArrayElement, MethodName } from "#types";
  * property of `target`, resolved on every call.
  *
  * @throws {StateError} When `target` already owns a forwarded name.
- * @pure
+ * @confined
  */
 export function forwardMethods<
   Target extends object,
