@@ -5,6 +5,10 @@ import { isArray } from "@auaust/toolkit/guard";
 import { createValues, type FixtureValue } from "#tests/fixtures/values.ts";
 
 describe("isArray", () => {
+  test("is Array.isArray itself", () => {
+    expect(isArray).toBe(Array.isArray);
+  });
+
   test.for(createValues())(
     "classifies case %# (%s) and narrows its type",
     (value) => {
