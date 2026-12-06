@@ -18,7 +18,7 @@ export interface DeprecateOptions {
  * on its first call only, then forwards `this`, arguments and the result. A
  * callable `closure` is resolved once, here.
  *
- * @printing
+ * @pure
  */
 export function deprecate<Closure extends Callee>(
   closure: Closure,
@@ -31,14 +31,17 @@ export function deprecate<Closure extends Callee>(
     ? `${name} is deprecated.`
     : `${name} is deprecated. ${options.message}`;
 
-  let warned = false;
+  const state = { warned: false };
 
-  return function deprecated(this: unknown, ...args: unknown[]): unknown {
-    if (!warned) {
-      warned = true;
+  /** @confined */
+  function deprecated(this: unknown, ...args: unknown[]): unknown {
+    if (!state.warned) {
+      state.warned = true;
       console.warn(message);
     }
 
     return Reflect.apply(resolved, this, args);
-  } as CallSignature<Closure>;
+  }
+
+  return deprecated as CallSignature<Closure>;
 }

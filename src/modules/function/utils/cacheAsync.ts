@@ -86,7 +86,7 @@ interface CacheEntry {
  * resolver errors propagate without creating an entry. Clearing or deleting
  * pending entries does not cancel or restore them.
  *
- * @confined
+ * @pure
  */
 export function cacheAsync<Closure extends CacheResolver, Key>(
   closure: Closure,
@@ -152,6 +152,7 @@ export function cacheAsync(
     return entry;
   }
 
+  /** @confined */
   function cached(this: void, ...args: unknown[]): unknown {
     const key = keyFor(...args);
 

@@ -70,7 +70,7 @@ export type MemoizedOptions<
  * are ignored; callable resolvers retain their holders. Both resolvers are
  * resolved once at setup.
  *
- * @confined
+ * @pure
  */
 export function memoize<Closure extends CacheResolver, Key>(
   closure: Closure,
@@ -99,6 +99,7 @@ export function memoize(
 
   const cache = new Map<unknown, unknown>();
 
+  /** @confined */
   function memoized(...args: unknown[]): unknown {
     const key = keyFor(...args);
 

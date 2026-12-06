@@ -40,31 +40,45 @@ export function once<Closure extends Callee<any, readonly []>>(
 ): OnceFn<CallReturnType<Closure>> {
   type Return = CallReturnType<Closure>;
 
-  let value: Return | undefined;
-  let called = false;
+  const state: { value: Return | undefined; called: boolean } = {
+    value: undefined,
+    called: false,
+  };
 
   const resolved = toFunction(closure, this);
 
+  /** @confined */
   function accessor() {
-    if (called) {
-      return value;
+    if (state.called) {
+      return state.value;
     }
 
-    value = resolved();
+    state.value = resolved();
 
-    called = true;
+    state.called = true;
 
-    return value;
+    return state.value;
   }
 
+  /** @confined */
   function reset(): void {
-    called = false;
-    value = undefined;
+    state.called = false;
+    state.value = undefined;
+  }
+
+  /** @confined */
+  function getValue() {
+    return state.value;
+  }
+
+  /** @confined */
+  function getCalled() {
+    return state.called;
   }
 
   defineGetters(accessor, {
-    value: () => value,
-    called: () => called,
+    value: getValue,
+    called: getCalled,
   });
 
   return assign(accessor, {

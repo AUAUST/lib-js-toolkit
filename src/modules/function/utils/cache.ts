@@ -85,7 +85,7 @@ export interface CachedOptions<Closure extends Callee = Callee, Key = unknown> {
  * Passing a key resolver directly enables primitive caching. In options,
  * `resolveKey` leaves `cachePrimitives` false by default.
  *
- * @confined
+ * @pure
  */
 export function cache<Closure extends CacheResolver, Key>(
   closure: Closure,
@@ -119,8 +119,9 @@ export function cache(
 
   const resolveValue = toFunction(closure, closure);
 
-  let objectCache = new WeakMap<any, unknown>();
+  const objects = { cache: new WeakMap<any, unknown>() };
 
+  /** @confined */
   function cached(this: void, ...args: unknown[]): unknown {
     const key = keyFor(...args);
 
@@ -134,7 +135,7 @@ export function cache(
       return resolveValue(...args);
     }
 
-    const cache = isPrimitive ? primitiveCache! : objectCache;
+    const cache = isPrimitive ? primitiveCache! : objects.cache;
 
     if (cache.has(key)) {
       return cache.get(key);
@@ -148,13 +149,13 @@ export function cache(
   }
 
   function clear(): void {
-    objectCache = new WeakMap();
+    objects.cache = new WeakMap();
     primitiveCache?.clear();
   }
 
   function value(key: unknown): unknown {
     return isContainer(key)
-      ? objectCache.get(key)
+      ? objects.cache.get(key)
       : primitiveCache
         ? primitiveCache.get(key)
         : undefined;
@@ -162,7 +163,7 @@ export function cache(
 
   function has(key: unknown): boolean {
     return (
-      ((isContainer(key) && objectCache.has(key)) ||
+      ((isContainer(key) && objects.cache.has(key)) ||
         primitiveCache?.has(key)) ??
       false
     );
@@ -170,7 +171,7 @@ export function cache(
 
   function deleteEntry(key: unknown): boolean {
     return (
-      (isContainer(key) && objectCache.delete(key)) ||
+      (isContainer(key) && objects.cache.delete(key)) ||
       (primitiveCache?.delete(key) ?? false)
     );
   }

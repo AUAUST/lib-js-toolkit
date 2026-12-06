@@ -15,15 +15,16 @@ export function merger(
 ): <Target extends object>(target: Target, ...sources: unknown[]) => Target {
   const rule = toFunction(closure);
 
+  /** @confined */
   function merged<Target extends object>(
     target: Target,
     ...sources: unknown[]
-  ): Target;
-  function merged(
-    target: Record<PropertyKey, unknown>,
-    ...sources: unknown[]
-  ): object {
-    return mergeInto(target, sources, rule);
+  ): Target {
+    return mergeInto(
+      target as Record<PropertyKey, unknown>,
+      sources,
+      rule,
+    ) as Target;
   }
 
   return merged;

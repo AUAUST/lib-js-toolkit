@@ -3,13 +3,14 @@ import { clamp } from "#modules/math/utils/clamp.ts";
 
 const maxSize = 16_384;
 
-/** @confined */
+/** @pure */
 export function uint32Source(fillSize: () => number): () => number {
   let storage = new Uint32Array(0);
   let buffer = storage;
   let index = 0;
 
-  return () => {
+  /** @observing */
+  function next(): number {
     if (index >= buffer.length) {
       const size = clamp(fillSize(), 1, maxSize);
 
@@ -23,5 +24,7 @@ export function uint32Source(fillSize: () => number): () => number {
     }
 
     return buffer[index++] ?? unreachable("The random buffer is empty.");
-  };
+  }
+
+  return next;
 }

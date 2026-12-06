@@ -11,7 +11,7 @@ import type { Maybe } from "#types";
  * the cached values, never retried. A nullish source returns `undefined`.
  *
  * @throws {TypeError} at call time when the source is not iterable.
- * @confined
+ * @pure
  */
 export function memoize<Value>(
   iterable: Iterable<Value>,
