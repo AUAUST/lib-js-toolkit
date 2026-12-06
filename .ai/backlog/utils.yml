@@ -125,15 +125,6 @@ entries:
     facts:
       - string.toString documents throwing on objects without hooks (src/modules/string/utils/toString.ts:4)
     created: 2026-12-06T13:50:55Z
-  - id: BL-43f17a
-    title: roundTo returns floating-point artifacts
-    sites:
-      - src/modules/math/utils/roundTo.ts:14
-    why: Decided over string rounding (user, 2026-12-06)
-    want: roundTo corrects to the step's decimal places from its string form; non-decimal steps keep the current result
-    leads:
-      - steps such as 1/3 defeat decimal scaling; string rounding or epsilon correction undecided (curation, 2026-12-06)
-    created: 2026-12-06T13:50:55Z
   - id: BL-f9a4b8
     title: Forwarder implementation signatures type the source any
     sites:
