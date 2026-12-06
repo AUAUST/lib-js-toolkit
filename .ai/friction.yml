@@ -300,3 +300,8 @@ entries:
     tried: tagging inner functions @confined over a let cursor
     stopped: let read charged observing; const holder per once.ts
     created: 2026-12-06T17:44:32Z
+  - id: FR-3f42d8
+    subject: unicorn/no-useless-template-literals
+    tried: template literal for ToString semantics on symbols
+    stopped: rule flags it; replaced with isSymbol check plus String
+    created: 2026-12-06T17:48:59Z

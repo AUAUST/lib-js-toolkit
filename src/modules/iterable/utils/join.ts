@@ -1,8 +1,7 @@
+import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 import type { Joined, Maybe } from "#types";
-
-// @debt `String` converts a symbol where `Array.prototype.join` throws; a conversion with the native ToString semantics would match it.
 
 /**
  * Joins the values of an iterable into a string with a separator, `","` by
@@ -10,8 +9,8 @@ import type { Joined, Maybe } from "#types";
  * `Array.prototype.join`. A tuple of literals joins into a literal type. A
  * nullish source returns `undefined`.
  *
- * @throws {TypeError} when the source is not iterable or the separator
- * is not a string.
+ * @throws {TypeError} when the source is not iterable, the separator is not a
+ * string or a value is a symbol.
  * @pure
  */
 export function join<
@@ -48,6 +47,10 @@ export function join(
     }
 
     started = true;
+
+    if (isSymbol(value)) {
+      throw new TypeError("Cannot convert a symbol to a string.");
+    }
 
     if (value != null) {
       result += String(value);

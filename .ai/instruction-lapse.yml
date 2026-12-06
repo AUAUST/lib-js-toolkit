@@ -39,3 +39,8 @@ entries:
     happened: "shape recorded OnceFn loosening as #136 decision to meet no-cast criterion"
     expected: weigh consumer cost; keep invariant-backed cast, amend criterion
     created: 2026-12-06T15:56:20Z
+  - id: IL-e364fa
+    subject: native alias replaced by wrapper
+    happened: worker made isArray a wrapper of Array.isArray for typing; review committed it
+    expected: keep the native identity, typing through a cast; flag identity change as API change
+    created: 2026-12-06T17:46:20Z

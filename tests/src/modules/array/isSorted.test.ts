@@ -29,6 +29,14 @@ describe("isSorted", () => {
     expect(isSorted([])).toBe(true);
   });
 
+  test("throws on a symbol compared by string forms", () => {
+    expect(() => isSorted([Symbol(), Symbol()])).toThrow(TypeError);
+
+    expect(() => isSorted([Symbol(), Symbol()], { reverse: true })).toThrow(
+      TypeError,
+    );
+  });
+
   test("passes nullish through", () => {
     expect(isSorted(null)).toBeUndefined();
   });

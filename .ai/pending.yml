@@ -11,3 +11,9 @@ entries:
     why: runs after the current batches land so the audit covers them
     owner: user request 2026-12-06
     created: 2026-12-06T16:03:19Z
+  - id: PD-503f87
+    subject: isArray back to Array.isArray identity
+    what: export const isArray = Array.isArray as typed narrowing signature, user-requested never-wrap comment
+    why: "worker on #339 changes files in main checkout"
+    owner: "#330 follow-up, user decision"
+    created: 2026-12-06T17:46:22Z

@@ -30,6 +30,7 @@ function isOrdered<Item>(
  * never reach the comparator. An empty array is sorted; a nullish array returns
  * `undefined`. `reverse` checks the order `sort` gives with it.
  *
+ * @throws {TypeError} when compared by string forms and an item is a symbol.
  * @pure
  */
 export function isSorted<Item>(

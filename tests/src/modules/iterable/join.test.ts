@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import { join as joinArray } from "@auaust/toolkit/array";
 import { join } from "@auaust/toolkit/iterable";
 
 describe("join", () => {
@@ -27,5 +28,11 @@ describe("join", () => {
     expect(() => join(42 as never)).toThrow(TypeError);
     expect(() => join([1], 1 as never)).toThrow(TypeError);
     expect(join(undefined)).toBeUndefined();
+  });
+
+  test("throws on a symbol as array.join does", () => {
+    expect(() => join(new Set([1, Symbol()]))).toThrow(TypeError);
+    expect(() => joinArray([Symbol()])).toThrow(TypeError);
+    expect(join([null, undefined])).toBe(joinArray([null, undefined]));
   });
 });

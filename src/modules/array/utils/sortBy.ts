@@ -15,6 +15,7 @@ import type { Maybe } from "#types";
  * `undefined` items and holes go last, as with `sort`, without reaching `key`.
  * Returns the same array. A nullish array returns `undefined`.
  *
+ * @throws {TypeError} when keys sort by their string forms and one is a symbol.
  * @confined
  */
 export function sortBy<Item, const Name extends keyof Item>(

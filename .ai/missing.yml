@@ -1,0 +1,6 @@
+entries:
+  - id: MI-45e7ea
+    subject: string conversion with native ToString semantics
+    need: join and default sort order throwing on symbols
+    instead: inline isSymbol check before String in iterable/utils/join.ts and array/internals/compareStringForms.ts
+    created: 2026-12-06T17:48:58Z

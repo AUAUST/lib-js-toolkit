@@ -128,6 +128,24 @@ describe("compare", () => {
     expectTypeOf(result).toEqualTypeOf<boolean>();
   });
 
+  test("resolves objects without a conversion hook to their tag", () => {
+    expect(compare(Object.create(null), "=", Object.create(null))).toBe(true);
+    expect(compare(Object.create(null), "=", {})).toBe(true);
+    expect(compare(Object.create(null), "=", [1])).toBe(false);
+  });
+
+  test("lets a throwing conversion hook throw", () => {
+    const error = new Error("x");
+
+    const value = {
+      toString() {
+        throw error;
+      },
+    };
+
+    expect(() => compare(value, "=", "a")).toThrow(error);
+  });
+
   test("throws error for unknown operator", () => {
     expect(() => {
       return compare(5, "unknown" as any, 5);

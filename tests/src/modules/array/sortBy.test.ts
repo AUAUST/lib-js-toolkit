@@ -83,6 +83,12 @@ describe("sortBy", () => {
     expect(3 in result).toBe(false);
   });
 
+  test("throws on a symbol key sorted by string forms", () => {
+    expect(() => sortBy([{ key: Symbol() }, { key: Symbol() }], "key")).toThrow(
+      TypeError,
+    );
+  });
+
   test("passes nullish through", () => {
     expect(sortBy(null, String)).toBeUndefined();
   });
