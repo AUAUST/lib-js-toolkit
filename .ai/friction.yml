@@ -1,3 +1,7 @@
+taps:
+  - {id: FR-2ab366, at: 2026-12-06T13:46:32Z, note: zsh glob in grep --include}
+  - {id: FR-2ab366, at: 2026-12-06T13:47:55Z, note: "curation records analyser, grep over src"}
+  - {id: FR-b1b24d, at: 2026-12-06T13:47:57Z, note: zsh equals-word expansion}
 entries:
   - id: FR-6f9780
     subject: zsh
@@ -749,3 +753,23 @@ entries:
     tried: claim '#224'
     stopped: claim takes a bare number; used 224
     created: 2026-12-06T13:27:41Z
+  - id: FR-e1d099
+    subject: zsh word starting with =
+    tried: echo ==== separator
+    stopped: hook rejected; quoted it
+    created: 2026-12-06T13:46:28Z
+  - id: FR-f7c866
+    subject: planning issue read cross-repo ref
+    tried: AUAUST/lib-js-engrenage#438, then lib-js-engrenage.438
+    stopped: only registered short names; used engrenage.438
+    created: 2026-12-06T13:47:53Z
+  - id: FR-1390fe
+    subject: gh issue view blocked
+    tried: gh issue view for upstream issue
+    stopped: hook redirects to metalbrain planning issue read
+    created: 2026-12-06T13:47:53Z
+  - id: FR-64f986
+    subject: gate worktree concurrent .ai edits
+    tried: gate --worktree while another session edited .ai/friction.yml
+    stopped: verification step failed on changed file; rerun passed
+    created: 2026-12-06T13:48:11Z

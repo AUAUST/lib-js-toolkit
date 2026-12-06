@@ -14,3 +14,15 @@ entries:
     facts:
       - engrenage 0.22 takes role companions as whole-name placeholder globs only (AUAUST/lib-js-engrenage BL-a9b5db), so the is<Rest> to assert, ensure and when check was removed
     created: 2026-12-05T20:43:21Z
+  - id: BL-8ca641
+    title: Toolkit does not weigh engrenage's build.sourceExports source condition
+    sites:
+      - engrenage.config.ts
+      - tsconfig.json
+    want: toolkit adopts sourceExports or records why not, and keeps tsconfig paths only if still needed
+    facts:
+      - engrenage 0.16.0 adds build.sourceExports, a source export condition resolving each built entry to its source (engrenage CHANGELOG.md:1219)
+      - tsconfig.json hand-declares 27 @auaust/toolkit/* paths that sync does not generate (engrenage-adoption gatherer, 2026-12-06)
+    leads:
+      - a source condition with customConditions might replace the hand-declared paths; unverified, 2026-12-06
+    created: 2026-12-06T13:44:33Z
