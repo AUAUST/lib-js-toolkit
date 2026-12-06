@@ -35,6 +35,7 @@ export function sortItemsBy<Item extends Record<PropertyKey, unknown>>(
       continue;
     }
 
+    // @debt reuse of the keyer factory?
     const resolved = isFunction(key) ? key(item) : memberValue(item, key);
 
     if (resolved == null) {
