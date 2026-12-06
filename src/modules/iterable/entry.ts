@@ -30,7 +30,7 @@ export { some } from "#modules/iterable/utils/some.ts";
 export { unique } from "#modules/iterable/utils/unique.ts";
 export { uniqueBy } from "#modules/iterable/utils/uniqueBy.ts";
 export type * from "#modules/iterable/guards/isIterable.ts";
-export type * from "#modules/iterable/types/MemoizedIterable.ts";
+export type * from "#modules/iterable/types";
 export type * from "#modules/iterable/utils/chunk.ts";
 export type * from "#modules/iterable/utils/concat.ts";
 export type * from "#modules/iterable/utils/difference.ts";

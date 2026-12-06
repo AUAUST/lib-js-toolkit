@@ -21,7 +21,7 @@ export { negate as not } from "#modules/predicate/utils/negate.ts";
 export { noneOf } from "#modules/predicate/utils/noneOf.ts";
 export { oneOf } from "#modules/predicate/utils/oneOf.ts";
 export { propertyEquals } from "#modules/predicate/utils/propertyEquals.ts";
-export type * from "#modules/predicate/types/Guarded.ts";
+export type * from "#modules/predicate/types";
 export type * from "#modules/predicate/utils/affirm.ts";
 export type * from "#modules/predicate/utils/allOf.ts";
 export type * from "#modules/predicate/utils/anyOf.ts";

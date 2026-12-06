@@ -80,7 +80,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `tooling` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | confined | public | `src` |
 | `utils` | Functions, one per module. |  |  | values `named-match`, types `named` | evaluation confined, invocation effectful | public, collected | `src` |
-| `types` | Types only, one per module. |  |  | values `none`, types `named-match`, index `root`, subpath `root`, reexport `flat` |  | type-only, public, collected | `src` |
+| `types` | Types only, one per module. |  |  | values `none`, types `named-match`, `index`, subpath `root`, reexport `flat` |  | type-only, public, collected | `src` |
 | `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match`, `index`, `subpath`, reexport `flat` | pure | public | `src` |
 | `guards` | Type predicates over a candidate, exported by the module and the guard entry. |  |  | values `named-match`, types `named` | confined | public, collected | `src` |
 | `symbols` | Symbols a module defines, re-exported by its entry. | `symbols.ts` |  |  | pure | public, collected | `src` |

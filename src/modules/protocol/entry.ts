@@ -2,13 +2,5 @@
 
 export { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
 export * from "#modules/protocol/symbols";
-export type * from "#modules/protocol/types/AsyncCallable.ts";
-export type * from "#modules/protocol/types/Callable.ts";
-export type * from "#modules/protocol/types/CallableParameters.ts";
-export type * from "#modules/protocol/types/CallableReturnType.ts";
-export type * from "#modules/protocol/types/Countable.ts";
-export type * from "#modules/protocol/types/DefineProtocol.ts";
-export type * from "#modules/protocol/types/Emptiable.ts";
-export type * from "#modules/protocol/types/EmptyCountable.ts";
-export type * from "#modules/protocol/types/ProtocolRegistry.ts";
+export type * from "#modules/protocol/types";
 export type * from "#modules/protocol/utils/implementsProtocol.ts";

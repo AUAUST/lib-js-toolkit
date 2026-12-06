@@ -270,3 +270,8 @@ entries:
     tried: closing worker-listed entries in one call
     stopped: one unknown ID aborts all; entries were closed at filing
     created: 2026-12-06T16:12:06Z
+  - id: FR-b321cb
+    subject: handoff files are local-only
+    tried: committing .ai/handoffs file
+    stopped: commit gate refuses local files; left it uncommitted
+    created: 2026-12-06T16:27:20Z

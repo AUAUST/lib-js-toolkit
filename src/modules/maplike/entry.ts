@@ -2,8 +2,6 @@
 
 export { getOrSet } from "#modules/maplike/utils/getOrSet.ts";
 export { insert } from "#modules/maplike/utils/insert.ts";
-export type * from "#modules/maplike/types/MapLike.ts";
-export type * from "#modules/maplike/types/ReadonlyMapLike.ts";
-export type * from "#modules/maplike/types/WritableMapLike.ts";
+export type * from "#modules/maplike/types";
 export type * from "#modules/maplike/utils/getOrSet.ts";
 export type * from "#modules/maplike/utils/insert.ts";

@@ -90,7 +90,6 @@ export default defineConfig({
       types({
         public: true,
         collected: true,
-        index: "root",
         subpath: "root",
         reexport: "flat",
       }),

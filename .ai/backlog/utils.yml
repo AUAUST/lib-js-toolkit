@@ -169,11 +169,13 @@ entries:
       - src/modules/array/utils/partition.ts
       - src/modules/general/internals/matchesPredicate.ts
       - src/modules/predicate/utils/matches.ts
+      - src/modules/object/utils/traverse.ts
     want: every helper performs the cheapest operation set reaching its goal, no indirection without its own use
     done: audit run over all src/ helpers after the current batches land, each needle checked
     facts:
       - array.partition copies through asArray before iterable.partition, which reads any iterable (src/modules/array/utils/partition.ts)
       - "matchesPredicate calls matches(predicate)(target): a RegExp copy and a closure per call (src/modules/general/internals/matchesPredicate.ts)"
+      - traverse copies the key list through toReversed and the path array per property, even for visitors ignoring paths (625c65af)
     leads:
       - "needle: intermediary collections: asArray, Array.from, spread, entries/fromEntries round trips before a helper that reads iterables or loops"
       - "needle: factories or curried helpers invoked at once, f(a)(b), allocating a closure or copy per call"
