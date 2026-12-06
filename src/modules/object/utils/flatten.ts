@@ -22,13 +22,12 @@ export function flatten<
   const Target extends object,
   const Separator extends string = ".",
 >(target: Target, separator?: Separator): Flattened<Target, Separator>;
-// @debt The keyer overload types its target `Record<string, any>` instead of `object`, because `object` reportedly infers `never`; `any` loosens the contract.
 export function flatten<Key extends PropertyKey>(
-  target: Record<string, any>,
+  target: object,
   keyer: PathKeyer<Key>,
 ): Partial<Record<Key, unknown>>;
 export function flatten(
-  target: Record<string, any>,
+  target: object,
   separator: string | PathKeyer<PropertyKey> = ".",
 ): Record<PropertyKey, unknown> {
   const flattened: Record<PropertyKey, unknown> = {};
@@ -39,7 +38,7 @@ export function flatten(
 }
 
 function collectLeaves(
-  target: Record<string, unknown>,
+  target: object,
   path: readonly string[],
   separator: string | PathKeyer<PropertyKey>,
   flattened: Record<PropertyKey, unknown>,

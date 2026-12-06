@@ -29,6 +29,11 @@ describe("entries", () => {
     >();
 
     expectTypeOf(entries([1, 2])).toEqualTypeOf<[`${number}`, number][]>();
+
+    expectTypeOf(entries<object>({ a: 1 })).toEqualTypeOf<
+      [string, unknown][]
+    >();
+
     expect(entries(optional)).toEqual([]);
 
     expect(entries("ab")).toEqual([

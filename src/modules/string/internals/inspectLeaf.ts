@@ -80,7 +80,7 @@ function inspectBoxed(value: object, maxStringLength: number) {
     const primitive = inspectProbe(method, value);
 
     if (primitive) {
-      return `${name}(${inspectPrimitive(primitive.result, maxStringLength) ?? ""})`;
+      return `${name}(${inspectPrimitive(primitive.result, maxStringLength)})`;
     }
   }
 }

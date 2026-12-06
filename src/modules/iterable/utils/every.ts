@@ -6,23 +6,26 @@ import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
-// @debt The type-predicate overload narrows the source, although a consumed single-use iterator yields nothing more to narrow.
-
 // @debt A nullish-accepting source loses the type-predicate overload, since a type predicate cannot return `undefined`.
 
 /**
  * Tells whether the predicate accepts every value of an iterable, reading no
  * further and closing the source once one is rejected. The predicate receives
- * each value with its index; a type predicate narrows the source. A property
- * name instead accepts the values whose member is truthy, calling it when it is
- * a method; a union value type accepts only a name every member has. An empty
- * source gives `true`; a nullish source returns `undefined`.
+ * each value with its index; a type predicate narrows the source, unless it
+ * is a one-shot iterator. A property name instead accepts the values whose
+ * member is truthy, calling it when it is a method; a union value type accepts
+ * only a name every member has. An empty source gives `true`; a nullish source
+ * returns `undefined`.
  *
  * @throws {TypeError} when the source is not iterable or the predicate is neither
  * a function nor a property key.
  * @pure
  * @native variant Iterator.prototype.every
  */
+export function every<Input>(
+  iterable: IterableIterator<Input>,
+  predicate: ((value: Input, index: number) => unknown) | keyof Input,
+): boolean;
 export function every<Input, Output extends Input>(
   iterable: Iterable<Input>,
   predicate: (value: NoInfer<Input>, index: number) => value is Output,

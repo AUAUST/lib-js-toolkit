@@ -38,6 +38,20 @@ describe("every", () => {
     }
   });
 
+  test("returns a plain boolean over a one-shot iterator", () => {
+    function* source() {
+      yield* ["a", 1];
+    }
+
+    expectTypeOf(every(source(), isString)).toEqualTypeOf<boolean>();
+
+    expectTypeOf(
+      every(Iterator.from(["a"]), isString),
+    ).toEqualTypeOf<boolean>();
+
+    expect(every(source(), isString)).toBe(false);
+  });
+
   test("accepts a property name", () => {
     expect(every([{ on: true }, { on: 1 }], "on")).toBe(true);
     expect(every([{ on: true }, { on: 0 }], "on")).toBe(false);

@@ -56,8 +56,7 @@ export function awaitAll(values: Maybe<object>): Promise<unknown> {
     return Promise.all(values);
   }
 
-  // @debt `ObjectEntry<object>` resolves to `never`, so this annotation widens an unsound `never[]` instead of `entries` typing a non-literal object.
-  const pairs: [string, unknown][] = entries(values);
+  const pairs = entries(values);
 
   return Promise.all(pairs.map(([, value]) => value)).then((settled) => {
     return fromEntries(

@@ -7,15 +7,15 @@ import { isString } from "#modules/string/guards/isString.ts";
 import { ownDataValue } from "#modules/string/internals/ownDataValue.ts";
 
 /**
- * Renders a primitive or a function for `inspect`; `undefined` for any
- * other object.
+ * Renders a primitive or a function for `inspect`; any other object as
+ * `[Uninspectable]`.
  *
  * @pure
  */
 export function inspectPrimitive(
   value: unknown,
   maxStringLength: number,
-): string | undefined {
+): string {
   if (value == null || isBoolean(value) || isNumber(value)) {
     return value === 0 && 1 / value < 0 ? "-0" : String(value);
   }
@@ -32,7 +32,7 @@ export function inspectPrimitive(
     return quote(value, maxStringLength);
   }
 
-  return isFunction(value) ? inspectFunction(value) : undefined;
+  return isFunction(value) ? inspectFunction(value) : "[Uninspectable]";
 }
 
 function inspectFunction(value: object) {

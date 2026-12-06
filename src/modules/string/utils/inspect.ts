@@ -43,10 +43,7 @@ function render(value: unknown, level: number, context: InspectContext) {
       return renderObject(value, level, context);
     }
 
-    // @debt inspectPrimitive returns undefined only for objects, which its type does not carry, so this fallback is unreachable.
-    return (
-      inspectPrimitive(value, context.maxStringLength) ?? "[Uninspectable]"
-    );
+    return inspectPrimitive(value, context.maxStringLength);
   } catch {
     return "[Uninspectable]";
   }
