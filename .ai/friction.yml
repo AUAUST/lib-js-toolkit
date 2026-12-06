@@ -255,3 +255,13 @@ entries:
     tried: piped git commit through tail
     stopped: related backlog lines lost; saved later hook output to a log
     created: 2026-12-06T15:59:33Z
+  - id: FR-a74e05
+    subject: eslint:fix narrows annotated test key
+    tried: "const key: string in a type test"
+    stopped: autofix made it a literal; destructured a wide string instead
+    created: 2026-12-06T16:10:28Z
+  - id: FR-1792d1
+    subject: guessed planning issue view command
+    tried: planning issue view <n>
+    stopped: unknown command; used planning issue read
+    created: 2026-12-06T16:10:29Z
