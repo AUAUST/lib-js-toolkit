@@ -29,9 +29,9 @@ Trees: `name*` public domain, `{…}` sub-domains, `#alias/…` import alias, `[
 
 | Namespace | Purpose |
 | --- | --- |
-| `src` |  |
-| `tests` |  |
-| `tooling` |  |
+| `src` | The library's published code. |
+| `tests` | Tests of the library's public behavior. |
+| `tooling` | Code extending the project's own build and checks. |
 
 The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable.ts` may import a root index or entry file of `src`, `tooling`. `tooling` import `src` only through a domain's `index.ts`, `entry.ts` and public roles.
 

@@ -2,6 +2,14 @@
 
 Apply throughout the repository. Follow these rules in changed code; preserve unrelated work.
 
+<!-- @reference @auaust/engrenage/metalbrain/sections/compass.md -->
+
+## Compass
+
+The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member the work touches; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass, judging each part of work across members by its own; record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` to other members wherever your change touches them, and never take it as precedent.
+
+Toolkit provides generic operations and patterns at the level of the language, independent of any project, framework, runtime or use case, and never implements an external format, syntax or protocol. It wraps native features freely to give each common operation one canonical shape, kept the same across every kind of value it applies to, and builds higher-level helpers on that same footing. It favors composition over configuration: one helper per behavioral variant, options only for open-ended inputs, and shared logic extracted into lower helpers, public when they serve a use of their own. Every export runs unchanged in any standard environment without polyfills, and stays tree-shakeable and side-effect free.
+
 <!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->
 
 ## Definitions
@@ -192,15 +200,46 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - Wait for the answers, never taking silence or a guess for one: when you cannot wait, end the turn with the questions.
 - **A request breaking these instructions, with the user's consent to that exception.** Implement it as a one-time exception, never a precedent, keeping every other rule.
 
+<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->
+
+## Environment
+
+- On a session's first request, and on any later one naming anything that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
+- Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
+- Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
+- `pnpm engrenage --help` and `pnpm metalbrain --help` list each command. Take a command's arguments and options from `--help` after its command path, never from memory.
+
+| Need                                                                                                                | Command                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Run targeted tests and type checking                                                                                | `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`                       |
+| Build and test the output, after changing entries, exports or bundling                                              | `pnpm build`                                                                                |
+| Regenerate synced files, after adding, renaming or removing a module or changing what engrenage syncs               | `pnpm engrenage sync`                                                                       |
+| List `@debt` markers                                                                                                | `pnpm metalbrain debt`                                                                      |
+| Make a user-facing change, one altering what a published package gives its users, where the project uses changesets | Add a changeset in `.changeset/` with it, reading the changesets rule first where it exists |
+| After upgrading `@auaust/engrenage`, or another package whose changelog follows engrenage's changelog format        | Apply each note `pnpm engrenage migrations` prints for that package                         |
+
+<!-- @reference @auaust/engrenage/metalbrain/sections/shell.md -->
+
+## Shell
+
+Write commands in POSIX sh, which zsh runs with these traps:
+
+| Trap                                                                                                              | Write                                                |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| zsh aborts on an unquoted glob matching nothing                                                                   | Quote every glob passed as an argument               |
+| zsh never splits an unquoted variable                                                                             | Lists as arrays or through `xargs`                   |
+| In a session started with worktree isolation, Claude Code refuses compound commands, heredocs and text naming git | Each git command alone; files through the edit tools |
+
+- **Claude Code auto mode.** Its classifier denies, scratchpad included, installing a package the lockfile lacks, running downloaded code, and deleting a file that existed before the session with changes no commit holds, unless the user's message names that action. Read the code's source instead of running it; move a replaced file to its successor's path instead of deleting it; otherwise ask the user to name the action, or, as a subagent, report it.
+
 <!-- @end -->
 
 ## Project and tools
 
-- `@auaust/toolkit` is an ESM-only TypeScript utility library other AUAUST projects reuse. Never depend on the published package or add a dependency for functionality provided here.
-- Use pnpm and the scripts in `package.json`. CI uses Node.js 24. TypeScript stays on the major required by `@auaust/engrenage`.
-- Runtime utilities stay independent of application frameworks, platform-specific integrations and Node-only filesystem, process and build operations.
-- Shared tooling configuration comes from `@auaust/engrenage`: the tsconfig preset, the `prettier` key in `package.json`, `eslint.config.ts`, the tsdown and Vitest builders and `engrenage.config.ts`. Extend its builders and presets locally instead of copying or redefining them.
-- Package exports are generated by tsdown: run `pnpm exec engrenage tsdown` after entry changes and review the `package.json` diff; never hand-edit `exports` or `dist/`. Preserve declaration generation, source maps, publint and Are the Types Wrong checks.
+- `@auaust/toolkit` is ESM-only. Never depend on the published package or add a dependency for functionality provided here.
+- CI uses Node.js 24. TypeScript stays on the major required by `@auaust/engrenage`.
+- Package exports are generated by tsdown: run `pnpm engrenage tsdown` after entry changes and review the `package.json` diff; never hand-edit `exports` or `dist/`. Preserve declaration generation, source maps, publint and Are the Types Wrong checks.
+- Source-mode Vitest removes `dist/`: run the tests before a final build.
 
 ## Public API
 
@@ -209,7 +248,6 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - Preserve observable behavior: `this` binding, argument forwarding, return values, property descriptors, mutation, error causes and promise settlement. Changes to these or to exported types are API changes.
 - Types are public API. Preserve generic inference, literal types, overloads, type predicates, readonly tuples, optional and rest parameters, `this` parameters and synchronous or asynchronous return contracts.
 - Asynchronous and stateful utilities stay explicit about pending work, cleanup and errors. Follow each utility's documented scheduling and state contract rather than swallowing failures or changing timing.
-- Preserve tree shaking and `sideEffects: false`: no observable initialization side effects, no unnecessary imports between independent utilities.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/implementation.md -->
 
@@ -291,6 +329,12 @@ Filing an entry:
 - Do not add `any`, casts, assertions, `@ts-*` directives or `eslint-disable` comments without a supported invariant. Disabled lint rules are not permission.
 - Validate data at external boundaries.
 
+<!-- @reference @auaust/engrenage/metalbrain/sections/auaust-libraries.md -->
+
+## AUAUST libraries
+
+- Shared tooling configuration comes from `@auaust/engrenage`. Extend its builders and presets locally instead of copying or redefining them.
+
 <!-- @end -->
 
 ## Toolkit implementation
@@ -300,7 +344,7 @@ Filing an entry:
 - Preserve distinctions between missing values, `undefined`, `null` and other falsy values where the API distinguishes them.
 - Prefer `unknown` for data that must be narrowed. Use `any` only where a generic constraint or another supported type contract needs it; never replace it where that changes assignability or inference.
 - Document public contracts with concise JSDoc when needed: behavior, options, return values, mutation, timing and error semantics. Keep it accurate when behavior changes; never narrate the implementation.
-- Build-time constants are defined in the `define` key of `engrenage.config.ts`. `engrenage sync globals` generates their declarations in `env.d.ts`; never edit that block by hand.
+- Build-time constants are defined in the `define` key of `engrenage.config.ts`. `pnpm engrenage sync` generates their declarations in `env.d.ts`; never edit that block by hand.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/verification.md -->
 
@@ -318,12 +362,3 @@ Filing an entry:
 - Report actual results, what blocked you and each check you skipped.
 
 <!-- @end -->
-
-## Commands
-
-- `pnpm exec vitest run --config vitest.config.ts --typecheck <test-path>` for focused tests.
-- `pnpm lint` and `pnpm typecheck` for source changes; `pnpm test` runs the source suite and type checking. Source-mode Vitest removes `dist/`, so run it before a final build.
-- `pnpm build` for exports, aliases, declarations, compile-time metadata or bundling changes. It builds, validates packaging and reruns the tests against `dist/`. `pnpm run ci:check` before delivery of any change; `pnpm run ci` to also run the tests and the build.
-- `pnpm format <files>` on changed files only.
-- `pnpm exec engrenage sync` after upgrading `@auaust/engrenage`; it regenerates the reference blocks, `env.d.ts` and the other derived files.
-- Add a changeset for any change that should be released.

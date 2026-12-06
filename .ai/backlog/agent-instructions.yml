@@ -6,11 +6,11 @@ entries:
     why: "Lowercase short assertions (#115) conflict with the camelCase rule. The native `typeof` rule is amended by #255 (`typeLeafOf`)."
     want: Both rules updated with the user's consent, and the matching engrenage rules upstream in one batch.
     done: the rules match those helpers.
-  - id: BL-840756
-    title: AGENTS.md Verification describes ci:check as running no tests
+  - id: BL-239258
+    title: Toolkit implementation's JSDoc bullet may duplicate the documented lint rule's reach
     sites:
-      - AGENTS.md:287
-    want: agents pick ci:check or ci knowing ci:check already runs the tests
-    facts:
-      - ci:check now runs engrenage gate --all, which runs vitest; ci adds only the build (package.json scripts)
-    created: 2026-12-06T10:43:59Z
+      - AGENTS.md
+    want: Keep only the JSDoc guidance the lint rule does not enforce
+    leads:
+      - "Writer for #327 (2026-12-06): engrenage leaves JSDoc to the documented lint rule; Implementation already allows the JSDoc lint asks for"
+    created: 2026-12-06T13:58:22Z

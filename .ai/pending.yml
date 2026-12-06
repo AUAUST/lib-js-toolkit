@@ -5,3 +5,9 @@ entries:
     why: curation pass, apart from the config cleanup worker
     owner: engrenage migration review
     created: 2026-12-06T13:41:29Z
+  - id: PD-0e162f
+    subject: effect-level plan
+    what: plan per-util effect tags and role ceilings with the user via planning skill
+    why: "design choice: effectful utils in own role vs effectful utils ceiling"
+    owner: BL-0578df
+    created: 2026-12-06T13:56:16Z

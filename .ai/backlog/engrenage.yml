@@ -26,3 +26,57 @@ entries:
     leads:
       - a source condition with customConditions might replace the hand-declared paths; unverified, 2026-12-06
     created: 2026-12-06T13:44:33Z
+  - id: BL-33f02b
+    title: "@root tags stay in built declarations"
+    sites:
+      - tooling/tags/utils/root.ts
+    want: internal doc tags are trimmed from dist declarations, upstream or locally
+    facts:
+      - dist/*.d.mts holds @root, @shorthand and @relates tags (engrenage-adoption gatherer, 2026-12-06)
+    leads:
+      - DS-974fc7 discarded a local tsdown trimming plugin as requested upstream; no upstream issue found (curation, 2026-12-06)
+    created: 2026-12-06T13:50:30Z
+  - id: BL-f9b4df
+    title: Barrel tag metadata read locally instead of through engrenage declarations
+    sites:
+      - tooling/barrels/operations/readJsdocTags.ts:21
+      - tooling/tags/utils/root.ts:3
+      - tooling/tags/utils/shorthand.ts:3
+    want: tags read through declarations; root and shorthand contributed as a tag set; stale marker removed
+    facts:
+      - engrenage 0.24 exposes config.declarations.of(file) and a TagSetEntry slot; lib-js-engrenage#438 is closed (curation debt analyser, 2026-12-06)
+    created: 2026-12-06T13:51:09Z
+  - id: BL-047ed4
+    title: planning issue publish costs agents retries
+    want: upstream request listing the publish failures agents hit
+    facts:
+      - friction subject engrenage planning issue publish holds 10 entries (friction stats, 2026-12-06)
+    leads:
+      - header line but no ancestors and cross-repository references recur (FR-c4786c, FR-b8c562, FR-4fd1d7; 2026-12-06)
+    created: 2026-12-06T13:51:55Z
+  - id: BL-0569d3
+    title: Agents stall on sandbox limits for network, pnpm, git metadata and processes
+    want: sandbox settings or shared instructions name the escalation each case needs
+    facts:
+      - "friction: sandbox network 10, sandbox pnpm stall 10, sandbox git metadata 6, sandbox process listing 4 (friction stats, 2026-12-06)"
+    created: 2026-12-06T13:51:55Z
+  - id: BL-17df18
+    title: GitHub issue fields and the github hook cost agents retries
+    want: upstream request for field reads and hook behavior agents can rely on
+    facts:
+      - "friction: GitHub issue fields 6, engrenage github hook 5 (friction stats, 2026-12-06)"
+    created: 2026-12-06T13:51:55Z
+  - id: BL-fc1899
+    title: Agents fumble gate --worktree and single-file tsc runs
+    want: agents find the targeted check for a file without retries
+    facts:
+      - "friction: engrenage gate --worktree 3, tsc on a single file 3 (friction stats, 2026-12-06)"
+    leads:
+      - "FR-10b379: no instruction named gate --worktree when logged; AGENTS.md Verification now does (2026-12-06)"
+    created: 2026-12-06T13:51:55Z
+  - id: BL-8811da
+    title: Agent dispatch hook misreads the repository name
+    want: upstream request so dispatch briefs pass the hook first time
+    facts:
+      - friction subject dispatch hook repository name holds FR-df4d71, FR-463250, FR-24744d (friction stats, 2026-12-06)
+    created: 2026-12-06T13:52:11Z
