@@ -1,3 +1,4 @@
+import { raw } from "#modules/string/utils/raw.ts";
 import type { Maybe } from "#types";
 
 const syntaxCharacters = new Set("^$\\.*+?()[]{}|/");
@@ -18,11 +19,14 @@ const loneSurrogatePattern = /^[\uD800-\uDFFF]$/u;
 
 const leadingAlphanumericPattern = /^[\dA-Za-z]/u;
 
+const escape = RegExp.escape ?? escapeFallback;
+
 /**
- * Escapes a string for literal use in a `RegExp`, with the output of
- * `RegExp.escape`.
+ * Escapes a string for literal use in a `RegExp`: `RegExp.escape` where the
+ * runtime has it, otherwise a function giving its output.
  *
  * @pure
+ * @native nullsafe RegExp.escape
  */
 export function escapeRegExp(string: string): string;
 /**
@@ -30,11 +34,12 @@ export function escapeRegExp(string: string): string;
  */
 export function escapeRegExp(string: Maybe<string>): string | undefined;
 export function escapeRegExp(string: Maybe<string>): string | undefined {
-  if (string == null) {
-    return;
+  if (string != null) {
+    return escape(string);
   }
+}
 
-  // @debt `RegExp.escape` replaces this implementation once the runtime baseline includes it.
+function escapeFallback(string: string): string {
   let result = "";
   let first = true;
 
@@ -75,13 +80,13 @@ function unicodeEscape(character: string): string {
   const codeUnit = character.charCodeAt(0);
 
   if (codeUnit <= 0xff) {
-    return String.raw`\x${codeUnit.toString(16).padStart(2, "0")}`;
+    return raw`\x${codeUnit.toString(16).padStart(2, "0")}`;
   }
 
   let result = "";
 
   for (let index = 0; index < character.length; index++) {
-    result += String.raw`\u${character.charCodeAt(index).toString(16).padStart(4, "0")}`;
+    result += raw`\u${character.charCodeAt(index).toString(16).padStart(4, "0")}`;
   }
 
   return result;
