@@ -249,3 +249,8 @@ entries:
     tried: array literal of root namespaces in guard entry test
     stopped: TS2590 after composer grew; typed the array readonly object[]
     created: 2026-12-06T15:39:17Z
+  - id: FR-6aaf9b
+    subject: zsh word starting with =
+    tried: echo =====323 as a separator
+    stopped: Bash hook refused it; quoted the separator
+    created: 2026-12-06T15:50:30Z

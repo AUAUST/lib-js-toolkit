@@ -24,3 +24,8 @@ entries:
     happened: "shape split #337 by module; batch 1 failed the gate on untagged callees elsewhere"
     expected: check dependencies between batches before splitting a sweep
     created: 2026-12-06T14:43:25Z
+  - id: IL-c8eb97
+    subject: reading a user proposal as replacement
+    happened: merged deepFreeze into constant when user proposed constant as an extra helper
+    expected: state the doubted reading before rewriting the issue
+    created: 2026-12-06T15:46:38Z

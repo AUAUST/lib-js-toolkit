@@ -13,7 +13,6 @@
 
 Feedback from engrenage, 2026-11-25, awaiting the Compass (#327) on scope
 
-- `constant()` deep freeze with deeply readonly types: `general.constant` already exists with another meaning; needs another name.
 - A `successful()` wrapper: semantics unstated; overlaps `attempt`, `attemptAsync`, `tryCall`.
 
 ===
