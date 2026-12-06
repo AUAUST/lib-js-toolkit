@@ -1,8 +1,9 @@
+import { compose } from "#modules/composer/utils/compose.ts";
+import { getter } from "#modules/composer/utils/getter.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { identity } from "#modules/general/utils/identity.ts";
-import { assign } from "#modules/object/utils/assign.ts";
-import { defineGetter } from "#modules/object/utils/defineGetter.ts";
 import type {
   CachedOptions,
   CacheResolver,
@@ -134,13 +135,15 @@ export function memoize(
     return cache.delete(key);
   }
 
-  defineGetter(memoized, "size", () => cache.size);
-
-  return assign(memoized, {
-    keyFor,
-    clear,
-    value,
-    has,
-    delete: deleteEntry,
-  }) as Memoized;
+  return compose(
+    memoized,
+    getter("size", () => cache.size),
+    methods({
+      keyFor,
+      clear,
+      value,
+      has,
+      delete: deleteEntry,
+    }),
+  );
 }

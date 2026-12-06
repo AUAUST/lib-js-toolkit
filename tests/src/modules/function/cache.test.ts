@@ -7,6 +7,7 @@ import {
   type Cached,
   type CachedOptions,
 } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 import {
@@ -432,5 +433,9 @@ describe("cache", () => {
     fn.call(context, 1);
     // @ts-expect-error Key resolver receivers cannot be overridden.
     fn.keyFor.call(context, 1);
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(cache((value: number) => value))).toEqual([]);
   });
 });

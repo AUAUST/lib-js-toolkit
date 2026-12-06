@@ -1,9 +1,11 @@
 import { StateError } from "#errors/StateError.ts";
+import { compose } from "#modules/composer/utils/compose.ts";
+import { getters } from "#modules/composer/utils/getters.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { isNaN } from "#modules/number/guards/isNaN.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
 import { toNumber } from "#modules/number/utils/toNumber.ts";
 import { defineGetters } from "#modules/object/utils/defineGetters.ts";
-import { finalize } from "#modules/object/utils/finalize.ts";
 import { freeze } from "#modules/object/utils/freeze.ts";
 import { readonly } from "#modules/object/utils/readonly.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
@@ -187,12 +189,8 @@ export function stopwatch<Identifier>(
     });
 
     defineGetters(period, {
-      end: () => {
-        return state.end;
-      },
-      duration: () => {
-        return (state.end ?? now()) - state.start;
-      },
+      end: () => state.end,
+      duration: () => (state.end ?? now()) - state.start,
     });
 
     activePeriod = state;
@@ -289,21 +287,25 @@ export function stopwatch<Identifier>(
     return elapsedSinceStart();
   }
 
-  defineGetters(stopwatch, {
-    start: () => start,
-    running: () => running,
-    laps: () => readonly(laps),
-    periods: () => readonly(periods),
-  });
-
   openPeriod(start);
 
-  return finalize(stopwatch, {
-    clear,
-    pause,
-    resume,
-    stop,
-    restart,
-    lap,
-  }) as Stopwatch<Identifier>;
+  return freeze(
+    compose(
+      stopwatch,
+      getters({
+        start: () => start,
+        running: () => running,
+        laps: () => readonly(laps),
+        periods: () => readonly(periods),
+      }),
+      methods({
+        clear,
+        pause,
+        resume,
+        stop,
+        restart,
+        lap,
+      }),
+    ),
+  );
 }

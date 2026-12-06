@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 
+import { keys } from "@auaust/toolkit/object";
 import { stopwatch } from "@auaust/toolkit/time";
 
 describe("stopwatch", () => {
@@ -200,5 +201,9 @@ describe("stopwatch", () => {
 
     expect(timer.lap()).toBe(5);
     expect(timer.laps).toHaveLength(1);
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(stopwatch())).toEqual([]);
   });
 });

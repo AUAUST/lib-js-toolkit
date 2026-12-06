@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { defer, type DeferPromise } from "@auaust/toolkit/async";
+import { keys } from "@auaust/toolkit/object";
 
 import { primitiveValues } from "#tests/fixtures/values.ts";
 
@@ -22,5 +23,9 @@ describe("defer", () => {
     deferred.reject(reason);
 
     await rejected;
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(defer<number>())).toEqual([]);
   });
 });

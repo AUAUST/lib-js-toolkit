@@ -1,6 +1,7 @@
+import { compose } from "#modules/composer/utils/compose.ts";
+import { getters } from "#modules/composer/utils/getters.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { assign } from "#modules/object/utils/assign.ts";
-import { defineGetters } from "#modules/object/utils/defineGetters.ts";
 import type { Callee, CallReturnType, CallThisParameterType } from "#types";
 
 export type OnceFn<Return> = (() => Return) & {
@@ -78,12 +79,15 @@ export function once<Closure extends Callee<any, readonly []>>(
     return state.called;
   }
 
-  defineGetters(accessor, {
-    value: getValue,
-    called: getCalled,
-  });
-
-  return assign(accessor, {
-    reset,
-  }) as OnceFn<Return>;
+  // @debt The cast restores `OnceFn`'s link between `called` and `value`, which independent getters cannot type; the invariant is that `state.value` is set whenever `state.called` is true.
+  return compose(
+    accessor,
+    getters({
+      value: getValue,
+      called: getCalled,
+    }),
+    methods({
+      reset,
+    }),
+  ) as OnceFn<Return>;
 }

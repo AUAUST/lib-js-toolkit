@@ -1,8 +1,9 @@
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { identity } from "#modules/general/utils/identity.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
-import { assign } from "#modules/object/utils/assign.ts";
 import type { Callable } from "#modules/protocol/types/Callable.ts";
 import type {
   Callee,
@@ -177,11 +178,14 @@ export function cache(
     );
   }
 
-  return assign(cached, {
-    keyFor,
-    clear,
-    value,
-    has,
-    delete: deleteEntry,
-  });
+  return compose(
+    cached,
+    methods({
+      keyFor,
+      clear,
+      value,
+      has,
+      delete: deleteEntry,
+    }),
+  );
 }

@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
 import { once } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 import { createValues } from "#tests/fixtures/values.ts";
@@ -88,5 +89,9 @@ describe("once", () => {
     fn.reset();
 
     expect(fn()).toBe(50);
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(once(() => 1))).toEqual([]);
   });
 });

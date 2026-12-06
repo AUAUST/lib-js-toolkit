@@ -7,6 +7,7 @@ import {
   type Memoized,
   type MemoizedOptions,
 } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 import {
@@ -427,5 +428,9 @@ describe("memoize", () => {
 
     expect(optional()).toBeUndefined();
     expect(optional("entry")).toBe("entry");
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(memoize((value: number) => value))).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
-import { assign } from "#modules/object/utils/assign.ts";
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 
 export type PromiseResolver<Result = unknown> = (
   value: Result | PromiseLike<Result>,
@@ -22,8 +23,11 @@ export function defer<Result>(): DeferPromise<Result> {
     reject = rejecter;
   });
 
-  return assign(promise, {
-    resolve,
-    reject,
-  });
+  return compose(
+    promise,
+    methods({
+      resolve,
+      reject,
+    }),
+  );
 }
