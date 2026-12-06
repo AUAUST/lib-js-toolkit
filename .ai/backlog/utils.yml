@@ -57,8 +57,8 @@ entries:
     title: Only some utils declare their effect level
     sites:
       - engrenage.config.ts
-    why: Blocked until engrenage reads a dependency's effect tags or ships its table
-    want: Each util carries its effect tag, if engrenage lets toolkit's consumers read effect levels from its JSDoc
+    why: Tags state each helper's intent; toolkit's utils are the product, not light helpers (user, 2026-12-06)
+    want: Each util and internal carries its effect tag
     facts:
       - Only the 14 helpers lower-ceiling code invokes carry an effect tag; every other util is charged effectful (lint run)
       - engrenage 0.24 ranks node_modules callees only from configured or shipped tables, never their JSDoc effect tags (engrenage createEffectRanker.ts rankBinding)
@@ -104,15 +104,6 @@ entries:
     leads:
       - "open: whether isError covers cross-realm errors; #152 owns the Error.isError fallback (engrenage feedback, 2026-11-25)"
       - engrenage repeats a rethrow-with-cause in 5 places and normalizes thrown unknown values (engrenage feedback, 2026-11-25)
-    created: 2026-12-06T13:50:30Z
-  - id: BL-029f79
-    title: No natural-order string comparator
-    sites:
-      - src/modules/general/utils/compare.ts
-    why: Same result on every host, per the Compass; decided (user, 2026-12-06)
-    want: A locale-independent digit-run natural comparator beside numeric in general
-    facts:
-      - nothing in src uses Intl.Collator or localeCompare (curation grep, 2026-12-06)
     created: 2026-12-06T13:50:30Z
   - id: BL-8e7709
     title: Non-string iterable argument checks repeat across array and object helpers
