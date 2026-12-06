@@ -9,12 +9,6 @@ entries:
     want: A CI check mode script deriving methods from TypeScript `lib` declarations of the baseline ECMAScript versions (AUAUST/lib-js-toolkit#106), possibly with AUAUST/lib-js-codegen#13 AST tooling, reporting uncovered methods, with deliberate omissions marked.
     done: CI reports native methods without a helper, or obsolete if the module discussions (AUAUST/lib-js-toolkit#111) decide helpers do not mirror native APIs.
     created: 2026-12-05T20:11:38Z
-  - id: BL-e5853f
-    title: Native alias exports leave statements in bundles
-    created: 2026-12-05T20:11:38Z
-    why: Bundling `import * as object from "@auaust/toolkit/object"` with only `object.keys` used (rolldown, current `dist/`) keeps a stray `Object.hasOwn;` statement, from `export const hasOwn = Object.hasOwn as HasOwn` in `src/modules/object/utils/hasOwn.ts`. Other `Object.*` aliases are removed. The cause is unverified.
-    want: Find why the alias survives and make native alias exports fully removable.
-    done: an unused alias leaves no code in a bundle.
   - id: BL-fd4dc1
     title: "`json` module"
     created: 2026-12-05T20:11:38Z
@@ -84,15 +78,13 @@ entries:
       - which before/after/without operators qualify is unstated (scratchpad, 2026-12-06)
     created: 2026-12-06T13:49:46Z
   - id: BL-c3b728
-    title: No helper returns the only element of an array, object or iterable
+    title: No helper returns the only entry of an object
     sites:
-      - src/modules/array
       - src/modules/object
-      - src/modules/iterable
     why: Follows first/last precedent (#306); decided (user, 2026-12-06)
-    want: only() per owner kind returns undefined unless exactly one value; a throwing variant only as its own helper when needed
+    want: object only() returns undefined unless exactly one entry, following array and iterable only()
     leads:
-      - "open: throw or undefined, error class, object key kinds, naming shared with prefix/suffix missing-value variants (scratchpad, 2026-12-06)"
+      - "open: which object key kinds count (scratchpad, 2026-12-06)"
       - engrenage asks for the same exactly-one helper (engrenage feedback, 2026-11-25)
     created: 2026-12-06T13:49:46Z
   - id: BL-e01767
@@ -168,17 +160,6 @@ entries:
     want: propertyForwarder states its nullish, primitive and failed-write behavior
     leads:
       - the setter calls Reflect.set on a primitive source, throwing while the getter reads it; unrun (2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-330c52
-    title: Timer delays above 2^31 - 1 ms fire at once
-    sites:
-      - src/modules/function/utils/debounce.ts:64
-      - src/modules/function/utils/after.ts:22
-      - src/modules/function/internals/toDelay.ts
-    why: RangeError chosen over chaining timeouts (user, 2026-12-06)
-    want: Delays a timer cannot hold throw RangeError
-    leads:
-      - throttle compares timestamps, uses no timer, and toDelay serves it too (throttle.ts:42-61, 2026-12-06)
     created: 2026-12-06T13:50:55Z
   - id: BL-6899ea
     title: Regex existence test reimplemented around unicorn/prefer-regexp-test

@@ -41,7 +41,6 @@ utils:
   purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
   entries:
     - BL-693c63
-    - BL-e5853f
     - BL-fd4dc1
     - BL-84e3cb
     - BL-299877
@@ -61,7 +60,6 @@ utils:
     - BL-43f17a
     - BL-f9a4b8
     - BL-506587
-    - BL-330c52
     - BL-6899ea
     - BL-213f6b
     - BL-eeb14c
