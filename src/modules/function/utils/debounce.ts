@@ -1,4 +1,4 @@
-import { toDelay } from "#modules/function/internals/toDelay.ts";
+import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
@@ -36,13 +36,16 @@ export type Debounced<Closure extends Callee> = ((
  * has not been called again during that delay. It returns a `boolean` indicating
  * whether the call replaced a pending execution.
  *
+ * @throws {TypeError} when the delay is not a number
+ * @throws {RangeError} when the delay is negative or exceeds 2^31 - 1,
+ * `Infinity` included
  * @root
  */
 export function debounce<Closure extends Callee>(
   closure: Closure,
   delay: number,
 ): Debounced<Closure> {
-  const wait = toDelay(delay);
+  const wait = toTimerDelay(delay);
   const resolved = toFunction(closure);
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -61,7 +64,6 @@ export function debounce<Closure extends Callee>(
     const pending = clear();
 
     pendingCall = { thisArg: this, args };
-    // @debt Delays above the timer maximum (2^31 - 1 ms), `Infinity` included, overflow and fire almost immediately, while `throttle` honors them.
     timeoutId = setTimeout(flush, wait);
 
     return pending;

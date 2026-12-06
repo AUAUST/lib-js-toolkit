@@ -149,6 +149,19 @@ describe("throttle", () => {
     expect(() => throttle(vi.fn(), -1)).toThrow(RangeError);
   });
 
+  test("honors intervals above the timer maximum", () => {
+    const callback = vi.fn();
+    const fn = throttle(callback, Infinity);
+
+    expect(fn()).toBe(true);
+    expect(fn.remaining()).toBe(Infinity);
+
+    vi.advanceTimersByTime(2 ** 31);
+
+    expect(fn()).toBe(false);
+    expect(callback).toHaveBeenCalledOnce();
+  });
+
   test("uses the coerced interval for the cooldown", () => {
     const callback = vi.fn();
     const fn = throttle(callback, "10" as unknown as number);

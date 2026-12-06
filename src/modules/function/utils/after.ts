@@ -1,4 +1,4 @@
-import { toDelay } from "#modules/function/internals/toDelay.ts";
+import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { applyWith } from "#modules/function/utils/applyWith.ts";
 import type { MaybeAsyncCallee } from "#types";
 
@@ -8,7 +8,8 @@ import type { MaybeAsyncCallee } from "#types";
  * or rejection reason.
  *
  * @throws {TypeError} synchronously when the delay is not a number
- * @throws {RangeError} synchronously when the delay is negative
+ * @throws {RangeError} synchronously when the delay is negative or exceeds
+ * 2^31 - 1, `Infinity` included
  */
 export function after<Result, Arguments extends readonly any[], This>(
   this: This,
@@ -16,7 +17,7 @@ export function after<Result, Arguments extends readonly any[], This>(
   delay: number,
   ...args: Arguments
 ): Promise<Result> {
-  const wait = toDelay(delay);
+  const wait = toTimerDelay(delay);
 
   return new Promise((resolve, reject) => {
     setTimeout(() => {

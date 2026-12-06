@@ -124,6 +124,25 @@ describe("after", () => {
     expect(callback).not.toHaveBeenCalled();
   });
 
+  test("waits the timer maximum and rejects longer delays", async () => {
+    vi.useFakeTimers();
+
+    const callback = vi.fn();
+    const promise = after(callback, 2 ** 31 - 1);
+
+    await vi.advanceTimersByTimeAsync(2 ** 31 - 2);
+
+    expect(callback).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(promise).resolves.toBeUndefined();
+
+    expect(() => after(callback, 2 ** 31)).toThrow(RangeError);
+    expect(() => after(callback, Infinity)).toThrow(RangeError);
+    expect(callback).toHaveBeenCalledOnce();
+  });
+
   test("accepts a sync callback", () => {
     expectTypeOf(after((value: number) => value * 2, 0, 2)).toEqualTypeOf<
       Promise<number>

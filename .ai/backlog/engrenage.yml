@@ -57,3 +57,13 @@ entries:
       - namespace.schema.json has no key for options applied to every child domain; only config domain globs like modules/* do (node_modules/@auaust/engrenage/data/schemas)
       - sync ignores every metafile of a mirrored tests environment, so its structure purpose stays in config (engrenage sync output)
     created: 2026-12-06T14:03:13Z
+  - id: BL-836bd2
+    title: Consumers cannot rank a dependency's helpers from its shipped effect tags
+    sites:
+      - AUAUST/lib-js-engrenage
+    why: "Unblocks BL-0578df: toolkit tags its helpers for consumers"
+    want: A consumer's effect lint ranks a package's exports from the effect tags in its published declarations
+    facts:
+      - rankBinding and rankModule skip rankDeclared for external declarations; untagged externals go unranked (engrenage 0.24 createEffectRanker.ts)
+      - toolkit ships effect tags in its dist declarations (dist entry .d.mts, 2026-12-06)
+    created: 2026-12-06T14:24:35Z

@@ -63,11 +63,12 @@ entries:
     title: Only some utils declare their effect level
     sites:
       - engrenage.config.ts
-    why: Tags serve consumers, not toolkit's own lint; a separate role or directory for effectful helpers is discarded (user, 2026-12-06)
+    why: Blocked until engrenage reads a dependency's effect tags or ships its table
     want: Each util carries its effect tag, if engrenage lets toolkit's consumers read effect levels from its JSDoc
     facts:
-      - utils and internals take an effectful invocation ceiling under engrenage 0.22 (engrenage.config.ts)
       - Only the 14 helpers lower-ceiling code invokes carry an effect tag; every other util is charged effectful (lint run)
+      - engrenage 0.24 ranks node_modules callees only from configured or shipped tables, never their JSDoc effect tags (engrenage createEffectRanker.ts rankBinding)
+      - toolkit's dist declarations keep effect tags (dist entry .d.mts, 2026-12-06)
     created: 2026-12-05T20:43:27Z
   - id: BL-d8906e
     title: String split and affix operators return generic tuples for literal inputs

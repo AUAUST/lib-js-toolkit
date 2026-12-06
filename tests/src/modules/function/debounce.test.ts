@@ -131,6 +131,22 @@ describe("debounce", () => {
     expect(() => debounce(vi.fn(), -1)).toThrow(RangeError);
   });
 
+  test("rejects a delay above the timer maximum", () => {
+    const callback = vi.fn();
+    const fn = debounce(callback, 2 ** 31 - 1);
+
+    fn();
+    vi.advanceTimersByTime(2 ** 31 - 2);
+
+    expect(callback).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+
+    expect(callback).toHaveBeenCalledOnce();
+    expect(() => debounce(callback, 2 ** 31)).toThrow(RangeError);
+    expect(() => debounce(callback, Infinity)).toThrow(RangeError);
+  });
+
   test("accepts a zero delay", () => {
     const callback = vi.fn();
     const fn = debounce(callback, 0);

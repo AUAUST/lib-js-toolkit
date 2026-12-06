@@ -41,4 +41,10 @@ describe("sleep", () => {
       new RangeError("A delay must be non-negative."),
     );
   });
+
+  test("throws a RangeError synchronously on an infinite delay", () => {
+    expect(() => sleep(Infinity)).toThrow(
+      new RangeError("A timer delay must not exceed 2147483647 milliseconds."),
+    );
+  });
 });
