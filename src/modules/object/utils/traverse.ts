@@ -24,6 +24,7 @@ interface PendingNode {
  */
 export function traverse(value: unknown, visitor: TraverseVisitor): void {
   const reached = new Set<object>();
+
   const pending: PendingNode[] = [
     {
       value,

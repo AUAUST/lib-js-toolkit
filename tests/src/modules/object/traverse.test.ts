@@ -6,6 +6,7 @@ describe("traverse", () => {
   test("visits depth-first in key order, every own key included", () => {
     const key = Symbol("key");
     const visits: [unknown, readonly PropertyKey[]][] = [];
+
     const value = {
       a: { b: 1 },
       c: [2],
