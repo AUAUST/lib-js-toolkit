@@ -113,24 +113,6 @@ entries:
     leads:
       - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
     created: 2026-12-06T13:50:55Z
-  - id: BL-f9a4b8
-    title: Forwarder implementation signatures type the source any
-    sites:
-      - src/modules/forwarder/utils
-      - AUAUST/lib-js-toolkit#136
-    want: "no forwarder signature or option type uses any, landing with or after #136"
-    facts:
-      - six forwarder implementation signatures and propertyForwarder options use any (src/modules/forwarder/utils, @debt markers)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-506587
-    title: Property forwarder has no nullish-source or failed-write contract
-    sites:
-      - src/modules/forwarder/utils/propertyForwarder.ts:270
-      - AUAUST/lib-js-toolkit#136
-    want: propertyForwarder states its nullish, primitive and failed-write behavior
-    leads:
-      - the setter calls Reflect.set on a primitive source, throwing while the getter reads it; unrun (2026-12-06)
-    created: 2026-12-06T13:50:55Z
   - id: BL-6899ea
     title: Regex existence test reimplemented around unicorn/prefer-regexp-test
     sites:
