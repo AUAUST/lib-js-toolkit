@@ -13,7 +13,7 @@ Your skill's K, when it sets one, caps the agents it counts in flight at once. W
 
 ## Brief content
 
-Brief each agent with what Writing › Transfer texts › Hold sets, the facts you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
+Brief each agent with what Writing › Transfer texts › Hold sets, the findings you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
 
 - Brief each decision the work rests on whose premise holds, with that premise, wherever it is stated, unless the issue or draft you brief holds it. Leave out how the agent works, unless such a decision sets it.
 - Write a brief's `Issue:` line as `Issue: <owner>/<repo>#<n>` alone, never with a bare number or a title.
@@ -23,8 +23,8 @@ Brief each agent with what Writing › Transfer texts › Hold sets, the facts y
 
 - Put the `Thoroughness:` line after the brief's other `<Name>:` lines, at the level your skill sets; otherwise `standard` for work whose cause is unknown; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
 - When resuming an agent, add one only to hand it a task of its own, which opens a new window.
-- **Brief size.** Size each brief, whatever the role, to one agent's worth: as many whole outcomes as one run of that agent can deliver and verify within its level. Brief only related work, trivial changes included, up to that size, never adding unrelated work however small; split work past it before dispatch: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling. Your skill's batching or dispatch timing refines this where it sets one.
-- Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's handoff.
+- **Brief size.** Size each brief, whatever the role, to one agent's worth (Definitions). Brief only related work, trivial changes included, up to that size, never adding unrelated work however small; split work past it before dispatch: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling. Your skill's batching or dispatch timing refines this where it sets one.
+- Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's report.
 - **A report opening with `Thoroughness stop:`.** Never resume the stopped agent. When what remains is part of what you dispatched it for, unless it is a successor that did none of what its predecessor left, commit the files it changed as your skill commits an agent's work, otherwise under the git rules, towards the task, then dispatch a new agent of the same role and level for what remains: briefed as the stopped one was, from the new dispatch base, plus that report's path and the gaps your review of its work found. Otherwise take the report as it stands and handle what remains as your skill handles a blocked report or one missing what you asked.
 
 ## Reports

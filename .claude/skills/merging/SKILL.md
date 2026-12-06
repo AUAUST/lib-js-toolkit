@@ -64,15 +64,7 @@ A capability outside its host's `purpose` or Compass:
 
 ## Review
 
-The range base is the range's first parent.
-
-1. Run the full gate (Verification) before reading any code: each failure is a finding.
-2. Read whole every file the range changes; search beyond them only for twins of what the range adds, by name and shape, in the changed domains and the domains they import.
-3. When the project has jscpd, run `pnpm engrenage jscpd:new <range base>` once, and verify each clone it lists as a lead.
-4. Compare each leaf of the range with the rest of the range by `review.md`'s Siblings and Reuse criteria, and for release or project requirements one leaf meets and a sibling misses.
-5. In each changed module, look for helpers two modules now need, helpers duplicating an export of a dependency or another domain, and near-twins to merge.
-6. Read the code around each change for bugs, and for improvements the change makes worth doing.
-7. Check each clause of the **Done when** of each issue the brief names against the code; at a plan's close, one not holding is a plan finding.
+Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds in the changed domains and the domains they import.
 
 Each action the brief lists as undone is a finding once you confirm its trigger holds.
 
@@ -83,12 +75,12 @@ Each action the brief lists as undone is a finding once you confirm its trigger 
 
 Sort each finding by the first matching row:
 
-| Finding                                                                     | Handling                                                                 |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| A plan finding (`review.md`) or a suspected mismatch                        | Report it: the walker sends it to the consultant                         |
-| In the reviewed files, its fix one the issues rule › Outcome lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
-| In the reviewed files, its fix going past what that rule lets you apply     | A plan finding, in place of the write-up that rule asks for              |
-| Beyond the reviewed files                                                   | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
+| Finding                                                                      | Handling                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| A plan finding (`review.md`) or a suspected mismatch                         | Report it: the walker sends it to the consultant                         |
+| In the reviewed files, its fix one the issues rule › Applying lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
+| In the reviewed files, its fix going past what that rule lets you apply      | A plan finding, in place of the write-up that rule asks for              |
+| Beyond the reviewed files                                                    | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
 
 - Edit only your fixes, the backlog and the agent records, in the main checkout; never edit an issue or commit: the walker commits your work.
 

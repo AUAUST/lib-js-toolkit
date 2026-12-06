@@ -739,3 +739,13 @@ entries:
     tried: ran bare `engrenage`
     stopped: not on PATH — used `pnpm exec engrenage debt --json` — the CLI is only reachable through pnpm
     created: 2026-12-05T20:12:35Z
+  - id: FR-1c65df
+    subject: zsh unsplit variable as argv
+    tried: passed a word-caps key list as unquoted $keys to node
+    stopped: zsh passed it as one argument; piped through xargs
+    created: 2026-12-06T13:27:40Z
+  - id: FR-61e0d5
+    subject: planning issue claim ref form
+    tried: claim '#224'
+    stopped: claim takes a bare number; used 224
+    created: 2026-12-06T13:27:41Z

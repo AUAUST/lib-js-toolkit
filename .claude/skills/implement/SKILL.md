@@ -17,14 +17,14 @@ Implement one specified change: its specification states the end state and the c
 
 - **As a subagent.** Your caller's brief.
 - **Invoked by the user in the main session.** The user's request.
-- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts and limits.
-- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts and limits.
+- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts, leads and limits.
+- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts, leads and limits.
 
 ## Before starting
 
-With an issue as specification, first run `pnpm metalbrain planning issue check <n>`, `<n>` its number. When it fails, stop with a blocked report holding its findings and that command, to run again once they are settled.
+With an issue as specification, first run `pnpm metalbrain planning issue check` on it. When it fails, stop with a blocked report holding its findings and the command as you ran it, to run again once they are settled.
 
-With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Your context ends at the nearest plan above it: read any other plan only when it holds information the issue needs.
+With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts**, **Leads** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
 
 Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
 
@@ -38,7 +38,7 @@ Design the code by §Design criteria. Read the specification by the request anal
 
 Deliver the specification's outcome and write each test case it lists. Place and reuse code where the specification or Project structure assigns its owner; design the rest. A finding showing wrong a fact, or defeating a decision's premise, that the specification or its ancestors state, with only your outcome resting on it: design from the code or the decision the finding supports, and report the difference.
 
-Your context (Decision protocol) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
+Your picture (Definitions) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
 
 ## Design criteria
 
@@ -86,7 +86,7 @@ Stop as soon as you find one of these, before applying any change it concerns, a
 
 - part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
 - a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
-- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your context that the specification does not settle, a missing home or new structure other work will place code in included;
+- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your picture that the specification does not settle, a missing home or new structure other work will place code in included;
 - the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 - the outcome needs a change to a contract a Model section of a plan above the issue states, that the issue does not state;
 - a defect in the code of another repository, one `pnpm engrenage link` lists, blocks the change: never work around it.

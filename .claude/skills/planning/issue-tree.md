@@ -6,12 +6,11 @@ Shaping a tree of planned issues. `§…` names this file's sections.
 
 ## The tree
 
-| Issue     | What it is                                                             | Its sub-issues                                                                                  |
-| --------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `plan`    | A standalone tree's root: compass, design and decisions                | Its sequence                                                                                    |
-| `segment` | A wrapper with no work of its own, grouping items that share a context | Its members, in any order, never another segment                                                |
-| `task`    | Item: positive work, one feature taken from nothing to finished        | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
-| `problem` | Item: negative work, something wrong to fix                            | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
+| Issue (Definitions)  | Its sub-issues                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `plan`               | Its sequence                                                                                    |
+| `segment`            | Its members, in any order, never another segment                                                |
+| `task` and `problem` | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
 
 A sequence: the ordered sub-issues of a plan or item, each an item, a segment or a nested plan. An issue with open sub-issues is worked through them: its open sub-issues first, then its own work, then it closes.
 
@@ -54,22 +53,22 @@ The walker runs a segment's members at once and a sequence's one at a time: plac
 Deepen an item until it is ready for its agent (§Readiness).
 
 1. **Read** the item, its ancestors, the nearest plan's **Compass**, the plan sections its header names, its prerequisites and its siblings' gists.
-2. **Ground** in code only what the item states, the rest left to its worker: each path, name and shape in its **Context**, and each contract it fixes or relies on, against the code providing it; each owner against the project maps.
-3. **Write** its **Facts** and **Decisions**, **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); for a `problem`, **Fix** or **Leads**; for an item whose own work after its sub-issues is only housekeeping, **Housekeeping**; splitting the item under §Splitting a task with sub-issues under it only. Remove **Planning** once settled; keep under it design resting on code another open item writes beyond Model-section contracts, which that code's landing would rewrite.
+2. **Ground** in code only what the item states, the rest left to its worker: each path, name and shape in its **Context** and **Leads**, and each contract it fixes or relies on, against the code providing it; each owner against the project maps.
+3. **Write** its **Facts**, **Leads** and **Decisions**, **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); for a `problem` whose cause is identified and fix decided, **Fix**; for an item whose own work after its sub-issues is only housekeeping, **Housekeeping**; splitting the item under §Splitting a task with sub-issues under it only. Remove **Planning** once settled; keep under it design resting on code another open item writes beyond Model-section contracts, which that code's landing would rewrite.
 4. **Review** the item and each sub-issue you wrote under §Readiness.
 
 ## Readiness
 
-An issue is ready for a worker when `pnpm metalbrain planning issue check <n>` passes, it holds one agent's worth (issue-drafts rule › Size) and, read with its ancestors as a worker reads it:
+An issue is ready for a worker when `pnpm metalbrain planning issue check` passes on it, it holds one agent's worth (issue-drafts rule › Size) and, read with its ancestors as a worker reads it:
 
 - its **Done when** meets the issue-drafts rule's item row;
 - each contract other items or users rely on is stated, in a Model section or the item's **Provides**;
 - it names each capability's owner and fixes no procedure (issue-drafts rule › Bodies, Owners);
-- its **Context** and **Facts** state only verified facts, each with its source.
+- its **Facts** hold only facts (Definitions), each with its source, and what its **Context** and **Leads** state of the code was verified against it, each suspicion marked as such.
 
 Move whatever falls short under **Planning** or **Questions**. Write each decision you add or edit with its premise.
 
-A `problem` without **Fix** is ready for a debugger once `check` passes, it holds one agent's worth and its **Leads** state only what you verified, suspected sites marked as such.
+A `problem` without **Fix** is ready for a debugger once `check` passes, it holds one agent's worth and it meets the last bullet above.
 
 An item holding **Housekeeping** is ready once `check` passes and each step is housekeeping as the issue-drafts rule › Bodies defines it, the commands, files and entries it names verified to exist.
 

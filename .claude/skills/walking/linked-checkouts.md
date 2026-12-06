@@ -8,14 +8,7 @@ A repository's linked checkout is the directory `pnpm engrenage link` lists for 
 
 ## Linking
 
-Create or remove a link only on the user's request, or once they confirm one you propose; list or restore links whenever needed.
-
-| Need                                                                                   | Command                                       |
-| -------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Link a registered repository's installed package to its checkout, tracked files intact | `pnpm engrenage link <short name> <checkout>` |
-| List the links with their state                                                        | `pnpm engrenage link`                         |
-| Restore a linked repository's installed package                                        | `pnpm engrenage link --remove <short name>`   |
-| Repoint every link at its checkout after an install                                    | `pnpm engrenage link --restore`               |
+Create or remove a link with `pnpm engrenage link` only on the user's request, or once they confirm one you propose; list the links, or repoint them after an install, whenever needed.
 
 ## Starting
 
@@ -30,8 +23,8 @@ Leave the checkout on that branch, never its default branch.
 
 - **Pool.** At most one agent in flight per linked checkout, whatever its role: `agents dispatch` has no worktree isolation. Each changing files counts towards your skill's K.
 - **Dispatch base.** The linked checkout's `HEAD` commit when you dispatch, recorded per agent and briefed on the `Base:` line.
-- **Start.** Write the brief your skill sets to a file outside both checkouts, then run in the background `pnpm metalbrain agents dispatch <checkout> --client claude --agent <name> --brief <file>`, adding `--effort <level>` when your skill gives one. Its output holds a `Session:` line, a `Denied:` line when tools were denied, and the agent's final message.
-- **Resume.** Write the message to a file, then run `pnpm metalbrain agents dispatch <checkout> --client claude --resume <session> --brief <file>`.
+- **Start.** Write the brief your skill sets to a file outside both checkouts, then run `pnpm metalbrain agents dispatch` on the checkout in the background with that file, adding `--effort` when your skill gives an effort. Its output holds a `Session:` line, a `Denied:` line when tools were denied, and the agent's final message.
+- **Resume.** Write the message to a file, then resume the session through `agents dispatch` with that file.
 - **Denied tools.** Treat each tool on the `Denied:` line as an action a permission refused the agent.
 
 ## Review and commit

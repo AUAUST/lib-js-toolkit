@@ -7,7 +7,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 ## Scope
 
 - Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
-- Stop the examination, never the rest of your task, once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+- Stop the examination, never the rest of your task, once each finding your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
 
 ## Material
 
@@ -20,7 +20,7 @@ Before calling anything a conflict:
 
 | Pass                  | Find                                                                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contradictions        | Two statements prescribing different outcomes for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
+| Contradictions        | Two statements prescribing different behavior for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
 | Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
 | Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
 

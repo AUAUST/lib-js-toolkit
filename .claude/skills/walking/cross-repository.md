@@ -39,7 +39,7 @@ On a worker report opening with `Linked defect:`, from any leaf:
 
 1. Drop the leaf's work under `worktree-dispatch.md` › Dropping work, through §Holding and dropping when the leaf is foreign.
 2. Dispatch a new debugger in the walked checkout, as a walked-repository leaf's agent, never through §Dispatch, the leaf foreign or not. Brief it with the `Walk:` and `Base:` lines, then `Leaf: <owner>/<repo>#<n>` naming the leaf, then the worker's report path, and no `Issue:` line.
-3. Handle its outcome by walking §After a debugger: `walk check` routes the sub-issue it files before the leaf. When it filed none, the defect lying in a repository neither current nor registered, set the leaf aside instead of dispatching it again, and report it with the backlog entry the debugger wrote.
+3. Handle its result by walking §After a debugger: `walk check` routes the sub-issue it files before the leaf. When it filed none, the defect lying in a repository neither current nor registered, set the leaf aside instead of dispatching it again, and report it with the backlog entry the debugger wrote.
 
 ## Boundary reviews
 

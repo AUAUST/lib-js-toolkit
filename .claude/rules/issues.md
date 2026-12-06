@@ -7,13 +7,13 @@ paths:
 
 # Issues
 
-Every issue draft in `.ai/issues/` follows this rule, under any skill or none. Otherwise, Outcome binds only under a skill naming it, Recording only under a skill sending you here.
+Every issue draft in `.ai/issues/` follows this rule, under any skill or none. Otherwise, Applying binds only under a skill naming it, Recording only under a skill sending you here.
 
 Read `.claude/rules/issue-drafts.md` too before writing any issue: it holds how issues are typed, written and filed.
 
-## Outcome
+## Applying
 
-- **The sound change delivers what your request or input names**, and each choice it makes reaches no further than your context lets you weigh (Decision protocol): apply it when your skill lets you change code; otherwise write it up. Never apply in its place a variant a later step toward it must undo.
+- **The sound change delivers what your request or input names**, and each choice it makes reaches no further than your picture lets you weigh (Decision protocol): apply it when your skill lets you change code; otherwise write it up. Never apply in its place a variant a later step toward it must undo.
 - **It goes past that**: in the main session, pause under the decision protocol, and write it up unless the answer widens your request or drops the change; as a subagent, write up the sound change with its premise and apply none of it.
 
 Write up each independent change on its own, and several ordered changes as one write-up holding the diagnosis and the breakdown left to design: report that it needs planning.

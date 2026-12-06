@@ -138,19 +138,19 @@
   "json.schemas": [
     {
       "fileMatch": ["**/.namespace.json"],
-      "url": "./node_modules/.pnpm/@auaust+engrenage@0.23.0_@changesets+cli@3.0.3_@typescript-eslint+eslint-plugin@8.72.2__08c4448f2e5ce08b815a6135071a5a22/node_modules/@auaust/engrenage/data/schemas/namespace.schema.json"
+      "url": "./node_modules/@auaust/engrenage/data/schemas/namespace.schema.json"
     },
     {
       "fileMatch": ["**/.domain.json"],
-      "url": "./node_modules/.pnpm/@auaust+engrenage@0.23.0_@changesets+cli@3.0.3_@typescript-eslint+eslint-plugin@8.72.2__08c4448f2e5ce08b815a6135071a5a22/node_modules/@auaust/engrenage/data/schemas/domain.schema.json"
+      "url": "./node_modules/@auaust/engrenage/data/schemas/domain.schema.json"
     },
     {
       "fileMatch": ["**/.environment.json"],
-      "url": "./node_modules/.pnpm/@auaust+engrenage@0.23.0_@changesets+cli@3.0.3_@typescript-eslint+eslint-plugin@8.72.2__08c4448f2e5ce08b815a6135071a5a22/node_modules/@auaust/engrenage/data/schemas/environment.schema.json"
+      "url": "./node_modules/@auaust/engrenage/data/schemas/environment.schema.json"
     },
     {
       "fileMatch": ["**/.workspace.json"],
-      "url": "./node_modules/.pnpm/@auaust+engrenage@0.23.0_@changesets+cli@3.0.3_@typescript-eslint+eslint-plugin@8.72.2__08c4448f2e5ce08b815a6135071a5a22/node_modules/@auaust/engrenage/data/schemas/workspace.schema.json"
+      "url": "./node_modules/@auaust/engrenage/data/schemas/workspace.schema.json"
     }
   ],
   "eslint.codeActionsOnSave.mode": "problems",

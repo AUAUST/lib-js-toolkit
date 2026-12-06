@@ -48,8 +48,8 @@ Read this file before the first dispatch:
 | Triage   | Stage 4       | The run touched no entry | One           | Stage 4        |
 
 - Debt batches: the markers grouped by directory, each batch one analyser's worth (`dispatching.md` › Thoroughness levels), one batch when all fit; each clone joins its first file's batch.
-- Brief each with the paths of the files it reads and the commands it runs, never their content; its scope, those inputs and the code and history they cite; for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the facts wanted back:
-  - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction`, `instruction-lapse` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the project context it touches, the entries covering or overlapping it, and any conflict with them or missing context, as a question; per listed subject, its variant names, the one name to merge them under, its entry IDs and count, and for a friction or missing subject the backlog entry tracking it; per discarded subject, its entry count.
+- Brief each with the paths of the files it reads and the commands it runs, never their content; its scope, those inputs and the code and history they cite; for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the findings wanted back:
+  - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction`, `instruction-lapse` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the parts of the project it touches, the entries covering or overlapping it, and any conflict with them or missing facts, as a question; per listed subject, its variant names, the one name to merge them under, its entry IDs and count, and for a friction or missing subject the backlog entry tracking it; per discarded subject, its entry count.
   - **Debt.** Reads the marker and clone files, its batch and the backlog. Back: its markers and clones grouped by matter, across wording and files, each group with its sites, the other sites the fix would benefit, the entry covering it, and a fix only when obvious; each marker or clone that is not debt, with why; each group whose matter reaches past the batch.
   - **Triage.** Reads the entries its `Backlog:` lines name, the request and the backlog, against the default branch. Back: per entry, the related entries and what they explain together, and what the request and the project's current state add to it, each with its site; per question, its answer with evidence, or the findings and candidate answers when the repository cannot settle it; the entries that are one matter, and each entry holding several.
 - Apply the stage-0 reports in stage order, checking each finding also against the entries this run already wrote: each analyser saw the backlog as it stood at its dispatch.
@@ -65,16 +65,16 @@ Run every stage, in this order; each feeds the next.
    - Dispatch the records and debt analysers.
 1. **Notes**, from the records report:
    1. Ignore the sentence following `<!-- scratchpad-placeholder -->`.
-   2. Weigh each note against the project context and the entries covering or overlapping it that the report names.
-   3. Keep a note that conflicts with existing entries or lacks the context to record it, with its question; proceed with the clear notes.
+   2. Weigh each note against the parts of the project it touches and the entries covering or overlapping it that the report names.
+   3. Keep a note that conflicts with existing entries or lacks the facts to record it, with its question; proceed with the clear notes.
    4. Record the clear notes as entries, or apply the local edits they ask for within **Scope**.
    5. Remove only the notes recorded, already covered or applied. Never delete the file.
    6. When no note remains, keep the heading and placeholder marker, and add a quote that can inspire, provoke thought or start a conversation, as an exact citation followed by its author's name: as is when the original is in French or English, otherwise in its canonical English translation. Any author qualifies, real or fictional; for a fictional character, name the work or universe.
 2. **Debt**, from the debt reports:
    1. Merge the groups sharing a matter across batches. Set aside what is not debt, and what an entry already covers, extending that entry with what the group adds.
-   2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, and a fix as `want` only when one is obvious.
+   2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, its code state as `leads`, and a fix as `want` only when one is obvious.
 3. **Logs**, from the records report:
-   1. Rename each variant entry of a subject to the one name the report gives, with `pnpm metalbrain <log> update <id> --subject '<name>'`.
+   1. Rename each variant entry of a subject to the one name the report gives, with its log's `update`.
    2. Turn each subject a stage-0 `stats` flags as recurring in the `friction` or `missing` log into a backlog entry, or extend the entry tracking it.
    3. Report the recurring discarded and instruction-lapse subjects; never file work from them.
 4. **Triage**, over every entry the run touched, against the default branch:

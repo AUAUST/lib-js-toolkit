@@ -48,29 +48,28 @@ walk check ──► route the ready set (§Handling table)
 
 Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` on the issue the user names: at the start, and after each commit, consultant return, debugger write-up and drop of a leaf's work, never in between. It reports the ready set, every issue actionable in turn within the plan depth, each `task` and `problem` with the agent its shape sends it to, `worker`, `debugger`, or `orchestrator` (you) when it holds **Housekeeping**; and the next issue, or `Next: none, walk finished` once the walked issue is closed. It exits 1 only on a stuck walk: the walked issue open with an empty ready set.
 
-A leaf is an issue a row of the table below dispatches to a worker or a debugger; a foreign leaf, one of another registered repository. On a foreign leaf or a worker report opening with `Linked defect:`, first read this file, which replaces each step of this skill it covers:
+A foreign leaf: a leaf (Definitions) of another registered repository. On a foreign leaf or a worker report opening with `Linked defect:`, first read this file, which replaces each step of this skill it covers:
 
 `.claude/skills/walking/cross-repository.md`
 
 Handle each issue by the first matching row; the `complexity` row applies on top of the row that dispatches. Every issue ordered after a set-aside one waits: keep walking the rest.
 
-| Issue                                                                                    | Walker                                                                                                                                        |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Closed, or closed by an unpushed commit                                                  | Skip                                                                                                                                          |
-| A nested `plan` past the plan depth                                                      | Set aside: walked on its own                                                                                                                  |
-| Open sub-issues                                                                          | Walk them in order, a `segment`'s in any order, handling the issue's own check findings by the rows below without stopping; then its own work |
-| `plan` or `segment` with no open sub-issue                                               | Closes with its last leaf's commit; the walked issue with §Boundary reviews' walk-end commit instead                                          |
-| `blockers` `drafting`, with `.ai/issues/<n>.draft.md` present                            | Set aside: it is being planned                                                                                                                |
-| `blockers` `drafting`, with no local draft                                               | Ask the user whether to clear the claim and walk it; on yes, run `pnpm metalbrain planning issue release <n>` and handle it by the next rows  |
-| `blockers` `awaitingOthers` or `delayed`, or an open blocked-by issue                    | Set aside and report                                                                                                                          |
-| Check findings for **Steps** or `Checkpoint:` lines                                      | Set aside, never sent to the consultant; report it as a Steps-migration breakage, which the planning skill's Steps sweep converts             |
-| Open **Planning**, `blockers` `outdated`, or other check findings for its structure      | Set aside; send it to the consultant, open **Planning** once `walk check` lists it under `Planning due:`                                      |
-| Open **Questions**                                                                       | Set aside; batch the questions to the user                                                                                                    |
-| Foreign `task` or `problem` whose repository `pnpm engrenage link` lists no checkout for | Set aside and report                                                                                                                          |
-| `walk check` names `orchestrator` beside it in the ready set                             | Apply its **Housekeeping** yourself (§Housekeeping)                                                                                           |
-| `task` or `problem`                                                                      | The agent `walk check` names beside it in the ready set; foreign, through `cross-repository.md`                                               |
-| `complexity` set                                                                         | Dispatch at the effort §Agent limits gives the agent for that `complexity`; with none given, pass no effort                                   |
-| `resource` or `idea` in a tree                                                           | Never dispatched; report it to the consultant                                                                                                 |
+| Issue                                                                                    | Walker                                                                                                                                         |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Closed, or closed by an unpushed commit                                                  | Skip                                                                                                                                           |
+| A nested `plan` past the plan depth                                                      | Set aside: walked on its own                                                                                                                   |
+| Open sub-issues                                                                          | Walk them in order, a `segment`'s in any order, handling the issue's own check findings by the rows below without stopping; then its own work  |
+| `plan` or `segment` with no open sub-issue                                               | Closes with its last leaf's commit; the walked issue with §Boundary reviews' walk-end commit instead                                           |
+| `blockers` `drafting`, with `.ai/issues/<n>.draft.md` present                            | Set aside: it is being planned                                                                                                                 |
+| `blockers` `drafting`, with no local draft                                               | Ask the user whether to clear the claim and walk it; on yes, run `pnpm metalbrain planning issue release` on it and handle it by the next rows |
+| `blockers` `awaitingOthers` or `delayed`, or an open blocked-by issue                    | Set aside and report                                                                                                                           |
+| Open **Planning**, `blockers` `outdated`, or other check findings for its structure      | Set aside; send it to the consultant, open **Planning** once `walk check` lists it under `Planning due:`                                       |
+| Open **Questions**                                                                       | Set aside; batch the questions to the user                                                                                                     |
+| Foreign `task` or `problem` whose repository `pnpm engrenage link` lists no checkout for | Set aside and report                                                                                                                           |
+| `walk check` names `orchestrator` beside it in the ready set                             | Apply its **Housekeeping** yourself (§Housekeeping)                                                                                            |
+| `task` or `problem`                                                                      | The agent `walk check` names beside it in the ready set; foreign, through `cross-repository.md`                                                |
+| `complexity` set                                                                         | Dispatch at the effort §Agent limits gives the agent for that `complexity`; with none given, pass no effort                                    |
+| `resource` or `idea` in a tree                                                           | Never dispatched; report it to the consultant                                                                                                  |
 
 `priority` never reorders a tree: order states dependencies.
 
@@ -122,11 +121,11 @@ Hold the work of a leaf's agent or a boundary merger, the leaf here, by `worktre
 
 ## After a debugger
 
-| Its outcome | Next                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Fixed       | Commit it as any leaf                                                                                                                 |
-| Written up  | Commit its diff, if any, as a handover commit (§Commit), whose `walk check` routes each issue it wrote; without one, run `walk check` |
-| Blocked     | Send its questions to the consultant when the plan may settle them, otherwise to the user                                             |
+| Its result | Next                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Fixed      | Commit it as any leaf                                                                                                                 |
+| Written up | Commit its diff, if any, as a handover commit (§Commit), whose `walk check` routes each issue it wrote; without one, run `walk check` |
+| Blocked    | Send its questions to the consultant when the plan may settle them, otherwise to the user                                             |
 
 ## Boundary reviews
 

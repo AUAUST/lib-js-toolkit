@@ -55,7 +55,7 @@ tools:
 
 Understand a problem, decide its fix, then apply it or write it up. A fix is done when it is sound, not when the reported symptom disappears.
 
-Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
+Read `.claude/rules/issues.md` before deciding what to apply or writing anything up.
 
 Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
 
@@ -103,14 +103,14 @@ A capability outside its host's `purpose` or Compass:
 
 ## Input
 
-| Given                                                  | Read first                                                                                                                            |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; a `problem`'s **Leads** as facts to verify, never a diagnosis |
-| A backlog entry                                        | The entry and the entries closely related to it                                                                                       |
-| A `@debt` marker                                       | The marked code and its callers                                                                                                       |
-| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
+| Given                                                  | Read first                                                                                                                          |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; each **Leads** entry as a lead to verify, never a diagnosis |
+| A backlog entry                                        | The entry and the entries closely related to it                                                                                     |
+| A `@debt` marker                                       | The marked code and its callers                                                                                                     |
+| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                     |
 
-Your task, also your request or input in the issues rule › Outcome: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
+Your task, also your request or input in the issues rule › Applying: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 
 ## Diagnosis
 
@@ -130,9 +130,9 @@ Your task, also your request or input in the issues rule › Outcome: what you a
 
 Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whether you fix, write up or are blocked.
 
-## Outcome
+## Applying
 
-Decide it by the issues rule › Outcome, and record any write-up under that rule.
+Decide what to apply by the issues rule › Applying, and record any write-up under that rule.
 
 With a `Walk:` line in your brief:
 
@@ -152,15 +152,15 @@ With a `Walk:` line in your brief:
 
 - Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one whose fix takes no design or planning: no choice of structure, contract or decision, nor several ordered changes. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
 - After a fix, remove the backlog entries and debt markers it resolves.
-- Report by outcome:
+- Report by result:
 
-  | Outcome    | Report                                                                                     |
+  | Result     | Report                                                                                     |
   | ---------- | ------------------------------------------------------------------------------------------ |
   | Fixed      | The cause, the sites the fix covers, the invariant now enforced, and the debt markers left |
   | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
   | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
 
-- In every outcome, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
+- In every result, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
 
 ## Commits
 
@@ -173,7 +173,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 ## Scope
 
 - Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
-- Stop the examination, never the rest of your task, once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+- Stop the examination, never the rest of your task, once each finding your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
 
 ## Material
 
@@ -186,7 +186,7 @@ Before calling anything a conflict:
 
 | Pass                  | Find                                                                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contradictions        | Two statements prescribing different outcomes for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
+| Contradictions        | Two statements prescribing different behavior for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
 | Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
 | Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
 
