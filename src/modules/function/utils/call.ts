@@ -29,6 +29,5 @@ export const call: Call = function call(
   callback: Callee,
   ...args: unknown[]
 ): unknown {
-  // @debt A `this` equal to `call` itself counts as no receiver, a tested contract with no stated reason.
-  return applyWith(callback, this === call ? undefined : this, args);
+  return applyWith(callback, this, args);
 } as Call;

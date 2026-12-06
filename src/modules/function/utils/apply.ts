@@ -43,6 +43,5 @@ export const apply: Apply = function apply(
   callback: Callee,
   args: readonly unknown[] = [],
 ): unknown {
-  // @debt A `this` equal to `apply` itself counts as no receiver, a tested contract with no stated reason.
-  return applyWith(callback, this === apply ? undefined : this, args);
+  return applyWith(callback, this, args);
 };

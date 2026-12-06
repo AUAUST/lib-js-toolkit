@@ -106,11 +106,9 @@ describe("call", () => {
       },
     };
 
-    for (const receiver of [undefined, call]) {
-      expect(call.call(receiver, input)).toBe(input);
-    }
+    expect(call.call(undefined, input)).toBe(input);
 
-    for (const receiver of [null, false, 0, {}, input[callable], input]) {
+    for (const receiver of [null, false, 0, {}, call, input[callable], input]) {
       expect(call.call(receiver, input)).toBe(receiver);
     }
 
@@ -125,13 +123,13 @@ describe("call", () => {
     expect(detached(input)).toBe(input);
   });
 
-  test("normalizes helper receivers for ordinary functions", () => {
+  test("forwards receivers to ordinary functions", () => {
     function fn(this: unknown) {
       return this;
     }
 
     expect(call(fn)).toBeUndefined();
-    expect(call.call(call, fn)).toBeUndefined();
+    expect(call.call(call, fn)).toBe(call);
     expect(call.call(apply, fn)).toBe(apply);
     expect(call.call(null, fn)).toBeNull();
   });

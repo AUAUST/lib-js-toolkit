@@ -94,11 +94,17 @@ describe("apply", () => {
       },
     };
 
-    for (const receiver of [undefined, apply]) {
-      expect(apply.call(receiver, input)).toBe(input);
-    }
+    expect(apply.call(undefined, input)).toBe(input);
 
-    for (const receiver of [null, false, 0, {}, input[callable], input]) {
+    for (const receiver of [
+      null,
+      false,
+      0,
+      {},
+      apply,
+      input[callable],
+      input,
+    ]) {
       expect(apply.call(receiver, input)).toBe(receiver);
     }
 
@@ -125,7 +131,7 @@ describe("apply", () => {
     expect(apply.call(context, fn)).toBe(context);
     expect(apply(fn)).toBeUndefined();
     expect(apply.call(call, fn)).toBe(call);
-    expect(apply.call(apply, fn)).toBeUndefined();
+    expect(apply.call(apply, fn)).toBe(apply);
     expect(apply.call(null, fn)).toBeNull();
   });
 
