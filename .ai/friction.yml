@@ -216,3 +216,8 @@ entries:
     tried: grep -rn pattern src --include=*.ts
     stopped: zsh no matches found; quoted the glob
     created: 2026-12-06T13:58:51Z
+  - id: FR-a68c1a
+    subject: mirrored tests metafiles ignored
+    tried: tests/.namespace.json holding the environment purpose
+    stopped: sync reported mirrored tests ignore metafiles; kept purpose in config
+    created: 2026-12-06T14:03:17Z

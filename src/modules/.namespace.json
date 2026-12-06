@@ -1,0 +1,4 @@
+{
+  "purpose": "One module per kind of value, each a package entry.",
+  "children": "domains"
+}

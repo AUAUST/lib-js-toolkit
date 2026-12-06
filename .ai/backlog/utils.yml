@@ -1,4 +1,7 @@
 purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
+taps:
+  - {id: BL-f6cc8d, at: 2026-12-06T14:01:45Z, note: Hand-rolled assertions throw TypeError instead of AssertionError}
+  - {id: BL-fabfbb, at: 2026-12-06T14:01:46Z, note: No helper rethrows with a clearer message and the original as cause}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -138,14 +141,6 @@ entries:
     facts:
       - isArray is Array.isArray; readonly string[] | string narrows to any[] (curation probe, 2026-12-06)
     created: 2026-12-06T13:50:30Z
-  - id: BL-bf137d
-    title: "!empty() narrows to the list type, not a non-empty tuple"
-    sites:
-      - src/modules/general/utils/empty.ts
-    want: the negative branch narrows to a non-empty tuple
-    facts:
-      - under !empty, string[] | undefined narrows to string[] (curation probe, 2026-12-06)
-    created: 2026-12-06T13:50:30Z
   - id: BL-8146fe
     title: unaccent spreads and regex-tests every character
     sites:
@@ -155,20 +150,15 @@ entries:
       - unaccent decomposes with NFD, then maps each spread character through a regex test (src/modules/string/utils/unaccent.ts)
     created: 2026-12-06T13:50:30Z
   - id: BL-fabfbb
-    title: No isError guard
+    title: "No error helpers: an isError guard, a rethrow keeping the cause, a thrown-value normalizer"
     sites:
       - src/modules/guard
-    want: an isError guard in guard
-    leads:
-      - "open: whether it covers cross-realm errors (engrenage feedback, 2026-11-25)"
-    created: 2026-12-06T13:50:30Z
-  - id: BL-6f718f
-    title: No helper rethrows with a clearer message and the original as cause
-    sites:
       - AUAUST/lib-js-toolkit#119
-    want: "a rethrow or error-normalizing helper settled under #119"
+      - AUAUST/lib-js-toolkit#152
+    want: "error helpers placed and built in order: placement, guard, then normalize and rethrow"
     leads:
-      - "engrenage repeats this rethrow in 5 places; #119 owns the error policy (engrenage feedback, 2026-11-25)"
+      - "open: whether isError covers cross-realm errors; #152 owns the Error.isError fallback (engrenage feedback, 2026-11-25)"
+      - engrenage repeats a rethrow-with-cause in 5 places and normalizes thrown unknown values (engrenage feedback, 2026-11-25)
     created: 2026-12-06T13:50:30Z
   - id: BL-2509e3
     title: No hasValue(object, key, value) helper
@@ -195,25 +185,22 @@ entries:
       - a type predicate cannot return undefined; the iterable form narrows an iterator it has consumed (curation debt analyser, 2026-12-06)
     created: 2026-12-06T13:50:54Z
   - id: BL-8e7709
-    title: Iterable argument checks copy or repeat across array and object helpers
+    title: Non-string iterable argument checks repeat across array and object helpers
     sites:
       - src/modules/array/internals/copyIterable.ts
-      - src/modules/array/utils/toSortedBy.ts:58
       - src/modules/object/utils/fromKeys.ts:16
-    want: one iterable internal owns the checks; toSortedBy copies once
+    want: one internal owns the checks, its owner set by BL-f6cc8d
     facts:
       - fromKeys repeats copyIterable's non-string iterable checks and messages (curation debt analyser, 2026-12-06)
     leads:
       - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
     created: 2026-12-06T13:50:55Z
   - id: BL-4c4a52
-    title: No string conversion with native ToString semantics
+    title: join and compareStringForms diverge from native ToString on symbols
     sites:
       - src/modules/iterable/utils/join.ts:52
       - src/modules/array/internals/compareStringForms.ts:6
-      - src/modules/general/utils/compare.ts:150
-      - src/modules/object/utils/keyMapper.ts:63
-    want: one shared converter with a settled contract used by join, compareStringForms, compare and keyers
+    want: both follow the native they mirror, which throws on symbols
     facts:
       - string.toString documents throwing on objects without hooks (src/modules/string/utils/toString.ts:4)
     created: 2026-12-06T13:50:55Z
@@ -339,32 +326,55 @@ entries:
     facts:
       - inspectPrimitive returns undefined only for non-function objects, which render's isObject branch takes first (src/modules/string/utils/inspect.ts)
     created: 2026-12-06T13:51:09Z
-  - id: BL-a43b30
-    title: Hand-rolled assertions throw TypeError instead of AssertionError
-    sites:
-      - src/modules/object/utils/readonly.ts:58
-      - src/modules/string/utils/md5.ts:17
-    want: both use assert helpers, with a changeset for the thrown class
-    created: 2026-12-06T13:51:09Z
   - id: BL-f6cc8d
     title: No toolkit-wide argument-validation policy
     sites:
       - src/modules/assert
+      - src/modules/object/utils/readonly.ts:58
+      - src/modules/string/utils/md5.ts:17
+      - AUAUST/lib-js-toolkit#119
     want: one policy on error classes, shared checks and messages that validation entries follow
     facts:
       - "error class, check sharing, wording and whether to validate vary across BL-53f221, BL-921c2f, BL-299877 and #296 (curation debt analyser, 2026-12-06)"
+      - "readonly.ts:58 and md5.ts:17 throw TypeError by hand where #119 settled AssertionError for assertions (curation triage, 2026-12-06)"
     created: 2026-12-06T13:51:09Z
   - id: BL-53ffe4
-    title: Debt markers stale or citing retired IDs
+    title: Debt markers may describe no shortfall
     sites:
       - src/modules/ensure/utils/not.ts:18
       - src/modules/assert/utils/assertMinLength.ts:19
       - src/modules/iterable/utils/flat.ts:5
-      - src/modules/general/utils/comparator.ts:7
-      - tests/tooling/tags/tags.test.src.ts:3
-    want: stale markers removed, citations point to live entries
+    want: each marker judged stale or live, stale ones removed
     facts:
       - not.ts, assertMinLength.ts and flat.ts markers describe no shortfall the ideal code removes (curation debt analysers, 2026-12-06)
     leads:
       - "four sites cite utils.10 for BL-53f221; escapeRegExp.ts:35 may go once #106 lists RegExp.escape (2026-12-06)"
     created: 2026-12-06T13:51:09Z
+  - id: BL-59b6d7
+    title: toSortedBy copies its input twice
+    sites:
+      - src/modules/array/utils/toSortedBy.ts:58-60
+    want: toSortedBy copies once
+    created: 2026-12-06T14:01:46Z
+  - id: BL-7170b3
+    title: copyIterable keeps an object overload no caller uses
+    sites:
+      - src/modules/array/internals/copyIterable.ts:5-7
+    want: overload and its marker removed once typecheck confirms
+    leads:
+      - all 7 copyIterable call sites, in array, pass iterable-typed values (curation triage, 2026-12-06)
+    created: 2026-12-06T14:01:46Z
+  - id: BL-856084
+    title: compare throws converting null-prototype objects with String()
+    sites:
+      - src/modules/general/utils/compare.ts:150
+    want: a string conversion that never throws for compare
+    created: 2026-12-06T14:01:46Z
+  - id: BL-1e441b
+    title: Debt markers cite retired backlog IDs
+    sites:
+      - tests/tooling/tags/tags.test.src.ts:3
+    want: citations point to live entries
+    leads:
+      - "four sites cite utils.10 for BL-53f221; escapeRegExp.ts:35 may go once #106 lists RegExp.escape (2026-12-06)"
+    created: 2026-12-06T14:01:47Z

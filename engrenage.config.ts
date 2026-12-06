@@ -104,11 +104,8 @@ export default defineConfig({
       internals,
     ],
     structure: {
-      purpose: "The library's published code.",
       namespaces: {
         modules: {
-          children: "domains",
-          purpose: "One module per kind of value, each a package entry.",
           domains: {
             "*": { public: true },
           },
@@ -125,9 +122,6 @@ export default defineConfig({
     optOut: ["src/types"],
   },
   tooling: {
-    structure: {
-      purpose: "Code extending the project's own build and checks.",
-    },
     roles: [
       index(),
       utils(),

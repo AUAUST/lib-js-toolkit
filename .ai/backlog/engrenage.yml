@@ -80,3 +80,12 @@ entries:
     facts:
       - friction subject dispatch hook repository name holds FR-df4d71, FR-463250, FR-24744d (friction stats, 2026-12-06)
     created: 2026-12-06T13:52:11Z
+  - id: BL-8e8f13
+    title: No metafile form for a namespace's default domain options or a mirrored environment's purpose
+    sites:
+      - engrenage.config.ts
+    want: Every per-member structure option, defaults over a namespace's children and mirrored environment purposes included, expressible in metafiles
+    facts:
+      - namespace.schema.json has no key for options applied to every child domain; only config domain globs like modules/* do (node_modules/@auaust/engrenage/data/schemas)
+      - sync ignores every metafile of a mirrored tests environment, so its structure purpose stays in config (engrenage sync output)
+    created: 2026-12-06T14:03:13Z

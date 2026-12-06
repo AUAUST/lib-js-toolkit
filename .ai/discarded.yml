@@ -29,11 +29,6 @@ entries:
     need: helper metadata (#116)
     reason: a real export to strip from the bundle and exempt from barrels; JSDoc tags carry it at no runtime cost
     created: 2026-12-05T20:12:35Z
-  - id: DS-974fc7
-    subject: local tsdown tag-trimming plugin
-    need: internal JSDoc tags out of `.d.mts`
-    reason: engrenage owns the builder; requested upstream
-    created: 2026-12-05T20:12:35Z
   - id: DS-aec3a8
     subject: "`{@link}` relation references"
     need: helper-to-native relations (#183)
