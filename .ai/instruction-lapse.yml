@@ -34,3 +34,8 @@ entries:
     happened: "#328 specced hasValue as own-only beside has/hasOwn pair"
     expected: mirror the existing has/hasOwn scope pair
     created: 2026-12-06T15:53:23Z
+  - id: IL-70ee23
+    subject: loosening public type to drop cast
+    happened: "shape recorded OnceFn loosening as #136 decision to meet no-cast criterion"
+    expected: weigh consumer cost; keep invariant-backed cast, amend criterion
+    created: 2026-12-06T15:56:20Z
