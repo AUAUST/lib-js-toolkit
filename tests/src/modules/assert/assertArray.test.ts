@@ -15,4 +15,12 @@ describe("assertArray", () => {
       return candidate;
     }).returns.toEqualTypeOf<any[]>();
   });
+
+  test("narrows a union to its array members, keeping readonly", () => {
+    expectTypeOf((candidate: readonly string[] | string) => {
+      assertArray(candidate);
+
+      return candidate;
+    }).returns.toEqualTypeOf<readonly string[]>();
+  });
 });

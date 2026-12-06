@@ -280,3 +280,13 @@ entries:
     tried: gate --worktree after generating domain type barrels
     stopped: 51 untouched importers failed import-type-barrels; found by full eslint run
     created: 2026-12-06T16:50:13Z
+  - id: FR-094162
+    subject: pnpm deps verify before run
+    tried: pnpm metalbrain planning issue --help
+    stopped: workspace changed since install; ran pnpm install --offline
+    created: 2026-12-06T17:34:39Z
+  - id: FR-7e0cde
+    subject: tsc on a scratch file
+    tried: pnpm exec tsc with file args
+    stopped: TS5112 refused while tsconfig exists; passed --ignoreConfig
+    created: 2026-12-06T17:39:24Z

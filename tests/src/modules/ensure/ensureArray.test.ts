@@ -11,4 +11,10 @@ describe("ensureArray", () => {
   test("types unknown as the guarded type", () => {
     expectTypeOf(ensureArray<unknown>).returns.toEqualTypeOf<any[]>();
   });
+
+  test("types a union as its array members, keeping readonly", () => {
+    expectTypeOf(ensureArray<readonly string[] | string>).returns.toEqualTypeOf<
+      readonly string[]
+    >();
+  });
 });
