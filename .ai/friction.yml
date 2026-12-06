@@ -265,3 +265,8 @@ entries:
     tried: planning issue view <n>
     stopped: unknown command; used planning issue read
     created: 2026-12-06T16:10:29Z
+  - id: FR-be11c5
+    subject: backlog close on closed IDs
+    tried: closing worker-listed entries in one call
+    stopped: one unknown ID aborts all; entries were closed at filing
+    created: 2026-12-06T16:12:06Z

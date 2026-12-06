@@ -87,6 +87,7 @@ entries:
     want: one internal owns the checks, its owner set by BL-f6cc8d
     facts:
       - fromKeys repeats copyIterable's non-string iterable checks and messages (curation debt analyser, 2026-12-06)
+      - array internal assertNonStringIterable now owns the check for copyIterable and toSortedBy; fromKeys still repeats it (6ce6f555)
     leads:
       - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
     created: 2026-12-06T13:50:55Z
@@ -162,3 +163,27 @@ entries:
     leads:
       - engrenage MI-6d327a writes splitSettled in src/nexus/cli/utils (curation gatherers, 2026-12-06)
     created: 2026-12-06T15:25:04Z
+  - id: BL-312d59
+    title: Helpers do more work or indirection than their goal needs
+    sites:
+      - src/modules/array/utils/partition.ts
+      - src/modules/general/internals/matchesPredicate.ts
+      - src/modules/predicate/utils/matches.ts
+    want: every helper performs the cheapest operation set reaching its goal, no indirection without its own use
+    done: audit run over all src/ helpers after the current batches land, each needle checked
+    facts:
+      - array.partition copies through asArray before iterable.partition, which reads any iterable (src/modules/array/utils/partition.ts)
+      - "matchesPredicate calls matches(predicate)(target): a RegExp copy and a closure per call (src/modules/general/internals/matchesPredicate.ts)"
+    leads:
+      - "needle: intermediary collections: asArray, Array.from, spread, entries/fromEntries round trips before a helper that reads iterables or loops"
+      - "needle: factories or curried helpers invoked at once, f(a)(b), allocating a closure or copy per call"
+      - "needle: defensive copies (new RegExp, slice, clone) where state can be reset or is never mutated"
+      - "needle: internals with one caller that only forward to or wrap one expression of another helper"
+      - "needle: a native quirk (RegExp lastIndex, String#search) worked around ad hoc at several sites instead of one public helper"
+      - "candidate (user, 2026-12-06): a public stateless regex test fixing String#search, reused by matches and matchesPredicate"
+      - "needle: repeated work: input validated or guarded again by the callee, a derived value computed twice"
+      - "needle: eager full reads or materialisation where the goal allows early exit or laziness"
+      - "needle: values boxed into arrays, tuples or objects only to iterate or return them"
+      - "needle: array and iterable twins where one delegates to the other through a copy"
+      - "needle: eslint suppressions and lint-driven workarounds pointing at a missing helper"
+    created: 2026-12-06T16:14:11Z

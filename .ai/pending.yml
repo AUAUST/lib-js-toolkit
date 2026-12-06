@@ -7,7 +7,7 @@ entries:
     created: 2026-12-06T13:56:16Z
   - id: PD-3f2f7c
     subject: pointless intermediary arrays in helpers
-    what: audit every helper for the cheapest operation set; drop intermediary copies such as asArray in array.partition (src/modules/array/utils/partition.ts)
+    what: run the audit BL-312d59 describes over every helper
     why: runs after the current batches land so the audit covers them
     owner: user request 2026-12-06
     created: 2026-12-06T16:03:19Z
