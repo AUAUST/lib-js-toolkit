@@ -14,6 +14,7 @@ export { ensureConstructible as isConstructible } from "#modules/ensure/utils/en
 export { ensureContainer as isContainer } from "#modules/ensure/utils/ensureContainer.ts";
 export { ensureEmptyArray as isEmptyArray } from "#modules/ensure/utils/ensureEmptyArray.ts";
 export { ensureEmptyString as isEmptyString } from "#modules/ensure/utils/ensureEmptyString.ts";
+export { ensureError as isError } from "#modules/ensure/utils/ensureError.ts";
 export { ensureFinite as isFinite } from "#modules/ensure/utils/ensureFinite.ts";
 export { ensureFunction as isFunction } from "#modules/ensure/utils/ensureFunction.ts";
 export { ensureGeneratorFunction as isGeneratorFunction } from "#modules/ensure/utils/ensureGeneratorFunction.ts";
@@ -68,6 +69,7 @@ export type * from "#modules/ensure/utils/ensureConstructible.ts";
 export type * from "#modules/ensure/utils/ensureContainer.ts";
 export type * from "#modules/ensure/utils/ensureEmptyArray.ts";
 export type * from "#modules/ensure/utils/ensureEmptyString.ts";
+export type * from "#modules/ensure/utils/ensureError.ts";
 export type * from "#modules/ensure/utils/ensureFinite.ts";
 export type * from "#modules/ensure/utils/ensureFunction.ts";
 export type * from "#modules/ensure/utils/ensureGeneratorFunction.ts";

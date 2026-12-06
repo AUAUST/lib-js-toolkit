@@ -200,3 +200,8 @@ entries:
     facts:
       - 12 compose call sites in engrenage and INTSCR clients mix values, getters and methods
     created: 2026-12-06T15:01:31Z
+  - id: DS-4ac65a
+    subject: toError identity overload for Error subtypes
+    need: keep the input's error subtype in toError's return type
+    reason: error-shaped object types match it structurally while runtime wraps them
+    created: 2026-12-06T18:00:04Z

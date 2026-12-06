@@ -310,3 +310,8 @@ entries:
     tried: JSDoc modeled on sibling detail
     stopped: auaust/doc-length warned past 30 words; shortened docs
     created: 2026-12-06T17:53:39Z
+  - id: FR-827883
+    subject: thrown-errors lint on "Error" substring
+    tried: rewording JSDoc of isError and whenError
+    stopped: rule matches any "Error"; directive on isError, BL-40c416
+    created: 2026-12-06T18:00:03Z

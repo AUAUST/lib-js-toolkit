@@ -86,3 +86,12 @@ entries:
     facts:
       - defineProperties, forwardMethods and forwardProperties were tagged pure while writing their target, and lint reported nothing (64c04a6c)
     created: 2026-12-06T15:03:33Z
+  - id: BL-40c416
+    title: auaust/thrown-errors flags every JSDoc block containing "Error", throwing nothing included
+    sites:
+      - src/modules/error/guards/isError.ts:4
+    want: Blocks naming error identifiers without stating a throw pass
+    facts:
+      - The rule reports a block matching /throw|raise/i or containing "Error" without a @throws tag (node_modules/@auaust/engrenage/dist/eslint--ICctcio.mjs)
+      - isError's block names the Error.isError builtin in prose and its @native tag, throwing nothing; it needs an eslint-disable directive
+    created: 2026-12-06T17:59:56Z

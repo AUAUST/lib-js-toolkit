@@ -12,6 +12,7 @@ import { ensureConstructible } from "#modules/ensure/utils/ensureConstructible.t
 import { ensureContainer } from "#modules/ensure/utils/ensureContainer.ts";
 import { ensureEmptyArray } from "#modules/ensure/utils/ensureEmptyArray.ts";
 import { ensureEmptyString } from "#modules/ensure/utils/ensureEmptyString.ts";
+import { ensureError } from "#modules/ensure/utils/ensureError.ts";
 import { ensureFinite } from "#modules/ensure/utils/ensureFinite.ts";
 import { ensureFunction } from "#modules/ensure/utils/ensureFunction.ts";
 import { ensureGeneratorFunction } from "#modules/ensure/utils/ensureGeneratorFunction.ts";
@@ -75,6 +76,7 @@ export interface Ensure {
   readonly isContainer: typeof ensureContainer;
   readonly isEmptyArray: typeof ensureEmptyArray;
   readonly isEmptyString: typeof ensureEmptyString;
+  readonly isError: typeof ensureError;
   readonly isFinite: typeof ensureFinite;
   readonly isFunction: typeof ensureFunction;
   readonly isInteger: typeof ensureInteger;
@@ -150,6 +152,7 @@ export const ensure: Ensure = assign(
     isContainer: ensureContainer,
     isEmptyArray: ensureEmptyArray,
     isEmptyString: ensureEmptyString,
+    isError: ensureError,
     isFinite: ensureFinite,
     isFunction: ensureFunction,
     isInteger: ensureInteger,

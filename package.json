@@ -62,6 +62,7 @@
     "./boolean": "./dist/boolean.mjs",
     "./composer": "./dist/composer.mjs",
     "./ensure": "./dist/ensure.mjs",
+    "./error": "./dist/error.mjs",
     "./errors": "./dist/errors.mjs",
     "./function": "./dist/function.mjs",
     "./general": "./dist/general.mjs",

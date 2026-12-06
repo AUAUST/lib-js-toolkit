@@ -13,6 +13,7 @@ import { assertConstructible } from "#modules/assert/utils/assertConstructible.t
 import { assertContainer } from "#modules/assert/utils/assertContainer.ts";
 import { assertEmptyArray } from "#modules/assert/utils/assertEmptyArray.ts";
 import { assertEmptyString } from "#modules/assert/utils/assertEmptyString.ts";
+import { assertError } from "#modules/assert/utils/assertError.ts";
 import { assertFinite } from "#modules/assert/utils/assertFinite.ts";
 import { assertFunction } from "#modules/assert/utils/assertFunction.ts";
 import { assertGeneratorFunction } from "#modules/assert/utils/assertGeneratorFunction.ts";
@@ -71,6 +72,7 @@ export interface Assert {
   readonly isContainer: typeof assertContainer;
   readonly isEmptyArray: typeof assertEmptyArray;
   readonly isEmptyString: typeof assertEmptyString;
+  readonly isError: typeof assertError;
   readonly isFinite: typeof assertFinite;
   readonly isFunction: typeof assertFunction;
   readonly isInteger: typeof assertInteger;
@@ -142,6 +144,7 @@ export const assert: Assert = assign<
     isContainer: assertContainer,
     isEmptyArray: assertEmptyArray,
     isEmptyString: assertEmptyString,
+    isError: assertError,
     isFinite: assertFinite,
     isFunction: assertFunction,
     isInteger: assertInteger,

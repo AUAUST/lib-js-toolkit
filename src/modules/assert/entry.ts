@@ -14,6 +14,7 @@ export { assertConstructible as isConstructible } from "#modules/assert/utils/as
 export { assertContainer as isContainer } from "#modules/assert/utils/assertContainer.ts";
 export { assertEmptyArray as isEmptyArray } from "#modules/assert/utils/assertEmptyArray.ts";
 export { assertEmptyString as isEmptyString } from "#modules/assert/utils/assertEmptyString.ts";
+export { assertError as isError } from "#modules/assert/utils/assertError.ts";
 export { assertFinite as isFinite } from "#modules/assert/utils/assertFinite.ts";
 export { assertFunction as isFunction } from "#modules/assert/utils/assertFunction.ts";
 export { assertGeneratorFunction as isGeneratorFunction } from "#modules/assert/utils/assertGeneratorFunction.ts";
@@ -67,6 +68,7 @@ export type * from "#modules/assert/utils/assertConstructible.ts";
 export type * from "#modules/assert/utils/assertContainer.ts";
 export type * from "#modules/assert/utils/assertEmptyArray.ts";
 export type * from "#modules/assert/utils/assertEmptyString.ts";
+export type * from "#modules/assert/utils/assertError.ts";
 export type * from "#modules/assert/utils/assertFinite.ts";
 export type * from "#modules/assert/utils/assertFunction.ts";
 export type * from "#modules/assert/utils/assertGeneratorFunction.ts";

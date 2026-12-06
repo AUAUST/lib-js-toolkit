@@ -14,6 +14,7 @@ src/  The library's published code.  (global roles: errors types *.d.ts *.config
    ├─ boolean*  Helpers over booleans.
    ├─ composer*  Compose objects from values, getters, methods, properties and forwarded members.
    ├─ ensure*  Helpers returning a value once a guard passes, throwing otherwise.
+   ├─ error*  Helpers over errors and thrown values.
    ├─ function*  Helpers over functions and callables.
    ├─ general*  Type-agnostic helpers, exposed flat at the root.
    ├─ guard*[collects: guards]  Every type predicate of the toolkit, exposed flat and as a namespace.

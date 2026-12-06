@@ -15,6 +15,7 @@ export { whenConstructible as isConstructible } from "#modules/when/utils/whenCo
 export { whenContainer as isContainer } from "#modules/when/utils/whenContainer.ts";
 export { whenEmptyArray as isEmptyArray } from "#modules/when/utils/whenEmptyArray.ts";
 export { whenEmptyString as isEmptyString } from "#modules/when/utils/whenEmptyString.ts";
+export { whenError as isError } from "#modules/when/utils/whenError.ts";
 export { whenFinite as isFinite } from "#modules/when/utils/whenFinite.ts";
 export { whenFunction as isFunction } from "#modules/when/utils/whenFunction.ts";
 export { whenGeneratorFunction as isGeneratorFunction } from "#modules/when/utils/whenGeneratorFunction.ts";
@@ -56,6 +57,7 @@ export type * from "#modules/when/utils/whenConstructible.ts";
 export type * from "#modules/when/utils/whenContainer.ts";
 export type * from "#modules/when/utils/whenEmptyArray.ts";
 export type * from "#modules/when/utils/whenEmptyString.ts";
+export type * from "#modules/when/utils/whenError.ts";
 export type * from "#modules/when/utils/whenFinite.ts";
 export type * from "#modules/when/utils/whenFunction.ts";
 export type * from "#modules/when/utils/whenGeneratorFunction.ts";

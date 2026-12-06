@@ -1,13 +1,10 @@
 import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { call } from "#modules/function/utils/call.ts";
 import { orderScalars } from "#modules/general/internals/orderScalars.ts";
 import { resolveCustomOperator } from "#modules/general/internals/resolveCustomOperator.ts";
 import { empty } from "#modules/general/utils/empty.ts";
 import { filled } from "#modules/general/utils/filled.ts";
-import { valueOf } from "#modules/general/utils/valueOf.ts";
-import { isObject } from "#modules/object/guards/isObject.ts";
-import { getTag } from "#modules/object/utils/getTag.ts";
+import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type { Callee, IsLiteral, KeyAsString } from "#types";
 
 export type Operator = BinaryOperator | UnaryOperator | OperatorFn;
@@ -151,25 +148,5 @@ function resolvesToSameString(a: unknown, b: unknown): boolean {
     return false;
   }
 
-  return resolveString(a) === resolveString(b);
-}
-
-function resolveString(value: unknown): string {
-  const resolved = valueOf(value);
-
-  if (
-    (isObject(resolved) || isFunction(resolved)) &&
-    !hasStringHook(resolved)
-  ) {
-    return getTag(resolved);
-  }
-
-  return String(resolved);
-}
-
-function hasStringHook(value: object): boolean {
-  return (
-    isFunction(Reflect.get(value, Symbol.toPrimitive)) ||
-    isFunction(Reflect.get(value, "toString"))
-  );
+  return toStringOrTag(a) === toStringOrTag(b);
 }

@@ -1,0 +1,16 @@
+import { getTag } from "#modules/object/utils/getTag.ts";
+
+// eslint-disable-next-line auaust/thrown-errors -- the block names the `Error.isError` builtin and throws nothing
+/**
+ * Tells whether the candidate is a native error, subclasses and errors from other
+ * realms included: `Error.isError` itself where the runtime has it. Elsewhere,
+ * it reads the `"Error"` tag, which `Symbol.toStringTag` can spoof.
+ *
+ * @pure
+ * @native variant Error.isError
+ */
+export const isError = Error.isError ?? isTaggedError;
+
+function isTaggedError(candidate: unknown): candidate is Error {
+  return getTag(candidate) === "[object Error]";
+}
