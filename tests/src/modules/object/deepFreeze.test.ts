@@ -72,6 +72,9 @@ describe("deepFreeze", () => {
   });
 
   test("returns primitives unchanged", () => {
-    expect(deepFreeze("a")).toBe("a");
+    const result = deepFreeze(1);
+
+    expectTypeOf(result).toEqualTypeOf<number>();
+    expect(result).toBe(1);
   });
 });
