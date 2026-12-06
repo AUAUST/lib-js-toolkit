@@ -8,6 +8,11 @@ describe("pipeCompare", () => {
     expect(pipeCompare((s: string) => s.trim(), " a", "b ")).toBe(false);
   });
 
+  test("matches results by SameValueZero", () => {
+    expect(pipeCompare(Number, "a", "b")).toBe(true);
+    expect(pipeCompare(Number, "0", "-0")).toBe(true);
+  });
+
   test("types values after the transform's input", () => {
     expect(() => {
       // @ts-expect-error
