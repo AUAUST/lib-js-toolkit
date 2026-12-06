@@ -165,6 +165,8 @@ A dispatch brief always carries a `Thoroughness:` line; it, and any later caller
 - **Everything listed is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
 - **Otherwise, or on work off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress report.
 
+Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
+
 ### Prior art and formats
 
 - **Before designing a format, convention or protocol.** Look for an established one serving the same need; name the one you find, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
