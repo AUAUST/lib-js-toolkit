@@ -4,6 +4,7 @@ taps:
   - {id: FR-e1d099, at: 2026-12-06T15:07:34Z, note: zsh word starting with =}
   - {id: FR-e1d099, at: 2026-12-06T15:07:35Z, note: same echo separator slip}
   - {id: FR-e1d099, at: 2026-12-06T15:50:42Z, note: zsh word starting with =}
+  - {id: FR-64f986, at: 2026-12-07T13:37:07Z, note: gate verification on shared checkout}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -315,3 +316,8 @@ entries:
     tried: rewording JSDoc of isError and whenError
     stopped: rule matches any "Error"; directive on isError, BL-40c416
     created: 2026-12-06T18:00:03Z
+  - id: FR-c741ea
+    subject: cat of many helper files
+    tried: one cat of 11 sources
+    stopped: output persisted; reran with fewer lines
+    created: 2026-12-07T13:35:26Z

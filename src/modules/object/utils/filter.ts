@@ -1,6 +1,6 @@
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
-import type { Simplify } from "#types";
+import type { EntriesWithout } from "#modules/object/internals/EntriesWithout.ts";
 
 /**
  * Receives each entry with the object; a truthy return keeps the entry.
@@ -11,27 +11,13 @@ export type FilterPredicate<Target extends object> = (
   object: Readonly<Target>,
 ) => unknown;
 
-type NullishKey<Target> = {
-  [Key in keyof Target]-?: null extends Target[Key]
-    ? Key
-    : undefined extends Target[Key]
-      ? Key
-      : never;
-}[keyof Target];
-
 /**
  * `Target` without its `null` and `undefined` values.
  */
-export type DefinedEntries<Target> = Simplify<
-  {
-    -readonly [Key in Exclude<keyof Target, NullishKey<Target>>]: Target[Key];
-  } & {
-    -readonly [
-      Key in NullishKey<Target> as [NonNullable<Target[Key]>] extends [never]
-        ? never
-        : Key
-    ]?: NonNullable<Target[Key]>;
-  }
+export type DefinedEntries<Target> = EntriesWithout<
+  Target,
+  null | undefined,
+  { [Key in keyof Target]-?: NonNullable<Target[Key]> }
 >;
 
 /**
