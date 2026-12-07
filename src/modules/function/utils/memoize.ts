@@ -1,63 +1,23 @@
 import { compose } from "#modules/composer/utils/compose.ts";
 import { getter } from "#modules/composer/utils/getter.ts";
-import { methods } from "#modules/composer/utils/methods.ts";
 import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { identity } from "#modules/general/utils/identity.ts";
+import { cacheIn } from "#modules/function/internals/cacheIn.ts";
 import type {
+  Cached,
   CachedOptions,
   CacheResolver,
   KeyResolver,
 } from "#modules/function/utils/cache.ts";
-import type {
-  Callee,
-  CallParameters,
-  CallReturnType,
-  CallSignature,
-} from "#types";
+import type { Callee, CallParameters } from "#types";
 
-// @debt Repeats most members of `Cached` from `cache.ts` (`call`, `keyFor`, `clear`, `value`); a shared base type in the function module could own them.
 export type Memoized<
   Closure extends CacheResolver = CacheResolver,
   Key = CallParameters<Closure>[0],
-> = CallSignature<Closure> & {
-  /**
-   * Calls the memoized function without overriding its resolver's receiver.
-   */
-  call(
-    thisArg: undefined,
-    ...args: CallParameters<Closure>
-  ): CallReturnType<Closure>;
-
-  /**
-   * Resolves a key without computing or caching a value.
-   */
-  keyFor(this: void, ...args: CallParameters<Closure>): Key;
-
-  /**
-   * Clears every cached value.
-   */
-  clear(): void;
-
+> = Cached<Closure, Key> & {
   /**
    * The number of cached entries.
    */
   get size(): number;
-
-  /**
-   * Returns a cached value without computing it.
-   */
-  value(key: Key): CallReturnType<Closure> | undefined;
-
-  /**
-   * Returns whether a value is cached for the given key.
-   */
-  has(key: Key): boolean;
-
-  /**
-   * Deletes the cached value for the given key.
-   */
-  delete(key: Key): boolean;
 };
 
 export type MemoizedOptions<
@@ -90,60 +50,10 @@ export function memoize(
 ): Memoized {
   const resolveKey = isCallable(options) ? options : options.resolveKey;
 
-  const hasKeyResolver = isCallable(resolveKey);
-
-  const keyFor = hasKeyResolver
-    ? toFunction(resolveKey, resolveKey)
-    : identity.bind(undefined);
-
-  const resolveValue = toFunction(closure, closure);
-
   const cache = new Map<unknown, unknown>();
 
-  /** @confined */
-  function memoized(...args: unknown[]): unknown {
-    const key = keyFor(...args);
-
-    if (hasKeyResolver && key === undefined) {
-      return resolveValue(...args);
-    }
-
-    if (cache.has(key)) {
-      return cache.get(key);
-    }
-
-    const result = resolveValue(...args);
-
-    cache.set(key, result);
-
-    return result;
-  }
-
-  function clear(): void {
-    cache.clear();
-  }
-
-  function value(key: unknown): unknown {
-    return cache.get(key);
-  }
-
-  function has(key: unknown): boolean {
-    return cache.has(key);
-  }
-
-  function deleteEntry(key: unknown): boolean {
-    return cache.delete(key);
-  }
-
   return compose(
-    memoized,
+    cacheIn(cache, closure, resolveKey, "memoized"),
     getter("size", () => cache.size),
-    methods({
-      keyFor,
-      clear,
-      value,
-      has,
-      delete: deleteEntry,
-    }),
   );
 }

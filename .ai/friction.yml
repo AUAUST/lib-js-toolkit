@@ -322,3 +322,13 @@ entries:
     tried: one cat of 11 sources
     stopped: output persisted; reran with fewer lines
     created: 2026-12-07T13:35:26Z
+  - id: FR-3a689e
+    subject: options typed CachedOptions widen Key
+    tried: passing a CachedOptions value to cache in a shared suite
+    stopped: Key inferred as unknown; narrowed parameter to Pick of cachePrimitives
+    created: 2026-12-07T13:54:00Z
+  - id: FR-70914c
+    subject: testutils lint stricter than test files
+    tried: moving test bodies into a testutils suite
+    stopped: max-lines, constant-condition, void-expression errors; split into grouped functions and two modules
+    created: 2026-12-07T13:54:00Z

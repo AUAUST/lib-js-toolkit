@@ -198,3 +198,12 @@ entries:
     facts:
       - filterMap, filter and pluck accept a property name through memberValue; flatMap accepts none (src/modules/array/utils/)
     created: 2026-12-07T13:36:23Z
+  - id: BL-8d17de
+    title: cacheAsync repeats the key resolution the shared caching core owns
+    sites:
+      - src/modules/function/utils/cacheAsync.ts
+      - src/modules/function/internals/cacheIn.ts
+    want: cacheAsync builds on cacheIn or a core shared with it
+    facts:
+      - cacheAsync resolves keyFor, the undefined bypass and toFunction itself, as cacheIn does (cacheAsync.ts, cacheIn.ts, 2026-12-07)
+    created: 2026-12-07T13:53:58Z

@@ -1,8 +1,5 @@
-import { compose } from "#modules/composer/utils/compose.ts";
-import { methods } from "#modules/composer/utils/methods.ts";
 import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { identity } from "#modules/general/utils/identity.ts";
+import { cacheIn } from "#modules/function/internals/cacheIn.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import type { Callable } from "#modules/protocol/types";
 import type {
@@ -30,6 +27,9 @@ export type Cached<
   Closure extends CacheResolver,
   Key = CallParameters<Closure>[0],
 > = CallSignature<Closure> & {
+  /**
+   * Calls the cached function without overriding its resolver's receiver.
+   */
   call(
     thisArg: undefined,
     ...args: CallParameters<Closure>
@@ -110,82 +110,50 @@ export function cache(
       }
     : options;
 
-  const primitiveCache = cachePrimitives ? new Map<any, unknown>() : undefined;
-
-  const hasKeyResolver = isCallable(resolveKey);
-
-  const keyFor = hasKeyResolver
-    ? toFunction(resolveKey, resolveKey)
-    : identity.bind(undefined);
-
-  const resolveValue = toFunction(closure, closure);
+  const primitives = cachePrimitives ? new Map<unknown, unknown>() : undefined;
 
   // @debt A const holder in place of `let` only because engrenage charges reading an enclosing `let` as `observing`; the state is the same.
-  const objects = { cache: new WeakMap<any, unknown>() };
+  const objects = { cache: new WeakMap<object, unknown>() };
 
-  /** @confined */
-  function cached(this: void, ...args: unknown[]): unknown {
-    const key = keyFor(...args);
+  function get(key: unknown): unknown {
+    return isContainer(key) ? objects.cache.get(key) : primitives?.get(key);
+  }
 
-    if (hasKeyResolver && key === undefined) {
-      return resolveValue(...args);
+  function has(key: unknown): boolean {
+    return isContainer(key)
+      ? objects.cache.has(key)
+      : (primitives?.has(key) ?? false);
+  }
+
+  function set(key: unknown, value: unknown): void {
+    if (isContainer(key)) {
+      objects.cache.set(key, value);
+    } else {
+      primitives?.set(key, value);
     }
+  }
 
-    const isPrimitive = !isContainer(key);
-
-    if (isPrimitive && !primitiveCache) {
-      return resolveValue(...args);
-    }
-
-    const cache = isPrimitive ? primitiveCache! : objects.cache;
-
-    if (cache.has(key)) {
-      return cache.get(key);
-    }
-
-    const result = resolveValue(...args);
-
-    cache.set(key, result);
-
-    return result;
+  function deleteEntry(key: unknown): boolean {
+    return isContainer(key)
+      ? objects.cache.delete(key)
+      : (primitives?.delete(key) ?? false);
   }
 
   function clear(): void {
     objects.cache = new WeakMap();
-    primitiveCache?.clear();
+    primitives?.clear();
   }
 
-  function value(key: unknown): unknown {
-    return isContainer(key)
-      ? objects.cache.get(key)
-      : primitiveCache
-        ? primitiveCache.get(key)
-        : undefined;
-  }
-
-  function has(key: unknown): boolean {
-    return (
-      ((isContainer(key) && objects.cache.has(key)) ||
-        primitiveCache?.has(key)) ??
-      false
-    );
-  }
-
-  function deleteEntry(key: unknown): boolean {
-    return (
-      (isContainer(key) && objects.cache.delete(key)) ||
-      (primitiveCache?.delete(key) ?? false)
-    );
-  }
-
-  return compose(
-    cached,
-    methods({
-      keyFor,
-      clear,
-      value,
+  return cacheIn(
+    {
+      get,
       has,
+      set,
       delete: deleteEntry,
-    }),
+      clear,
+    },
+    closure,
+    resolveKey,
+    "cached",
   );
 }
