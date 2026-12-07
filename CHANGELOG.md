@@ -1,5 +1,14 @@
 # @auaust/toolkit
 
+## 0.10.1
+
+### Patch Changes
+
+- Add `array.assemble`, concatenating arrays and other iterables into a new array while skipping `false`, `null` and `undefined` parts (5978c8021)
+- Add `array.flatJoin`, joining the leaves of an array nested to any depth into a string while keeping strings whole (afe91d584)
+- Add `iterable.flatJoin`, joining the leaves of an iterable nested to any depth into a string while keeping strings whole (afe91d584)
+- Add `object.defined`, copying an object without its `undefined` values and typing keys that may be `undefined` as optional (a969e1cf1)
+
 ## 0.10.0
 
 ### Minor Changes
