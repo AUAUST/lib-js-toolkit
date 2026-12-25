@@ -71,7 +71,7 @@ export default defineConfig({
   environments: {
     src: {
       execution: {
-        syntax: "2026-10",
+        syntax: "2026-11",
         apis: ["timers", "performance", "console", "crypto"],
       },
     },

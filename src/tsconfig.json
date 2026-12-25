@@ -9,12 +9,7 @@
     "rootDir": "..",
     "target": "ESNext",
     "lib": [
-      "es2021",
-      "es2022.array",
-      "es2022.error",
-      "es2022.object",
-      "es2022.regexp",
-      "es2022.string",
+      "es2022",
       "es2023.array",
       "es2023.intl",
       "es2024.collection",
