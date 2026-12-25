@@ -11,7 +11,11 @@ describe("ensure", () => {
 
     expect(ensure(toolkit.isObject, candidate)).toBe(candidate);
     expect(() => ensure(isString, 1)).toThrow(toolkit.AssertionError);
-    expect(() => ensure(isString, 1)).toThrow("Expected the guard to pass.");
+
+    expect(() => {
+      return ensure(isString, 1);
+    }).toThrow("Expected the guard to pass, received 1.");
+
     expect(() => ensure(isString, 1, "custom")).toThrow("custom");
   });
 

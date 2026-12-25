@@ -1,4 +1,4 @@
-import { toMembership } from "#modules/iterable/utils/toMembership.ts";
+import { toMembership } from "#modules/internal/utils/toMembership.ts";
 import type { Maybe } from "#types";
 
 /**

@@ -1,5 +1,5 @@
-import { assertNonStringIterable } from "#modules/array/internals/assertNonStringIterable.ts";
 import { sortItemsBy } from "#modules/array/internals/sortItemsBy.ts";
+import { assertNonStringIterable } from "#modules/internal/utils/assertNonStringIterable.ts";
 import type { Comparator, SortOptions } from "#modules/array/types";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";

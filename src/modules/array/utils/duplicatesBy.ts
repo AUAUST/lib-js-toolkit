@@ -1,5 +1,5 @@
 import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import type { Maybe } from "#types";
 
 /**

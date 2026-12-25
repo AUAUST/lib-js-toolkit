@@ -1,5 +1,4 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { assertArray } from "#modules/assert/utils/assertArray.ts";
 import { assertArrayLike } from "#modules/assert/utils/assertArrayLike.ts";
 import { assertAsyncFunction } from "#modules/assert/utils/assertAsyncFunction.ts";
@@ -53,6 +52,7 @@ import { assertString } from "#modules/assert/utils/assertString.ts";
 import { assertSymbol } from "#modules/assert/utils/assertSymbol.ts";
 import { assertUndefined } from "#modules/assert/utils/assertUndefined.ts";
 import { not } from "#modules/assert/utils/not.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 
 export interface Assert {

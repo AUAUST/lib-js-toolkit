@@ -1,4 +1,4 @@
 {
-  "purpose": "One module per kind of value, each a package entry.",
+  "purpose": "One module per kind of value, each a package entry, and the internals they share.",
   "children": "domains"
 }

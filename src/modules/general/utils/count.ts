@@ -1,5 +1,5 @@
+import { assertCount } from "#modules/internal/utils/assertCount.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { isObject } from "#modules/object/guards/isObject.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
 import { keys } from "#modules/object/utils/keys.ts";
@@ -17,9 +17,7 @@ export function count(input: unknown): number | undefined {
   if (implementsProtocol(countable, input)) {
     const result = input[countable]();
 
-    if (!isSafeInteger(result) || result < 0) {
-      throw new RangeError("A count must be a non-negative safe integer.");
-    }
+    assertCount(result);
 
     return result;
   }

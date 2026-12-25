@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a property key;

@@ -1,5 +1,5 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} when the candidate is null or undefined; removes it

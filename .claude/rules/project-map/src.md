@@ -7,7 +7,7 @@ paths:
 
 ```
 src/  The library's published code.  (global roles: errors types *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json constants.ts symbols.ts)
-└─ modules/  #modules/…  [domains]  One module per kind of value, each a package entry.
+└─ modules/  #modules/…  [domains]  One module per kind of value, each a package entry, and the internals they share.
    ├─ array*  Helpers over arrays.
    ├─ assert*  Assertions throwing when a guard fails.
    ├─ async*  Helpers over promises and asynchronous values.
@@ -18,6 +18,7 @@ src/  The library's published code.  (global roles: errors types *.d.ts *.config
    ├─ function*  Helpers over functions and callables.
    ├─ general*  Type-agnostic helpers, exposed flat at the root.
    ├─ guard*[collects: guards]  Every type predicate of the toolkit, exposed flat and as a namespace.
+   ├─ internal  Argument checks, resolvers and messages several modules share, exported by no package entry.
    ├─ iterable*  Helpers over iterables.
    ├─ maplike*  Helpers over maps and map-like collections.
    ├─ math*  Math helpers and native Math statics.

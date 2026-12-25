@@ -1,5 +1,5 @@
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 
 /**
  * Resolves the "property name or callback" argument of a helper to one callback

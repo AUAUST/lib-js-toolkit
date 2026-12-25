@@ -1,4 +1,4 @@
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
 
 /**

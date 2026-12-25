@@ -1,4 +1,4 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { assertCount } from "#modules/internal/utils/assertCount.ts";
 
 /**
  * Checks the arguments of `truncateStart` and `truncateEnd`.
@@ -8,11 +8,7 @@ import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
  * @pure
  */
 export function assertTruncation(length: number, ellipsis: string): void {
-  if (!isSafeInteger(length) || length < 0) {
-    throw new RangeError(
-      "A truncation length must be a non-negative safe integer.",
-    );
-  }
+  assertCount(length, "A truncation length");
 
   const ellipsisLength = [...ellipsis].length;
 

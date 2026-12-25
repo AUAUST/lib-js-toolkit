@@ -1,4 +1,4 @@
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { assertCount } from "#modules/internal/utils/assertCount.ts";
 import { assertIntegerBounds } from "#modules/random/internals/assertIntegerBounds.ts";
 import { uint32Source } from "#modules/random/internals/uint32Source.ts";
 import { uint32sPerInteger } from "#modules/random/internals/uint32sPerInteger.ts";
@@ -19,10 +19,7 @@ export function randomIntegers(
 ): number[] {
   assertIntegerBounds(min, max);
 
-  if (!isSafeInteger(count) || count < 0) {
-    // @debt The count check and message duplicate `array.sample` and `general.count`; a shared non-negative count assertion would own them (BL-53f221).
-    throw new RangeError("Count must be a non-negative safe integer.");
-  }
+  assertCount(count);
 
   const uint32s = uint32sPerInteger(min, max);
   const values: number[] = [];

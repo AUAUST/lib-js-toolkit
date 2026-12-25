@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isScalar } from "#modules/guard/guards/isScalar.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { TypeNames } from "#types";
 
 /**

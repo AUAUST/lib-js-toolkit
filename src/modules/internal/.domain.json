@@ -1,0 +1,3 @@
+{
+  "purpose": "Argument checks, resolvers and messages several modules share, exported by no package entry."
+}

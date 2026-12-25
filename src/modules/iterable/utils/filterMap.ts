@@ -1,4 +1,4 @@
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";

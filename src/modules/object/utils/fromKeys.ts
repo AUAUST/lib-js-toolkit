@@ -1,6 +1,5 @@
-import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { assertNonStringIterable } from "#modules/internal/utils/assertNonStringIterable.ts";
 import { setOwn } from "#modules/object/internals/setOwn.ts";
-import { isString } from "#modules/string/guards/isString.ts";
 
 /**
  * Builds a new plain object from any iterable of keys but a string, storing
@@ -14,18 +13,11 @@ export function fromKeys<const Key extends PropertyKey, Value>(
   keys: Iterable<Key> & object,
   resolver: (key: Key) => Value,
 ): { -readonly [K in Key]: Value };
-// @debt Duplicates the non-string iterable check of `array` internals `copyIterable`; a shared iterable helper would own it.
 export function fromKeys(
   keys: Iterable<PropertyKey> & object,
   resolver: (key: PropertyKey) => unknown,
 ): Record<PropertyKey, unknown> {
-  if (isString(keys)) {
-    throw new TypeError("Expected a non-string iterable.");
-  }
-
-  if (!isIterable(keys)) {
-    throw new TypeError("Expected an iterable.");
-  }
+  assertNonStringIterable(keys);
 
   const result: Record<PropertyKey, unknown> = {};
 

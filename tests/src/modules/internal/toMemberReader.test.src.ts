@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
-import { toMemberReader } from "@auaust/toolkit";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 
 describe("toMemberReader", () => {
   test("returns a callback as is", () => {

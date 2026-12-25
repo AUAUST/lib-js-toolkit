@@ -10,6 +10,7 @@ taps:
   - {id: FR-f4cf93, at: 2026-12-25T01:56:57Z, note: timeout missing on macOS}
   - {id: FR-a7b0bd, at: 2026-12-25T01:56:59Z, note: backlog hook refuses "$@"}
   - {id: FR-e1d099, at: 2026-12-25T02:35:19Z, note: zsh = expansion}
+  - {id: FR-ca636a, at: 2026-12-25T03:35:52Z, note: unquoted globs and missing rg in the shell}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -391,3 +392,8 @@ entries:
     tried: commit with hooks disabled in a scratch copy
     stopped: Hook refused it; staged the files without committing
     created: 2026-12-25T03:24:05Z
+  - id: FR-5570b0
+    subject: reading issues with gh
+    tried: "`gh issue view` in a compound command"
+    stopped: a hook refused the whole command; reran it with `planning issue read`
+    created: 2026-12-25T03:40:34Z

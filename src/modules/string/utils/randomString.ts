@@ -2,7 +2,7 @@ import { from } from "#modules/array/utils/from.ts";
 import { join } from "#modules/array/utils/join.ts";
 import { map } from "#modules/array/utils/map.ts";
 import { flag } from "#modules/general/utils/flag.ts";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
+import { assertCount } from "#modules/internal/utils/assertCount.ts";
 import { randomIntegers } from "#modules/random/utils/randomIntegers.ts";
 
 interface RandomStringLength {
@@ -51,9 +51,7 @@ export function randomString(options?: RandomStringOptions | number): string {
     uppercase = true,
   } = flag<RandomStringOptions, "length">(options, "length");
 
-  if (!isSafeInteger(length) || length < 0) {
-    throw new RangeError("Length must be a non-negative safe integer.");
-  }
+  assertCount(length, "A length");
 
   const characters = from(
     pool ?? (uppercase ? lowercasePool + uppercaseLetters : lowercasePool),

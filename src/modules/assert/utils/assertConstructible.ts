@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isConstructible } from "#modules/function/guards/isConstructible.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { Constructor } from "#types";
 
 /**

@@ -1,5 +1,5 @@
+import { toMembership } from "#modules/internal/utils/toMembership.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
-import { toMembership } from "#modules/iterable/utils/toMembership.ts";
 import type { Maybe } from "#types";
 
 /**

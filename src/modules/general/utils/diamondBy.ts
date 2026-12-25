@@ -2,7 +2,7 @@ import {
   diamond,
   type DiamondOptions,
 } from "#modules/general/utils/diamond.ts";
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import type { Callee } from "#types";
 
 /**

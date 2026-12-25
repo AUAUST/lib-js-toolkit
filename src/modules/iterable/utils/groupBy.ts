@@ -1,4 +1,4 @@
-import { toKeyer } from "#modules/general/utils/toKeyer.ts";
+import { toKeyer } from "#modules/internal/utils/toKeyer.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { create } from "#modules/object/utils/create.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";

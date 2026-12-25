@@ -1,6 +1,6 @@
 import { toCollapsed } from "#modules/array/utils/toCollapsed.ts";
+import { assertCount } from "#modules/internal/utils/assertCount.ts";
 import { min } from "#modules/math/utils/min.ts";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { randomInteger } from "#modules/random/utils/randomInteger.ts";
 import type { Maybe } from "#types";
 
@@ -38,9 +38,7 @@ export function sample(
     return;
   }
 
-  if (!isSafeInteger(count) || count < 0) {
-    throw new RangeError("Count must be a non-negative safe integer.");
-  }
+  assertCount(count);
 
   const drawn = toCollapsed(iterable);
   const size = min(count, drawn.length);

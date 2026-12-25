@@ -1,4 +1,4 @@
-import { toMethodCaller } from "#modules/general/utils/toMethodCaller.ts";
+import { toMethodCaller } from "#modules/internal/utils/toMethodCaller.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import type {
   Maybe,

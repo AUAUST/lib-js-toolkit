@@ -8,7 +8,10 @@ describe("not", () => {
   test("returns the candidate when the guard fails", () => {
     expect(not(isString, 1)).toBe(1);
     expect(() => not(isString, "a")).toThrow(AssertionError);
-    expect(() => not(isString, "a")).toThrow("Expected the guard to fail.");
+
+    expect(() => {
+      return not(isString, "a");
+    }).toThrow('Expected the guard to fail, received "a".');
   });
 
   test("removes the guarded members of the candidate", () => {

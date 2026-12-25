@@ -1,5 +1,5 @@
+import { assertChunkSize } from "#modules/internal/utils/assertChunkSize.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
-import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -25,10 +25,7 @@ export function chunk<Item>(
   iterable: Maybe<Iterable<Item>>,
   size: number,
 ): IteratorObject<Item[], undefined> | undefined {
-  // @debt The positive-integer size check is duplicated across `array.chunk`, `iterable.chunk` and `string.chunk`; a shared guard in the number domain would own it (BL-53f221).
-  if (!isSafeInteger(size) || size < 1) {
-    throw new RangeError("A chunk size must be a positive safe integer.");
-  }
+  assertChunkSize(size);
 
   if (iterable == null) {
     return;

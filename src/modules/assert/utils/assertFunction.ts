@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { UnknownFn } from "#types";
 
 /**

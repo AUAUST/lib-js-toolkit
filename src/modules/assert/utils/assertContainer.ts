@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is an object or a function;

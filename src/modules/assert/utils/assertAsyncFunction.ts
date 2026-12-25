@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isAsyncFunction } from "#modules/function/guards/isAsyncFunction.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { AsyncFn } from "#types";
 
 /**

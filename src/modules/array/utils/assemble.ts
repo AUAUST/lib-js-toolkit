@@ -1,4 +1,4 @@
-import { assertNonStringIterable } from "#modules/array/internals/assertNonStringIterable.ts";
+import { assertNonStringIterable } from "#modules/internal/utils/assertNonStringIterable.ts";
 
 /**
  * A part `assemble` takes the items of, or a skipped `false`, `null`

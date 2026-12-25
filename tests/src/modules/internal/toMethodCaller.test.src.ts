@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { toMethodCaller } from "@auaust/toolkit";
+import { toMethodCaller } from "#modules/internal/utils/toMethodCaller.ts";
 
 describe("toMethodCaller", () => {
   test("returns a callback as is, ignoring the arguments", () => {

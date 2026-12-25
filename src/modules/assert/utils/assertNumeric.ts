@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isNumeric } from "#modules/guard/guards/isNumeric.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { TypeNames } from "#types";
 
 /**

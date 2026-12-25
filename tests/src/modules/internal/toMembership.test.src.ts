@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toMembership } from "@auaust/toolkit/iterable";
+import { toMembership } from "#modules/internal/utils/toMembership.ts";
 
 describe("toMembership", () => {
   test("reads an iterable once by SameValueZero", () => {

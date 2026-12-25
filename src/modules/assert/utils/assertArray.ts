@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
 import { isArray } from "#modules/array/guards/isArray.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { ArrayMember } from "#modules/array/types";
 
 /**

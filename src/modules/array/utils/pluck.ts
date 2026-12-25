@@ -1,6 +1,6 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";
 

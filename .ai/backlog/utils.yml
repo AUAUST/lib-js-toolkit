@@ -4,7 +4,6 @@ taps:
   - {id: BL-8e7709, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
   - {id: BL-53f221, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
   - {id: BL-f6cc8d, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
-  - {id: BL-12fa4e, at: 2026-12-25T02:18:20Z, note: "Five more unused publicly: CamelCasedWords, CapitalizedWords, LowercaseWords, CapitalizedJoinedWords, LowercaseJoinedWords in src/modules/string/types"}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -236,23 +235,13 @@ entries:
       - "A client project instantiates its own four times: duplicates rejected, get throws (project scan, 2026-12-25)"
     created: 2026-12-25T01:54:36Z
   - id: BL-4a2138
-    title: between requires both bounds and rejects strings
+    title: between requires both bounds and compares only numbers and bigints
     sites:
       - src/modules/predicate/utils/between.ts
     why: "Deferred: one project needs it; build once a second does"
     leads:
       - A client project tests ISO dates against optional bounds in one helper (project scan, 2026-12-25)
     created: 2026-12-25T01:54:36Z
-  - id: BL-12fa4e
-    title: Public types duplicate others or have no use
-    sites:
-      - src/types
-    why: IfAny, IfNever and IfUnknown alias the Is* types; ResolvedCallable repeats CallSignature
-    want: Each public type has a use of its own, the others removed in one breaking change
-    leads:
-      - No use found in toolkit, extendo, engrenage or jaune for 15 types, such as FlatEntries, Is, IsNumericString and WithParameters (remainder audit, 2026-12-25).
-      - A client project was searched only for one-line imports.
-    created: 2026-12-25T02:04:26Z
   - id: BL-433efb
     title: Boolean options choose a behavior where the Compass wants one helper per variant
     sites:
@@ -272,16 +261,6 @@ entries:
     facts:
       - receivedMessage sits in assert internals, which no other module may import (src/modules/assert/internals/receivedMessage.ts, df453e5c)
     created: 2026-12-25T02:35:21Z
-  - id: BL-22f8b5
-    title: Flattened keeps a nested interface whole where flatten flattens it
-    sites:
-      - src/types/Flattened.ts
-    want: either a stated limit or a type covering both shapes
-    facts:
-      - A data interface and a data-only class are mutually assignable, so no conditional type separates them (compiled, 97a134de)
-    leads:
-      - Private members are absent from keyof, so testing for methods misses data classes (2026-12-25)
-    created: 2026-12-25T02:59:50Z
   - id: BL-37a5c0
     title: error.toError pulls inspect into every bundle importing it
     sites:

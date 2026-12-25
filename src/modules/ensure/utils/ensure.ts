@@ -52,6 +52,7 @@ import { ensureString } from "#modules/ensure/utils/ensureString.ts";
 import { ensureSymbol } from "#modules/ensure/utils/ensureSymbol.ts";
 import { ensureUndefined } from "#modules/ensure/utils/ensureUndefined.ts";
 import { not } from "#modules/ensure/utils/not.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 import type { Guard } from "#modules/ensure/internals/Guard.ts";
 
@@ -127,10 +128,12 @@ export const ensure: Ensure = /* @__PURE__ */ assign(
   function ensure<Candidate, Guarded>(
     guard: Guard<Guarded>,
     candidate: Candidate,
-    message = "Expected the guard to pass.",
+    message?: string,
   ): Candidate & Guarded {
     if (!guard(candidate)) {
-      throw new AssertionError(message);
+      throw new AssertionError(
+        message ?? receivedMessage("Expected the guard to pass", candidate),
+      );
     }
 
     return candidate;

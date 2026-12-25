@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isGeneratorFunction } from "#modules/function/guards/isGeneratorFunction.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import type { Fn } from "#types";
 
 /**

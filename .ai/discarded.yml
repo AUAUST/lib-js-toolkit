@@ -205,3 +205,12 @@ entries:
     need: keep the input's error subtype in toError's return type
     reason: error-shaped object types match it structurally while runtime wraps them
     created: 2026-12-06T18:00:04Z
+  - id: DS-7fffb6
+    subject: root `internals` role in src
+    need: one internal owner of checks shared across modules (#355)
+    reason: lint lets global roles import domains only as types, the checks need guards and inspect at runtime
+    facts:
+      - "batiment/import-surfaces refuses a runtime import of #modules from src/internals (8ccd688f, engrenage 0.32.0)"
+    leads:
+      - a non-public domain src/modules/internal passed sync and lint with receivedMessage (2026-12-25)
+    created: 2026-12-25T03:35:45Z

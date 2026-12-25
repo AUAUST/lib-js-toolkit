@@ -1,6 +1,6 @@
 import { compareStringForms } from "#modules/array/internals/compareStringForms.ts";
 import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import type { Comparator, SortOptions } from "#modules/array/types";
 
 interface KeyedItem {

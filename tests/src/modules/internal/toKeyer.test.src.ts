@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toKeyer } from "@auaust/toolkit";
+import { toKeyer } from "#modules/internal/utils/toKeyer.ts";
 
 describe("toKeyer", () => {
   test("keeps property keys and converts other results to strings", () => {

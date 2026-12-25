@@ -1,5 +1,5 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { toKeyer } from "#modules/general/utils/toKeyer.ts";
+import { toKeyer } from "#modules/internal/utils/toKeyer.ts";
 import { create } from "#modules/object/utils/create.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";

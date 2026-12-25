@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
 import { isRegisteredSymbol } from "#modules/guard/guards/isRegisteredSymbol.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} unless the candidate is a registered symbol;

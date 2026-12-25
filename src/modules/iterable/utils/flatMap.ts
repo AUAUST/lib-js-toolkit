@@ -1,5 +1,5 @@
 import { isCallableMember } from "#modules/function/guards/isCallableMember.ts";
-import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
+import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { isFlattenable } from "#modules/iterable/internals/isFlattenable.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";

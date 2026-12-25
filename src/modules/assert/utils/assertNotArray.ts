@@ -1,6 +1,6 @@
 import { AssertionError } from "#errors/AssertionError.ts";
 import { isNotArray } from "#modules/array/guards/isNotArray.ts";
-import { receivedMessage } from "#modules/assert/internals/receivedMessage.ts";
+import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 
 /**
  * @throws {AssertionError} when the candidate is an array; removes it from the

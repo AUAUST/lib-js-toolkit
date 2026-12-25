@@ -1,5 +1,5 @@
 import { assertArray } from "#modules/array/internals/assertArray.ts";
-import { toMethodCaller } from "#modules/general/utils/toMethodCaller.ts";
+import { toMethodCaller } from "#modules/internal/utils/toMethodCaller.ts";
 import type {
   Maybe,
   MethodName,

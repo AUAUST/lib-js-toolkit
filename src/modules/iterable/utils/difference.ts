@@ -1,6 +1,6 @@
+import { toMembership } from "#modules/internal/utils/toMembership.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { filter } from "#modules/iterable/utils/filter.ts";
-import { toMembership } from "#modules/iterable/utils/toMembership.ts";
 import type { Maybe } from "#types";
 
 /**
