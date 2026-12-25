@@ -1,5 +1,9 @@
 import type { Callee } from "#types";
 
+/**
+ * The error of a failed step in a function `pipe` or `pipeAsync` returned, its
+ * `cause` holding the original one.
+ */
 export class PipelineError<Input = unknown> extends Error {
   public readonly name = "PipelineError";
 

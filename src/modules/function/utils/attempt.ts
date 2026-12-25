@@ -1,6 +1,9 @@
 import { apply } from "#modules/function/utils/apply.ts";
 import type { Callee, CallParameters, CallReturnType } from "#types";
 
+/**
+ * The outcome of an attempted call, discriminated by `success`.
+ */
 export type AttemptResult<Result> =
   | {
       success: true;
@@ -13,7 +16,12 @@ export type AttemptResult<Result> =
       error: unknown;
     };
 
-/** @pure */
+/**
+ * Calls `fn` with `args` and returns its result or the error it failed with. A
+ * returned promise is not awaited: use `attemptAsync`.
+ *
+ * @pure
+ */
 export function attempt<Fn extends Callee>(
   fn: Fn,
   ...args: CallParameters<Fn>

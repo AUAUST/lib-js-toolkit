@@ -1,3 +1,6 @@
+/**
+ * Resolves to `IfTrue` when `T` is `never`, else to `IfFalse`.
+ */
 export type IsNever<
   T,
   IfTrue = true,

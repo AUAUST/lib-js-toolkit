@@ -4,7 +4,14 @@ import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type { Callable } from "#modules/protocol/types";
 import type { Callee, CallSignature, CallThisParameterType } from "#types";
 
-/** @pure */
+/**
+ * Resolves a callable to a function, bound to `thisArg` when given. A function
+ * comes back as is without one; a `Callable` then receives itself when called
+ * without a receiver.
+ *
+ * @throws {TypeError} when `value` is not callable.
+ * @pure
+ */
 export function toFunction<Target extends Callable>(
   value: Target,
   thisArg?: CallThisParameterType<Target>,

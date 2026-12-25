@@ -1,5 +1,8 @@
 import type { IsAny } from "#types/IsAny.ts";
 
+/**
+ * Resolves to `IfTrue` when `T` is `unknown`, else to `IfFalse`, `any` included.
+ */
 export type IsUnknown<
   T,
   IfTrue = true,

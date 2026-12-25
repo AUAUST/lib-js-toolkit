@@ -4,6 +4,10 @@ import { methods } from "#modules/composer/utils/methods.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallReturnType, CallThisParameterType } from "#types";
 
+/**
+ * The function `once` returns, with its cached value; `called` tells whether
+ * `value` is set.
+ */
 export type OnceFn<Return> = (() => Return) & {
   /**
    * Clears the cached return value of the function and make the next call

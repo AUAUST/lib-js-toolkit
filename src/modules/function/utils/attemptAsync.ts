@@ -3,7 +3,12 @@ import { apply } from "#modules/function/utils/apply.ts";
 import type { AttemptResult } from "#modules/function/utils/attempt.ts";
 import type { Callee, CallParameters, CallReturnType } from "#types";
 
-/** @pure */
+/**
+ * Calls `fn` with `args` and awaits its result, resolving to what it fulfilled
+ * with, threw or rejected with; the returned promise never rejects.
+ *
+ * @pure
+ */
 export async function attemptAsync<Fn extends Callee>(
   fn: Fn,
   ...args: CallParameters<Fn>

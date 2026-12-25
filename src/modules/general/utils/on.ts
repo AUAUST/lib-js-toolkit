@@ -3,7 +3,12 @@ import { applyWith } from "#modules/function/utils/applyWith.ts";
 import { value, type ResolvedValue } from "#modules/general/utils/value.ts";
 import type { Callee } from "#types";
 
-/** @pure */
+/**
+ * Calls the callback given last with the other arguments, each resolved first by
+ * calling it when it is callable. The receiver is forwarded to every call.
+ *
+ * @pure
+ */
 export function on<Return, Arguments extends readonly any[], This = any>(
   this: This,
   ...args: [

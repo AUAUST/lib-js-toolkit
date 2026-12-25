@@ -17,21 +17,45 @@ export function difference<Items extends readonly unknown[]>(
   iterable: Items,
   other:
     | Iterable<NoInfer<Items[number]>>
-    | { has(value: NoInfer<Items[number]>): unknown },
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Items[number]>): unknown;
+      },
 ): Items[number][];
 export function difference<Item>(
   iterable: Iterable<Item> & object,
-  other: Iterable<NoInfer<Item>> | { has(value: NoInfer<Item>): unknown },
+  other:
+    | Iterable<NoInfer<Item>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Item>): unknown;
+      },
 ): Item[];
 export function difference<Items extends readonly unknown[]>(
   iterable: Maybe<Items>,
   other:
     | Iterable<NoInfer<Items[number]>>
-    | { has(value: NoInfer<Items[number]>): unknown },
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Items[number]>): unknown;
+      },
 ): Items[number][] | undefined;
 export function difference<Item>(
   iterable: Maybe<Iterable<Item> & object>,
-  other: Iterable<NoInfer<Item>> | { has(value: NoInfer<Item>): unknown },
+  other:
+    | Iterable<NoInfer<Item>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Item>): unknown;
+      },
 ): Item[] | undefined;
 export function difference(
   iterable: Maybe<Iterable<unknown> & object>,

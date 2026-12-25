@@ -61,6 +61,9 @@ export interface Stopwatch<Identifier = unknown> {
   restart(): void;
 }
 
+/**
+ * A recorded lap of a stopwatch, with times in milliseconds.
+ */
 export interface Lap<Identifier = unknown> {
   /**
    * The position of the lap in the sequence of recorded laps.
@@ -80,6 +83,9 @@ export interface Lap<Identifier = unknown> {
   readonly timestamp: number;
 }
 
+/**
+ * An uninterrupted run of a stopwatch, with times in milliseconds.
+ */
 export interface Period {
   /**
    * The position of the period in the sequence of recorded periods.
@@ -100,6 +106,9 @@ export interface Period {
   readonly duration: number;
 }
 
+/**
+ * The options of `stopwatch`, setting its clock and start.
+ */
 export interface StopwatchOptions {
   /**
    * Whether to use `performance.now()` instead of `Date.now()` for measuring
@@ -156,7 +165,13 @@ function flag(options: StopwatchOptions) {
   };
 }
 
-/** @observing */
+/**
+ * Starts a stopwatch, returned as a function giving the elapsed milliseconds,
+ * pauses excluded. A date or timestamp alone sets `startAt`.
+ *
+ * @throws {TypeError} when `startAt` is not a number or a date.
+ * @observing
+ */
 export function stopwatch<Identifier>(
   options: StopwatchOptions | Date | number = {},
 ): Stopwatch<Identifier> {

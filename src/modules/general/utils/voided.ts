@@ -1,6 +1,9 @@
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
+/**
+ * `Closure` with its receiver and parameters, returning nothing.
+ */
 export type Voided<Closure extends Callee> = (
   this: CallThisParameterType<Closure>,
   ...args: CallParameters<Closure>

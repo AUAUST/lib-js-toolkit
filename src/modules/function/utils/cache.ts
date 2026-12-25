@@ -10,6 +10,10 @@ import type {
   Fn,
 } from "#types";
 
+/**
+ * A closure `cache` accepts: one that needs no receiver, or a `Callable`,
+ * which receives itself.
+ */
 export type CacheResolver<
   Return = any,
   Arguments extends readonly any[] = any[],
@@ -17,12 +21,20 @@ export type CacheResolver<
   | Callable<Return, Arguments>
   | Fn<Return, Arguments, void>;
 
+/**
+ * Computes a cache key from the arguments of a call; `undefined`
+ * bypasses the cache.
+ */
 export type KeyResolver<Closure extends Callee, Key> = Callee<
   Key,
   CallParameters<Closure>,
   Closure
 >;
 
+/**
+ * The function `cache` returns, with access to its entries. Calls ignore
+ * their receiver.
+ */
 export type Cached<
   Closure extends CacheResolver,
   Key = CallParameters<Closure>[0],
@@ -63,6 +75,9 @@ export type Cached<
   delete(key: Key): boolean;
 };
 
+/**
+ * The options of `cache` and `cacheAsync`.
+ */
 export interface CachedOptions<Closure extends Callee = Callee, Key = unknown> {
   /**
    * Resolves the cache key from all closure arguments. Callable objects use their

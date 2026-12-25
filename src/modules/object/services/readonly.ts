@@ -64,6 +64,12 @@ function isReadonly(object: unknown): boolean {
   return isContainer(object) && proxies.has(object);
 }
 
+/**
+ * Returns a live, shallow proxy whose mutation throws a `ReadonlyError`, the
+ * same one for each object; `isReadonly` detects these proxies.
+ *
+ * @throws {TypeError} when given a primitive.
+ */
 export const readonly = /* @__PURE__ */ finalize(doReadonly, {
   isReadonly,
 });

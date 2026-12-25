@@ -2,7 +2,12 @@ import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { keys } from "#modules/object/utils/keys.ts";
 import type { Callee, CallReturnType } from "#types";
 
-/** @confined */
+/**
+ * Replaces the value of each own enumerable string key in place and
+ * returns the target.
+ *
+ * @confined
+ */
 export function transformValues<Target extends object>(target: Target): Target;
 export function transformValues<
   Target extends object,

@@ -15,12 +15,24 @@ import type { Maybe } from "#types";
 export function overlaps<Input>(
   iterable: Iterable<Input>,
   candidates:
-    Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): boolean;
 export function overlaps<Input>(
   iterable: Maybe<Iterable<Input>>,
   candidates:
-    Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): boolean | undefined;
 export function overlaps(
   iterable: Maybe<Iterable<unknown>>,

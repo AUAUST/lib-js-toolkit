@@ -1,5 +1,9 @@
 import type { ToRecordKey } from "#types/ToRecordKey.ts";
 
+/**
+ * An entry `Object.entries` gives for `Target`, its key as a string; symbol
+ * keys are left out.
+ */
 export type ObjectEntry<Target> = Target extends readonly (infer Value)[]
   ? [`${number}`, Value]
   : Target extends string

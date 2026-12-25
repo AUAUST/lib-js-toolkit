@@ -16,11 +16,25 @@ import type { Maybe } from "#types";
  */
 export function intersection<Input>(
   iterable: Iterable<Input>,
-  other: Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+  other:
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): IteratorObject<Input, undefined>;
 export function intersection<Input>(
   iterable: Maybe<Iterable<Input>>,
-  other: Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+  other:
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): IteratorObject<Input, undefined> | undefined;
 export function intersection(
   iterable: Maybe<Iterable<unknown>>,

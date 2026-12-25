@@ -1,3 +1,6 @@
+/**
+ * Resolves to `IfTrue` when `T` is `any`, else to `IfFalse`.
+ */
 export type IsAny<
   T,
   IfTrue = true,

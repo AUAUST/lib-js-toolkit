@@ -14,13 +14,23 @@ export function overlaps<Items extends readonly unknown[]>(
   array: Items,
   candidates:
     | Iterable<NoInfer<Items[number]>>
-    | { has(value: NoInfer<Items[number]>): unknown },
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Items[number]>): unknown;
+      },
 ): boolean;
 export function overlaps<Items extends readonly unknown[]>(
   array: Maybe<Items>,
   candidates:
     | Iterable<NoInfer<Items[number]>>
-    | { has(value: NoInfer<Items[number]>): unknown },
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Items[number]>): unknown;
+      },
 ): boolean | undefined;
 export function overlaps(
   array: Maybe<readonly unknown[]>,

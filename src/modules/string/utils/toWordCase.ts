@@ -15,14 +15,26 @@ import type { Maybe, OptionsOrField } from "#types";
 export function toWordCase<Value extends string>(
   string: Value,
   options?: {
+    /**
+     * Whether to uppercase the first code point.
+     */
     readonly capitalized?: false;
+    /**
+     * The locale of the case rules, the default ones when omitted.
+     */
     readonly locale?: undefined;
   },
 ): WordCased<Value>;
 export function toWordCase<Value extends string>(
   string: Value,
   options: {
+    /**
+     * Whether to uppercase the first code point.
+     */
     readonly capitalized: true;
+    /**
+     * The locale of the case rules, the default ones when omitted.
+     */
     readonly locale?: undefined;
   },
 ): WordCased<Value, true>;

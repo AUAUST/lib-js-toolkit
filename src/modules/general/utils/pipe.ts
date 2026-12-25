@@ -3,17 +3,33 @@ import { shouldRunStep } from "#modules/general/internals/shouldRunStep.ts";
 import { toPipelineError } from "#modules/general/internals/toPipelineError.ts";
 import type { Callee } from "#types";
 
+/**
+ * A step of `pipe`, given the previous step's result.
+ */
 export type TransformFn<This, In, Out> = Callee<Out, [value: In], This>;
 
+/**
+ * Whether a step runs: a boolean, or a predicate over the value the step would
+ * receive, whose own failures propagate unwrapped.
+ */
 export type PipeCondition<This, In> =
   | boolean
   | Callee<boolean, [value: In], This>;
 
+/**
+ * A step of `pipe`, alone or after the condition for it to run.
+ */
 export type PipeEntry<This, In, Out> =
   | TransformFn<This, In, Out>
   | [when: PipeCondition<This, In>, then: TransformFn<This, In, Out>];
 
-/** @pure */
+/**
+ * Composes steps from left to right into a function forwarding its receiver to
+ * each. A step whose condition fails is skipped.
+ *
+ * @throws {PipelineError} from the returned function, when a step fails.
+ * @pure
+ */
 export function pipe(): <T>(this: unknown, value: T) => T;
 export function pipe<This, A, B>(
   fn: PipeEntry<This, A, B>,

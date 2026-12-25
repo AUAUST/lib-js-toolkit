@@ -1,7 +1,12 @@
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import type { Extended } from "#types";
 
-/** @confined */
+/**
+ * Defines an enumerable, configurable getter on `target`, replacing the property
+ * if any, and returns `target`.
+ *
+ * @confined
+ */
 export function defineGetter<
   Target extends object,
   Key extends PropertyKey,

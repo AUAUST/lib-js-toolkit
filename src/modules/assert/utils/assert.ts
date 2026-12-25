@@ -55,6 +55,9 @@ import { not } from "#modules/assert/utils/not.ts";
 import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 
+/**
+ * The type of `assert`: callable on a condition, with every assertion attached.
+ */
 export interface Assert {
   (condition: unknown, message?: string): asserts condition;
   readonly not: typeof not;

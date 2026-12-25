@@ -17,6 +17,10 @@ type EntryValue<Entry, Key extends PropertyKey> = Entry extends readonly [
     : never
   : never;
 
+/**
+ * The record entries build, as `Object.fromEntries` does: numeric keys become
+ * strings and a later entry of a tuple wins.
+ */
 export type RecordFromEntries<
   Entries extends Iterable<readonly [PropertyKey, unknown]>,
 > = IsAny<

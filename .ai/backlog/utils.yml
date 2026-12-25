@@ -1,9 +1,4 @@
 purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
-taps:
-  - {id: BL-f6cc8d, at: 2026-12-06T14:01:45Z, note: Hand-rolled assertions throw TypeError instead of AssertionError}
-  - {id: BL-8e7709, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
-  - {id: BL-53f221, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
-  - {id: BL-f6cc8d, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -47,14 +42,6 @@ entries:
     created: 2026-12-05T20:11:38Z
     why: "A lazy counterpart of `merger(closure)` in the `merger` module, deferred from AUAUST/lib-js-toolkit#160 (user decision, 2026-11-16): `lazyMerge` resolving each key through a custom rule."
     done: a use needs it, or obsolete if none appears by the end of the merge.
-  - id: BL-53f221
-    title: Size and count validation
-    why: Positive safe-integer sizes (`array.chunk`, `iterable.chunk`, `string.chunk`) and non-negative safe-integer counts (`array.sample`, `general.count`, `random.randomIntegers`) are each checked inline, with diverging `RangeError` wording ("A chunk size must…", "Count must…", "A count must…"); `@debt` markers at each site.
-    want: "Number guards (with their assert/ensure/when companions) or a shared assertion owning each check and its message; weigh against `.ai/discarded.md` (`iterable/internals` argument validation, #142 keeps prologues inline) and BL-299877 for wording."
-    done: one owner serves every site, or inline checks are kept with one wording.
-    leads:
-      - BL-f6cc8d settles shared internal check helpers as owner; this entry becomes its size and count sweep (analyser, 2026-12-06)
-    created: 2026-12-05T20:11:38Z
   - id: BL-d8906e
     title: String split and affix operators return generic tuples for literal inputs
     sites:
@@ -74,31 +61,6 @@ entries:
     leads:
       - iterable.at would be its first consumer; Compass draft names data-structure primitives in scope (curation, 2026-12-06)
     created: 2026-12-06T13:49:46Z
-  - id: BL-8e7709
-    title: Non-string iterable argument checks repeat across array and object helpers
-    sites:
-      - src/modules/array/internals/copyIterable.ts
-      - src/modules/object/utils/fromKeys.ts:16
-    want: one internal owns the checks, its owner set by BL-f6cc8d
-    facts:
-      - fromKeys repeats copyIterable's non-string iterable checks and messages (curation debt analyser, 2026-12-06)
-      - array internal assertNonStringIterable now owns the check for copyIterable and toSortedBy; fromKeys still repeats it (6ce6f555)
-    leads:
-      - copyIterable's object overload has no caller; deleting it may clear its marker, typecheck unrun (2026-12-06)
-    created: 2026-12-06T13:50:55Z
-  - id: BL-f6cc8d
-    title: No toolkit-wide argument-validation policy
-    sites:
-      - src/modules/assert
-      - src/modules/object/services/readonly.ts:58
-      - src/modules/string/utils/md5.ts:17
-      - AUAUST/lib-js-toolkit#119
-    why: Decided as recommended (user, 2026-12-06); needs planning
-    want: Shared internal check helpers throwing native TypeError or RangeError, messages worded as toDelay's, then per-module sweeps
-    facts:
-      - "#119 settles the class: invalid arguments throw native TypeError or RangeError, AssertionError only for assert and ensure (#119 Settled, 2026-10-31)"
-      - "readonly.ts:58 and md5.ts:17 hand-roll argument checks; using assert helpers there would contradict #119 unless this policy allows it (curation triage)"
-    created: 2026-12-06T13:51:09Z
   - id: BL-8d84a6
     title: Factory helpers tag their returned function's effect instead of their own
     sites:
@@ -252,15 +214,6 @@ entries:
     leads:
       - No consumer seen passing capitalized or unaccent; the storefront calls replaceEach once, options unread (string types audit, 98d35912)
     created: 2026-12-25T02:18:23Z
-  - id: BL-46eb8a
-    title: ensure and ensure.not omit the received value from their default messages
-    sites:
-      - src/modules/ensure/utils/ensure.ts
-      - src/modules/ensure/utils/not.ts
-    want: the received value reported, as assert does, once checks shared across modules have a home (BL-f6cc8d)
-    facts:
-      - receivedMessage sits in assert internals, which no other module may import (src/modules/assert/internals/receivedMessage.ts, df453e5c)
-    created: 2026-12-25T02:35:21Z
   - id: BL-37a5c0
     title: error.toError pulls inspect into every bundle importing it
     sites:
@@ -270,3 +223,28 @@ entries:
       - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
       - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
     created: 2026-12-25T03:24:00Z
+  - id: BL-56e043
+    title: MethodParameters and MethodReturnType give never for Callable members
+    sites:
+      - src/types/MethodParameters.ts
+      - src/types/MethodReturnType.ts
+      - src/modules/function/utils/callMethod.ts
+    why: MethodName accepts Callable members and callMethod calls them, yet typecheck refuses their arguments
+    done: callMethod by name typechecks on a Callable member
+    created: 2026-12-25T03:51:10Z
+  - id: BL-c96830
+    title: mapKeys and transform types keep a key whose map value may be undefined, dropped at runtime
+    sites:
+      - src/modules/object/utils/mapKeys.ts
+      - src/modules/object/utils/transform.ts
+    why: RecordMappedKey falls back to the source key; seen in the types, mapKeys refuses undefined under exactOptionalPropertyTypes
+    done: types and runtime agree on an undefined mapping
+    created: 2026-12-25T03:51:14Z
+  - id: BL-437eb3
+    title: pipe and pipeAsync let a condition error through without a PipelineError
+    sites:
+      - src/modules/general/utils/pipe.ts
+      - src/modules/general/utils/pipeAsync.ts
+    why: shouldRunStep runs outside the try, so the failing step and input are lost; doubt on intent
+    done: intent settled, code or JSDoc matching it
+    created: 2026-12-25T03:51:18Z

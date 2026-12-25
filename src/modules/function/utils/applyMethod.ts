@@ -10,7 +10,13 @@ import type {
   NullaryMethodName,
 } from "#types";
 
-/** @pure */
+/**
+ * Calls a method, given by name or as a callable, with `target` as receiver
+ * and the `args` list.
+ *
+ * @throws {TypeError} when the method is not callable.
+ * @pure
+ */
 export function applyMethod<
   Target extends object,
   const Key extends NullaryMethodName<Target>,

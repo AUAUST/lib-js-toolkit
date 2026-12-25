@@ -9,7 +9,13 @@ import type {
   MethodReturnType,
 } from "#types";
 
-/** @pure */
+/**
+ * Calls a method, given by name or as a callable, with `target` as receiver
+ * and the rest `args`.
+ *
+ * @throws {TypeError} when the method is not callable.
+ * @pure
+ */
 export function callMethod<Target, const Key extends MethodName<Target>>(
   target: Target,
   method: Key,

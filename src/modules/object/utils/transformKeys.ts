@@ -6,7 +6,12 @@ import type {
 } from "#modules/object/utils/mapKeys.ts";
 import type { Callee } from "#types";
 
-/** @pure */
+/**
+ * Remaps own enumerable string keys in place and returns the target. A key mapped
+ * to `false` or nullish is deleted; one the map does not own stays.
+ *
+ * @pure
+ */
 export function transformKeys<Target extends object>(target: Target): Target;
 export function transformKeys<
   Target extends object,

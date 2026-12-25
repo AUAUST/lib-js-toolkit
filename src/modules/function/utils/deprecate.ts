@@ -2,6 +2,9 @@ import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallSignature } from "#types";
 
+/**
+ * The options of `deprecate`, shaping its warning.
+ */
 export interface DeprecateOptions {
   /**
    * Appended to the warning, typically suggesting the replacement.

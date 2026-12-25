@@ -1,6 +1,11 @@
 import { toObject } from "#modules/object/utils/toObject.ts";
 
-/** @pure */
+/**
+ * Checks for a property, own or inherited, even when its value is `undefined`.
+ * Primitives are read as their wrapper; a nullish target fails.
+ *
+ * @pure
+ */
 export function has<Target, Key extends PropertyKey>(
   target: Target,
   key: Key,

@@ -8,9 +8,29 @@ import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.t
 import { isString } from "#modules/string/guards/isString.ts";
 import type { Countable } from "#modules/protocol/types";
 
-/** @pure */
+/**
+ * Counts characters, own enumerable string keys of a plain object, or what a
+ * `Countable`, `length` or `size` states; anything else returns `undefined`.
+ *
+ * @throws {RangeError} when a `Countable` returns anything but a non-negative
+ * safe integer.
+ * @pure
+ */
 export function count(
-  input: Countable | { length: number } | { size: number },
+  input:
+    | Countable
+    | {
+        /**
+         * Read before `size`.
+         */
+        length: number;
+      }
+    | {
+        /**
+         * Read when `length` is missing or not a number.
+         */
+        size: number;
+      },
 ): number;
 export function count(input: unknown): number | undefined;
 export function count(input: unknown): number | undefined {

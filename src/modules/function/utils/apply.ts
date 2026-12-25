@@ -1,6 +1,10 @@
 import { applyWith } from "#modules/function/utils/applyWith.ts";
 import type { Callee, CallParameters, CallReturnType } from "#types";
 
+/**
+ * The type of `apply`; its own `call` and `apply` ignore the receiver
+ * they are given.
+ */
 export interface Apply {
   <Target extends Callee<any, readonly []>>(
     callback: Target,

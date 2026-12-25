@@ -4,6 +4,10 @@ import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
+/**
+ * The function `debounce` returns: calling it schedules the closure and returns
+ * whether that replaced a pending execution.
+ */
 export type Debounced<Closure extends Callee> = ((
   this: CallThisParameterType<Closure>,
   ...args: CallParameters<Closure>

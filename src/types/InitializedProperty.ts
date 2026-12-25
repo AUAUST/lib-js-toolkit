@@ -1,3 +1,7 @@
+/**
+ * The type of a property once a missing one is set to `Fallback`: an optional
+ * one can hold either, a required one keeps its type.
+ */
 export type InitializedProperty<
   Target,
   Key extends PropertyKey,

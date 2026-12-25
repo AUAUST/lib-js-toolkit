@@ -11,9 +11,3 @@ entries:
     why: instruction changes go together at the pass end
     owner: cleanup pass
     created: 2026-12-25T01:50:20Z
-  - id: PD-e788d1
-    subject: consumers against the cleanup pass
-    what: type-check and test copies of extendo, engrenage, jaune and the client project against the built toolkit, covering CT1, object.map symbols, array holes, cache
-    why: waits on the last cleanup batch
-    owner: cleanup pass
-    created: 2026-12-25T02:45:28Z

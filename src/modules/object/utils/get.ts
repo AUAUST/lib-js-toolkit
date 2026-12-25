@@ -1,6 +1,10 @@
 import type { PropertyValue } from "#types";
 
-/** @pure */
+/**
+ * Reads a property, inherited ones included; a nullish target returns `undefined`.
+ *
+ * @pure
+ */
 export function get<Target, Key extends PropertyKey>(
   target: Target,
   key: Key,

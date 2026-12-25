@@ -56,6 +56,10 @@ import { receivedMessage } from "#modules/internal/utils/receivedMessage.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 import type { Guard } from "#modules/ensure/internals/Guard.ts";
 
+/**
+ * The type of `ensure`: callable with a guard, with every `ensure`
+ * helper attached.
+ */
 export interface Ensure {
   <Candidate, Guarded>(
     guard: Guard<Guarded>,

@@ -1,3 +1,7 @@
+/**
+ * Resolves to `IfTrue` when `T` is a number literal, else to `IfFalse`, each
+ * member of a union on its own.
+ */
 export type IsNumberLiteral<
   T,
   IfTrue = true,

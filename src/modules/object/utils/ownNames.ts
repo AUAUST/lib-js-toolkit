@@ -1,6 +1,10 @@
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 
-/** @pure */
+/**
+ * Lists the own string keys, non-enumerable ones included; a primitive has none.
+ *
+ * @pure
+ */
 export function ownNames<Target extends {}>(
   target: Target,
 ): (keyof Target & string)[] {

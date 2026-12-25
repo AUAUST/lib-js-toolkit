@@ -1,3 +1,7 @@
+/**
+ * The return type of a method given by name, or `never` when that member
+ * is not a function.
+ */
 export type MethodReturnType<
   Target,
   Name extends keyof Target,

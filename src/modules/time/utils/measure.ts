@@ -6,6 +6,10 @@ import type {
   CallThisParameterType,
 } from "#types";
 
+/**
+ * What a measured call returned, with its `performance.now()` timestamps and
+ * duration in milliseconds.
+ */
 export interface MeasureResult<Result> {
   readonly result: Result;
   readonly start: number;
@@ -13,7 +17,12 @@ export interface MeasureResult<Result> {
   readonly duration: number;
 }
 
-/** @observing */
+/**
+ * Calls `callback` with the forwarded receiver and `args`, and times it. A
+ * returned promise is not awaited: use `measureAsync`.
+ *
+ * @observing
+ */
 export function measure<Callback extends Callee>(
   this: CallThisParameterType<Callback>,
   callback: Callback,

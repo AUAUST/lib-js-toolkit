@@ -4,17 +4,30 @@ import { toPipelineError } from "#modules/general/internals/toPipelineError.ts";
 import type { PipeCondition } from "#modules/general/utils/pipe.ts";
 import type { MaybeAsyncCallee } from "#types";
 
+/**
+ * A step of `pipeAsync`, given the previous step's awaited result.
+ */
 export type AsyncTransformFn<This, In, Out> = MaybeAsyncCallee<
   Out,
   [value: In],
   This
 >;
 
+/**
+ * A step of `pipeAsync`, alone or after the condition for it to run, which
+ * must be synchronous.
+ */
 export type AsyncPipeEntry<This, In, Out> =
   | AsyncTransformFn<This, In, Out>
   | [when: PipeCondition<This, In>, then: AsyncTransformFn<This, In, Out>];
 
-/** @pure */
+/**
+ * Like `pipe`, awaiting each step before the next.
+ *
+ * @throws {PipelineError} through the returned function's promise, when
+ * a step fails.
+ * @pure
+ */
 export function pipeAsync(): <T>(this: unknown, value: T) => Promise<T>;
 export function pipeAsync<This, A, B>(
   fn: AsyncPipeEntry<This, A, B>,

@@ -11,6 +11,10 @@ import { isString } from "#modules/string/guards/isString.ts";
  */
 
 /**
+ * Returns the MD5 digest of the string's UTF-8 bytes in lowercase hexadecimal.
+ * Not fit for security.
+ *
+ * @throws {TypeError} when the input is not a string.
  * @see https://github.com/enyo/md5/blob/master/index.js
  * @pure
  */

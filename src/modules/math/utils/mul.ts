@@ -1,4 +1,8 @@
-/** @pure */
+/**
+ * Multiplies the factors together; none gives `1`.
+ *
+ * @pure
+ */
 export function mul(...factors: number[]): number {
   let value = 1;
 

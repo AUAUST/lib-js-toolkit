@@ -1,3 +1,7 @@
+/**
+ * The empty form of an array, map, set or object type, `never` when it
+ * cannot be empty.
+ */
 export type EmptyContainer<Value> = Value extends readonly unknown[]
   ? 0 extends Value["length"]
     ? Value extends unknown[]

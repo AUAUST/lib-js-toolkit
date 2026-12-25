@@ -1,4 +1,9 @@
-/** @pure */
+/**
+ * Returns the prototype, that of its wrapper for a primitive, `null` when it has
+ * none; a nullish target returns `undefined`.
+ *
+ * @pure
+ */
 export function proto<Prototype = any>(target: {}): Prototype | null;
 export function proto<Prototype = any>(
   target: unknown,

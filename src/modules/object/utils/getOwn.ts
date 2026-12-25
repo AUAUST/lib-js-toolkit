@@ -1,7 +1,11 @@
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { PropertyValue } from "#types";
 
-/** @pure */
+/**
+ * Reads an own property; an inherited or missing one returns `undefined`.
+ *
+ * @pure
+ */
 export function getOwn<Target extends {}, Key extends PropertyKey>(
   target: Target,
   key: Key,

@@ -11,7 +11,13 @@ import type {
 } from "#modules/object/utils/mapKeys.ts";
 import type { Callee, CallReturnType } from "#types";
 
-/** @pure */
+/**
+ * Remaps own enumerable string keys in place, then their values, given with
+ * the new and source keys; returns the target. A key mapped to `false` or
+ * nullish is deleted.
+ *
+ * @pure
+ */
 export function transform<Target extends Record<string, any>>(
   target: Target,
 ): Target;

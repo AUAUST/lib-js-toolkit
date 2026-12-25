@@ -16,11 +16,25 @@ import type { Maybe } from "#types";
  */
 export function difference<Input>(
   iterable: Iterable<Input>,
-  other: Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+  other:
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): IteratorObject<Input, undefined>;
 export function difference<Input>(
   iterable: Maybe<Iterable<Input>>,
-  other: Iterable<NoInfer<Input>> | { has(value: NoInfer<Input>): unknown },
+  other:
+    | Iterable<NoInfer<Input>>
+    | {
+        /**
+         * Whether it holds `value`, by any truthy result.
+         */
+        has(value: NoInfer<Input>): unknown;
+      },
 ): IteratorObject<Input, undefined> | undefined;
 export function difference(
   iterable: Maybe<Iterable<unknown>>,

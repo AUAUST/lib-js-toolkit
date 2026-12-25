@@ -1,6 +1,11 @@
 import type { Assigned } from "#types";
 
-/** @confined */
+/**
+ * Assigns a property in place, running setters, and returns the target
+ * typed with it.
+ *
+ * @confined
+ */
 export function set<Target extends object, Key extends PropertyKey, Value>(
   target: Target,
   key: Key,

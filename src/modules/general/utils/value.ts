@@ -2,6 +2,9 @@ import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { applyWith } from "#modules/function/utils/applyWith.ts";
 import type { Callee, CallReturnType, CallSignature } from "#types";
 
+/**
+ * A value, or a callable computing it.
+ */
 export type ResolvableValue<
   Result,
   Arguments extends readonly any[] = any,
@@ -10,15 +13,26 @@ export type ResolvableValue<
   | Result
   | Callee<Result, Arguments, This>;
 
+/**
+ * What `value` resolves `Value` to: the return type of a callable, or
+ * the type itself.
+ */
 export type ResolvedValue<Value> = Value extends Callee
   ? CallReturnType<Value>
   : Value;
 
+/**
+ * `Input`, or `never` when it is a callable that cannot take `Arguments`
+ * and `This`.
+ */
 export type ValueInput<Input, Arguments extends readonly any[], This> = Input &
   ([CallSignature<Input>] extends [(this: This, ...args: Arguments) => any]
     ? unknown
     : never);
 
+/**
+ * The type of `value`, whose own `call` and `apply` keep its inference.
+ */
 export interface ValueResolver {
   <Value, Arguments extends readonly any[], This = any>(
     this: This,
@@ -62,7 +76,12 @@ export interface ValueResolver {
   ): ResolvedValue<Input>;
 }
 
-/** @pure */
+/**
+ * Resolves `input` by calling it with `args` and the forwarded receiver when it
+ * is callable, or returns it as is.
+ *
+ * @pure
+ */
 export const value: ValueResolver = function value(
   this: any,
   input: unknown,

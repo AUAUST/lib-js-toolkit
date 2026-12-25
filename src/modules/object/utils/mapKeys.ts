@@ -58,6 +58,10 @@ type NormalizedMap<Map> = {
   ]: Map[Key];
 };
 
+/**
+ * The key `Map` gives `Key`: itself when unmapped or mapped to `true`, `never`
+ * when mapped to `false`.
+ */
 export type RecordMappedKey<Key, Map> = Key extends PropertyKey
   ? Map extends object
     ? ToRecordKey<Key> extends keyof NormalizedMap<Map>
@@ -70,6 +74,10 @@ export type RecordMappedKey<Key, Map> = Key extends PropertyKey
     : ToRecordKey<Key>
   : never;
 
+/**
+ * The keys a mapping function can give, those of `Source` included when it
+ * can return `true`.
+ */
 export type FunctionMappedKey<Source, Mapper extends Callee> =
   | Exclude<CallReturnType<Mapper>, false | true | null | undefined>
   | (true extends CallReturnType<Mapper> ? keyof Source : never);

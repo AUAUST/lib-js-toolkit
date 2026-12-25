@@ -7,10 +7,20 @@ import { filled } from "#modules/general/utils/filled.ts";
 import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type { Callee, IsLiteral, KeyAsString } from "#types";
 
+/**
+ * An operator `compare` accepts, or a function comparing in its place.
+ */
 export type Operator = BinaryOperator | UnaryOperator | OperatorFn;
 
+/**
+ * The operators testing the first value alone, as `filled` and `empty` do.
+ */
 export type UnaryOperator = "filled" | "empty";
 
+/**
+ * The operators comparing two values: `=` as strings, `!` for opposite truthiness,
+ * `!!` for the same truthiness, the others as in JavaScript.
+ */
 export type BinaryOperator =
   // The two values resolve to the same string
   | "="
@@ -28,17 +38,31 @@ export type BinaryOperator =
   // The two values resolve to the same boolean state
   | "!!";
 
+/**
+ * Compares two values in place of a named operator.
+ */
 export type OperatorFn = Callee<boolean, [a: unknown, b: unknown]>;
 
+/**
+ * Operators to add or override by name: a boolean fixes the result, a nullish
+ * value disables the operator.
+ */
 export type CustomOperators<OperatorKey extends string = string> = Record<
   OperatorKey,
   OperatorFn | boolean | null | undefined
 >;
 
+/**
+ * The names of the operators `C` disables with a nullish value.
+ */
 export type DisabledOperators<C extends CustomOperators> = {
   [K in keyof C]: C[K] extends null | undefined ? K : never;
 }[keyof C];
 
+/**
+ * The operators usable with the custom operators `C`: the built-in ones and its
+ * own, without those it disables.
+ */
 export type AvailableOperators<C extends CustomOperators> =
   | IsLiteral<
       keyof C,
@@ -47,7 +71,14 @@ export type AvailableOperators<C extends CustomOperators> =
     >
   | OperatorFn;
 
-/** @pure */
+/**
+ * Compares two values with a named operator or a function. Orderings are `false`
+ * between values that are not ordered scalars.
+ *
+ * @throws {TypeError} when the operator is unknown.
+ * @throws {StateError} when a custom operator is disabled.
+ * @pure
+ */
 export function compare<Operators extends CustomOperators>(
   a: unknown,
   operator: AvailableOperators<Operators>,

@@ -2,6 +2,11 @@ import type { IsNumberLiteral } from "#types/IsNumberLiteral.ts";
 import type { IsStringLiteral } from "#types/IsStringLiteral.ts";
 import type { IsSymbolLiteral } from "#types/IsSymbolLiteral.ts";
 
+/**
+ * Resolves to `IfTrue` when `T` is a literal or a unique symbol, else to
+ * `IfFalse`, each member of a union on its own. Template patterns do not
+ * count as literals.
+ */
 export type IsLiteral<
   T,
   IfTrue = true,

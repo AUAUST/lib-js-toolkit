@@ -8,7 +8,7 @@ import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema.ts"
  */
 export const native = createTagPreset({
   name: "native",
-  body: "inline",
+  body: "text",
   scope: "export",
   multiple: false,
   output: "public",

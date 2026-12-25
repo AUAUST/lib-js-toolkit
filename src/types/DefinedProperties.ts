@@ -13,6 +13,11 @@ type WritableDescriptorKey<
       : never;
 }[keyof Descriptors];
 
+/**
+ * The properties a map of descriptors defines, read-only unless writable or
+ * set through a setter. A descriptor stating no value takes the type of the
+ * property in `Target`.
+ */
 export type DefinedProperties<
   Descriptors extends Record<PropertyKey, PropertyDescriptor>,
   Target = {},

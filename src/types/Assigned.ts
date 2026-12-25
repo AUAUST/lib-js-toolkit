@@ -41,6 +41,10 @@ type SourceValue<Source, Key extends PropertyKey> = Source extends unknown
     : never
   : never;
 
+/**
+ * The type of `Target` once `Sources` are assigned to it in order, as
+ * `Object.assign` does. Sources of unknown number only add optional properties.
+ */
 export type Assigned<
   Target,
   Sources extends readonly unknown[],

@@ -8,7 +8,12 @@ import type {
   CallThisParameterType,
 } from "#types";
 
-/** @observing */
+/**
+ * Calls `callback` with the forwarded receiver and `args`, and times it until
+ * its result settles. A failure rejects the promise, without timings.
+ *
+ * @observing
+ */
 export async function measureAsync<Callback extends Callee>(
   this: CallThisParameterType<Callback>,
   callback: Callback,

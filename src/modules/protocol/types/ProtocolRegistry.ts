@@ -4,6 +4,11 @@ import type { Countable } from "#modules/protocol/types/Countable.ts";
 import type { Emptiable } from "#modules/protocol/types/Emptiable.ts";
 import type { Primitive } from "#types";
 
+/**
+ * Maps each protocol's symbol to what its implementers hold, typing
+ * `implementsProtocol`. Augment it through `@auaust/toolkit/protocol`
+ * to add a protocol.
+ */
 export interface ProtocolRegistry {
   [Symbol.asyncIterator]: AsyncIterable<any>;
   [Symbol.hasInstance]: {

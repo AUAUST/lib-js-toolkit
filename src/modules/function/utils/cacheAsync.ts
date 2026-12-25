@@ -17,6 +17,10 @@ import type {
   MaybePromise,
 } from "#types";
 
+/**
+ * The function `cacheAsync` returns, with access to its entries. It returns the
+ * value itself once fulfilled, a promise until then.
+ */
 export interface CachedAsync<
   Closure extends CacheResolver,
   Key = CallParameters<Closure>[0],

@@ -7,6 +7,9 @@ import type { BlankString } from "#types/BlankString.ts";
 import type { EmptyContainer } from "#types/EmptyContainer.ts";
 import type { EmptyValue } from "#types/EmptyValue.ts";
 
+/**
+ * The form of `Value` that `empty` accepts, `never` when it has none.
+ */
 export type EmptyMember<Value> = Value extends null | undefined
   ? Value
   : Value extends number | bigint | boolean | symbol

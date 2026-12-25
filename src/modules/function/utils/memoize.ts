@@ -10,6 +10,9 @@ import type {
 } from "#modules/function/utils/cache.ts";
 import type { Callee, CallParameters } from "#types";
 
+/**
+ * The function `memoize` returns, with access to its entries.
+ */
 export type Memoized<
   Closure extends CacheResolver = CacheResolver,
   Key = CallParameters<Closure>[0],
@@ -20,6 +23,9 @@ export type Memoized<
   get size(): number;
 };
 
+/**
+ * The options of `memoize`.
+ */
 export type MemoizedOptions<
   Closure extends Callee = Callee,
   Key = unknown,

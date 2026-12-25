@@ -5,6 +5,9 @@ import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { max } from "#modules/math/utils/max.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
+/**
+ * The function `throttle` returns: calling it returns whether the closure ran.
+ */
 export type Throttled<Closure extends Callee> = ((
   this: CallThisParameterType<Closure>,
   ...args: CallParameters<Closure>

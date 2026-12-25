@@ -4,6 +4,10 @@ import { finalize } from "#modules/object/utils/finalize.ts";
 
 let defaultTarget: Record<PropertyKey, any> | undefined;
 
+/**
+ * The type of `expose`, whose `target` sets the object later calls assign
+ * to by default.
+ */
 export interface Expose extends Function {
   <Pairs extends Record<PropertyKey, any>>(
     pairs: Pairs,
@@ -59,7 +63,12 @@ function doExpose(
   return valueOrWhen;
 }
 
-/** @effectful */
+/**
+ * Assigns a value, or each pair of an object, to `target`, `globalThis` by
+ * default, unless `when` is `false`; returns the value or the pairs either way.
+ *
+ * @effectful
+ */
 export const expose: Expose = /* @__PURE__ */ finalize(doExpose, {
   target(target: Record<PropertyKey, any>) {
     defaultTarget = target;
