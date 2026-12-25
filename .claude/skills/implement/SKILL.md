@@ -96,7 +96,7 @@ Briefed several works, read and do first those whose titles suggest a shared cau
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
 - List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
-- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: split` when one work you took up still needs several whole outcomes, even if only together they reach its end state, otherwise with `Thoroughness stop: remainder`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. For a split, add what made it larger than specified and what each outcome requires, open contracts included.
 
 ### Report
 

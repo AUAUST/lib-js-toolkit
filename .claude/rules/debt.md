@@ -1,10 +1,6 @@
 ---
 paths:
   - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.js"
-  - "**/*.py"
-  - "**/*.liquid"
 ---
 
 <!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->

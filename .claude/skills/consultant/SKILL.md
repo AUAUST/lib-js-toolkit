@@ -60,7 +60,7 @@ Structure is what the project's instructions place code by, each member's `purpo
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop or plan findings.** Settle each under §Changes, then edit the issues it changes so a new worker delivers each, adding one for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
-  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the issue each belongs to, each with its `complexity`, the parent keeping its **Done when**, its `complexity` reset to the work left on it.
+  - **A large issue.** Split it (issue-drafts rule › Splits), each sub-issue with its `complexity`, the parent's reset to the work left on it.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
   - **Shows a stated fact, assumption, lead or decision premise wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; handle each decision it defeats by §Defeated premises.
@@ -113,7 +113,7 @@ Briefed several works, read and do first those whose titles suggest a shared cau
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
 - List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
-- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: split` when one work you took up still needs several whole outcomes, even if only together they reach its end state, otherwise with `Thoroughness stop: remainder`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. For a split, add what made it larger than specified and what each outcome requires, open contracts included.
 
 ### Report
 

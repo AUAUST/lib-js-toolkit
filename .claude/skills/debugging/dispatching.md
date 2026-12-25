@@ -8,8 +8,8 @@ Your skill refines these rules. `§…` names this file's sections.
 
 Each dispatch takes all the work at hand, the next all that its findings leave or make ready, until nothing remains: only an agent that read the material can tell where it splits.
 
-- **One brief.** All the ready work of one repository up to the next boundary your skill reviews at, if any, related or not, goes to one agent per kind of result: questions to an analyser; changes to a debugger when any is a defect whose cause is open, investigating it included, otherwise to a worker. Gatherers' work and agent instructions stay apart. State each one's title under the opening lines, which take its reference alone, for the agent to pick what goes together. Never estimate the work's size, nor split or narrow it yourself.
-- **Issues.** In tree order, each ready alone; never withhold their agent's commits to review inside the brief.
+- **One brief.** All the ready work of one repository up to the next boundary your skill reviews at, if any, related or not, goes to one agent per kind of result: questions to an analyser; changes to a debugger when any is a defect whose cause is open, investigating it included, otherwise to a worker. Gatherers' work and agent instructions stay apart. State each one's title under the opening lines, which take its reference alone, for the agent to pick what goes together. Never narrow or divide a brief by the work's size.
+- **Issues.** In tree order, each ready alone, one known large split first (issue-drafts rule › Splits); never withhold their agent's commits to review inside the brief.
 - **Several briefs of one kind.** Only along parts an agent's findings separate, to share ready issues between the slots of a K the user set, or for work made ready while an agent runs that needs none of its findings.
 
 ## Parallel agents
@@ -44,7 +44,8 @@ Then what Writing › Transfer texts sets and the findings wanted back, never wh
 Commit each work a report gives as done, closing it, empty when checkpoints hold it whole, before holding, dropping or briefing the rest: a stop ends a run, not its work. That commit is the rest's dispatch base, and the rest work at hand again once ready.
 
 - **A `Thoroughness stop:`.** Never resume the agent. Commit what is coherent of the work begun as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. Make the next issue due ready, then dispatch by §Funnelling, the work begun first, opening with its issue, if any, the report's path, the gaps your review found and where the rest is.
-- **`Thoroughness stop: split`.** Before that dispatch, write the outcomes it lists as sub-issues of the issue each belongs to, from its findings (issue-drafts rule › Splits). One outcome alone splits nothing: a second such stop on its issue counts as `Blocked:`.
+- **An issue the stop shows large**, as `split` does. Before that dispatch, split it.
+- **Any other second stop on an issue, no outcome landed between.** It counts as `Blocked:`.
 
 ## Running agents
 

@@ -24,7 +24,7 @@ Proposals are `idea` issues the plan relates to, never sub-issues. Before a plan
 
 ## Splitting a task
 
-A task covers its option or contract, implementation, tests and whatever releasing it requires: closing it leaves the codebase coherent and tested, nothing half-wired. Split a task by the issue-drafts rule › Splits: a part meaningful beyond this task becomes a task of its own earlier in the tree, one meaningful only in its result a sub-issue, and one unverifiable without another candidate task is merged with it.
+A task covers its option or contract, implementation, tests and whatever releasing it requires: closing it leaves the codebase coherent and tested, nothing half-wired. Split a task by the issue-drafts rule › Splits: a part meaningful beyond this task becomes a task of its own earlier in the tree, one meaningful only in its result a sub-issue.
 
 - Design the final shape before migrating the sites its **Done when** needs moved, so each moves once; move no other (§Reach).
 - Split one level at a time, a deeper split's design staying under **Planning** until the walk reaches it.
@@ -58,7 +58,7 @@ Deepen an item until it is ready for its agent (§Readiness):
 
 An item is ready for its agent when `pnpm metalbrain planning issue check`, for that agent, passes on the published item and, read with its ancestors:
 
-- its **Done when** meets the issue-drafts rule's item row;
+- its **Done when** meets the issue-drafts rule's item row, and, when large, it is split (issue-drafts rule › Splits);
 - each contract other items or users rely on is stated, in a Model section or its **Provides**;
 - it names each capability's owner and fixes no procedure (issue-drafts rule › Bodies, Owners);
 - its **Facts** hold only facts, each with its source, and what its direction rests on unverified is under **Assumptions**, each suspicion marked.

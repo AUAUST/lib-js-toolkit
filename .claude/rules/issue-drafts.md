@@ -78,7 +78,7 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 | Issue **Context**   | 120      |
 | Issue **Done when** | 110      |
 
-- Other sections: as complete as the item's agent needs, never restating the project's instructions.
+- Other sections: as complete as the item's agent needs.
 - An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point already decided, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
 - An issue you create or edit taking up a backlog entry's work: update the entry in the same run, under Backlog.
 
@@ -88,21 +88,22 @@ Name in an item's **Context** the domain and role owning each capability it adds
 
 ## Splits
 
-Split an item only along a seam, never by its size or effort: where an open decision or another open item's code holds up only some parts, they go to different repositories or are reviewed or released apart, or other work builds on one of them (§Owners); after a `Thoroughness stop: split`, along the outcomes its report lists.
+Split an item along a seam: where an open decision or another open item's code holds up only some parts, or they go to different repositories or are reviewed or released apart; and, as soon as it shows, when large.
 
-- **One outcome.** Parts delivering it only together stay one item: never split by layer or activity.
-- **Nested split**, into sub-issues: the parent keeps its **Done when**, each sub-issue adding a narrower one. **Parallel split**, into a new sibling: it takes its part from the original, none in both; a part both need is a dependency, ordered as such.
-- **Any split.** Each **Tests** case of the original lands in exactly one item, each entry where §Bodies places it; never drop, shorten or defer a part: one whose design is unsettled goes under **Planning**. A split, merge or reorder keeps the plan's **Compass**, **Decisions** and **Done when**: changing one is a plan decision of its own.
+- **Large**: about three commits or more, landed ones included, each a whole outcome, even if only together they meet its **Done when**. First find, from code and reports, what makes it larger than stated, then give each outcome left, when several, a sub-issue stating what it requires, in building order. The split serves that understanding: one brief may hold them all.
+- **Parts coherent only together** stay one item: never split by layer or activity.
+- **Nested split**, into sub-issues: the parent keeps its **Done when**, each sub-issue adding a narrower one. **Parallel split**, into a new sibling: it takes its part from the original; a part both need is a dependency.
+- **Any split.** Each **Tests** case of the original lands in exactly one item, each entry where §Bodies places it; never drop, shorten or defer a part: one whose design is unsettled goes under **Planning**. A split, merge or reorder keeps the plan's **Compass**, **Decisions** and **Done when**.
 
 ## Drafts
 
-Write and edit issues as local drafts in `.ai/issues/`, every rule on issues applying to them until published, never editing a claimed `<ref>.md`: `publish` merges against it. Read `.claude/rules/planning-sheet.md` before your first draft, unless reading a draft loaded it.
+Write and edit issues as local drafts in `.ai/issues/`, never editing a claimed `<ref>.md`: `publish` merges against it. Read `.claude/rules/planning-sheet.md` before your first draft, unless loaded.
 
 - Start by reading `.ai/issues/`, where other sessions draft too: resume only your task's drafts, those the user names and those of the issues you were given; edit, check and publish only those you created, claimed or resumed.
 - Read a published issue with `pnpm metalbrain planning issue read`, never from its `<ref>.md`, and claim it before its first edit; a manifest recording `claim: existing` means another maintainer is drafting it: report it and keep working.
-- Bring an issue whose body predates its type's sections to them when you edit it, migrating no other; fill or remove every section `create` writes, to the §Bodies shape you mean.
+- Bring an issue whose body predates its type's sections to them when you edit it; fill or remove every section `create` writes, to the §Bodies shape you mean.
 - Order children only through their parent's `subIssues`.
 - End each round with the drafts it changed and the changes waiting on each question you asked, each such question written under its draft's **Questions**.
-- Publish when your skill says, otherwise once work needs the issue on GitHub: before dispatching it, unless the user asked to dispatch it from its draft, and before a handoff; never after each settled point. Run `pnpm metalbrain planning issue check` on the drafts first, then `publish` on every draft due in one call, and put the diffs it prints in your next message or report. Dispatched and refused publishing: name the checked drafts in your report for your dispatcher to publish.
+- Publish when your skill says, otherwise once work needs the issue on GitHub: before dispatching it, unless the user asked to dispatch it from its draft, and before a handoff. Run `pnpm metalbrain planning issue check` on the drafts first, then `publish` on every draft due in one call, and put the diffs it prints in your next message or report. Dispatched and refused publishing: name the checked drafts in your report for your dispatcher to publish.
 
 <!-- @end -->

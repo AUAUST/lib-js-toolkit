@@ -18,7 +18,8 @@ Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to 
 
 ## GitHub
 
-- Write to GitHub only in repositories the AUAUST organization owns, reaching issues only through the `pnpm metalbrain planning issue` commands.
+- Write to GitHub only in repositories AUAUST owns, reaching issues only through the `pnpm metalbrain planning issue` commands.
+
 - Pass `--repo <owner>/<repo>` to `gh` only for another repository than the current one.
 - An issue a commit resolves closes when that commit, with its `Closes` line, reaches the default branch on GitHub, never by hand. As the session dispatching an issue's work, close it by hand only when no commit resolves it, or, judged per issue, when leaving it open until then would block other work.
 - Other issue writes: a draft (`.claude/rules/issue-drafts.md` › Drafts).

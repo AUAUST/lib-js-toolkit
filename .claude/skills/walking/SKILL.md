@@ -93,7 +93,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 
 ## Consultant
 
-- Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
+- Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a large issue, a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
 - Send it every issue routed to it, in tree order, a foreign one with its checkout path. When it returns, dispatch what it made ready, then resume it for those routed since.
 - Resume a blocked agent with what it settles, answering nothing from code yourself; batch what it returns for the user with its findings and recommendations.
 - Resume the same consultant, once it returns. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
