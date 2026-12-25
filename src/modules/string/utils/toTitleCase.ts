@@ -1,5 +1,5 @@
+import { flag } from "#modules/general/utils/flag.ts";
 import { joinCasedWords } from "#modules/string/internals/joinCasedWords.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
 import type { CasingOptions, TitleCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
@@ -39,10 +39,7 @@ export function toTitleCase(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   return joinCasedWords(splitWords(string, options), " ", {
     ...options,

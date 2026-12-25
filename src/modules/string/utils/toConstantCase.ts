@@ -1,4 +1,4 @@
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { flag } from "#modules/general/utils/flag.ts";
 import { toDelimitedCase } from "#modules/string/utils/toDelimitedCase.ts";
 import { toLocaleUpperCase } from "#modules/string/utils/toLocaleUpperCase.ts";
 import type { CasingOptions, ConstantCased } from "#modules/string/types";
@@ -38,10 +38,7 @@ export function toConstantCase(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   return toLocaleUpperCase(toDelimitedCase(string, "_", options), options);
 }

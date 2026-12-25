@@ -1,9 +1,9 @@
 import { filter } from "#modules/array/utils/filter.ts";
+import { flag } from "#modules/general/utils/flag.ts";
 import {
   apostrophePattern,
   wordBoundaryPattern,
 } from "#modules/string/constants";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { remove } from "#modules/string/utils/remove.ts";
 import { unaccent } from "#modules/string/utils/unaccent.ts";
 import type { CasingOptions, SplitWords } from "#modules/string/types";
@@ -43,10 +43,7 @@ export function splitWords(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   const source = options.unaccent === true ? unaccent(string) : string;
 

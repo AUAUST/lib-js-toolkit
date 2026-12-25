@@ -1,5 +1,5 @@
 import { join } from "#modules/array/utils/join.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { flag } from "#modules/general/utils/flag.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
 import type { CasingOptions, DelimitedCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
@@ -42,10 +42,7 @@ export function toDelimitedCase(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   return join(splitWords(string, options), delimiter);
 }

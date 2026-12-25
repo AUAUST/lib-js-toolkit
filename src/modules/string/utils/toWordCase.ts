@@ -1,5 +1,5 @@
+import { flag } from "#modules/general/utils/flag.ts";
 import { caseWord } from "#modules/string/internals/caseWord.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import type { WordCased, WordCaseOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -49,7 +49,7 @@ export function toWordCase(
   const {
     locale,
     capitalized,
-  } = resolveOptions<WordCaseOptions, "locale">(optionsOrField, "locale");
+  } = flag<WordCaseOptions, "locale">(optionsOrField, "locale");
 
   return caseWord(string, locale, capitalized);
 }

@@ -1,5 +1,5 @@
+import { flag } from "#modules/general/utils/flag.ts";
 import { joinCasedWords } from "#modules/string/internals/joinCasedWords.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
 import type { CasingOptions, KebabCased } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
@@ -38,10 +38,7 @@ export function toKebabCase(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   const words = splitWords(string, options);
 

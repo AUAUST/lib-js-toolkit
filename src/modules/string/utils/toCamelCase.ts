@@ -1,7 +1,7 @@
 import { join } from "#modules/array/utils/join.ts";
 import { map } from "#modules/array/utils/map.ts";
+import { flag } from "#modules/general/utils/flag.ts";
 import { caseWord } from "#modules/string/internals/caseWord.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
 import type { CamelCased, CasingOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
@@ -40,10 +40,7 @@ export function toCamelCase(
     return;
   }
 
-  const options = resolveOptions<CasingOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const options = flag<CasingOptions, "locale">(optionsOrField, "locale");
 
   const words = splitWords(string, options);
 

@@ -1,5 +1,5 @@
+import { flag } from "#modules/general/utils/flag.ts";
 import { lowercaseIn } from "#modules/string/internals/lowercaseIn.ts";
-import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import type { LocaleOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -33,9 +33,7 @@ export function toLocaleLowerCase(
     return;
   }
 
-  const {
-    locale,
-  } = resolveOptions<LocaleOptions, "locale">(optionsOrField, "locale");
+  const { locale } = flag<LocaleOptions, "locale">(optionsOrField, "locale");
 
   return lowercaseIn(string, locale);
 }

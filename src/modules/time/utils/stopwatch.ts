@@ -120,7 +120,7 @@ interface PeriodState {
   end: number | undefined;
 }
 
-function resolveOptions(options: StopwatchOptions) {
+function flag(options: StopwatchOptions) {
   const usePerformance = (
     options.usePerformance ??
     (globalThis.performance !== undefined && !(options.startAt instanceof Date))
@@ -160,7 +160,7 @@ function resolveOptions(options: StopwatchOptions) {
 export function stopwatch<Identifier>(
   options: StopwatchOptions | Date | number = {},
 ): Stopwatch<Identifier> {
-  const { now, startAt } = resolveOptions(
+  const { now, startAt } = flag(
     isNumber(options) || options instanceof Date
       ? {
           startAt: options,
