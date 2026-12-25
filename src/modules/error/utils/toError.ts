@@ -1,17 +1,12 @@
 import { isError } from "#modules/error/guards/isError.ts";
-import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
+import { toMessage } from "#modules/error/utils/toMessage.ts";
 
 /**
- * Returns the input when `isError` accepts it, otherwise a new `Error`
- * whose message is the input converted by `toStringOrTag` and whose
- * `cause` is the input.
+ * Returns an error as is, and wraps any other input as the `cause` of a new one
+ * with the message `toMessage` gives it.
  *
- * @throws {TypeError} When the input's conversion hook throws or
- * returns an object.
  * @pure
  */
 export function toError(input: unknown): Error {
-  return isError(input)
-    ? input
-    : new Error(toStringOrTag(input), { cause: input });
+  return isError(input) ? input : new Error(toMessage(input), { cause: input });
 }

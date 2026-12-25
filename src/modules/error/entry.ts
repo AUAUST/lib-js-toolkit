@@ -2,5 +2,7 @@
 
 export { isError } from "#modules/error/guards/isError.ts";
 export { toError } from "#modules/error/utils/toError.ts";
+export { toMessage } from "#modules/error/utils/toMessage.ts";
 export type * from "#modules/error/guards/isError.ts";
 export type * from "#modules/error/utils/toError.ts";
+export type * from "#modules/error/utils/toMessage.ts";
