@@ -19,4 +19,12 @@ describe("isAsyncGeneratorFunction", () => {
       expectTypeOf(candidate).toEqualTypeOf<string>();
     }
   });
+
+  test("rejects a tagged object that is not a function", () => {
+    expect(
+      isAsyncGeneratorFunction({
+        [Symbol.toStringTag]: "AsyncGeneratorFunction",
+      }),
+    ).toBe(false);
+  });
 });

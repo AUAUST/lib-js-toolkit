@@ -1,6 +1,6 @@
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { valueOf } from "#modules/general/utils/valueOf.ts";
-import { isObject } from "#modules/object/guards/isObject.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { getTag } from "#modules/object/utils/getTag.ts";
 
 /**
@@ -14,10 +14,7 @@ import { getTag } from "#modules/object/utils/getTag.ts";
 export function toStringOrTag(input: unknown): string {
   const resolved = valueOf(input);
 
-  if (
-    (isObject(resolved) || isFunction(resolved)) &&
-    !hasStringHook(resolved)
-  ) {
+  if (isContainer(resolved) && !hasStringHook(resolved)) {
     return getTag(resolved);
   }
 

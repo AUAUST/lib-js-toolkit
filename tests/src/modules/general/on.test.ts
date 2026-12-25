@@ -104,4 +104,10 @@ describe("on", () => {
     expectTypeOf(result).toEqualTypeOf<string>();
     expect(result).toBe("8!");
   });
+
+  test("resolves callable arguments without passing them any", () => {
+    const resolver = vi.fn((...args: unknown[]) => args.length);
+
+    expect(on(resolver, (count) => count)).toBe(0);
+  });
 });

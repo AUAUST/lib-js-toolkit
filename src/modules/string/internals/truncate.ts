@@ -23,6 +23,10 @@ export function truncate(
     return;
   }
 
+  if (string.length <= length) {
+    return string;
+  }
+
   const codePoints = [...string];
 
   if (codePoints.length <= length) {

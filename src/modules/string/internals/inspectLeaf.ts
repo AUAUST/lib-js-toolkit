@@ -17,8 +17,9 @@ const regExpFlags = [
 
 /**
  * Renders the built-ins `inspect` shows as one token (dates, regular expressions,
- * boxed primitives, weak collections, promises, errors), each recognised by a
- * brand-checking built-in method; `undefined` for others.
+ * boxed primitives, weak collections, promises, errors), promises and errors
+ * by their prototype chain, the others by a brand-checking built-in method;
+ * `undefined` for others.
  *
  * @pure
  */
@@ -98,14 +99,11 @@ function inspectOpaque(value: object) {
     }
   }
 
-  // @debt `then` is the only brand check for promises: it reads `constructor` and marks a rejected promise as handled.
-  return inspectProbe(Promise.prototype.then, value, [noop, noop])
-    ? "Promise"
-    : undefined;
+  return inherits(value, Promise.prototype) ? "Promise" : undefined;
 }
 
 function inspectError(value: object) {
-  if (!inheritsError(value)) {
+  if (!inherits(value, Error.prototype)) {
     return;
   }
 
@@ -116,13 +114,13 @@ function inspectError(value: object) {
   return isString(message) && message ? `${label}: ${message}` : label;
 }
 
-function inheritsError(value: object) {
+function inherits(value: object, prototype: object) {
   for (
     let current = Reflect.getPrototypeOf(value);
     current !== null;
     current = Reflect.getPrototypeOf(current)
   ) {
-    if (current === Error.prototype) {
+    if (current === prototype) {
       return true;
     }
   }
@@ -143,5 +141,3 @@ function inheritedDataValue(value: object, key: PropertyKey) {
     }
   }
 }
-
-function noop() {}

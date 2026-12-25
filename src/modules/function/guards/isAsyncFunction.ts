@@ -1,3 +1,4 @@
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { hasTag } from "#modules/object/utils/hasTag.ts";
 import type { AsyncFn } from "#types";
 
@@ -8,5 +9,5 @@ import type { AsyncFn } from "#types";
  * @pure
  */
 export function isAsyncFunction(candidate: unknown): candidate is AsyncFn {
-  return hasTag(candidate, "AsyncFunction");
+  return isFunction(candidate) && hasTag(candidate, "AsyncFunction");
 }

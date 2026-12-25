@@ -23,7 +23,7 @@ export function on<Return, Arguments extends readonly any[], This = any>(
 ): Return;
 export function on(this: any, ...args: any[]): any {
   const callback = args.pop();
-  const resolvedArgs = map(args, value.bind(this));
+  const resolvedArgs = map(args, (arg) => value.call(this, arg));
 
   return applyWith(callback, this, resolvedArgs);
 }

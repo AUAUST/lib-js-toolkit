@@ -1,5 +1,4 @@
-import { isConstructible } from "#modules/function/guards/isConstructible.ts";
-import { thrower } from "#modules/function/utils/thrower.ts";
+import { isString } from "#modules/string/guards/isString.ts";
 import type { Constructor } from "#types";
 
 /**
@@ -27,9 +26,9 @@ export function fail(
   options?: ErrorOptions,
   ...args: readonly unknown[]
 ): never {
-  if (isConstructible(messageOrClass)) {
-    return thrower(messageOrClass, options, ...args)();
+  if (messageOrClass === undefined || isString(messageOrClass)) {
+    throw new Error(messageOrClass, options);
   }
 
-  return thrower(Error, messageOrClass, options)();
+  throw new messageOrClass(options, ...args);
 }

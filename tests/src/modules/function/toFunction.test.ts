@@ -103,4 +103,12 @@ describe("toFunction", () => {
     // @ts-expect-error Not callable
     expect(() => toFunction({})).toThrow(TypeError);
   });
+
+  test("names any non-callable value in its error", () => {
+    for (const value of [Object.create(null), { [callable]: 1 }]) {
+      expect(() => toFunction(value as never)).toThrow(
+        "[object Object] is not callable",
+      );
+    }
+  });
 });

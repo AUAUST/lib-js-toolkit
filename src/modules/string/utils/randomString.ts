@@ -1,7 +1,9 @@
 import { from } from "#modules/array/utils/from.ts";
+import { join } from "#modules/array/utils/join.ts";
+import { map } from "#modules/array/utils/map.ts";
 import { flag } from "#modules/general/utils/flag.ts";
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
-import { randomInteger } from "#modules/random/utils/randomInteger.ts";
+import { randomIntegers } from "#modules/random/utils/randomIntegers.ts";
 
 interface RandomStringLength {
   /**
@@ -35,7 +37,7 @@ const lowercasePool = "abcdefghijklmnopqrstuvwxyz0123456789";
 const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /**
- * Returns `length` characters drawn uniformly from the pool with `randomInteger`.
+ * Returns `length` characters drawn uniformly from the pool with `randomIntegers`.
  * A number is the `length` shorthand.
  *
  * @throws {RangeError} when `length` is not a non-negative safe integer
@@ -61,11 +63,10 @@ export function randomString(options?: RandomStringOptions | number): string {
     throw new RangeError("Pool must not be empty.");
   }
 
-  let result = "";
+  const indexes = randomIntegers(0, characters.length - 1, length);
 
-  for (let index = 0; index < length; index++) {
-    result += characters[randomInteger(0, characters.length - 1)];
-  }
-
-  return result;
+  return join(
+    map(indexes, (index) => characters[index]),
+    "",
+  );
 }

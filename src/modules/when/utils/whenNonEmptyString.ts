@@ -1,6 +1,5 @@
-import { identity } from "#modules/general/utils/identity.ts";
 import { isNonEmptyString } from "#modules/string/guards/isNonEmptyString.ts";
-import { when } from "#modules/when/utils/when.ts";
+import { resolveBranch } from "#modules/when/internals/resolveBranch.ts";
 import type {
   WhenBranch,
   WhenGuarded,
@@ -49,11 +48,11 @@ export function whenNonEmptyString(
   whenTrue?: unknown,
   whenFalse?: unknown,
 ): unknown {
-  return when.call(
+  return resolveBranch(
     this,
-    isNonEmptyString,
-    whenTrue ?? identity,
-    whenFalse,
+    isNonEmptyString(candidate),
     candidate,
+    whenTrue,
+    whenFalse,
   );
 }

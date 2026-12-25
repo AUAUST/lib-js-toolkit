@@ -70,10 +70,10 @@ export function compare(
     return !!call(operator, a, b);
   }
 
-  const customOperator = resolveCustomOperator(operator, customOperators);
+  const customResult = resolveCustomOperator(operator, customOperators, a, b);
 
-  if (customOperator) {
-    return customOperator(a, b);
+  if (customResult !== undefined) {
+    return customResult;
   }
 
   switch (operator) {

@@ -1,5 +1,6 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
 import { keys } from "#modules/object/utils/keys.ts";
 
@@ -15,7 +16,9 @@ type ComparedPairs = Map<object, Set<object>>;
  * @pure
  */
 export function deepEquals(a: unknown, b: unknown): boolean {
-  return compareDeeply(a, b, new Map());
+  return isContainer(a) && isContainer(b)
+    ? compareDeeply(a, b, new Map())
+    : sameValueZero(a, b);
 }
 
 function compareDeeply(a: unknown, b: unknown, pairs: ComparedPairs): boolean {
@@ -24,11 +27,7 @@ function compareDeeply(a: unknown, b: unknown, pairs: ComparedPairs): boolean {
   }
 
   if (isArray(a) && isArray(b)) {
-    return (
-      markCompared(a, b, pairs) ||
-      (a.length === b.length &&
-        a.every((element, index) => compareDeeply(element, b[index], pairs)))
-    );
+    return markCompared(a, b, pairs) || compareElements(a, b, pairs);
   }
 
   if (isPlainObject(a) && isPlainObject(b)) {
@@ -48,6 +47,24 @@ function compareDeeply(a: unknown, b: unknown, pairs: ComparedPairs): boolean {
   }
 
   return false;
+}
+
+function compareElements(
+  a: readonly unknown[],
+  b: readonly unknown[],
+  pairs: ComparedPairs,
+): boolean {
+  if (a.length !== b.length) {
+    return false;
+  }
+
+  for (const [index, element] of a.entries()) {
+    if (!compareDeeply(element, b[index], pairs)) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 function markCompared(a: object, b: object, pairs: ComparedPairs): boolean {

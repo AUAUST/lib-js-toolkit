@@ -12,7 +12,7 @@ export function inspectList(
   braces: boolean,
 ): string {
   const list = join(
-    skipped > 0 ? [...items, `...skipped ${skipped}`] : [...items],
+    skipped > 0 ? [...items, `...skipped ${skipped}`] : items,
     ", ",
   );
 

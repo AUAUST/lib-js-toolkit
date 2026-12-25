@@ -1,6 +1,6 @@
 import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import { callableMethod } from "#modules/function/internals/callableMethod.ts";
+import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type {
   Callee,
   CallParameters,
@@ -30,9 +30,11 @@ export function applyWith(
   thisArg: unknown,
   args: readonly unknown[] = [],
 ): unknown {
-  if (implementsProtocol(callable, callback)) {
+  const method = callableMethod(callback);
+
+  if (method) {
     return Reflect.apply(
-      callback[callable],
+      method,
       thisArg === undefined ? callback : thisArg,
       args,
     );
@@ -42,5 +44,5 @@ export function applyWith(
     return Reflect.apply(callback, thisArg, args);
   }
 
-  throw new TypeError(`${String(callback)} is not callable`);
+  throw new TypeError(`${toStringOrTag(callback)} is not callable`);
 }

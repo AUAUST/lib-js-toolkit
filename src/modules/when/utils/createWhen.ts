@@ -1,5 +1,4 @@
-import { identity } from "#modules/general/utils/identity.ts";
-import { when } from "#modules/when/utils/when.ts";
+import { resolveBranch } from "#modules/when/internals/resolveBranch.ts";
 import type { ResolvableValue } from "#modules/general/utils/value.ts";
 
 /**
@@ -68,6 +67,12 @@ export function createWhen<Guarded>(
     whenTrue?: unknown,
     whenFalse?: unknown,
   ): unknown {
-    return when.call(this, guard, whenTrue ?? identity, whenFalse, candidate);
+    return resolveBranch(
+      this,
+      guard.call(this, candidate),
+      candidate,
+      whenTrue,
+      whenFalse,
+    );
   };
 }

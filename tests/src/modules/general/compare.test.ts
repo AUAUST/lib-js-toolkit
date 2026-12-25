@@ -227,4 +227,12 @@ describe("compare", () => {
       }),
     ).toBe(true);
   });
+
+  test("throws for an operator custom operators only inherit", () => {
+    const operators: Record<string, boolean> = {};
+
+    expect(() => compare("a", "toString", "b", operators)).toThrow(
+      "Unknown operator",
+    );
+  });
 });

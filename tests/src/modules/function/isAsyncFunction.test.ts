@@ -26,4 +26,10 @@ describe("isAsyncFunction", () => {
       expectTypeOf(candidate).toEqualTypeOf<string>();
     }
   });
+
+  test("rejects a tagged object that is not a function", () => {
+    expect(isAsyncFunction({ [Symbol.toStringTag]: "AsyncFunction" })).toBe(
+      false,
+    );
+  });
 });

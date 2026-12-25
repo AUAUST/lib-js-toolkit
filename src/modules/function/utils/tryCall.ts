@@ -1,4 +1,4 @@
-import { attempt } from "#modules/function/utils/attempt.ts";
+import { apply } from "#modules/function/utils/apply.ts";
 import type { Callee, CallParameters, CallReturnType } from "#types";
 
 /**
@@ -11,5 +11,9 @@ export function tryCall<Fn extends Callee>(
   fn: Fn,
   ...args: CallParameters<Fn>
 ): CallReturnType<Fn> | undefined {
-  return attempt(fn, ...args).result;
+  try {
+    return apply(fn, args);
+  } catch {
+    return;
+  }
 }

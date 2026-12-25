@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 
 import { deprecate } from "@auaust/toolkit/function";
+import { callable } from "@auaust/toolkit/protocol";
 
 describe("deprecate", () => {
   afterEach(() => {
@@ -26,5 +27,17 @@ describe("deprecate", () => {
     expect(warn).toHaveBeenCalledOnce();
     expect(warn).toHaveBeenCalledWith("multiply is deprecated. Use times.");
     expectTypeOf(wrapped).toEqualTypeOf<typeof multiply>();
+  });
+
+  test("warns about this function when the closure has no name", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    deprecate(() => {})();
+    deprecate({ [callable]: () => {} })();
+
+    expect(warn.mock.calls).toEqual([
+      ["This function is deprecated."],
+      ["This function is deprecated."],
+    ]);
   });
 });

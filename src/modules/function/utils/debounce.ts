@@ -49,12 +49,11 @@ export function debounce<Closure extends Callee>(
   const wait = toTimerDelay(delay);
   const resolved = toFunction(closure);
 
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
   let pendingCall:
     | {
         thisArg: CallThisParameterType<Closure>;
         args: CallParameters<Closure>;
+        timeoutId: ReturnType<typeof setTimeout>;
       }
     | undefined;
 
@@ -62,42 +61,39 @@ export function debounce<Closure extends Callee>(
     this: CallThisParameterType<Closure>,
     ...args: CallParameters<Closure>
   ): boolean {
-    const pending = clear();
+    const pending = cancel();
 
-    pendingCall = { thisArg: this, args };
-    timeoutId = setTimeout(flush, wait);
-
-    return pending;
-  }
-
-  function clear() {
-    const pending = timeoutId !== undefined;
-
-    if (pending) {
-      clearTimeout(timeoutId);
-      timeoutId = undefined;
-    }
-
-    return pending;
-  }
-
-  function flush() {
-    const pending = clear();
-
-    if (pending && pendingCall) {
-      const { thisArg, args } = pendingCall;
-
-      pendingCall = undefined;
-      Reflect.apply(resolved, thisArg, args);
-    }
+    pendingCall = {
+      thisArg: this,
+      args,
+      timeoutId: setTimeout(flush, wait),
+    };
 
     return pending;
   }
 
   function cancel() {
+    if (!pendingCall) {
+      return false;
+    }
+
+    clearTimeout(pendingCall.timeoutId);
     pendingCall = undefined;
 
-    return clear();
+    return true;
+  }
+
+  function flush() {
+    if (!pendingCall) {
+      return false;
+    }
+
+    const { thisArg, args } = pendingCall;
+
+    cancel();
+    Reflect.apply(resolved, thisArg, args);
+
+    return true;
   }
 
   function immediate(

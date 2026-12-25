@@ -1,6 +1,6 @@
-import { PipelineError } from "#errors/PipelineError.ts";
-import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
 import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries.ts";
+import { shouldRunStep } from "#modules/general/internals/shouldRunStep.ts";
+import { toPipelineError } from "#modules/general/internals/toPipelineError.ts";
 import type { PipeCondition } from "#modules/general/utils/pipe.ts";
 import type { MaybeAsyncCallee } from "#types";
 
@@ -75,32 +75,20 @@ export function pipeAsync(
   this: any,
   ...callbacks: AsyncPipeEntry<any, any, any>[]
 ) {
-  const resolved = resolvePipeEntries(callbacks);
+  const steps = resolvePipeEntries(callbacks);
 
-  return async function (this: any, initialValue: unknown) {
+  return async function pipeAsync(this: any, initialValue: unknown) {
     let carry = initialValue;
 
-    for (const [step, entry] of resolved.entries()) {
-      const { condition, callback, original } = entry;
-
-      const shouldRun = isBoolean(condition)
-        ? condition
-        : Reflect.apply(condition, this, [carry]);
-
-      if (!shouldRun) {
+    for (const step of steps) {
+      if (!shouldRunStep(step, this, carry)) {
         continue;
       }
 
       try {
-        carry = await Reflect.apply(callback, this, [carry]);
+        carry = await Reflect.apply(step.callback, this, [carry]);
       } catch (error) {
-        throw new PipelineError({
-          fn: original,
-          step,
-          input: carry,
-          thisValue: this,
-          cause: error,
-        });
+        throw toPipelineError(step, this, carry, error);
       }
     }
 

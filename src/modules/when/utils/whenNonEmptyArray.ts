@@ -1,6 +1,5 @@
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
-import { identity } from "#modules/general/utils/identity.ts";
-import { when } from "#modules/when/utils/when.ts";
+import { resolveBranch } from "#modules/when/internals/resolveBranch.ts";
 import type {
   WhenBranch,
   WhenGuarded,
@@ -82,11 +81,11 @@ export function whenNonEmptyArray(
   whenTrue?: unknown,
   whenFalse?: unknown,
 ): unknown {
-  return when.call(
+  return resolveBranch(
     this,
-    isNonEmptyArray,
-    whenTrue ?? identity,
-    whenFalse,
+    isNonEmptyArray(candidate),
     candidate,
+    whenTrue,
+    whenFalse,
   );
 }

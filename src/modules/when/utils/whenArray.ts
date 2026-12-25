@@ -1,6 +1,5 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
-import { identity } from "#modules/general/utils/identity.ts";
-import { when } from "#modules/when/utils/when.ts";
+import { resolveBranch } from "#modules/when/internals/resolveBranch.ts";
 import type { ArrayMember } from "#modules/array/types";
 import type {
   WhenBranch,
@@ -43,5 +42,11 @@ export function whenArray(
   whenTrue?: unknown,
   whenFalse?: unknown,
 ): unknown {
-  return when.call(this, isArray, whenTrue ?? identity, whenFalse, candidate);
+  return resolveBranch(
+    this,
+    isArray(candidate),
+    candidate,
+    whenTrue,
+    whenFalse,
+  );
 }

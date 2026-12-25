@@ -1,6 +1,5 @@
 import { isMethod } from "#modules/function/guards/isMethod.ts";
-import { identity } from "#modules/general/utils/identity.ts";
-import { when } from "#modules/when/utils/when.ts";
+import { resolveBranch } from "#modules/when/internals/resolveBranch.ts";
 import type { WhenBranch } from "#modules/when/utils/createWhen.ts";
 import type { MethodName, UnknownFn } from "#types";
 
@@ -70,11 +69,11 @@ export function whenMethod(
   whenTrue?: unknown,
   whenFalse?: unknown,
 ): unknown {
-  return when.call(
+  return resolveBranch(
     this,
-    (target: unknown) => isMethod(target, method),
-    whenTrue ?? identity,
-    whenFalse,
+    isMethod(candidate, method),
     candidate,
+    whenTrue,
+    whenFalse,
   );
 }

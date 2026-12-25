@@ -19,4 +19,10 @@ describe("isGeneratorFunction", () => {
       expectTypeOf(candidate).toEqualTypeOf<string>();
     }
   });
+
+  test("rejects a tagged object that is not a function", () => {
+    expect(
+      isGeneratorFunction({ [Symbol.toStringTag]: "GeneratorFunction" }),
+    ).toBe(false);
+  });
 });

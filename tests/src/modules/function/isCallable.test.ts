@@ -37,4 +37,8 @@ describe("isCallable", () => {
       }),
     ).toBe(true);
   });
+
+  test("rejects a holder whose protocol member is not a function", () => {
+    expect(isCallable({ [callable]: 1 })).toBe(false);
+  });
 });

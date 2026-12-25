@@ -6,6 +6,7 @@ taps:
   - {id: FR-e1d099, at: 2026-12-06T15:50:42Z, note: zsh word starting with =}
   - {id: FR-64f986, at: 2026-12-07T13:37:07Z, note: gate verification on shared checkout}
   - {id: FR-025534, at: 2026-12-07T13:44:26Z, note: helper doc length limit}
+  - {id: FR-1390fe, at: 2026-12-25T01:33:10Z, note: gh issue view hook refusal}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -337,3 +338,18 @@ entries:
     tried: pnpm engrenage migrations right after upgrading to 0.32.0, whose roles no longer export fixtures and testutils
     stopped: the command imports engrenage.config.ts first and fails; read the notes from the installed CHANGELOG.md
     created: 2026-12-25T01:04:02Z
+  - id: FR-a7b0bd
+    subject: metalbrain command held in a shell variable or function
+    tried: M="pnpm --silent metalbrain"; $M pending close, then a function passing "$@"
+    stopped: zsh does not split the variable and the hook refuses "$@"; wrote each command in full
+    created: 2026-12-25T01:31:27Z
+  - id: FR-f7514e
+    subject: rg backreference silently counts zero
+    tried: counting backreference patterns with rg, stderr discarded
+    stopped: needs -P; zero counts read as invalid and left out
+    created: 2026-12-25T01:32:12Z
+  - id: FR-0c1496
+    subject: zsh and sh shell differences
+    tried: counting loop over $P with rg
+    stopped: "no word splitting, no rg under sh: all zeros; used sh with grep"
+    created: 2026-12-25T01:32:34Z

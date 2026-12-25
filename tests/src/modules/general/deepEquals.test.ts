@@ -22,4 +22,14 @@ describe("deepEquals", () => {
 
     expect(deepEquals(a, b)).toBe(true);
   });
+
+  test("compares array holes as undefined", () => {
+    const sparse: unknown[] = [];
+
+    sparse[1] = 1;
+
+    expect(deepEquals(sparse, [2, 1])).toBe(false);
+    expect(deepEquals([2, 1], sparse)).toBe(false);
+    expect(deepEquals(sparse, [undefined, 1])).toBe(true);
+  });
 });

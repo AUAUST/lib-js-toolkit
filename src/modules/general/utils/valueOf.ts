@@ -1,5 +1,5 @@
 import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { isObject } from "#modules/object/guards/isObject.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
 
 /**
  * Returns `value.valueOf()` when the value is an object or function with
@@ -12,7 +12,7 @@ export function valueOf<Value>(
   value: Value,
 ): Value extends object ? unknown : Value;
 export function valueOf(value: unknown): unknown {
-  if (!isObject(value) && !isFunction(value)) {
+  if (!isContainer(value)) {
     return value;
   }
 

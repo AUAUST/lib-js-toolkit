@@ -1,6 +1,6 @@
 import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callable } from "#modules/protocol/symbols";
-import { implementsProtocol } from "#modules/protocol/utils/implementsProtocol.ts";
+import { callableMethod } from "#modules/function/internals/callableMethod.ts";
+import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type { Callable } from "#modules/protocol/types";
 import type { Callee, CallSignature, CallThisParameterType } from "#types";
 
@@ -20,15 +20,15 @@ export function toFunction(
   value: Callee,
   thisArg?: any,
 ): (...args: any[]) => any {
-  if (implementsProtocol(callable, value)) {
-    const callback = value[callable];
+  const method = callableMethod(value);
 
+  if (method) {
     if (thisArg !== undefined) {
-      return callback.bind(thisArg);
+      return method.bind(thisArg);
     }
 
     return function callable(this: any, ...args: any[]) {
-      return Reflect.apply(callback, this === undefined ? value : this, args);
+      return Reflect.apply(method, this === undefined ? value : this, args);
     };
   }
 
@@ -36,5 +36,5 @@ export function toFunction(
     return thisArg === undefined ? value : value.bind(thisArg);
   }
 
-  throw new TypeError(`${String(value)} is not callable`);
+  throw new TypeError(`${toStringOrTag(value)} is not callable`);
 }

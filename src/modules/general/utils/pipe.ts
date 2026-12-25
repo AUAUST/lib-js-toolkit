@@ -1,6 +1,6 @@
-import { PipelineError } from "#errors/PipelineError.ts";
-import { isBoolean } from "#modules/boolean/guards/isBoolean.ts";
 import { resolvePipeEntries } from "#modules/general/internals/resolvePipeEntries.ts";
+import { shouldRunStep } from "#modules/general/internals/shouldRunStep.ts";
+import { toPipelineError } from "#modules/general/internals/toPipelineError.ts";
 import type { Callee } from "#types";
 
 export type TransformFn<This, In, Out> = Callee<Out, [value: In], This>;
@@ -71,31 +71,23 @@ export function pipe<This>(
   ...fns: PipeEntry<This, any, any>[]
 ): (this: This, value: any) => any;
 export function pipe(this: any, ...callbacks: PipeEntry<any, any, any>[]) {
-  const resolved = resolvePipeEntries(callbacks);
+  const steps = resolvePipeEntries(callbacks);
 
   return function pipe(this: any, initialValue: unknown) {
-    return resolved.reduce((carry, entry, step) => {
-      const { condition, callback, original } = entry;
+    let carry = initialValue;
 
-      const shouldRun = isBoolean(condition)
-        ? condition
-        : Reflect.apply(condition, this, [carry]);
-
-      if (!shouldRun) {
-        return carry;
+    for (const step of steps) {
+      if (!shouldRunStep(step, this, carry)) {
+        continue;
       }
 
       try {
-        return Reflect.apply(callback, this, [carry]);
+        carry = Reflect.apply(step.callback, this, [carry]);
       } catch (error) {
-        throw new PipelineError({
-          fn: original,
-          step,
-          input: carry,
-          thisValue: this,
-          cause: error,
-        });
+        throw toPipelineError(step, this, carry, error);
       }
-    }, initialValue);
+    }
+
+    return carry;
   };
 }

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 import { inspect } from "@auaust/toolkit/string";
 
@@ -74,4 +74,40 @@ test("skips items past the limit", () => {
   expect(inspect(["a", 1, new Map(), 4, 5], { maxItems: 3 })).toBe(
     '["a", 1, Map(0) {}, ...skipped 2]',
   );
+});
+
+test("keeps the unhandled rejection report of an inspected promise", async () => {
+  const listeners = process.listeners("unhandledRejection");
+  const report = vi.fn();
+
+  process.removeAllListeners("unhandledRejection");
+  process.on("unhandledRejection", report);
+
+  onTestFinished(() => {
+    process.removeAllListeners("unhandledRejection");
+
+    for (const listener of listeners) {
+      process.on("unhandledRejection", listener);
+    }
+  });
+
+  const reason = new Error("Rejected.");
+
+  expect(inspect(Promise.reject(reason))).toBe("Promise");
+
+  await vi.waitFor(() => {
+    expect(report).toHaveBeenCalledWith(reason, expect.anything());
+  });
+});
+
+test("inspects a promise without reading its constructor", () => {
+  class CustomPromise extends Promise<unknown> {}
+
+  const promise = CustomPromise.resolve();
+  const getter = vi.fn(() => Promise);
+
+  Reflect.defineProperty(promise, "constructor", { get: getter });
+
+  expect(inspect(promise)).toBe("Promise");
+  expect(getter).not.toHaveBeenCalled();
 });

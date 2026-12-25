@@ -1,3 +1,4 @@
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { hasTag } from "#modules/object/utils/hasTag.ts";
 import type { Fn } from "#types";
 
@@ -10,5 +11,5 @@ import type { Fn } from "#types";
 export function isGeneratorFunction(
   candidate: unknown,
 ): candidate is Fn<Generator> {
-  return hasTag(candidate, "GeneratorFunction");
+  return isFunction(candidate) && hasTag(candidate, "GeneratorFunction");
 }

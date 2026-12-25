@@ -1,3 +1,4 @@
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type { Callee, CallSignature } from "#types";
 
@@ -7,8 +8,9 @@ export interface DeprecateOptions {
    */
   message?: string;
   /**
-   * The name the warning gives the deprecated function, defaulting to its `name`;
-   * keeps the warning readable on minified code.
+   * The name the warning gives the deprecated function, defaulting to its `name`,
+   * or to "This function" for a callable or an anonymous function; keeps the
+   * warning readable on minified code.
    */
   name?: string;
 }
@@ -25,7 +27,8 @@ export function deprecate<Closure extends Callee>(
   options: DeprecateOptions = {},
 ): CallSignature<Closure> {
   const resolved = toFunction(closure);
-  const name = options.name ?? resolved.name;
+  const ownName = isFunction(closure) ? closure.name : "";
+  const name = options.name ?? (ownName || "This function");
 
   const message = options.message === undefined
     ? `${name} is deprecated.`
