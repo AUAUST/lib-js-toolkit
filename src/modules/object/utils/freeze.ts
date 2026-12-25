@@ -4,5 +4,6 @@
  *
  * @confined
  * @root
+ * @native equal Object.freeze
  */
 export const freeze = Object.freeze;

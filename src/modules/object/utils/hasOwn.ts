@@ -13,5 +13,6 @@ type HasOwn = <Target, Key extends PropertyKey>(
  * `unknown` without one.
  *
  * @pure
+ * @native equal Object.hasOwn
  */
 export const hasOwn = /* @__PURE__ */ Reflect.get(Object, "hasOwn") as HasOwn;

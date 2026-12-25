@@ -1,6 +1,9 @@
 import type { ObjectKey } from "#types";
 
-/** @pure */
+/**
+ * @pure
+ * @native equal Object.keys
+ */
 export const keys: <Target extends {}>(
   target: Target,
 ) => ObjectKey<Target>[] = Object.keys;

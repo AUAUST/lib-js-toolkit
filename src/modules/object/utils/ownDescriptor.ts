@@ -1,6 +1,9 @@
 import type { PropertyValue } from "#types";
 
-/** @pure */
+/**
+ * @pure
+ * @native equal Object.getOwnPropertyDescriptor
+ */
 export const ownDescriptor: <Target extends {}, Key extends PropertyKey>(
   target: Target,
   key: Key,

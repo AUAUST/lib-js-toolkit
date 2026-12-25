@@ -4,5 +4,6 @@
  *
  * @pure
  * @root
+ * @native equal Object.is
  */
 export const isSelf = Object.is;

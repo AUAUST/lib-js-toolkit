@@ -1,6 +1,9 @@
 import type { Assigned } from "#types";
 
-/** @confined */
+/**
+ * @confined
+ * @native equal Object.assign
+ */
 export const assign: <
   Target extends object,
   Sources extends readonly unknown[],

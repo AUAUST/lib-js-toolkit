@@ -7,6 +7,7 @@ import type { ArrayMember } from "#modules/array/types";
  * keeping their item types and readonly-ness, and `unknown` to `any[]`.
  *
  * @pure
+ * @native equal Array.isArray
  */
 export const isArray = Array.isArray as <Candidate>(
   candidate: Candidate,

@@ -1,3 +1,6 @@
 // @debt ceil lacks bigint support.
-/** @pure */
+/**
+ * @pure
+ * @native equal Math.ceil
+ */
 export const ceil = Math.ceil;
