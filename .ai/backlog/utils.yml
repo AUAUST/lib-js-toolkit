@@ -116,16 +116,6 @@ entries:
     leads:
       - defer is confined for calling assign on the promise it creates itself, a fresh value (64c04a6c)
     created: 2026-12-06T14:47:02Z
-  - id: BL-e8121a
-    title: No helper awaits every promise and splits values from reasons
-    sites:
-      - src/modules/async/utils/awaitAll.ts
-    want: an allSettled counterpart of awaitAll yielding values and reasons
-    facts:
-      - partition with a status guard splits settled results into typed fulfilled and rejected objects (#344, 6fbc6b42)
-    leads:
-      - extendo src/engine/utils/splitSettled.ts, two sites each wrapping Promise.allSettled; engrenage calls Promise.allSettled in three operations, with no splitSettled (scans, 2026-12-25)
-    created: 2026-12-06T15:25:04Z
   - id: BL-c8461f
     title: object.defined, object.filter and array.assemble widen literal types where their result fills a typed slot
     sites:
@@ -142,24 +132,6 @@ entries:
     leads:
       - Return types built through EntriesWithout's key remapping and Simplify likely block inference from the contextual type; observed 2026-12-07
     created: 2026-12-07T14:38:28Z
-  - id: BL-977033
-    title: No positive conditional maps a value only when it is not undefined
-    sites:
-      - src/modules/when/utils/whenUndefined.ts
-    want: "A defined value transforms through a readable call, so defined({ end: <mapped end> }) replaces each conditional spread"
-    facts:
-      - whenUndefined(x, undefined, f) returns x when undefined, otherwise f(x), per createWhen's JSDoc in src/modules/when/utils/createWhen.ts
-      - "Engrenage writes ...(x === undefined ? {} : { k: f(x) }) at about 15 sites, e.g. src/metalbrain/records/utils/splitRecordSite.ts:24 (grep, 2026-12-07)"
-    created: 2026-12-07T14:38:30Z
-  - id: BL-24ef6c
-    title: No helper gives the message of any thrown value
-    sites:
-      - src/errors/PipelineError.ts
-    want: "one error helper: an error gives its message, a string itself, anything else inspect; name open, describeThrown does not quite fit"
-    facts:
-      - engrenage defines describeThrown in src/foundation/thrown/utils, used about 30 times, with one deliberate copy in a hook (project scan, 2026-12-25)
-      - Two AUAUST tools repeat the isError-or-String expression inline at 11 sites (project scan, 2026-12-25)
-    created: 2026-12-25T01:54:34Z
   - id: BL-eb2f07
     title: No helper reads the code of an error
     sites:
@@ -167,30 +139,6 @@ entries:
     want: a typed read or test of an error code, naming no runtime code
     leads:
       - engrenage repeats an ENOENT test in three files, about 20 uses; the gain over isError with propertyEquals is small (project scan, 2026-12-25)
-    created: 2026-12-25T01:54:35Z
-  - id: BL-47af50
-    title: No helper returns the repeated items of a list, by key
-    sites:
-      - src/modules/array/utils/hasDuplicates.ts
-      - src/modules/iterable/utils/hasDuplicates.ts
-    want: array and iterable twins giving the repeated items, or the first, by an optional key
-    facts:
-      - hasDuplicates answers only yes or no (src/modules/iterable/utils/hasDuplicates.ts, 215dfc28)
-    leads:
-      - "Three projects hand-write it: one client helper, four extendo sites, engrenage findDuplicates; two extendo sites also need both colliding items (scans, 2026-12-25)"
-    created: 2026-12-25T01:54:35Z
-  - id: BL-3c1c82
-    title: keyBy and groupBy have no form giving a Map
-    sites:
-      - src/modules/array/utils/keyBy.ts
-      - src/modules/array/utils/groupBy.ts
-      - src/modules/iterable/utils/keyBy.ts
-      - src/modules/iterable/utils/groupBy.ts
-    want: array and iterable helpers keying or grouping into a Map, any key type kept
-    facts:
-      - Both build a null-prototype record and turn a key that is no property key into a string (src/modules/iterable, 215dfc28)
-    leads:
-      - A client project builds about 60 keyed Maps and 17 to 24 manual groupings; extendo uses Map.groupBy once (scans, 2026-12-25)
     created: 2026-12-25T01:54:35Z
   - id: BL-aa2fac
     title: No helper reads an id from an id or an object holding it
@@ -314,17 +262,6 @@ entries:
       - No use found in toolkit, extendo, engrenage or jaune for 15 types, such as FlatEntries, Is, IsNumericString and WithParameters (remainder audit, 2026-12-25).
       - A client project was searched only for one-line imports.
     created: 2026-12-25T02:04:26Z
-  - id: BL-10d477
-    title: Aliases of native statics survive tree shaking as bare property reads
-    sites:
-      - src/modules/array/guards/isArray.ts
-      - src/modules/string/utils/escapeRegExp.ts
-    want: Unused aliases drop from bundles, as hasOwn does
-    facts:
-      - Array.isArray, Array.from, Error.isError, RegExp.escape, String.raw and four Number statics survive rolldown 1.3.4 from the built chunks (2026-12-25)
-    leads:
-      - hasOwn drops as an annotated Reflect.get call; an inline arrow or declared function was inlined back to the bare read by the build's minifier (2026-12-25)
-    created: 2026-12-25T02:05:07Z
   - id: BL-433efb
     title: Boolean options choose a behavior where the Compass wants one helper per variant
     sites:
@@ -344,3 +281,13 @@ entries:
     facts:
       - receivedMessage sits in assert internals, which no other module may import (src/modules/assert/internals/receivedMessage.ts, df453e5c)
     created: 2026-12-25T02:35:21Z
+  - id: BL-22f8b5
+    title: Flattened keeps a nested interface whole where flatten flattens it
+    sites:
+      - src/types/Flattened.ts
+    want: either a stated limit or a type covering both shapes
+    facts:
+      - A data interface and a data-only class are mutually assignable, so no conditional type separates them (compiled, 97a134de)
+    leads:
+      - Private members are absent from keyof, so testing for methods misses data classes (2026-12-25)
+    created: 2026-12-25T02:59:50Z

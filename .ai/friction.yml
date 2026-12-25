@@ -376,3 +376,8 @@ entries:
     tried: array.forEach in partition, filterMap, groupBy and keyBy to skip holes
     stopped: eslint:fix rewrote it as for...of, which reads holes; tests caught it, replaced by index loops
     created: 2026-12-25T02:25:22Z
+  - id: FR-07c079
+    subject: errors role cannot import domain helpers
+    tried: use error.toMessage in src/errors/PipelineError.ts
+    stopped: import-surfaces and import-effects refuse it; left the ad hoc form
+    created: 2026-12-25T02:59:53Z
