@@ -1,5 +1,91 @@
 # @auaust/toolkit
 
+## 0.11.0
+
+### Minor Changes
+
+- Add bigint support to `number.isMultipleOf`, for two bigints (f0e754b61)
+- Change! `number.isMultipleOf` to throw a `TypeError` for operands that are not two numbers or two bigints (f0e754b61)
+- Change `number.isBetween` to accept numbers and bigints together (f0e754b61)
+- Change! `predicate.between` to compare numbers with bigints instead of giving `false` (f0e754b61)
+- Change! `cache` to cache primitive keys by default, as `cacheAsync` does (ae12b28e5)
+  - Migrate: pass `cachePrimitives: false` to a `cache` call relying on primitive keys being recomputed or not retained.
+- Change the members of functions made by `cacheAsync` to be non-enumerable, as those of `cache` (ae12b28e5)
+- Fix the casing types failing to compile for literals of about a hundred words (a9d27852c)
+- Fix the types of helpers joining with a union separator mixing its members in one result (a9d27852c)
+- Remove! `false` from the `pad` option of `string.increment` and `string.decrement` (a9d27852c)
+  - Migrate: Omit `pad`, or pass `0`.
+- Add a property name as the mapper of `array.flatMap` and `iterable.flatMap`, flattening that member of each item (2a18f09f4)
+- Change! the callbacks given to `map`, `filter`, `flatMap`, `forEach`, `some`, `every`, `find`, `findIndex`, `findLast` and `findLastIndex` of `array` to receive the item and its index alone, no longer the array (2a18f09f4)
+- Change! `object.map`, `object.mapKeys` and `object.mapValues` to visit own enumerable keys, symbols included, whatever mappers they take: inherited and non-enumerable keys are no longer copied, and symbol keys reach the key mapper (2a18f09f4)
+- Change! the types of `object.transform` to give numeric keys as strings, as `object.transformKeys` does (2a18f09f4)
+- Change! the `when` helpers built on a guard to return `null` for a `null` true branch, instead of the candidate (df453e5cd)
+  - Migrate: pass `undefined` to keep the candidate.
+- Change! `propertyEquals` to match `NaN` with `NaN` (df453e5cd)
+- Change the members of functions made by `debounce`, `throttle` and `overload` to be non-enumerable, as those of `cache` (df453e5cd)
+- Change `pipeComparator` to resolve a callable transform once, at creation (df453e5cd)
+- Change `diamondBy` to accept a callable object (df453e5cd)
+- Change! `flag` to take only a plain object as the options, any other object being the shorthand field (d6f4dfef3)
+  - Migrate: pass options held by a class instance as a plain object.
+- Change! the types of `flag` to refuse options with a required field, and a shorthand field that may itself hold a plain object (d6f4dfef3)
+- Change! the types of `object.flatten` to flatten nested interfaces and classes without methods, as it does at runtime for plain objects (1fb51cdee)
+- Remove! `match` (72eab80bd)
+  - Migrate: replace each call with `if` statements, a `switch` or a chain of `when` helpers.
+- Change `sortBy`, `toSortedBy` and `diamondBy` to throw a `TypeError` for a key that is neither a function nor a property key (52fa91d08)
+- Change! `partition`, `difference`, `intersection`, `filterMap`, `groupBy`, `keyBy`, `pullBy`, `deduplicate`, `deduplicateBy`, `toDeduplicated`, `toDeduplicatedBy`, `hasDuplicates` and `overlaps` of `array` to skip holes, and `array.pluck` to keep them, instead of reading `undefined` (52fa91d08)
+- Change! `pipe` and `pipeAsync` to wrap an error thrown by a step's condition in a `PipelineError`, its `fn` being the condition (44d3eb5d8)
+  - Migrate: where a condition's own error is caught, read it from the `cause` of the `PipelineError`.
+- Change! `array.sample` to skip holes, which no longer count as positions (54705cbec)
+- Add `string.splitChars`, also `string.chars`, splitting a string into user-perceived characters (8ccd688fd)
+- Change! the supported environments to those with the features Baseline counted as widely available on 1 November 2026, now including `Intl.Segmenter` (8ccd688fd)
+- Add `error.toMessage`, giving the message of any thrown value (b2a719d4f)
+- Change! `error.toError` to write the message of a thrown object or array as `inspect` does, no longer calling its conversion hooks (b2a719d4f)
+- Remove! the types `IfAny`, `IfNever` and `IfUnknown` (691276761)
+  - Migrate: use `IsAny`, `IsNever` and `IsUnknown`, passing the tested type as third argument where it was omitted.
+- Remove! the type `ResolvedCallable` (691276761)
+  - Migrate: use `CallSignature`.
+- Remove! the types `ExtractLiteral`, `FlatEntries`, `Is`, `IsNumericString`, `MaybeArrayElement`, `MaybeFn`, `NullaryFn`, `ReadonlyFunction`, `ReadonlyRecord`, `ValueOrMaybeAsyncFn`, `WithParameters`, `WithReturnType` and `WithThisParameter` (691276761)
+- Remove! the types `CamelCasedWords`, `CapitalizedWords`, `LowercaseWords`, `CapitalizedJoinedWords` and `LowercaseJoinedWords` of `string` (691276761)
+
+### Patch Changes
+
+- Add `predicate.arrayOf`, building a type predicate for arrays whose items all pass another (1a8fdd809)
+- Add `async.awaitAllSettled`, resolving to the fulfilled values and the rejection reasons of an iterable's promises (718d0c600)
+- Fix the types of `callMethod`, `applyMethod`, `memberValue`, `array.map`, `array.transform` and `iterable.map` for a `Callable` member given by name: its arguments, refused so far, are checked, and its result is no longer `never` (41cda792f)
+- Change the default messages of `ensure` and `ensure.not` to name the received value (759f5771c)
+- Change the messages for an invalid count in `array.sample` and `random.randomIntegers`, and an invalid length in `string.randomString`, to the wording `count` uses (759f5771c)
+- Fix `readonly` and `readonly.isReadonly` throwing on the proxy of a frozen, sealed or non-extensible object (c8ea7ebd1)
+- Fix writes to a readonly object without a prototype throwing a conversion error instead of `ReadonlyError` (c8ea7ebd1)
+- Change `assert`, `ensure`, `expose`, `readonly`, `hasOwn`, `unaccent`, `BUILD` and the `guard` and `string` constants to be dropped by bundlers when unused (c8ea7ebd1)
+- Change the casing helpers to resolve their options once (c8ea7ebd1)
+- Fix `deepEquals` ignoring array holes (89ccddc28)
+- Fix `on` passing an index and an array to the arguments it resolves (89ccddc28)
+- Fix `isAsyncFunction`, `isGeneratorFunction` and `isAsyncGeneratorFunction` accepting tagged objects that are not functions (89ccddc28)
+- Fix `isCallable` accepting an object whose `callable` member is not a function (89ccddc28)
+- Fix `compare` taking names custom operators inherit, such as `toString`, for operators (89ccddc28)
+- Fix `deprecate` naming no function, or the wrong one, for anonymous functions and callables (89ccddc28)
+- Fix the error `applyWith` and `toFunction` throw for objects that do not convert to a string (89ccddc28)
+- Fix `inspect` marking rejected promises as handled and reading the `constructor` of promises (89ccddc28)
+- Fix `clone`, `pick`, `omit`, `pull` and `flatten` turning an own `__proto__` key into the prototype of their result (4c60719db)
+- Fix `iterable.range` accumulating rounding errors, and never ending past the safe integers (4c60719db)
+- Fix `maplike.insert` and `setlike.insert` failing to name a taken key or value that does not convert to a string (4c60719db)
+- Fix `transformValues` copying inherited keys onto its target (4c60719db)
+- Change `object.insert`, `maplike.insert` and `setlike.insert` to throw a `StateError`, still a `TypeError`, for a taken key or value (4c60719db)
+- Change `has` and `hasValue` to accept primitive targets instead of throwing (4c60719db)
+- Change `array.join` and `array.flatJoin` to throw a `TypeError` for a separator that is not a string (4c60719db)
+- Change `retain`, `pullBy`, `collapse`, `shuffle`, `sortBy`, `deduplicate` and `deduplicateBy` of `array` to throw a `TypeError` for a value that is not an array (4c60719db)
+- Change `mapValues` to reject a `null` transformer (4c60719db)
+- Fix the type `IsUnknown` accepting `any` (4c60719db)
+- Fix the type `IsLiteral` ignoring boolean and bigint literals (4c60719db)
+- Fix the type `StringToNumber` giving `number` for non-canonical numeric strings, such as `"01"` (4c60719db)
+- Fix the type `MinLengthTuple` recursing endlessly for a negative length (4c60719db)
+- Add `duplicates` and `duplicatesBy` to `array` and `iterable`, giving the first repeat of each repeated item or key (aea0e3411)
+- Add `keyByToMap` and `groupByToMap` to `array` and `iterable`, keying or grouping into a `Map` with keys of any type (aea0e3411)
+- Change the published declarations to describe the contract of every export (2901c4639)
+- Fix bundles keeping bare reads of `Array.from`, `String.raw` and `RegExp.escape` from unused helpers (97a134dec)
+- Fix the types of `object.map`, `object.mapKeys`, `object.transform` and `object.transformKeys` for a record of key mappings: a key mapped to `undefined` is left out, a union of mappings gives each of its keys, and a key the record may not hold keeps its name (dc638043f)
+- Add `when.createWhenNot`, and the `whenNotUndefined`, `whenNotNull` and `whenNotNullish` conditionals, mapping a value only when it is present (91a9753d3)
+
 ## 0.10.1
 
 ### Patch Changes
