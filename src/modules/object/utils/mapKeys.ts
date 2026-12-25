@@ -59,18 +59,32 @@ type NormalizedMap<Map> = {
 };
 
 /**
- * The key `Map` gives `Key`: itself when unmapped or mapped to `true`, `never`
- * when mapped to `false`.
+ * `Key` when `Map` may not hold it, its member being optional or read through an
+ * index signature, `never` otherwise.
+ */
+type UnmappedKey<Key extends PropertyKey, Map> = {} extends {
+  [Name in keyof Map as Key extends Name ? Name : never]: Map[Name];
+}
+  ? Key
+  : never;
+
+type ResolvedKey<Key extends PropertyKey, Mapping> = Mapping extends true
+  ? Key
+  : Mapping extends PropertyKey
+    ? ToRecordKey<Mapping>
+    : never;
+
+type NormalizedMappedKey<Key extends PropertyKey, Map> =
+  | UnmappedKey<Key, Map>
+  | (Key extends keyof Map ? ResolvedKey<Key, Map[Key]> : never);
+
+/**
+ * The key `Map` gives `Key`: itself when mapped to `true` or possibly unmapped,
+ * `never` when mapped to `false` or a nullish value.
  */
 export type RecordMappedKey<Key, Map> = Key extends PropertyKey
   ? Map extends object
-    ? ToRecordKey<Key> extends keyof NormalizedMap<Map>
-      ? NormalizedMap<Map>[ToRecordKey<Key>] extends false
-        ? never
-        : NormalizedMap<Map>[ToRecordKey<Key>] extends PropertyKey
-          ? ToRecordKey<NormalizedMap<Map>[ToRecordKey<Key>]>
-          : ToRecordKey<Key>
-      : ToRecordKey<Key>
+    ? NormalizedMappedKey<ToRecordKey<Key>, NormalizedMap<Map>>
     : ToRecordKey<Key>
   : never;
 

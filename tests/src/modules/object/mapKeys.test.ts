@@ -99,6 +99,34 @@ describe("mapKeys", () => {
     expect(isArray(copied)).toBe(false);
   });
 
+  test("types a record mapping as the runtime resolves it", () => {
+    expectTypeOf<
+      RecordMappedKey<"a" | "b", { a: undefined }>
+    >().toEqualTypeOf<"b">();
+
+    expectTypeOf<RecordMappedKey<"a", { a: null }>>().toEqualTypeOf<never>();
+
+    expectTypeOf<
+      RecordMappedKey<"a", { a: "x" | false | undefined }>
+    >().toEqualTypeOf<"x">();
+
+    expectTypeOf<RecordMappedKey<"a", { a: "x" | true }>>().toEqualTypeOf<
+      "a" | "x"
+    >();
+
+    expectTypeOf<RecordMappedKey<"a", { a?: "x" }>>().toEqualTypeOf<
+      "a" | "x"
+    >();
+
+    expectTypeOf<RecordMappedKey<"a", Record<string, "x">>>().toEqualTypeOf<
+      "a" | "x"
+    >();
+
+    const map: Record<string, undefined> = { a: undefined };
+
+    expect(mapKeys({ a: 1, b: 2 }, map)).toEqual({ b: 2 });
+  });
+
   test("maps own enumerable keys alone, symbols included", () => {
     const marker = Symbol("marker");
 
