@@ -1,8 +1,9 @@
+import { once } from "#modules/function/utils/once.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 import type { Maybe } from "#types";
 
-const segmenter = /* @__PURE__ */ new Intl.Segmenter(undefined, {
-  granularity: "grapheme",
+const segmenter = /* @__PURE__ */ once(() => {
+  return new Intl.Segmenter(undefined, { granularity: "grapheme" });
 });
 
 /**
@@ -27,7 +28,7 @@ export function splitChars(string: Maybe<string>): string[] | undefined {
 
   const chars: string[] = [];
 
-  for (const { segment } of segmenter.segment(string)) {
+  for (const { segment } of segmenter().segment(string)) {
     chars.push(segment);
   }
 
