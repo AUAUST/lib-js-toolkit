@@ -10,7 +10,7 @@ export interface CounterOptions {
    * Minimum width of the counter, padded with `filler`; the counter never narrows
    * below its current width. Defaults to `0`.
    */
-  readonly pad?: number | false;
+  readonly pad?: number;
   /**
    * Fills the counter up to its width. Defaults to `"0"`.
    */

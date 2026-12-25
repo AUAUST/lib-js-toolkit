@@ -1,6 +1,6 @@
 /**
  * The result of `toWordCase` for `Value`, capitalized when `Capitalized` is
- * `true`; `string` when `Value` is out of precision.
+ * `true`; `string` when `Value` is the wide `string`.
  */
 export type WordCased<
   Value extends string,

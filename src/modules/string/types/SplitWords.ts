@@ -44,22 +44,12 @@ type Separator =
   | "}"
   | "~";
 
-type InPrecision<
-  Input extends string,
-> = Input extends `${infer Char}${infer Rest}`
-  ? Char extends Digit | LowerLetter | UpperLetter | Apostrophe | Separator
-    ? InPrecision<Rest>
-    : false
-  : Input extends ""
-    ? true
-    : false;
-
 type WithoutApostrophes<
   Input extends string,
   Kept extends string = "",
 > = Input extends `${infer Char}${infer Rest}`
   ? WithoutApostrophes<Rest, Char extends Apostrophe ? Kept : `${Kept}${Char}`>
-  : Kept;
+  : `${Kept}${Input}`;
 
 type Pushed<Words extends string[], Word extends string> = Word extends ""
   ? Words
@@ -89,10 +79,14 @@ type SplitAscii<
 > = Input extends `${infer Char}${infer Rest}`
   ? Char extends Separator
     ? SplitAscii<Rest, Char, "", Pushed<Words, Word>>
-    : IsBoundary<Previous, Char, Rest> extends true
-      ? SplitAscii<Rest, Char, Char, Pushed<Words, Word>>
-      : SplitAscii<Rest, Char, `${Word}${Char}`, Words>
-  : Pushed<Words, Word>;
+    : Char extends Digit | LowerLetter | UpperLetter
+      ? IsBoundary<Previous, Char, Rest> extends true
+        ? SplitAscii<Rest, Char, Char, Pushed<Words, Word>>
+        : SplitAscii<Rest, Char, `${Word}${Char}`, Words>
+      : string[]
+  : Input extends ""
+    ? Pushed<Words, Word>
+    : string[];
 
 /**
  * The words `splitWords` returns for `Input`: a tuple for a literal made only
@@ -102,7 +96,7 @@ type SplitAscii<
 export type SplitWords<Input extends string> = Input extends string
   ? string extends Input
     ? string[]
-    : InPrecision<Input> extends true
+    : Input extends `${string}${Apostrophe}${string}`
       ? SplitAscii<WithoutApostrophes<Input>>
-      : string[]
+      : SplitAscii<Input>
   : never;

@@ -40,4 +40,12 @@ describe("toDelimitedCase", () => {
 
     expectTypeOf(toDelimitedCase("I a", ".", "tr")).toEqualTypeOf<string>();
   });
+
+  test("keeps the members of a delimiter union apart", () => {
+    const delimiter = "-" as "-" | "_";
+
+    expectTypeOf(toDelimitedCase("a b c", delimiter)).toEqualTypeOf<
+      "a-b-c" | "a_b_c"
+    >();
+  });
 });

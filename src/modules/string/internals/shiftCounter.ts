@@ -27,7 +27,7 @@ export function shiftCounter(
     throw new RangeError("Counter must not go below zero.");
   }
 
-  const width = max(pad || 0, digits?.length ?? 0);
+  const width = max(pad, digits?.length ?? 0);
   const counter = String(next).padStart(width, filler);
 
   return digits === undefined

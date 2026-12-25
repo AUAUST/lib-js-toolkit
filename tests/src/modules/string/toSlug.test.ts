@@ -42,4 +42,16 @@ describe("toSlug", () => {
     expect(toSlug("I a", "tr")).toBe(toSlug("I a", { locale: "tr" }));
     expectTypeOf(toSlug("I a", "tr")).toEqualTypeOf<string>();
   });
+
+  test("keeps the literal of a hundred words", () => {
+    type Ten = "ab ab ab ab ab ab ab ab ab ab";
+
+    type Slug = "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab";
+
+    type Hundred = `${Ten} ${Ten} ${Ten} ${Ten} ${Ten} ${Ten} ${Ten} ${Ten} ${Ten} ${Ten}`;
+
+    expectTypeOf(
+      toSlug("" as Hundred),
+    ).toEqualTypeOf<`${Slug}-${Slug}-${Slug}-${Slug}-${Slug}-${Slug}-${Slug}-${Slug}-${Slug}-${Slug}`>();
+  });
 });
