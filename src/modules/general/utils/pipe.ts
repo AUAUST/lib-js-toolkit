@@ -9,8 +9,10 @@ import type { Callee } from "#types";
 export type TransformFn<This, In, Out> = Callee<Out, [value: In], This>;
 
 /**
- * Whether a step runs: a boolean, or a predicate over the value the step would
- * receive, whose own failures propagate unwrapped.
+ * Whether a step runs: a boolean, or a predicate over the value the step
+ * would receive.
+ *
+ * @throws {PipelineError} from the pipeline, when the predicate throws.
  */
 export type PipeCondition<This, In> =
   | boolean
@@ -27,7 +29,8 @@ export type PipeEntry<This, In, Out> =
  * Composes steps from left to right into a function forwarding its receiver to
  * each. A step whose condition fails is skipped.
  *
- * @throws {PipelineError} from the returned function, when a step fails.
+ * @throws {PipelineError} from the returned function, when a step or its
+ * condition throws.
  * @pure
  */
 export function pipe(): <T>(this: unknown, value: T) => T;
@@ -98,9 +101,9 @@ export function pipe(this: any, ...callbacks: PipeEntry<any, any, any>[]) {
       }
 
       try {
-        carry = Reflect.apply(step.callback, this, [carry]);
+        carry = Reflect.apply(step.callback.run, this, [carry]);
       } catch (error) {
-        throw toPipelineError(step, this, carry, error);
+        throw toPipelineError(step, step.callback, this, carry, error);
       }
     }
 

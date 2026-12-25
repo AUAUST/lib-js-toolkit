@@ -24,8 +24,8 @@ export type AsyncPipeEntry<This, In, Out> =
 /**
  * Like `pipe`, awaiting each step before the next.
  *
- * @throws {PipelineError} through the returned function's promise, when
- * a step fails.
+ * @throws {PipelineError} through the returned function's promise, when a step
+ * throws or rejects, or its condition throws.
  * @pure
  */
 export function pipeAsync(): <T>(this: unknown, value: T) => Promise<T>;
@@ -99,9 +99,9 @@ export function pipeAsync(
       }
 
       try {
-        carry = await Reflect.apply(step.callback, this, [carry]);
+        carry = await Reflect.apply(step.callback.run, this, [carry]);
       } catch (error) {
-        throw toPipelineError(step, this, carry, error);
+        throw toPipelineError(step, step.callback, this, carry, error);
       }
     }
 

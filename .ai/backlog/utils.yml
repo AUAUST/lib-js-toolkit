@@ -1,6 +1,4 @@
 purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
-taps:
-  - {id: BL-437eb3, at: 2026-12-25T04:02:19Z, note: "Reproduced: raw error escapes; no test, commit or doc states the intent, JSDoc describes it since 2901c463"}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -225,11 +223,3 @@ entries:
       - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
       - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
     created: 2026-12-25T03:24:00Z
-  - id: BL-437eb3
-    title: pipe and pipeAsync let a condition error through without a PipelineError
-    sites:
-      - src/modules/general/utils/pipe.ts
-      - src/modules/general/utils/pipeAsync.ts
-    why: shouldRunStep runs outside the try, so the failing step and input are lost; doubt on intent
-    done: intent settled, code or JSDoc matching it
-    created: 2026-12-25T03:51:18Z

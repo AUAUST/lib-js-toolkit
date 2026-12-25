@@ -11,6 +11,8 @@ taps:
   - {id: FR-a7b0bd, at: 2026-12-25T01:56:59Z, note: backlog hook refuses "$@"}
   - {id: FR-e1d099, at: 2026-12-25T02:35:19Z, note: zsh = expansion}
   - {id: FR-ca636a, at: 2026-12-25T03:35:52Z, note: unquoted globs and missing rg in the shell}
+  - {id: FR-6d17e1, at: 2026-12-25T04:05:43Z, note: git grep \b on macOS}
+  - {id: FR-e1d099, at: 2026-12-25T10:12:49Z, note: echo of an equals-sign separator refused by the hook}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -397,3 +399,8 @@ entries:
     tried: "`gh issue view` in a compound command"
     stopped: a hook refused the whole command; reran it with `planning issue read`
     created: 2026-12-25T03:40:34Z
+  - id: FR-42f1c2
+    subject: zsh traps in ad hoc commands
+    tried: git add with a newline-separated variable, unquoted grep --include globs
+    stopped: zsh neither splits variables nor passes unmatched globs; named the paths, quoted the glob
+    created: 2026-12-25T04:05:34Z

@@ -1,4 +1,4 @@
-import { describe, expect, expectTypeOf, test } from "vitest";
+import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
 import { pipe } from "@auaust/toolkit";
 import { PipelineError } from "@auaust/toolkit/errors";
@@ -153,6 +153,40 @@ describe("pipe", () => {
         input: 4,
       });
     }
+  });
+
+  test("wraps condition errors in a PipelineError naming the condition", () => {
+    const cause = new Error("failure");
+    const receiver = { factor: 2 };
+    const callback = vi.fn((value: number) => value);
+
+    const condition = {
+      [callable](_value: number): boolean {
+        throw cause;
+      },
+    };
+
+    const wrapped = pipe((value: number) => value + 1, [condition, callback]);
+
+    let error: unknown;
+
+    try {
+      wrapped.call(receiver, 4);
+    } catch (thrown) {
+      error = thrown;
+    }
+
+    expect(error).toBeInstanceOf(PipelineError);
+
+    expect(error).toMatchObject({
+      fn: condition,
+      cause,
+      step: 1,
+      input: 5,
+      thisValue: receiver,
+    });
+
+    expect(callback).not.toHaveBeenCalled();
   });
 
   test("ignores own call and apply properties of entries", () => {

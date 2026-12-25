@@ -66,3 +66,8 @@ entries:
     happened: tried committing in a scratch copy with core.hooksPath overridden; a hook refused it
     expected: no hook override, scratch repositories included
     created: 2026-12-25T03:24:13Z
+  - id: IL-9dc351
+    subject: structure rule unread before placing code
+    happened: Added a second type to an internals file; the lint refused it at the gate
+    expected: Read the structure rule before adding a type or module
+    created: 2026-12-25T10:12:56Z
