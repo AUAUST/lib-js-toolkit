@@ -11,7 +11,7 @@ entries:
   - id: BL-681bf9
     title: Guard companions unchecked since engrenage 0.22
     sites:
-      - engrenage.config.ts
+      - .config/engrenage.ts
     want: Restore the guards companions once engrenage can capture part of the module name
     facts:
       - engrenage 0.22 takes role companions as whole-name placeholder globs only (AUAUST/lib-js-engrenage BL-a9b5db), so the is<Rest> to assert, ensure and when check was removed
@@ -53,7 +53,7 @@ entries:
   - id: BL-8e8f13
     title: No metafile form for a namespace's default domain options or a mirrored environment's purpose
     sites:
-      - engrenage.config.ts
+      - .config/engrenage.ts
     want: Every per-member structure option, defaults over a namespace's children and mirrored environment purposes included, expressible in metafiles
     facts:
       - namespace.schema.json has no key for options applied to every child domain; only config domain globs like modules/* do (node_modules/@auaust/engrenage/data/schemas)

@@ -225,7 +225,7 @@ Extend the builders and presets of `@auaust/engrenage`, which provides shared to
 - Preserve distinctions between missing values, `undefined`, `null` and other falsy values where the API distinguishes them.
 - Prefer `unknown` for data that must be narrowed. Use `any` only where a generic constraint or another supported type contract needs it; never replace it where that changes assignability or inference.
 - Document public contracts with concise JSDoc when needed: behavior, options, return values, mutation, timing and error semantics. Keep it accurate when behavior changes; never narrate the implementation.
-- Build-time constants are defined in the `define` key of `engrenage.config.ts`. `pnpm engrenage sync` generates their declarations in `env.d.ts`; never edit that block by hand.
+- Build-time constants are defined in the `define` key of `.config/engrenage.ts`. `pnpm engrenage sync` generates their declarations in `env.d.ts`; never edit that block by hand.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/verification.md -->
 
