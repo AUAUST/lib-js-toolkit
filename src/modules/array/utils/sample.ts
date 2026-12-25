@@ -1,5 +1,4 @@
-import { asArray } from "#modules/array/utils/asArray.ts";
-import { from } from "#modules/array/utils/from.ts";
+import { copyIterable } from "#modules/array/internals/copyIterable.ts";
 import { min } from "#modules/math/utils/min.ts";
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { randomInteger } from "#modules/random/utils/randomInteger.ts";
@@ -43,18 +42,18 @@ export function sample(
     throw new RangeError("Count must be a non-negative safe integer.");
   }
 
-  const array = asArray(iterable);
-  const positions = from(array.keys());
-  const size = min(count, positions.length);
-  const result: unknown[] = [];
+  const drawn = copyIterable(iterable);
+  const size = min(count, drawn.length);
 
   for (let index = 0; index < size; index++) {
-    const target = randomInteger(index, positions.length - 1);
-    const position = positions[target];
+    const target = randomInteger(index, drawn.length - 1);
+    const item = drawn[target];
 
-    positions[target] = positions[index];
-    result.push(array[position]);
+    drawn[target] = drawn[index];
+    drawn[index] = item;
   }
 
-  return result;
+  drawn.length = size;
+
+  return drawn;
 }

@@ -27,7 +27,11 @@ export function findIndex(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): number | undefined {
-  if (array != null) {
-    return array.findIndex(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.findIndex((item, index) => accepts(item, index));
 }

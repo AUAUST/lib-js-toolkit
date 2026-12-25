@@ -38,7 +38,11 @@ export function every(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): boolean | undefined {
-  if (array != null) {
-    return array.every(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.every((item, index) => accepts(item, index));
 }

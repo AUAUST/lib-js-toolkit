@@ -25,11 +25,12 @@ export function sortItemsBy(
   const read = toMemberReader(key);
   const keyed: KeyedItem[] = [];
   const unkeyed: unknown[] = [];
-  const undefinedItems: undefined[] = [];
+
+  let undefinedCount = 0;
 
   for (const item of items) {
     if (item === undefined) {
-      undefinedItems.push(item);
+      undefinedCount++;
 
       continue;
     }
@@ -51,11 +52,19 @@ export function sortItemsBy(
     return comparator(left.key, right.key);
   });
 
-  return [
-    ...keyed.map(({ item }) => {
-      return item;
-    }),
-    ...unkeyed,
-    ...undefinedItems,
-  ];
+  const sorted: unknown[] = [];
+
+  for (const { item } of keyed) {
+    sorted.push(item);
+  }
+
+  for (const item of unkeyed) {
+    sorted.push(item);
+  }
+
+  for (let index = 0; index < undefinedCount; index++) {
+    sorted.push(undefined);
+  }
+
+  return sorted;
 }

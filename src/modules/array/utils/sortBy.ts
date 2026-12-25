@@ -71,8 +71,8 @@ export function sortBy(
     options,
   );
 
-  for (const [index, item] of sorted.entries()) {
-    array[index] = item;
+  for (const [index, element] of sorted.entries()) {
+    array[index] = element;
   }
 
   for (let index = sorted.length; index < array.length; index++) {

@@ -41,4 +41,15 @@ describe("flatMap", () => {
     expectTypeOf(result).toEqualTypeOf<number[]>();
     expect(() => flatMap({} as never, () => [])).toThrow(TypeError);
   });
+
+  test("maps each item to a member given its name", () => {
+    const items = [{ tags: ["a", "b"], size: () => 1 }];
+    const tags = flatMap(items, "tags");
+    const sizes = flatMap(new Set(items), "size");
+
+    expect(tags).toEqual(["a", "b"]);
+    expect(sizes).toEqual([1]);
+    expectTypeOf(tags).toEqualTypeOf<string[]>();
+    expectTypeOf(sizes).toEqualTypeOf<number[]>();
+  });
 });

@@ -78,4 +78,15 @@ describe("flatMap", () => {
       }),
     ).toEqualTypeOf<IteratorObject<string, undefined> | undefined>();
   });
+
+  test("maps each value to a member given its name", () => {
+    const items = [{ tags: new Set([1, 2]), name: () => "ab" }];
+    const tags = flatMap(items, "tags");
+    const names = flatMap(items, "name");
+
+    expect([...tags]).toEqual([1, 2]);
+    expect([...names]).toEqual(["ab"]);
+    expectTypeOf(tags).toEqualTypeOf<IteratorObject<number, undefined>>();
+    expectTypeOf(names).toEqualTypeOf<IteratorObject<string, undefined>>();
+  });
 });

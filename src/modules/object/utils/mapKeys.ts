@@ -1,5 +1,6 @@
 import { resolveMappedKey } from "#modules/object/internals/resolveMappedKey.ts";
 import { keyMapper } from "#modules/object/utils/keyMapper.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 import type {
   Callee,
@@ -37,6 +38,20 @@ export type MappedSource<
         }
       : {};
 
+type MappedSymbol<Source> = Extract<keyof MappedSource<Source>, symbol>;
+
+/**
+ * A key the mapped forms visit: own enumerable, string or symbol.
+ */
+export type MappedSourceKey<Source> = ObjectKey<Source> | MappedSymbol<Source>;
+
+/**
+ * The value of a key the mapped forms visit.
+ */
+export type MappedSourceValue<Source> =
+  | ObjectValue<Source>
+  | MappedSource<Source>[MappedSymbol<Source>];
+
 type NormalizedMap<Map> = {
   [
     Key in keyof Map as Key extends PropertyKey ? ToRecordKey<Key> : never
@@ -60,9 +75,9 @@ export type FunctionMappedKey<Source, Mapper extends Callee> =
   | (true extends CallReturnType<Mapper> ? keyof Source : never);
 
 /**
- * Copies properties into a null-prototype record. Without a mapper, copies own
- * enumerable strings and symbols. With a mapper, visits enumerable string keys,
- * including inherited keys. Arrays produce records of indexed values.
+ * Copies own enumerable properties, string and symbol keyed, into a null-prototype
+ * record, under the key the mapper gives each when there is one. Arrays produce
+ * records of indexed values.
  *
  * @pure
  */
@@ -78,21 +93,21 @@ export function mapKeys<
   map: Map,
 ): {
   [
-    Key in keyof MappedSource<Source, false> as RecordMappedKey<Key, Map>
-  ]: MappedSource<Source, false>[Key];
+    Key in keyof MappedSource<Source> as RecordMappedKey<Key, Map>
+  ]: MappedSource<Source>[Key];
 };
 export function mapKeys<
   Source extends object,
   Mapper extends Callee<
     PropertyKey | boolean | null | undefined,
-    [key: ObjectKey<Source>, value: ObjectValue<Source>]
+    [key: MappedSourceKey<Source>, value: MappedSourceValue<Source>]
   >,
 >(
   source: Source,
   mapper: Mapper,
 ): Record<
-  ToRecordKey<FunctionMappedKey<MappedSource<Source, false>, Mapper>>,
-  ObjectValue<Source>
+  ToRecordKey<FunctionMappedKey<MappedSource<Source>, Mapper>>,
+  MappedSourceValue<Source>
 >;
 export function mapKeys(
   source: Record<string, any>,
@@ -109,7 +124,11 @@ export function mapKeys(source: any, map?: any) {
 
   const mapper = keyMapper(map);
 
-  for (const key in source) {
+  const sourceKeys = source == null
+    ? []
+    : ownEnumerableKeys<Record<string, any>>(source);
+
+  for (const key of sourceKeys) {
     const value = source[key];
 
     const mappedKey = resolveMappedKey(mapper(key, value), key);

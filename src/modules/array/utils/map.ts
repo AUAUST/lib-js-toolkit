@@ -77,5 +77,7 @@ export function map(
 
   const array = asArray(iterable);
 
-  return array.map(toMethodCaller(mapper, args));
+  const mapItem = toMethodCaller(mapper, args);
+
+  return array.map((item, index) => mapItem(item, index));
 }

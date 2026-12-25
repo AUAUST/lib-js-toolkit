@@ -33,7 +33,11 @@ export function findLast(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown {
-  if (array != null) {
-    return array.findLast(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.findLast((item, index) => accepts(item, index));
 }

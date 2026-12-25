@@ -8,8 +8,8 @@ describe("forEach", () => {
     const result = forEach(["a", "b"], fn);
 
     expect(result).toBeUndefined();
-    expect(fn).toHaveBeenNthCalledWith(1, "a", 0, ["a", "b"]);
-    expect(fn).toHaveBeenNthCalledWith(2, "b", 1, ["a", "b"]);
+    expect(fn).toHaveBeenNthCalledWith(1, "a", 0);
+    expect(fn).toHaveBeenNthCalledWith(2, "b", 1);
     expectTypeOf(forEach).returns.toBeVoid();
   });
 

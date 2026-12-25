@@ -27,7 +27,11 @@ export function findLastIndex(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): number | undefined {
-  if (array != null) {
-    return array.findLastIndex(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.findLastIndex((item, index) => accepts(item, index));
 }

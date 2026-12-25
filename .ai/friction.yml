@@ -9,6 +9,7 @@ taps:
   - {id: FR-1390fe, at: 2026-12-25T01:33:10Z, note: gh issue view hook refusal}
   - {id: FR-f4cf93, at: 2026-12-25T01:56:57Z, note: timeout missing on macOS}
   - {id: FR-a7b0bd, at: 2026-12-25T01:56:59Z, note: backlog hook refuses "$@"}
+  - {id: FR-e1d099, at: 2026-12-25T02:35:19Z, note: zsh = expansion}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing

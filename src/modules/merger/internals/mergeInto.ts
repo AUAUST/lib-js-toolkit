@@ -14,10 +14,6 @@ interface MergeState {
 const absent = Symbol("absent");
 const unchanged = Symbol("unchanged");
 
-function mergeableKeys(source: Mergeable): PropertyKey[] {
-  return ownEnumerableKeys(source).filter((key) => key !== "__proto__");
-}
-
 function copyOf(
   source: Mergeable,
   path: readonly PropertyKey[],
@@ -142,10 +138,38 @@ function mergeSourcesByRule(
   rule: MergeRule,
   state: MergeState,
 ): void {
-  const keys = new Set(sources.flatMap(mergeableKeys));
+  const keys = new Set<PropertyKey>();
+
+  for (const source of sources) {
+    for (const key of ownEnumerableKeys(source)) {
+      keys.add(key);
+    }
+  }
+
+  keys.delete("__proto__");
 
   for (const key of keys) {
     mergeKeyByRule(target, key, sources, path, rule, state);
+  }
+}
+
+function mergeSource(
+  target: Mergeable,
+  source: Mergeable,
+  path: readonly PropertyKey[],
+  state: MergeState,
+): void {
+  for (const key of ownEnumerableKeys(source)) {
+    if (key === "__proto__") {
+      continue;
+    }
+
+    const current = hasOwn(target, key) ? target[key] : absent;
+    const combined = combine(current, source[key], path, state);
+
+    if (combined !== unchanged) {
+      target[key] = combined;
+    }
   }
 }
 
@@ -162,14 +186,7 @@ function mergeSources(
   }
 
   for (const source of unseen) {
-    for (const key of mergeableKeys(source)) {
-      const current = hasOwn(target, key) ? target[key] : absent;
-      const combined = combine(current, source[key], [...path, key], state);
-
-      if (combined !== unchanged) {
-        target[key] = combined;
-      }
-    }
+    mergeSource(target, source, path, state);
   }
 }
 

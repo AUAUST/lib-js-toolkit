@@ -7,9 +7,12 @@ import {
   mapKeys,
   type FunctionMappedKey,
   type MappedSource,
+  type MappedSourceKey,
+  type MappedSourceValue,
   type RecordMappedKey,
 } from "#modules/object/utils/mapKeys.ts";
 import { mapValues } from "#modules/object/utils/mapValues.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 import type {
   Callee,
@@ -20,11 +23,9 @@ import type {
 } from "#types";
 
 /**
- * Copies properties into a null-prototype record, optionally mapping keys and
- * values. Mapping visits enumerable string keys, including inherited ones. With
- * only a value transformer, objects include every own string and symbol key,
- * including non-enumerables, and exclude inherited keys; arrays produce indexed
- * records. Without either mapper, copies own enumerable strings and symbols.
+ * Copies own enumerable properties, string and symbol keyed, into a
+ * null-prototype record, optionally mapping keys and values. Arrays produce
+ * records of indexed values.
  *
  * @pure
  */
@@ -62,34 +63,34 @@ export function map<
   transformer?: undefined,
 ): {
   [
-    Key in keyof MappedSource<Source, false> as RecordMappedKey<Key, Map>
-  ]: MappedSource<Source, false>[Key];
+    Key in keyof MappedSource<Source> as RecordMappedKey<Key, Map>
+  ]: MappedSource<Source>[Key];
 };
 export function map<
   Source extends Record<string, any>,
   Mapper extends Callee<
     PropertyKey | boolean | null | undefined,
-    [key: ObjectKey<Source>, value: ObjectValue<Source>]
+    [key: MappedSourceKey<Source>, value: MappedSourceValue<Source>]
   >,
 >(
   source: Source,
   mapper: Mapper,
 ): Record<
-  ToRecordKey<FunctionMappedKey<MappedSource<Source, false>, Mapper>>,
-  ObjectValue<Source>
+  ToRecordKey<FunctionMappedKey<MappedSource<Source>, Mapper>>,
+  MappedSourceValue<Source>
 >;
 export function map<
   Source extends Record<string, any>,
   Mapper extends Callee<
     PropertyKey | boolean | null | undefined,
-    [key: ObjectKey<Source>, value: ObjectValue<Source>]
+    [key: MappedSourceKey<Source>, value: MappedSourceValue<Source>]
   >,
   Transformer extends Callee<
     any,
     [
-      value: ObjectValue<Source>,
-      key: ToRecordKey<FunctionMappedKey<MappedSource<Source, false>, Mapper>>,
-      sourceKey: ObjectKey<Source>,
+      value: MappedSourceValue<Source>,
+      key: ToRecordKey<FunctionMappedKey<MappedSource<Source>, Mapper>>,
+      sourceKey: MappedSourceKey<Source>,
     ]
   >,
 >(
@@ -97,7 +98,7 @@ export function map<
   mapper: Mapper,
   transformer: Transformer,
 ): Record<
-  ToRecordKey<FunctionMappedKey<MappedSource<Source, false>, Mapper>>,
+  ToRecordKey<FunctionMappedKey<MappedSource<Source>, Mapper>>,
   CallReturnType<Transformer>
 >;
 export function map<
@@ -108,9 +109,9 @@ export function map<
   Transformer extends Callee<
     any,
     [
-      value: ObjectValue<Source>,
-      key: RecordMappedKey<keyof MappedSource<Source, false>, Map>,
-      sourceKey: ObjectKey<Source>,
+      value: MappedSourceValue<Source>,
+      key: RecordMappedKey<keyof MappedSource<Source>, Map>,
+      sourceKey: MappedSourceKey<Source>,
     ]
   >,
 >(
@@ -119,7 +120,7 @@ export function map<
   transformer?: Transformer,
 ): {
   [
-    Key in keyof MappedSource<Source, false> as RecordMappedKey<Key, Map>
+    Key in keyof MappedSource<Source> as RecordMappedKey<Key, Map>
   ]: CallReturnType<Transformer>;
 };
 export function map(
@@ -154,7 +155,7 @@ export function map(
 
   const mapped = toNullPrototype<Record<PropertyKey, any>>();
 
-  for (const key in source) {
+  for (const key of ownEnumerableKeys(source)) {
     const actualKey = resolveMappedKey(mapper(key, source[key]), key);
 
     if (actualKey === undefined) {

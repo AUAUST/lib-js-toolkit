@@ -131,7 +131,7 @@ describe("mapValues", () => {
     expect(mapValues(symbolsOnly, (value) => value * 2)[marker]).toBe(4);
   });
 
-  test("visits every own object key and copies fresh writable properties", () => {
+  test("visits own enumerable keys and copies fresh writable properties", () => {
     const marker = Symbol("marker");
     const hiddenMarker = Symbol("hidden");
     const inheritedMarker = Symbol("inherited");
@@ -180,11 +180,11 @@ describe("mapValues", () => {
 
     const copied = mapValues(source);
 
-    expect(calls).toEqual(Reflect.ownKeys(source));
+    expect(calls).toEqual(["visible", marker]);
 
     for (const output of [result, copied]) {
       expect(Object.getPrototypeOf(output)).toBeNull();
-      expect(Reflect.ownKeys(output)).toEqual(Reflect.ownKeys(source));
+      expect(Reflect.ownKeys(output)).toEqual(["visible", marker]);
       expect(output.visible).toBe(nested);
 
       for (const key of Reflect.ownKeys(output)) {

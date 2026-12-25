@@ -27,7 +27,11 @@ export function some(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): boolean | undefined {
-  if (array != null) {
-    return array.some(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.some((item, index) => accepts(item, index));
 }

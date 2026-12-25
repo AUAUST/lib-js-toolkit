@@ -1,3 +1,4 @@
+import { isFunction } from "#modules/function/guards/isFunction.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -12,7 +13,17 @@ export function forEach<Items extends readonly unknown[]>(
   array: Maybe<Items>,
   fn: (value: Items[number], index: number) => unknown,
 ): void {
-  if (array != null) {
-    Reflect.apply(Array.prototype.forEach, array, [fn]);
+  if (array == null) {
+    return;
   }
+
+  if (!isFunction(fn)) {
+    throw new TypeError("Expected a function.");
+  }
+
+  Reflect.apply(Array.prototype.forEach, array, [
+    (item: Items[number], index: number) => {
+      fn(item, index);
+    },
+  ]);
 }

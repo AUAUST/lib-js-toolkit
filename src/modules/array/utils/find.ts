@@ -33,7 +33,11 @@ export function find(
   array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown {
-  if (array != null) {
-    return array.find(toMemberReader(predicate));
+  if (array == null) {
+    return;
   }
+
+  const accepts = toMemberReader(predicate);
+
+  return array.find((item, index) => accepts(item, index));
 }

@@ -99,7 +99,7 @@ describe("mapKeys", () => {
     expect(isArray(copied)).toBe(false);
   });
 
-  test("copies symbols only when no mapper is supplied", () => {
+  test("maps own enumerable keys alone, symbols included", () => {
     const marker = Symbol("marker");
 
     const source = {
@@ -109,17 +109,32 @@ describe("mapKeys", () => {
 
     const copied = mapKeys(source);
 
+    const heir = Object.create(
+      {
+        inherited: 1,
+      },
+      {
+        hidden: { value: 2 },
+      },
+    );
+
+    expect(mapKeys(heir, () => true)).toEqual({});
+
     const result = mapKeys(source, (key, value) => {
-      expectTypeOf(key).toEqualTypeOf<"entry">();
-      expectTypeOf(value).toEqualTypeOf<number>();
+      expectTypeOf(key).toEqualTypeOf<"entry" | typeof marker>();
+      expectTypeOf(value).toEqualTypeOf<number | string>();
 
       return true;
     });
 
     expectTypeOf(copied).toEqualTypeOf<typeof source>();
-    expectTypeOf(result).toEqualTypeOf<Record<"entry", number>>();
+
+    expectTypeOf(result).toEqualTypeOf<
+      Record<"entry" | typeof marker, number | string>
+    >();
+
     expect(copied[marker]).toBe("symbol value");
-    expect(Reflect.ownKeys(result)).toEqual(["entry"]);
+    expect(Reflect.ownKeys(result)).toEqual(["entry", marker]);
   });
 
   test("normalizes numeric source and destination names", () => {

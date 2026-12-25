@@ -89,4 +89,10 @@ describe("map", () => {
     expect(() => map("ab", String)).toThrow(TypeError);
     expect(() => map({} as never, String)).toThrow(TypeError);
   });
+
+  test("passes a callback two arguments", () => {
+    const [received] = map(["a"], (...args) => args);
+
+    expect(received).toEqual(["a", 0]);
+  });
 });

@@ -92,7 +92,7 @@ describe("map", () => {
     });
   });
 
-  test("omits source symbols when mapping while allowing symbol destinations", () => {
+  test("maps source symbols and allows symbol destinations", () => {
     const sourceSymbol = Symbol("source");
     const destinationSymbol = Symbol("destination");
 
@@ -109,9 +109,13 @@ describe("map", () => {
         entry: destinationSymbol,
       },
       (value, key, sourceKey) => {
-        expectTypeOf(value).toEqualTypeOf<number>();
-        expectTypeOf(key).toEqualTypeOf<typeof destinationSymbol>();
-        expectTypeOf(sourceKey).toEqualTypeOf<"entry">();
+        expectTypeOf(value).toEqualTypeOf<number | string>();
+
+        expectTypeOf(key).toEqualTypeOf<
+          typeof destinationSymbol | typeof sourceSymbol
+        >();
+
+        expectTypeOf(sourceKey).toEqualTypeOf<"entry" | typeof sourceSymbol>();
 
         return String(value);
       },
@@ -121,14 +125,15 @@ describe("map", () => {
 
     expectTypeOf(result).toEqualTypeOf<{
       [destinationSymbol]: string;
+      [sourceSymbol]: string;
     }>();
 
     expect(copied[sourceSymbol]).toBe("symbol value");
-    expect(Reflect.ownKeys(result)).toEqual([destinationSymbol]);
+    expect(Reflect.ownKeys(result)).toEqual([destinationSymbol, sourceSymbol]);
     expect(result[destinationSymbol]).toBe("4");
   });
 
-  test("maps every own object key when delegating value transformation", () => {
+  test("maps own enumerable keys when delegating value transformation", () => {
     const marker = Symbol("marker");
     const inheritedMarker = Symbol("inherited");
     const prototype = { inherited: 3, [inheritedMarker]: 4 };
@@ -149,11 +154,11 @@ describe("map", () => {
       return value * 2;
     });
 
-    expect(visited).toEqual(["entry", marker]);
+    expect(visited).toEqual([marker]);
 
     expectTypeOf(result).toEqualTypeOf<{ entry: number; [marker]: number }>();
-    expect(result).toEqual({ entry: 2, [marker]: 4 });
-    expect(Reflect.ownKeys(result)).toEqual(["entry", marker]);
+    expect(result).toEqual({ [marker]: 4 });
+    expect(Reflect.ownKeys(result)).toEqual([marker]);
 
     function generic<Source extends Record<PropertyKey, number>>(
       source: Source,
@@ -198,7 +203,7 @@ describe("map", () => {
     expect(Object.getPrototypeOf(result)).toBe(null);
     expect(result.count).toBe("2");
     expect(result[marker]).toBe("3");
-    expect(result).toHaveProperty("length", "0");
+    expect(result).not.toHaveProperty("length");
     expect(source.count).toBe(2);
     expect(source()).toBe(1);
     expect(map(source)).toBe(source);

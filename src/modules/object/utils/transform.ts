@@ -5,21 +5,11 @@ import { keyMapper } from "#modules/object/utils/keyMapper.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 import { transformKeys } from "#modules/object/utils/transformKeys.ts";
 import { transformValues } from "#modules/object/utils/transformValues.ts";
+import type {
+  FunctionMappedKey,
+  RecordMappedKey,
+} from "#modules/object/utils/mapKeys.ts";
 import type { Callee, CallReturnType } from "#types";
-
-type RecordMappedKey<Key, Map> = Map extends object
-  ? Key extends keyof Map
-    ? Map[Key] extends false
-      ? never
-      : Map[Key] extends PropertyKey
-        ? Map[Key]
-        : Key
-    : Key
-  : Key;
-
-type FunctionMappedKey<Target, Mapper extends Callee> =
-  | Exclude<CallReturnType<Mapper>, boolean | undefined>
-  | (true extends CallReturnType<Mapper> ? keyof Target : never);
 
 /** @pure */
 export function transform<Target extends Record<string, any>>(

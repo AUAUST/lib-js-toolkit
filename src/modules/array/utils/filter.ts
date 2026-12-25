@@ -81,5 +81,7 @@ export function filter(
 
   const array = asArray(iterable);
 
-  return array.filter(toMemberReader(predicate));
+  const accepts = toMemberReader(predicate);
+
+  return array.filter((item, index) => accepts(item, index));
 }

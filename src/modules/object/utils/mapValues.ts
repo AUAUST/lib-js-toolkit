@@ -1,15 +1,13 @@
-import { isArray } from "#modules/array/guards/isArray.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { isContainer } from "#modules/guard/guards/isContainer.ts";
-import { ownKeys } from "#modules/object/utils/ownKeys.ts";
+import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 import type { MappedSource } from "#modules/object/utils/mapKeys.ts";
 import type { Callee, ObjectKey, ObjectValue } from "#types";
 
 /**
- * Copies every own string and symbol property, including non-enumerable ones,
- * into a null-prototype record of writable transformed values. Inherited object
- * properties are excluded. Arrays and strings produce indexed records.
+ * Copies own enumerable properties, string and symbol keyed, into a
+ * null-prototype record of writable transformed values. Arrays and strings
+ * produce indexed records.
  *
  * @pure
  */
@@ -48,21 +46,15 @@ export function mapValues(
   transformer?: Callee<any, [value: any, key: PropertyKey, sourceKey: string]>,
 ): Record<string, any>;
 export function mapValues(source: any, transform: Callee = (value) => value) {
-  const objectSource = isContainer(source) && !isArray(source);
-
   const result = toNullPrototype<Record<PropertyKey, any>>();
 
   const transformer = toFunction(transform);
 
-  if (objectSource) {
-    for (const key of ownKeys(source)) {
-      result[key] = transformer(source[key], key, key);
-    }
+  const sourceKeys = source == null
+    ? []
+    : ownEnumerableKeys<Record<PropertyKey, any>>(source);
 
-    return result;
-  }
-
-  for (const key in source) {
+  for (const key of sourceKeys) {
     result[key] = transformer(source[key], key, key);
   }
 

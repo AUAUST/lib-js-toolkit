@@ -12,7 +12,7 @@ describe("filter", () => {
 
     expect(result).toEqual([2, 4]);
     expect(source).toEqual([1, 2, 3, 4]);
-    expect(predicate).toHaveBeenNthCalledWith(3, 3, 2, source);
+    expect(predicate).toHaveBeenNthCalledWith(3, 3, 2);
   });
 
   test("narrows with a type predicate and accepts readonly arrays", () => {
@@ -68,7 +68,7 @@ describe("filter", () => {
 
     expect(result).toEqual([2, 4]);
     expectTypeOf(result).toEqualTypeOf<number[]>();
-    expect(predicate).toHaveBeenNthCalledWith(3, 3, 2, [1, 2, 3, 4]);
+    expect(predicate).toHaveBeenNthCalledWith(3, 3, 2);
     expect(() => filter({} as never, Boolean)).toThrow(TypeError);
   });
 });

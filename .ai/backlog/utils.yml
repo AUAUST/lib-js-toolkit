@@ -126,15 +126,6 @@ entries:
     leads:
       - extendo src/engine/utils/splitSettled.ts, two sites each wrapping Promise.allSettled; engrenage calls Promise.allSettled in three operations, with no splitSettled (scans, 2026-12-25)
     created: 2026-12-06T15:25:04Z
-  - id: BL-834427
-    title: array and iterable flatMap lack the property-name shorthand filterMap and pluck take
-    sites:
-      - src/modules/array/utils/flatMap.ts
-      - src/modules/iterable/utils/flatMap.ts
-    want: flatMap(items, "name") reads each member via memberValue and flattens the result, replacing a flatPluck helper
-    facts:
-      - filterMap, filter and pluck accept a property name through memberValue; flatMap accepts none (src/modules/array/utils/)
-    created: 2026-12-07T13:36:23Z
   - id: BL-c8461f
     title: object.defined, object.filter and array.assemble widen literal types where their result fills a typed slot
     sites:
@@ -344,3 +335,12 @@ entries:
     leads:
       - No consumer seen passing capitalized or unaccent; the storefront calls replaceEach once, options unread (string types audit, 98d35912)
     created: 2026-12-25T02:18:23Z
+  - id: BL-46eb8a
+    title: ensure and ensure.not omit the received value from their default messages
+    sites:
+      - src/modules/ensure/utils/ensure.ts
+      - src/modules/ensure/utils/not.ts
+    want: the received value reported, as assert does, once checks shared across modules have a home (BL-f6cc8d)
+    facts:
+      - receivedMessage sits in assert internals, which no other module may import (src/modules/assert/internals/receivedMessage.ts, df453e5c)
+    created: 2026-12-25T02:35:21Z

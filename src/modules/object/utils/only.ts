@@ -1,5 +1,5 @@
-import { only as onlyItem } from "#modules/array/utils/only.ts";
 import { entries } from "#modules/object/utils/entries.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 import type { ObjectEntry } from "#types";
 
 /**
@@ -13,5 +13,5 @@ import type { ObjectEntry } from "#types";
 export function only<Target extends {}>(
   target: Target,
 ): ObjectEntry<Target> | undefined {
-  return onlyItem(entries(target));
+  return keys(target).length === 1 ? entries(target)[0] : undefined;
 }

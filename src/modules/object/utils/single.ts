@@ -1,4 +1,5 @@
 import { entries } from "#modules/object/utils/entries.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 import type { ObjectEntry } from "#types";
 
 /**
@@ -10,13 +11,13 @@ import type { ObjectEntry } from "#types";
  * @pure
  */
 export function single<Target extends {}>(target: Target): ObjectEntry<Target> {
-  const found = entries(target);
+  const { length } = keys(target);
 
-  if (found.length !== 1) {
+  if (length !== 1) {
     throw new RangeError(
-      `Expected exactly one entry, found ${found.length === 0 ? "none" : "several"}.`,
+      `Expected exactly one entry, found ${length === 0 ? "none" : "several"}.`,
     );
   }
 
-  return found[0];
+  return entries(target)[0];
 }
