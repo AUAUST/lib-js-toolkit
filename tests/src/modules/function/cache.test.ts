@@ -16,7 +16,7 @@ describe("cache", () => {
   });
 
   test.for(primitiveValues)(
-    "caches primitive key %s only when enabled",
+    "caches primitive key %s unless disabled",
     (key) => {
       for (const cachePrimitives of [false, true]) {
         const { freshObject: callback } = createSpies();
@@ -39,7 +39,11 @@ describe("cache", () => {
 
   test("keeps object keys when primitive caching is disabled", () => {
     const { freshObject: callback } = createSpies();
-    const fn = cache(callback);
+
+    const fn = cache(callback, {
+      cachePrimitives: false,
+    });
+
     const key = {};
     const result = fn(key);
 
@@ -64,11 +68,12 @@ describe("cache", () => {
       });
 
       const first = fn(1);
+      const cached = cachePrimitives ?? true;
 
-      expect(fn(1) === first).toBe(!!cachePrimitives);
-      expect(fn.has("1")).toBe(!!cachePrimitives);
-      expect(fn.value("1")).toBe(cachePrimitives ? first : undefined);
-      expect(callback).toHaveBeenCalledTimes(cachePrimitives ? 1 : 2);
+      expect(fn(1) === first).toBe(cached);
+      expect(fn.has("1")).toBe(cached);
+      expect(fn.value("1")).toBe(cached ? first : undefined);
+      expect(callback).toHaveBeenCalledTimes(cached ? 1 : 2);
       expectTypeOf(fn.has).parameter(0).toEqualTypeOf<string>();
     },
   );

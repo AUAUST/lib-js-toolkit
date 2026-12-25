@@ -1,4 +1,6 @@
 import { toPromise } from "#modules/async/utils/toPromise.ts";
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { toCachedOptions } from "#modules/function/internals/toCachedOptions.ts";
 import { toKeying } from "#modules/function/internals/toKeying.ts";
 import {
@@ -8,7 +10,6 @@ import {
   type KeyResolver,
 } from "#modules/function/utils/cache.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { assign } from "#modules/object/utils/assign.ts";
 import type {
   Callee,
   CallParameters,
@@ -81,10 +82,9 @@ interface CacheEntry {
 /**
  * Caches asynchronous results with the key semantics and options of `cache()`.
  * Calls share one promise until fulfillment, then return the value synchronously.
- * Unlike `cache()`, primitive keys are cached by default. `value()` exposes only
- * fulfilled values. Rejected entries are removed so calls can retry; synchronous
- * resolver errors propagate without creating an entry. Clearing or deleting
- * pending entries does not cancel or restore them.
+ * `value()` exposes only fulfilled values. Rejected entries are removed so calls
+ * can retry; synchronous resolver errors propagate without creating an entry.
+ * Clearing or deleting pending entries does not cancel or restore them.
  *
  * @pure
  */
@@ -103,7 +103,7 @@ export function cacheAsync(
   closure: Callee,
   options: CachedOptions | Callee = {},
 ): CachedAsync<Callee> {
-  const { cachePrimitives = true, resolveKey } = toCachedOptions(options);
+  const { cachePrimitives, resolveKey } = toCachedOptions(options);
 
   const { keyFor, isBypassed } = toKeying(resolveKey);
 
@@ -174,14 +174,17 @@ export function cacheAsync(
     return entries.value(key)?.fulfilled === true;
   }
 
-  return assign(cached, {
-    keyFor,
-    clear: entries.clear,
-    value,
-    promise,
-    pending,
-    settled,
-    has: entries.has,
-    delete: entries.delete,
-  }) as CachedAsync<Callee>;
+  return compose(
+    cached,
+    methods({
+      keyFor,
+      clear: entries.clear,
+      value,
+      promise,
+      pending,
+      settled,
+      has: entries.has,
+      delete: entries.delete,
+    }),
+  ) as CachedAsync<Callee>;
 }

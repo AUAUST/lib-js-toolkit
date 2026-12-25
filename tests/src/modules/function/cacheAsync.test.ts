@@ -8,6 +8,7 @@ import {
   cacheAsync as cachedAsyncSubpath,
   type CachedAsync,
 } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 import { primitiveValues } from "#tests/fixtures/values.ts";
@@ -354,5 +355,9 @@ describe("cacheAsync", () => {
     expect(sync(key)).toBe(2);
     expectTypeOf(nullary.has).parameter(0).toEqualTypeOf<undefined>();
     expectTypeOf(sync).returns.toEqualTypeOf<2 | Promise<2>>();
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(cacheAsync(() => 1))).toEqual([]);
   });
 });

@@ -72,10 +72,10 @@ export interface CachedOptions<Closure extends Callee = Callee, Key = unknown> {
   resolveKey?: KeyResolver<Closure, Key> | undefined;
 
   /**
-   * Caches primitive keys in a strong Map when true. These entries remain until
-   * explicitly deleted or cleared.
+   * Caches primitive keys in a strong Map, whose entries remain until explicitly
+   * deleted or cleared. When false, calls with a primitive key bypass the cache.
    *
-   * @default false
+   * @default true
    */
   cachePrimitives?: boolean | undefined;
 }
@@ -83,8 +83,7 @@ export interface CachedOptions<Closure extends Callee = Callee, Key = unknown> {
 /**
  * Caches results by the first argument, weakly for object and function keys. A
  * key resolver can override the first argument; undefined bypasses the cache.
- * Passing a key resolver directly enables primitive caching. In options,
- * `resolveKey` leaves `cachePrimitives` false by default.
+ * Primitive keys are held strongly, unless `cachePrimitives` is false.
  *
  * @pure
  */
@@ -103,7 +102,7 @@ export function cache(
   closure: Callee,
   options: CachedOptions | Callee = {},
 ): Cached<Callee> {
-  const { cachePrimitives = false, resolveKey } = toCachedOptions(options);
+  const { cachePrimitives = true, resolveKey } = toCachedOptions(options);
 
   const primitives = cachePrimitives ? new Map<unknown, unknown>() : undefined;
 
