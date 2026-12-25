@@ -1,9 +1,10 @@
 /* eslint-disable prefer-rest-params -- allows #113's allocation-free dispatch */
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { join } from "#modules/array/utils/join.ts";
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { otherObjectsLeaf, typeParents } from "#modules/guard/constants";
-import { assign } from "#modules/object/utils/assign.ts";
 import { create } from "#modules/object/utils/create.ts";
 import { entries } from "#modules/object/utils/entries.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
@@ -354,7 +355,10 @@ export function overload(traps: Readonly<Record<string, unknown>>): unknown {
     return table[typeLeafOf(value)] !== undefined;
   }
 
-  return assign(overloaded, {
-    handles,
-  });
+  return compose(
+    overloaded,
+    methods({
+      handles,
+    }),
+  );
 }

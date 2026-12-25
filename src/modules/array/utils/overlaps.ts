@@ -3,9 +3,9 @@ import type { Maybe } from "#types";
 
 /**
  * Tells whether any item of an array is among `candidates`, stopping at the
- * first match. `candidates` is a set-like read through its `has`, or an
- * iterable compared by SameValueZero so `NaN` matches `NaN`. A nullish array
- * returns `undefined`.
+ * first match. `candidates` is a set-like read through its `has`, or an iterable
+ * compared by SameValueZero so `NaN` matches `NaN`. Holes are skipped. A nullish
+ * array returns `undefined`.
  *
  * @throws {TypeError} when `candidates` is neither iterable nor set-like.
  * @pure

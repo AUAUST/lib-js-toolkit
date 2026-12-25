@@ -9,6 +9,7 @@ import {
 } from "vitest";
 
 import { throttle, type Throttled } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 describe("throttle", () => {
@@ -185,5 +186,9 @@ describe("throttle", () => {
 
     expect(closure.mock.calls).toEqual([[1], [2]]);
     expect(hijack).not.toHaveBeenCalled();
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(throttle(() => 1, 0))).toEqual([]);
   });
 });

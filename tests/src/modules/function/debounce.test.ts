@@ -9,6 +9,7 @@ import {
 } from "vitest";
 
 import { debounce } from "@auaust/toolkit/function";
+import { keys } from "@auaust/toolkit/object";
 import { callable } from "@auaust/toolkit/protocol";
 
 describe("debounce", () => {
@@ -155,5 +156,9 @@ describe("debounce", () => {
     vi.advanceTimersByTime(0);
 
     expect(callback).toHaveBeenCalledExactlyOnceWith(1);
+  });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(debounce(() => 1, 0))).toEqual([]);
   });
 });

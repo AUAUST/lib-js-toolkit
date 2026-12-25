@@ -268,4 +268,8 @@ describe("overload", () => {
 
     expectTypeOf(incompatible(...args)).toEqualTypeOf<number | string>();
   });
+
+  test("defines its members non-enumerable, as class members", () => {
+    expect(keys(overload({ string: () => 1 }))).toEqual([]);
+  });
 });

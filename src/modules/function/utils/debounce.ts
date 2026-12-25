@@ -1,6 +1,7 @@
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { assign } from "#modules/object/utils/assign.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
 export type Debounced<Closure extends Callee> = ((
@@ -103,9 +104,12 @@ export function debounce<Closure extends Callee>(
     Reflect.apply(resolved, this, args);
   }
 
-  return assign(debounced, {
-    cancel,
-    flush,
-    immediate,
-  });
+  return compose(
+    debounced,
+    methods({
+      cancel,
+      flush,
+      immediate,
+    }),
+  );
 }

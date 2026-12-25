@@ -14,9 +14,9 @@ describe("hasProperty", () => {
 });
 
 describe("propertyEquals", () => {
-  test("compares with ===", () => {
+  test("compares by SameValueZero", () => {
     expect(propertyEquals("a", 1)({ a: 1 })).toBe(true);
-    expect(propertyEquals("a", NaN)({ a: NaN })).toBe(false);
+    expect(propertyEquals("a", NaN)({ a: NaN })).toBe(true);
   });
 });
 

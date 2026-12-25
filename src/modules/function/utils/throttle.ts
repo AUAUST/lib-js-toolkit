@@ -1,7 +1,8 @@
+import { compose } from "#modules/composer/utils/compose.ts";
+import { methods } from "#modules/composer/utils/methods.ts";
 import { toDelay } from "#modules/function/internals/toDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
 import { max } from "#modules/math/utils/max.ts";
-import { assign } from "#modules/object/utils/assign.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
 export type Throttled<Closure extends Callee> = ((
@@ -80,9 +81,12 @@ export function throttle<Closure extends Callee>(
     return max(throttledUntil - now, 0);
   }
 
-  return assign(throttled, {
-    reset,
-    immediate,
-    remaining,
-  });
+  return compose(
+    throttled,
+    methods({
+      reset,
+      immediate,
+      remaining,
+    }),
+  );
 }

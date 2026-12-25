@@ -39,4 +39,10 @@ describe("createWhen", () => {
       (candidate) => expectTypeOf(candidate).toEqualTypeOf<unknown>(),
     );
   });
+
+  test("resolves a null true branch, an undefined one to the candidate", () => {
+    expect(whenString("a", null)).toBe(null);
+    expect(whenString("a", undefined)).toBe("a");
+    expectTypeOf(whenString("a", null)).toEqualTypeOf<null | undefined>();
+  });
 });

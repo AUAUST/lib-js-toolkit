@@ -1,5 +1,5 @@
 import { StateError } from "#errors/StateError.ts";
-import { toArray } from "#modules/array/utils/toArray.ts";
+import { isArray } from "#modules/array/guards/isArray.ts";
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type {
@@ -189,18 +189,25 @@ export function compose(
       continue;
     }
 
-    for (const entry of toArray(input)) {
-      const { name, ...descriptor } = entry;
-
-      if (hasOwn(target, name)) {
-        throw new StateError(
-          `Existing property ${String(name)} cannot be composed on target.`,
-        );
+    if (isArray(input)) {
+      for (const entry of input) {
+        defineEntry(target, entry);
       }
-
-      defineProperty(target, name, descriptor);
+    } else {
+      defineEntry(target, input);
     }
   }
 
   return target;
+}
+
+/** @confined */
+function defineEntry(target: object, entry: PropertyComposer): void {
+  if (hasOwn(target, entry.name)) {
+    throw new StateError(
+      `Existing property ${String(entry.name)} cannot be composed on target.`,
+    );
+  }
+
+  defineProperty(target, entry.name, entry);
 }
