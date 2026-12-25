@@ -34,4 +34,12 @@ describe("pullBy", () => {
       new TypeError("Expected an array."),
     );
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(pullBy(sparse, (item) => item === 2)).toEqual([2]);
+    expect(sparse).toEqual([1, 1]);
+  });
 });

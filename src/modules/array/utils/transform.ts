@@ -1,20 +1,11 @@
 import { assertArray } from "#modules/array/internals/assertArray.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callMethod } from "#modules/function/utils/callMethod.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMethodCaller } from "#modules/general/utils/toMethodCaller.ts";
 import type {
   Maybe,
   MethodName,
   MethodParameters,
   MethodReturnType,
 } from "#types";
-
-// @debt `MethodHolder` and the method-name dispatch duplicate `array.map` and `iterable.map`; one shared definition would own them.
-// @debt The implementation signature types items as method holders so `callMethod` accepts any property key; the overloads hold the real contract.
-type MethodHolder = Record<
-  PropertyKey,
-  (...args: readonly unknown[]) => unknown
->;
 
 /**
  * Maps each item of an array in place, passing it with its index, and returns
@@ -52,7 +43,7 @@ export function transform<
 ):
   { [Index in keyof Items]: MethodReturnType<Items[number], Name> } | undefined;
 export function transform(
-  array: Maybe<MethodHolder[]>,
+  array: Maybe<unknown[]>,
   mapper: ((value: unknown, index: number) => unknown) | PropertyKey,
   ...args: readonly unknown[]
 ): unknown[] | undefined {
@@ -62,9 +53,7 @@ export function transform(
 
   assertArray(array);
 
-  if (!isFunction(mapper) && !isPropertyKey(mapper)) {
-    throw new TypeError("Expected a mapper function or a method name.");
-  }
+  const mapItem = toMethodCaller(mapper, args);
 
   const output: unknown[] = array;
 
@@ -73,9 +62,7 @@ export function transform(
       continue;
     }
 
-    output[index] = isFunction(mapper)
-      ? mapper(array[index], index)
-      : callMethod(array[index], mapper, ...args);
+    output[index] = mapItem(array[index], index);
   }
 
   return output;

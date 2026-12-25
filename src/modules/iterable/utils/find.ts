@@ -1,10 +1,6 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Returns the first value of an iterable the predicate accepts, or `undefined`
@@ -32,7 +28,7 @@ export function find<Input>(
   predicate: ((value: Input, index: number) => unknown) | keyof Input,
 ): Input | undefined;
 export function find(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown {
   if (iterable == null) {
@@ -43,15 +39,7 @@ export function find(
     throw new TypeError("Expected an iterable.");
   }
 
-  if (isFunction(predicate)) {
-    return findValue(iterable, predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return findValue(iterable, (value) => memberValue(value, predicate));
+  return findValue(iterable, toMemberReader(predicate));
 }
 
 function findValue<Input>(

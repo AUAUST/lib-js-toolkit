@@ -1,6 +1,10 @@
 purpose: runtime utilities under `src/utils/` and the planned domains, including missing helpers, conversion and native feature policies.
 taps:
   - {id: BL-f6cc8d, at: 2026-12-06T14:01:45Z, note: Hand-rolled assertions throw TypeError instead of AssertionError}
+  - {id: BL-8e7709, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
+  - {id: BL-53f221, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
+  - {id: BL-f6cc8d, at: 2026-12-25T02:14:42Z, note: "The project map grants no import of another module's internals, so an owner shared across modules needs a structure change first"}
+  - {id: BL-12fa4e, at: 2026-12-25T02:18:20Z, note: "Five more unused publicly: CamelCasedWords, CapitalizedWords, LowercaseWords, CapitalizedJoinedWords, LowercaseJoinedWords in src/modules/string/types"}
 entries:
   - id: BL-693c63
     title: No automated check for missing native helpers
@@ -44,14 +48,6 @@ entries:
     created: 2026-12-05T20:11:38Z
     why: "A lazy counterpart of `merger(closure)` in the `merger` module, deferred from AUAUST/lib-js-toolkit#160 (user decision, 2026-11-16): `lazyMerge` resolving each key through a custom rule."
     done: a use needs it, or obsolete if none appears by the end of the merge.
-  - id: BL-921c2f
-    title: Array subject validation
-    why: "`array.clear` rejects a non-array with a `TypeError` (user decision, AUAUST/lib-js-toolkit#145); `retain`, `pullBy`, `filter`, `some` accept any object and `overlaps` any iterable, so mutating helpers can shrink an array-like (`@debt` at `src/modules/array/utils/retain.ts:9` proposes rejecting non-arrays in `retain`, with a changeset). AUAUST/lib-js-toolkit#296 question 1 aligns keyer validation with this policy."
-    want: One policy for non-array subjects across `array` helpers, at least the mutating ones.
-    done: decided and applied, or the divergence is accepted.
-    leads:
-      - BL-f6cc8d's planned policy owns this choice; array.clear's TypeError is its precedent (analyser, 2026-12-06)
-    created: 2026-12-05T20:11:38Z
   - id: BL-53f221
     title: Size and count validation
     why: Positive safe-integer sizes (`array.chunk`, `iterable.chunk`, `string.chunk`) and non-negative safe-integer counts (`array.sample`, `general.count`, `random.randomIntegers`) are each checked inline, with diverging `RangeError` wording ("A chunk size must…", "Count must…", "A count must…"); `@debt` markers at each site.
@@ -110,20 +106,6 @@ entries:
       - "#119 settles the class: invalid arguments throw native TypeError or RangeError, AssertionError only for assert and ensure (#119 Settled, 2026-10-31)"
       - "readonly.ts:58 and md5.ts:17 hand-roll argument checks; using assert helpers there would contradict #119 unless this policy allows it (curation triage)"
     created: 2026-12-06T13:51:09Z
-  - id: BL-53ffe4
-    title: Debt markers may describe no shortfall
-    sites:
-      - src/modules/iterable/utils/flat.ts:5
-      - src/modules/array/utils/every.ts:7
-      - src/modules/iterable/utils/every.ts:11
-    why: At toolkit's level, casts, overloads and type tricks making helpers more helpful and factual are not debt; not.ts:18's cast is valid (user, 2026-12-06)
-    want: flat and every markers judged stale or live; not.ts and assertMinLength markers removed (2026-12-06)
-    facts:
-      - not.ts, assertMinLength.ts and flat.ts markers describe no shortfall the ideal code removes (curation debt analysers, 2026-12-06)
-    leads:
-      - "every nullish markers: a type predicate cannot return undefined, a language limit (curation triage, 2026-12-06)"
-      - "removal waits on the agent-records Debt rule conflict: tool-accepting changes vs ideal-code judgement (curation triage, 2026-12-06)"
-    created: 2026-12-06T13:51:09Z
   - id: BL-8d84a6
     title: Factory helpers tag their returned function's effect instead of their own
     sites:
@@ -140,19 +122,6 @@ entries:
     leads:
       - defer is confined for calling assign on the promise it creates itself, a fresh value (64c04a6c)
     created: 2026-12-06T14:47:02Z
-  - id: BL-23921e
-    title: insert throws TypeError where forward throws StateError for the same owned-key conflict
-    sites:
-      - src/modules/object/utils/insert.ts
-      - src/modules/composer/utils/compose.ts
-      - src/modules/composer/utils/compose.ts
-      - AUAUST/lib-js-toolkit#136
-    want: One error class for an owned-key conflict across helpers
-    facts:
-      - "Four owned-key conflict policies exist: redefine (compose), StateError (forward), TypeError (insert), skip (136 composition analysis, 2026-12-06)"
-    leads:
-      - "input to #136's composer and forwarder reconciliation, being designed (analyser, 2026-12-06)"
-    created: 2026-12-06T15:03:32Z
   - id: BL-e8121a
     title: No helper awaits every promise and splits values from reasons
     sites:
@@ -219,17 +188,6 @@ entries:
     facts:
       - whenUndefined(x, undefined, f) returns x when undefined, otherwise f(x), per createWhen's JSDoc in src/modules/when/utils/createWhen.ts
       - "Engrenage writes ...(x === undefined ? {} : { k: f(x) }) at about 15 sites, e.g. src/metalbrain/records/utils/splitRecordSite.ts:24 (grep, 2026-12-07)"
-    created: 2026-12-07T14:38:30Z
-  - id: BL-87c1c4
-    title: array.join and array.flatJoin accept a non-string separator, while iterable.join and iterable.flatJoin throw
-    sites:
-      - src/modules/array/utils/join.ts
-      - src/modules/iterable/utils/join.ts
-      - src/modules/array/utils/flatJoin.ts
-      - src/modules/iterable/utils/flatJoin.ts
-    want: Both modules give a non-string separator the same contract
-    facts:
-      - array.join forwards to Array.prototype.join, which stringifies the separator; iterable.join documents a TypeError for it (sources, 0.10.1)
     created: 2026-12-07T14:38:30Z
   - id: BL-24ef6c
     title: No helper gives the message of any thrown value
@@ -405,3 +363,13 @@ entries:
     leads:
       - hasOwn drops as an annotated Reflect.get call; an inline arrow or declared function was inlined back to the bare read by the build's minifier (2026-12-25)
     created: 2026-12-25T02:05:07Z
+  - id: BL-433efb
+    title: Boolean options choose a behavior where the Compass wants one helper per variant
+    sites:
+      - src/modules/string/types/ReplaceEachOptions.ts
+      - src/modules/string/types/WordCaseOptions.ts
+      - src/modules/string/types/CasingOptions.ts
+    want: "one library-wide choice: split all, capitalized and unaccent into helpers or compositions, or keep them"
+    leads:
+      - No consumer seen passing capitalized or unaccent; the storefront calls replaceEach once, options unread (string types audit, 98d35912)
+    created: 2026-12-25T02:18:23Z

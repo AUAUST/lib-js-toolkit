@@ -56,3 +56,8 @@ entries:
     happened: ran vitest without paths after a wide refactor
     expected: targeted test files, then the worktree gate
     created: 2026-12-25T01:55:21Z
+  - id: IL-e0211e
+    subject: main session reads whole diffs of dispatched work
+    happened: reviewed two worker diffs in full and committed their closures itself
+    expected: "dispatch with `Commit: closing`, sparing the main session the diffs"
+    created: 2026-12-25T02:11:08Z

@@ -23,3 +23,21 @@ entries:
     why: the run is autonomous and sets decisions aside
     owner: cleanup pass
     created: 2026-12-25T02:04:28Z
+  - id: PD-889b23
+    subject: "#183 native tag pass"
+    what: "tag the 49 untagged native aliases, trying @native as text for #297, its stale migration decision corrected first"
+    why: one file-changing agent at a time; cleanup batch 3 runs
+    owner: "#183"
+    created: 2026-12-25T02:09:19Z
+  - id: PD-f76ba8
+    subject: array.map third argument
+    what: CT1 of audit-collections-analyser.md, in the brief after cleanup batch 4; evidence in map-callbacks-gatherer.md
+    why: cleared after batch 4 was dispatched
+    owner: cleanup pass
+    created: 2026-12-25T02:18:34Z
+  - id: PD-ef7286
+    subject: settled scratchpad ideas
+    what: drop expose placement, compose.when, validated iterables, recursive-array guard from .ai/scratchpad.md
+    why: waits on predicate.arrayOf landing
+    owner: cleanup pass
+    created: 2026-12-25T02:18:36Z

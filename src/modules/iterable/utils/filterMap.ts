@@ -1,13 +1,7 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import {
-  memberValue,
-  type MemberValue,
-} from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Lazily maps each value of an iterable and keeps the results that are not
@@ -164,7 +158,7 @@ export function filterMap<
   | IteratorObject<Exclude<MemberValue<Input, Name>, undefined>, undefined>
   | undefined;
 export function filterMap(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   first: ((value: unknown, index: number) => unknown) | PropertyKey,
   second?: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): IteratorObject<unknown, undefined> | undefined {
@@ -177,38 +171,10 @@ export function filterMap(
   }
 
   if (second === undefined) {
-    return filterMapped(iterable, undefined, toMapper(first));
+    return filterMapped(iterable, undefined, toMemberReader(first));
   }
 
-  return filterMapped(iterable, toPredicate(first), toMapper(second));
-}
-
-function toPredicate(
-  predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
-): (value: Record<PropertyKey, unknown>, index: number) => unknown {
-  if (isFunction(predicate)) {
-    return predicate;
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return (value) => memberValue(value, predicate);
-}
-
-function toMapper(
-  mapper: ((value: unknown, index: number) => unknown) | PropertyKey,
-): (value: Record<PropertyKey, unknown>, index: number) => unknown {
-  if (isFunction(mapper)) {
-    return mapper;
-  }
-
-  if (!isPropertyKey(mapper)) {
-    throw new TypeError("Expected a mapper function or a property name.");
-  }
-
-  return (value) => memberValue(value, mapper);
+  return filterMapped(iterable, toMemberReader(first), toMemberReader(second));
 }
 
 function* filterMapped<Input>(

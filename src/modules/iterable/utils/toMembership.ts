@@ -2,7 +2,13 @@ import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { isObject } from "#modules/object/guards/isObject.ts";
 
-/** @pure */
+/**
+ * Resolves a set-like or an iterable, read once, to a test telling whether it
+ * holds a value: a set-like through its `has`, an iterable by SameValueZero.
+ *
+ * @throws {TypeError} when `other` is neither iterable nor set-like.
+ * @pure
+ */
 export function toMembership(
   other: Iterable<unknown> | { has(value: unknown): unknown },
 ): (value: unknown) => boolean {

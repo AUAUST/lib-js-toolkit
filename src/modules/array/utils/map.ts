@@ -1,19 +1,11 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callMethod } from "#modules/function/utils/callMethod.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMethodCaller } from "#modules/general/utils/toMethodCaller.ts";
 import type {
   Maybe,
   MethodName,
   MethodParameters,
   MethodReturnType,
 } from "#types";
-
-// @debt The implementation signature types items as method holders so `callMethod` accepts any property key; the overloads hold the real contract.
-type MethodHolder = Record<
-  PropertyKey,
-  (...args: readonly unknown[]) => unknown
->;
 
 /**
  * Maps each item of an array into a new array of the same length, passing it
@@ -75,7 +67,7 @@ export function map<Item, const Name extends MethodName<Item>>(
   ...args: MethodParameters<Item, Name>
 ): MethodReturnType<Item, Name>[] | undefined;
 export function map(
-  iterable: Maybe<Iterable<MethodHolder> & object>,
+  iterable: Maybe<Iterable<unknown> & object>,
   mapper: ((value: unknown, index: number) => unknown) | PropertyKey,
   ...args: readonly unknown[]
 ): unknown[] | undefined {
@@ -85,13 +77,5 @@ export function map(
 
   const array = asArray(iterable);
 
-  if (isFunction(mapper)) {
-    return array.map(mapper);
-  }
-
-  if (!isPropertyKey(mapper)) {
-    throw new TypeError("Expected a mapper function or a method name.");
-  }
-
-  return array.map((value) => callMethod(value, mapper, ...args));
+  return array.map(toMethodCaller(mapper, args));
 }

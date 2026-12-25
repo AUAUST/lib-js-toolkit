@@ -1,5 +1,5 @@
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
-import { toKeyReader } from "#modules/iterable/internals/toKeyReader.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -20,7 +20,7 @@ export function uniqueBy<Input>(
   keyer: ((value: Input, index: number) => unknown) | keyof Input,
 ): IteratorObject<Input, undefined> | undefined;
 export function uniqueBy(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   keyer: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): IteratorObject<unknown, undefined> | undefined {
   if (iterable == null) {
@@ -31,7 +31,7 @@ export function uniqueBy(
     throw new TypeError("Expected an iterable.");
   }
 
-  return uniqueValuesBy(iterable, toKeyReader(keyer));
+  return uniqueValuesBy(iterable, toMemberReader(keyer));
 }
 
 function* uniqueValuesBy<Input>(

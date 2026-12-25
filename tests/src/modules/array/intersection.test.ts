@@ -21,4 +21,11 @@ describe("intersection", () => {
     expectTypeOf(result).toEqualTypeOf<number[]>();
     expect(() => intersection({} as never, [])).toThrow(TypeError);
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(intersection(sparse, [1, undefined])).toEqual([1, 1]);
+  });
 });

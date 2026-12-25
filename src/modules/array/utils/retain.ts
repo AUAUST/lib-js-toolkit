@@ -1,11 +1,7 @@
 import { assertArray } from "#modules/array/internals/assertArray.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Keeps in place the items of an array the predicate accepts, in order, and
@@ -45,7 +41,7 @@ export function retain<Items extends unknown[]>(
     ((value: Items[number], index: number) => unknown) | keyof Items[number],
 ): Items | undefined;
 export function retain(
-  array: Maybe<Record<PropertyKey, unknown>[]>,
+  array: Maybe<unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown[] | undefined {
   if (array == null) {
@@ -54,15 +50,7 @@ export function retain(
 
   assertArray(array);
 
-  if (isFunction(predicate)) {
-    return compact(array, predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return compact(array, (value) => memberValue(value, predicate));
+  return compact(array, toMemberReader(predicate));
 }
 
 function compact<Item>(

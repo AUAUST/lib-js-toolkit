@@ -29,4 +29,11 @@ describe("keyBy", () => {
 
     expect(keyBy(null, "id" as never)).toBeUndefined();
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(keyBy(sparse, String)).toEqual({ 1: 1, 2: 2 });
+  });
 });

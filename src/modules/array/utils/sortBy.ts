@@ -5,8 +5,6 @@ import type { Comparator, SortOptions } from "#modules/array/types";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";
 
-// @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
-
 /**
  * Sorts an array in place by the key each item resolves to once: a property name
  * reads that member, calling it when it is a method; a callback receives each
@@ -17,6 +15,7 @@ import type { Maybe } from "#types";
  * Returns the same array. A nullish array returns `undefined`.
  *
  * @throws {TypeError} when keys sort by their string forms and one is a symbol.
+ * @throws {TypeError} when `key` is neither a function nor a property key.
  * @confined
  */
 export function sortBy<Item, const Name extends keyof Item>(
@@ -54,8 +53,8 @@ export function sortBy<Item, Key>(
   options?: SortOptions,
 ): Item[] | undefined;
 export function sortBy(
-  array: Maybe<(Record<PropertyKey, unknown> | undefined)[]>,
-  key: PropertyKey | ((value: Record<PropertyKey, unknown>) => unknown),
+  array: Maybe<unknown[]>,
+  key: PropertyKey | ((value: unknown) => unknown),
   comparatorOrOptions?: Comparator<unknown> | SortOptions,
   options?: SortOptions,
 ): unknown[] | undefined {

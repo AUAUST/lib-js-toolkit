@@ -365,3 +365,13 @@ entries:
     tried: Annotated arrow or function call around Object.hasOwn, to make it droppable
     stopped: The build inlined it to a bare property read; an annotated Reflect.get call stays
     created: 2026-12-25T02:05:08Z
+  - id: FR-6d17e1
+    subject: git grep -E ignores \b on macOS
+    tried: counting consumer calls with git grep -nE and \b
+    stopped: it matched nothing without an error; git grep -P gave the matches
+    created: 2026-12-25T02:16:07Z
+  - id: FR-95fe25
+    subject: lint autofix changes code meaning
+    tried: array.forEach in partition, filterMap, groupBy and keyBy to skip holes
+    stopped: eslint:fix rewrote it as for...of, which reads holes; tests caught it, replaced by index loops
+    created: 2026-12-25T02:25:22Z

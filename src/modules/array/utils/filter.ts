@@ -1,10 +1,6 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Keeps the items of an array the predicate accepts, in a new array; the
@@ -76,7 +72,7 @@ export function filter<Item>(
   predicate: ((value: Item, index: number) => unknown) | keyof Item,
 ): Item[] | undefined;
 export function filter(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>> & object>,
+  iterable: Maybe<Iterable<unknown> & object>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown[] | undefined {
   if (iterable == null) {
@@ -85,13 +81,5 @@ export function filter(
 
   const array = asArray(iterable);
 
-  if (isFunction(predicate)) {
-    return array.filter(predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return array.filter((value) => memberValue(value, predicate));
+  return array.filter(toMemberReader(predicate));
 }

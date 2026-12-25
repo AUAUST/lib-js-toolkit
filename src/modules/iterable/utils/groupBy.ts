@@ -1,5 +1,5 @@
+import { toKeyer } from "#modules/general/utils/toKeyer.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
-import { toKeyer } from "#modules/iterable/internals/toKeyer.ts";
 import { create } from "#modules/object/utils/create.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";
@@ -35,7 +35,7 @@ export function groupBy<Input, const Name extends keyof Input>(
   | Partial<Record<Extract<MemberValue<Input, Name>, PropertyKey>, Input[]>>
   | undefined;
 export function groupBy(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   keyer: ((value: unknown, index: number) => PropertyKey) | PropertyKey,
 ): Record<PropertyKey, unknown> | undefined {
   if (iterable == null) {

@@ -26,4 +26,11 @@ describe("deduplicate", () => {
       new TypeError("Expected an array."),
     );
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(deduplicate(sparse)).toEqual([1, 2]);
+  });
 });

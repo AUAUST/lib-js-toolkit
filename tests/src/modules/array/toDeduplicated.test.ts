@@ -26,4 +26,11 @@ describe("toDeduplicated", () => {
       ),
     ).toEqual([1]);
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(toDeduplicated(sparse)).toEqual([1, 2]);
+  });
 });

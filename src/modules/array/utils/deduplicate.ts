@@ -1,11 +1,11 @@
-import { assertArray } from "#modules/array/internals/assertArray.ts";
-import { unique } from "#modules/iterable/utils/unique.ts";
+import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
+import { retain } from "#modules/array/utils/retain.ts";
 import type { Maybe } from "#types";
 
 /**
  * Removes the repeated items of an array in place, keeping each first occurrence
- * in order, compared by SameValueZero so `NaN` matches `NaN`; holes read as
- * `undefined`. Returns the same array. A nullish array returns `undefined`.
+ * in order, compared by SameValueZero so `NaN` matches `NaN`; holes are dropped.
+ * Returns the same array. A nullish array returns `undefined`.
  *
  * @throws {TypeError} when the array is neither nullish nor an array.
  * @confined
@@ -17,15 +17,7 @@ export function deduplicate(array: Maybe<unknown[]>): unknown[] | undefined {
     return;
   }
 
-  assertArray(array);
+  const isFirst = createFirstSeen();
 
-  let length = 0;
-
-  for (const value of unique(array)) {
-    array[length++] = value;
-  }
-
-  array.length = length;
-
-  return array;
+  return retain(array, (item) => isFirst(item));
 }

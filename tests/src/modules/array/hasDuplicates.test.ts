@@ -12,4 +12,11 @@ describe("hasDuplicates", () => {
   test("passes nullish through", () => {
     expect(hasDuplicates(null)).toBeUndefined();
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(hasDuplicates(sparse.slice(0, 4))).toBe(false);
+  });
 });

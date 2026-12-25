@@ -103,4 +103,9 @@ describe("sortBy", () => {
       new TypeError("Expected an array."),
     );
   });
+
+  test("throws on an invalid key", () => {
+    // @ts-expect-error: neither a function nor a property key
+    expect(() => sortBy([{ a: 1 }], {})).toThrow(TypeError);
+  });
 });

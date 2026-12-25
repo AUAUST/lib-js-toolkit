@@ -1,12 +1,11 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { from } from "#modules/array/utils/from.ts";
-import { difference as differenceIterable } from "#modules/iterable/utils/difference.ts";
+import { toMembership } from "#modules/iterable/utils/toMembership.ts";
 import type { Maybe } from "#types";
 
 /**
  * Copies the items of an array absent from `other` into a new array, keeping
- * their order and duplicates; holes read as `undefined`. Any other iterable but
- * a string is copied once first. `other` is a set-like read through its `has`,
+ * their order and duplicates; holes are skipped. Any other iterable but a
+ * string is copied once first. `other` is a set-like read through its `has`,
  * or an iterable compared by SameValueZero so `NaN` matches `NaN`. A nullish
  * iterable returns `undefined`.
  *
@@ -38,7 +37,12 @@ export function difference(
   iterable: Maybe<Iterable<unknown> & object>,
   other: Iterable<unknown> | { has(value: unknown): unknown },
 ): unknown[] | undefined {
-  if (iterable != null) {
-    return from(differenceIterable(asArray(iterable), other));
+  if (iterable == null) {
+    return;
   }
+
+  const array = asArray(iterable);
+  const isMember = toMembership(other);
+
+  return array.filter((item) => !isMember(item));
 }

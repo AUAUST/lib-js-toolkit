@@ -1,9 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Tells whether the predicate accepts every item of an array, stopping at the
@@ -39,20 +35,10 @@ export function every<Items extends readonly unknown[]>(
     ((value: Items[number], index: number) => unknown) | keyof Items[number],
 ): boolean | undefined;
 export function every(
-  array: Maybe<readonly Record<PropertyKey, unknown>[]>,
+  array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): boolean | undefined {
-  if (array == null) {
-    return;
+  if (array != null) {
+    return array.every(toMemberReader(predicate));
   }
-
-  if (isFunction(predicate)) {
-    return array.every(predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return array.every((value) => memberValue(value, predicate));
 }

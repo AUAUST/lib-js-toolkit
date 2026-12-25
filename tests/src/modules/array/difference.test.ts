@@ -22,4 +22,11 @@ describe("difference", () => {
     expectTypeOf(result).toEqualTypeOf<number[]>();
     expect(() => difference({} as never, [])).toThrow(TypeError);
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(difference(sparse, [2])).toEqual([1, 1]);
+  });
 });

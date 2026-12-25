@@ -1,6 +1,6 @@
-import { assertNonStringIterable } from "#modules/array/internals/assertNonStringIterable.ts";
-import { from } from "#modules/array/utils/from.ts";
-import { uniqueBy } from "#modules/iterable/utils/uniqueBy.ts";
+import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
+import { asArray } from "#modules/array/utils/asArray.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -30,14 +30,16 @@ export function toDeduplicatedBy<Item>(
   keyer: ((value: Item, index: number) => unknown) | keyof Item,
 ): Item[] | undefined;
 export function toDeduplicatedBy(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>> & object>,
+  iterable: Maybe<Iterable<unknown> & object>,
   keyer: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown[] | undefined {
   if (iterable == null) {
     return;
   }
 
-  assertNonStringIterable(iterable);
+  const array = asArray(iterable);
+  const read = toMemberReader(keyer);
+  const isFirst = createFirstSeen();
 
-  return from(uniqueBy(iterable, keyer));
+  return array.filter((item, index) => isFirst(read(item, index)));
 }

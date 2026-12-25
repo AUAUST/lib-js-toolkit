@@ -1,4 +1,4 @@
-import { overlaps as overlapsIterable } from "#modules/iterable/utils/overlaps.ts";
+import { toMembership } from "#modules/iterable/utils/toMembership.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -26,5 +26,11 @@ export function overlaps(
   array: Maybe<readonly unknown[]>,
   candidates: Iterable<unknown> | { has(value: unknown): unknown },
 ): boolean | undefined {
-  return overlapsIterable(array, candidates);
+  if (array == null) {
+    return;
+  }
+
+  const isMember = toMembership(candidates);
+
+  return array.some((item) => isMember(item));
 }

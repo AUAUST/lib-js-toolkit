@@ -1,11 +1,12 @@
 import { assertArray } from "#modules/array/internals/assertArray.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
+import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { Maybe } from "#types";
 
 /**
  * Removes in place the items of an array the predicate accepts, keeping the
- * others in order; the predicate receives each item with its original index, and
- * holes read as `undefined`. Returns the removed items in a new array. A nullish
+ * others in order; the predicate receives each item with its original index,
+ * and holes are dropped. Returns the removed items in a new array. A nullish
  * array returns `undefined`.
  *
  * @throws {TypeError} when the predicate is not a function.
@@ -38,6 +39,10 @@ export function pullBy(
   let length = 0;
 
   for (let index = 0; index < array.length; index++) {
+    if (!hasOwn(array, index)) {
+      continue;
+    }
+
     const value = array[index];
 
     if (predicate(value, index)) {

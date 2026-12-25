@@ -1,23 +1,18 @@
 import { asArray } from "#modules/array/utils/asArray.ts";
-import { from } from "#modules/array/utils/from.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
-import { filterMap as filterMapIterable } from "#modules/iterable/utils/filterMap.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
 
-// @debt The implementation signature types items as records and branches on each argument's kind only to select an overload of `iterable.filterMap`.
-
 /**
- * Maps each item of an array into a new array, keeping the results that are
- * not `undefined`, `null` included; holes read as `undefined`. A property name
- * instead maps each item to its member, calling it when it is a method; a union
- * item type accepts only a name every member has. A leading predicate or type
- * predicate first selects the items to map, and a type predicate narrows the
- * items the mapper receives; a leading property name instead keeps the items
- * whose member is truthy, calling it when it is a method, without narrowing. The
- * predicate and the mapper receive each item with its index. Any other iterable
- * but a string is copied once first. A nullish iterable returns `undefined`.
+ * Maps each item of an array into a new array, keeping the results that are not
+ * `undefined`, `null` included; holes are skipped. A property name instead maps
+ * each item to its member, calling it when it is a method; a union item type
+ * accepts only a name every member has. A leading predicate or type predicate
+ * first selects the items to map, and a type predicate narrows the items the
+ * mapper receives; a leading property name instead keeps the items whose member
+ * is truthy, calling it when it is a method, without narrowing. The predicate and
+ * the mapper receive each item with its index. Any other iterable but a string
+ * is copied once first. A nullish iterable returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable, the
  * mapper is neither a function nor a property key, or the predicate is neither
@@ -295,7 +290,7 @@ export function filterMap<
   property: Name,
 ): Exclude<MemberValue<Item, Name>, undefined>[] | undefined;
 export function filterMap(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>> & object>,
+  iterable: Maybe<Iterable<unknown> & object>,
   first: ((value: unknown, index: number) => unknown) | PropertyKey,
   second?: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown[] | undefined {
@@ -303,31 +298,30 @@ export function filterMap(
     return;
   }
 
-  const array: readonly Record<PropertyKey, unknown>[] = asArray(iterable);
+  const array = asArray(iterable);
 
-  if (second === undefined) {
-    return from(
-      isPropertyKey(first)
-        ? filterMapIterable(array, first)
-        : filterMapIterable(array, first),
-    );
+  const accepts = second === undefined ? undefined : toMemberReader(first);
+
+  const mapItem = toMemberReader(second ?? first);
+  const result: unknown[] = [];
+
+  for (let index = 0; index < array.length; index++) {
+    if (!(index in array)) {
+      continue;
+    }
+
+    const item = array[index];
+
+    if (accepts !== undefined && !accepts(item, index)) {
+      continue;
+    }
+
+    const mapped = mapItem(item, index);
+
+    if (mapped !== undefined) {
+      result.push(mapped);
+    }
   }
 
-  if (isFunction(first)) {
-    return from(
-      isPropertyKey(second)
-        ? filterMapIterable(array, first, second)
-        : filterMapIterable(array, first, second),
-    );
-  }
-
-  if (!isPropertyKey(first)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return from(
-    isPropertyKey(second)
-      ? filterMapIterable(array, first, second)
-      : filterMapIterable(array, first, second),
-  );
+  return result;
 }

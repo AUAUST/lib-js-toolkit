@@ -1,12 +1,11 @@
 import { compareStringForms } from "#modules/array/internals/compareStringForms.ts";
 import { resolveComparator } from "#modules/array/internals/resolveComparator.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { Comparator, SortOptions } from "#modules/array/types";
 
-interface KeyedItem<Item> {
+interface KeyedItem {
   readonly key: unknown;
-  readonly item: Item;
+  readonly item: unknown;
 }
 
 /**
@@ -17,14 +16,15 @@ interface KeyedItem<Item> {
  *
  * @pure
  */
-export function sortItemsBy<Item extends Record<PropertyKey, unknown>>(
-  items: Iterable<Item | undefined>,
-  key: PropertyKey | ((value: Item) => unknown),
+export function sortItemsBy(
+  items: Iterable<unknown>,
+  key: PropertyKey | ((value: unknown) => unknown),
   comparatorOrOptions: Comparator<unknown> | SortOptions | undefined,
   options: SortOptions | undefined,
-): (Item | undefined)[] {
-  const keyed: KeyedItem<Item>[] = [];
-  const unkeyed: Item[] = [];
+): unknown[] {
+  const read = toMemberReader(key);
+  const keyed: KeyedItem[] = [];
+  const unkeyed: unknown[] = [];
   const undefinedItems: undefined[] = [];
 
   for (const item of items) {
@@ -34,8 +34,7 @@ export function sortItemsBy<Item extends Record<PropertyKey, unknown>>(
       continue;
     }
 
-    // @debt reuse of the keyer factory?
-    const resolved = isFunction(key) ? key(item) : memberValue(item, key);
+    const resolved = read(item);
 
     if (resolved == null) {
       unkeyed.push(item);

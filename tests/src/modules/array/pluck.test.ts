@@ -47,4 +47,14 @@ describe("pluck", () => {
     expectTypeOf(result).toEqualTypeOf<number[]>();
     expect(() => pluck({} as never, "id")).toThrow(TypeError);
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse: number[] = [1, , 2, , 1] as number[];
+
+    const plucked = pluck(sparse, "valueOf");
+
+    expect(plucked).toHaveLength(5);
+    expect(1 in plucked).toBe(false);
+  });
 });

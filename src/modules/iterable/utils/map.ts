@@ -1,6 +1,4 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callMethod } from "#modules/function/utils/callMethod.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMethodCaller } from "#modules/general/utils/toMethodCaller.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import type {
   Maybe,
@@ -8,12 +6,6 @@ import type {
   MethodParameters,
   MethodReturnType,
 } from "#types";
-
-// @debt The implementation signature types items as method holders so `callMethod` accepts any property key; the overloads hold the real contract.
-type MethodHolder = Record<
-  PropertyKey,
-  (...args: readonly unknown[]) => unknown
->;
 
 /**
  * Lazily maps each value of an iterable, passing it with its index; returns a new
@@ -46,7 +38,7 @@ export function map<Input, const Name extends MethodName<Input>>(
   ...args: MethodParameters<Input, Name>
 ): IteratorObject<MethodReturnType<Input, Name>, undefined> | undefined;
 export function map(
-  iterable: Maybe<Iterable<MethodHolder>>,
+  iterable: Maybe<Iterable<unknown>>,
   mapper: ((value: unknown, index: number) => unknown) | PropertyKey,
   ...args: readonly unknown[]
 ): IteratorObject<unknown, undefined> | undefined {
@@ -58,15 +50,7 @@ export function map(
     throw new TypeError("Expected an iterable.");
   }
 
-  if (isFunction(mapper)) {
-    return mapped(iterable, mapper);
-  }
-
-  if (!isPropertyKey(mapper)) {
-    throw new TypeError("Expected a mapper function or a method name.");
-  }
-
-  return mapped(iterable, (value) => callMethod(value, mapper, ...args));
+  return mapped(iterable, toMethodCaller(mapper, args));
 }
 
 function* mapped<Input, Output>(

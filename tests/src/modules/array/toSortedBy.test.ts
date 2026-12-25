@@ -37,4 +37,9 @@ describe("toSortedBy", () => {
   test("passes nullish through", () => {
     expect(toSortedBy(null, String)).toBeUndefined();
   });
+
+  test("throws on an invalid key", () => {
+    // @ts-expect-error: neither a function nor a property key
+    expect(() => toSortedBy([{ a: 1 }], {})).toThrow(TypeError);
+  });
 });

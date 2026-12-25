@@ -1,12 +1,8 @@
-import {
-  memberValue,
-  type MemberValue,
-} from "#modules/general/utils/memberValue.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 import { map } from "#modules/iterable/utils/map.ts";
+import type { MemberValue } from "#modules/general/utils/memberValue.ts";
 import type { Maybe } from "#types";
-
-// @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Lazily reads the named member of each value of an iterable, calling it when it
@@ -28,7 +24,7 @@ export function pluck<Input, const Name extends keyof Input>(
   property: Name,
 ): IteratorObject<MemberValue<Input, Name>, undefined> | undefined;
 export function pluck(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   property: PropertyKey,
 ): IteratorObject<unknown, undefined> | undefined {
   if (iterable == null) {
@@ -39,5 +35,5 @@ export function pluck(
     throw new TypeError("Expected a property name.");
   }
 
-  return map(iterable, (value) => memberValue(value, property));
+  return map(iterable, toMemberReader(property));
 }

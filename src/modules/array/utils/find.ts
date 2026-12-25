@@ -1,9 +1,5 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Returns the first item of an array the predicate accepts, or `undefined` when
@@ -34,20 +30,10 @@ export function find<Items extends readonly unknown[]>(
     ((value: Items[number], index: number) => unknown) | keyof Items[number],
 ): Items[number] | undefined;
 export function find(
-  array: Maybe<readonly Record<PropertyKey, unknown>[]>,
+  array: Maybe<readonly unknown[]>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): unknown {
-  if (array == null) {
-    return;
+  if (array != null) {
+    return array.find(toMemberReader(predicate));
   }
-
-  if (isFunction(predicate)) {
-    return array.find(predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return array.find((value) => memberValue(value, predicate));
 }

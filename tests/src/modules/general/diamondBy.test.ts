@@ -11,4 +11,9 @@ describe("diamondBy", () => {
   test("compares by callback", () => {
     expect(diamondBy("ab", "a", (value) => value.length)).toBe(1);
   });
+
+  test("throws on an invalid key", () => {
+    // @ts-expect-error: neither a function nor a property key
+    expect(() => diamondBy({ a: 1 }, { a: 2 }, {})).toThrow(TypeError);
+  });
 });

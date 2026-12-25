@@ -97,4 +97,15 @@ describe("filterMap", () => {
     expect(filterMap(entries, "active", ({ name }) => name)).toEqual(["b"]);
     expect(() => filterMap([1], true as never, String)).toThrow(TypeError);
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(
+      filterMap(sparse, (item) => {
+        return item ?? "hole";
+      }),
+    ).toEqual([1, 2, 1]);
+  });
 });

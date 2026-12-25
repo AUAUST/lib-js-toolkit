@@ -33,4 +33,11 @@ describe("partition", () => {
       [number[], number[]] | undefined
     >();
   });
+
+  test("leaves holes out", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    const sparse = [1, , 2, , 1];
+
+    expect(partition(sparse, (item) => item === 1)).toEqual([[1, 1], [2]]);
+  });
 });

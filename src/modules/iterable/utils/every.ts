@@ -1,10 +1,6 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { memberValue } from "#modules/general/utils/memberValue.ts";
-import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { toMemberReader } from "#modules/general/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
-
-// @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
 /**
  * Tells whether the predicate accepts every value of an iterable, reading no
@@ -41,7 +37,7 @@ export function every<Input>(
   predicate: ((value: Input, index: number) => unknown) | keyof Input,
 ): boolean | undefined;
 export function every(
-  iterable: Maybe<Iterable<Record<PropertyKey, unknown>>>,
+  iterable: Maybe<Iterable<unknown>>,
   predicate: ((value: unknown, index: number) => unknown) | PropertyKey,
 ): boolean | undefined {
   if (iterable == null) {
@@ -52,15 +48,7 @@ export function every(
     throw new TypeError("Expected an iterable.");
   }
 
-  if (isFunction(predicate)) {
-    return acceptsAll(iterable, predicate);
-  }
-
-  if (!isPropertyKey(predicate)) {
-    throw new TypeError("Expected a predicate function or a property name.");
-  }
-
-  return acceptsAll(iterable, (value) => memberValue(value, predicate));
+  return acceptsAll(iterable, toMemberReader(predicate));
 }
 
 function acceptsAll<Input>(

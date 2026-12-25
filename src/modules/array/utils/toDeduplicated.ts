@@ -1,15 +1,11 @@
-import { isArray } from "#modules/array/guards/isArray.ts";
-import { copyIterable } from "#modules/array/internals/copyIterable.ts";
-import { deduplicate } from "#modules/array/utils/deduplicate.ts";
-import { from } from "#modules/array/utils/from.ts";
-import { unique } from "#modules/iterable/utils/unique.ts";
+import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
+import { asArray } from "#modules/array/utils/asArray.ts";
 import type { Maybe } from "#types";
 
 /**
- * Copies the distinct items of any iterable but a string once into a new
- * array, keeping each first occurrence in order, compared by SameValueZero
- * so `NaN` matches `NaN`; holes read as `undefined`. A nullish iterable
- * returns `undefined`.
+ * Copies the distinct items of any iterable but a string once into a new array,
+ * keeping each first occurrence in order, compared by SameValueZero so `NaN`
+ * matches `NaN`; holes are skipped. A nullish iterable returns `undefined`.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @pure
@@ -31,9 +27,7 @@ export function toDeduplicated(
     return;
   }
 
-  if (isArray(iterable)) {
-    return from(unique(iterable));
-  }
+  const isFirst = createFirstSeen();
 
-  return deduplicate(copyIterable(iterable));
+  return asArray(iterable).filter((item) => isFirst(item));
 }
