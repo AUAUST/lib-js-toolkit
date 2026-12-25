@@ -1,5 +1,5 @@
 import type { Extended } from "#types/Extended.ts";
-import type { IfAny } from "#types/IfAny.ts";
+import type { IsAny } from "#types/IsAny.ts";
 
 type RequiredTargetKey<Target, Source> = {
   [Key in keyof Source]-?: Key extends keyof Target
@@ -21,7 +21,7 @@ type AssignedProperties<Target, Source extends object> = {
     : Source[Key];
 };
 
-type AssignedSource<Target, Source> = IfAny<
+type AssignedSource<Target, Source> = IsAny<
   Target | Source,
   any,
   Source extends null | undefined

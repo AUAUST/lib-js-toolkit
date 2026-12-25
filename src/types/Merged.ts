@@ -1,6 +1,6 @@
 import type { Assigned } from "#types/Assigned.ts";
 import type { Extended } from "#types/Extended.ts";
-import type { IfAny } from "#types/IfAny.ts";
+import type { IsAny } from "#types/IsAny.ts";
 
 type IsMergeable<Value> = [Value] extends [object]
   ? [Value] extends [readonly unknown[]]
@@ -26,7 +26,7 @@ type MergedKey<Target, Source> = {
       : never;
 }[keyof Source & keyof Target];
 
-type MergedSource<Target, Source> = IfAny<
+type MergedSource<Target, Source> = IsAny<
   Target | Source,
   any,
   Source extends object

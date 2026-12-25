@@ -2,7 +2,7 @@ import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { applyWith } from "#modules/function/utils/applyWith.ts";
 import type {
   Callee,
-  IfNever,
+  IsNever,
   MethodName,
   MethodParameters,
   MethodReturnType,
@@ -17,7 +17,11 @@ export type MemberValue<
 export function memberValue<Target, const Name extends keyof Target>(
   target: Target,
   property: Name,
-  ...args: IfNever<MethodParameters<Target, Name>, []>
+  ...args: IsNever<
+    MethodParameters<Target, Name>,
+    [],
+    MethodParameters<Target, Name>
+  >
 ): MemberValue<Target, Name>;
 export function memberValue<Target, const Name extends MethodName<Target>>(
   target: Target,

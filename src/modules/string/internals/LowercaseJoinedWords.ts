@@ -1,5 +1,5 @@
-import type { LowercaseWords } from "#modules/string/types/LowercaseWords.ts";
-import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { LowercaseWords } from "#modules/string/internals/LowercaseWords.ts";
+import type { SplitWords } from "#modules/string/types";
 import type { Joined } from "#types";
 
 /**

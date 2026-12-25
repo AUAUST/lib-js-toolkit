@@ -1,4 +1,4 @@
-import type { CapitalizedWords } from "#modules/string/types/CapitalizedWords.ts";
+import type { CapitalizedWords } from "#modules/string/internals/CapitalizedWords.ts";
 
 /**
  * The words of `Words` as `toCamelCase` cases them: the first lowercased,

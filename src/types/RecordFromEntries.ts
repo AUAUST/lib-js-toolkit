@@ -1,5 +1,5 @@
 import type { Assigned } from "#types/Assigned.ts";
-import type { IfAny } from "#types/IfAny.ts";
+import type { IsAny } from "#types/IsAny.ts";
 import type { ToRecordKey } from "#types/ToRecordKey.ts";
 
 type EntryRecord<Entry> = Entry extends readonly [PropertyKey, unknown]
@@ -19,7 +19,7 @@ type EntryValue<Entry, Key extends PropertyKey> = Entry extends readonly [
 
 export type RecordFromEntries<
   Entries extends Iterable<readonly [PropertyKey, unknown]>,
-> = IfAny<
+> = IsAny<
   Entries,
   any,
   Entries extends readonly [

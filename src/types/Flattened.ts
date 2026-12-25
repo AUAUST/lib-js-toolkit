@@ -1,4 +1,4 @@
-import type { IfNever } from "#types/IfNever.ts";
+import type { IsNever } from "#types/IsNever.ts";
 import type { Simplify } from "#types/Simplify.ts";
 import type { UnionToIntersection } from "#types/UnionToIntersection.ts";
 
@@ -25,7 +25,7 @@ type FlattenedEntries<
  * The object `flatten` returns for a string separator: the leaves of nested
  * object types at the root, keyed by their joined path.
  */
-export type Flattened<Target, Separator extends string> = IfNever<
+export type Flattened<Target, Separator extends string> = IsNever<
   keyof Target,
   {},
   Simplify<UnionToIntersection<FlattenedEntries<Target, Separator, "">>>

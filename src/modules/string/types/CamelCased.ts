@@ -1,4 +1,4 @@
-import type { CamelCasedWords } from "#modules/string/types/CamelCasedWords.ts";
+import type { CamelCasedWords } from "#modules/string/internals/CamelCasedWords.ts";
 import type { SplitWords } from "#modules/string/types/SplitWords.ts";
 import type { Joined } from "#types";
 

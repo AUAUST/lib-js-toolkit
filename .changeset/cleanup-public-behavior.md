@@ -12,6 +12,6 @@
 - Change `retain`, `pullBy`, `collapse`, `shuffle`, `sortBy`, `deduplicate` and `deduplicateBy` of `array` to throw a `TypeError` for a value that is not an array
 - Change `mapValues` to reject a `null` transformer
 - Fix the type `IsUnknown` accepting `any`
-- Fix the types `IsLiteral` and `ExtractLiteral` ignoring boolean and bigint literals
+- Fix the type `IsLiteral` ignoring boolean and bigint literals
 - Fix the type `StringToNumber` giving `number` for non-canonical numeric strings, such as `"01"`
 - Fix the type `MinLengthTuple` recursing endlessly for a negative length

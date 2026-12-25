@@ -1,5 +1,5 @@
-import type { CapitalizedWords } from "#modules/string/types/CapitalizedWords.ts";
-import type { SplitWords } from "#modules/string/types/SplitWords.ts";
+import type { CapitalizedWords } from "#modules/string/internals/CapitalizedWords.ts";
+import type { SplitWords } from "#modules/string/types";
 import type { Joined } from "#types";
 
 /**

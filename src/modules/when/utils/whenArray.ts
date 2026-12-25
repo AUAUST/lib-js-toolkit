@@ -5,9 +5,13 @@ import type {
   WhenBranch,
   WhenRejected,
 } from "#modules/when/utils/createWhen.ts";
-import type { IfNever } from "#types";
+import type { IsNever } from "#types";
 
-type WhenArrayGuarded<Candidate> = IfNever<ArrayMember<Candidate>, any[]>;
+type WhenArrayGuarded<Candidate> = IsNever<
+  ArrayMember<Candidate>,
+  any[],
+  ArrayMember<Candidate>
+>;
 
 /**
  * Resolves `whenTrue` when `isArray` accepts the candidate, otherwise `whenFalse`.
