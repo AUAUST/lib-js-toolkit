@@ -2,6 +2,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { callMethod } from "@auaust/toolkit/function";
 import { callable } from "@auaust/toolkit/protocol";
+import type { MethodParameters } from "@auaust/toolkit/types";
 
 import { createKeyedCollections } from "#tests/fixtures/values.ts";
 
@@ -43,6 +44,29 @@ describe("callMethod", () => {
     expect(result).toBe("5!");
     expect(target.value).toBe(5);
     expectTypeOf(result).toEqualTypeOf<string>();
+  });
+
+  test("calls a named callable member with its target as receiver", () => {
+    const target = {
+      factor: 3,
+      scale: {
+        [callable](this: { factor: number }, value: number, unit: string) {
+          return `${this.factor * value}${unit}`;
+        },
+      },
+    };
+
+    const result = callMethod(target, "scale", 2, "px");
+
+    expect(result).toBe("6px");
+    expectTypeOf(result).toEqualTypeOf<string>();
+
+    expectTypeOf<MethodParameters<typeof target, "scale">>().toEqualTypeOf<
+      readonly [value: number, unit: string]
+    >();
+
+    // @ts-expect-error Incorrect argument type.
+    callMethod(target, "scale", "2", "px");
   });
 
   test("types the receiver of supplied functions and infers their signatures", () => {
