@@ -9,14 +9,7 @@ import {
 import { escapeRegExp } from "#modules/string/utils/escapeRegExp.ts";
 import type { Maybe } from "#types";
 
-const ligatureSources = map(keys(unaccentLigatures), (ligature) => {
-  return escapeRegExp(ligature);
-});
-
-const unaccentPattern = new RegExp(
-  join([combiningMarkPattern.source, ...ligatureSources], "|"),
-  "gu",
-);
+const unaccentPattern = /* @__PURE__ */ createUnaccentPattern();
 
 /**
  * Removes diacritics by decomposing the string to NFD and dropping combining
@@ -35,4 +28,15 @@ export function unaccent(string: Maybe<string>): string | undefined {
       return getOwn<string>(unaccentLigatures, match) ?? "";
     });
   }
+}
+
+function createUnaccentPattern(): RegExp {
+  const ligatures = map(keys(unaccentLigatures), (ligature) => {
+    return escapeRegExp(ligature);
+  });
+
+  return new RegExp(
+    join([combiningMarkPattern.source, ...ligatures], "|"),
+    "gu",
+  );
 }

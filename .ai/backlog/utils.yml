@@ -101,7 +101,7 @@ entries:
     title: No toolkit-wide argument-validation policy
     sites:
       - src/modules/assert
-      - src/modules/object/utils/readonly.ts:58
+      - src/modules/object/services/readonly.ts:58
       - src/modules/string/utils/md5.ts:17
       - AUAUST/lib-js-toolkit#119
     why: Decided as recommended (user, 2026-12-06); needs planning
@@ -384,3 +384,33 @@ entries:
     leads:
       - A client project tests ISO dates against optional bounds in one helper (project scan, 2026-12-25)
     created: 2026-12-25T01:54:36Z
+  - id: BL-088b85
+    title: escapeRegExp calls a native method outside the baseline
+    sites:
+      - src/modules/string/utils/escapeRegExp.ts
+      - AUAUST/lib-js-toolkit#152
+    want: The fallback alone until the baseline has RegExp.escape, or a recorded exception
+    facts:
+      - "#152 settles that a native method outside the baseline is never called; escapeRegExp uses RegExp.escape ?? escapeFallback since 18a04ccf."
+    created: 2026-12-25T02:04:24Z
+  - id: BL-12fa4e
+    title: Public types duplicate others or have no use
+    sites:
+      - src/types
+    why: IfAny, IfNever and IfUnknown alias the Is* types; ResolvedCallable repeats CallSignature
+    want: Each public type has a use of its own, the others removed in one breaking change
+    leads:
+      - No use found in toolkit, extendo, engrenage or jaune for 15 types, such as FlatEntries, Is, IsNumericString and WithParameters (remainder audit, 2026-12-25).
+      - A client project was searched only for one-line imports.
+    created: 2026-12-25T02:04:26Z
+  - id: BL-10d477
+    title: Aliases of native statics survive tree shaking as bare property reads
+    sites:
+      - src/modules/array/guards/isArray.ts
+      - src/modules/string/utils/escapeRegExp.ts
+    want: Unused aliases drop from bundles, as hasOwn does
+    facts:
+      - Array.isArray, Array.from, Error.isError, RegExp.escape, String.raw and four Number statics survive rolldown 1.3.4 from the built chunks (2026-12-25)
+    leads:
+      - hasOwn drops as an annotated Reflect.get call; an inline arrow or declared function was inlined back to the bare read by the build's minifier (2026-12-25)
+    created: 2026-12-25T02:05:07Z

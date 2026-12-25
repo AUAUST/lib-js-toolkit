@@ -5,9 +5,9 @@ import { methods } from "#modules/composer/utils/methods.ts";
 import { isNaN } from "#modules/number/guards/isNaN.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
 import { toNumber } from "#modules/number/utils/toNumber.ts";
+import { readonly } from "#modules/object/services/readonly.ts";
 import { defineGetters } from "#modules/object/utils/defineGetters.ts";
 import { freeze } from "#modules/object/utils/freeze.ts";
-import { readonly } from "#modules/object/utils/readonly.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 
 /**

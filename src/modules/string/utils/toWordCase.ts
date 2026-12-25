@@ -1,6 +1,5 @@
+import { caseWord } from "#modules/string/internals/caseWord.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
-import { uppercaseFirst } from "#modules/string/internals/uppercaseFirst.ts";
-import { toLocaleLowerCase } from "#modules/string/utils/toLocaleLowerCase.ts";
 import type { WordCased, WordCaseOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -47,16 +46,10 @@ export function toWordCase(
     return;
   }
 
-  const options = resolveOptions<WordCaseOptions, "locale">(
-    optionsOrField,
-    "locale",
-  );
+  const {
+    locale,
+    capitalized,
+  } = resolveOptions<WordCaseOptions, "locale">(optionsOrField, "locale");
 
-  const lowered = toLocaleLowerCase(string, options);
-
-  if (options.capitalized !== true) {
-    return lowered;
-  }
-
-  return uppercaseFirst(lowered, options);
+  return caseWord(string, locale, capitalized);
 }

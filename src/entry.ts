@@ -1,8 +1,8 @@
 import { freeze } from "#modules/object/utils/freeze.ts";
 import { toNullPrototype } from "#modules/object/utils/toNullPrototype.ts";
 
-export const BUILD = freeze(
-  toNullPrototype({
+export const BUILD = /* @__PURE__ */ freeze(
+  /* @__PURE__ */ toNullPrototype({
     name: __NAME__,
     version: __VERSION__,
     license: __LICENSE__,

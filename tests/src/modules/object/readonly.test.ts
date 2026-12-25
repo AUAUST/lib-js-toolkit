@@ -62,7 +62,21 @@ describe("readonly", () => {
     expect(() => void read.pop()).toThrow(ReadonlyError);
   });
 
+  test("rejects writes to an object without a prototype", () => {
+    const read: Record<string, unknown> = readonly(Object.create(null));
+
+    expect(() => void (read["name"] = 1)).toThrow(ReadonlyError);
+  });
+
   describe("isReadonly", () => {
+    test("recognizes the proxy of a frozen object without adding members to it", () => {
+      const read = readonly(Object.freeze({ name: "frozen" }));
+
+      expect(readonly.isReadonly(read)).toBe(true);
+      expect(readonly(read)).toBe(read);
+      expect(Reflect.ownKeys(read)).toEqual(["name"]);
+    });
+
     test.for(createValues())(
       "recognizes only toolkit proxies for %s",
       (input) => {

@@ -355,3 +355,13 @@ entries:
     tried: counting loop over $P with rg
     stopped: "no word splitting, no rg under sh: all zeros; used sh with grep"
     created: 2026-12-25T01:32:34Z
+  - id: FR-54fddf
+    subject: Lint count of a past commit
+    tried: linting the live checkout
+    stopped: a worker was editing it; count not tied to the base
+    created: 2026-12-25T02:03:50Z
+  - id: FR-121f58
+    subject: tsdown minifier inlines annotated wrappers
+    tried: Annotated arrow or function call around Object.hasOwn, to make it droppable
+    stopped: The build inlined it to a bare property read; an annotated Reflect.get call stays
+    created: 2026-12-25T02:05:08Z

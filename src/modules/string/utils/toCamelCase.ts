@@ -1,8 +1,8 @@
 import { join } from "#modules/array/utils/join.ts";
 import { map } from "#modules/array/utils/map.ts";
+import { caseWord } from "#modules/string/internals/caseWord.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import { splitWords } from "#modules/string/utils/splitWords.ts";
-import { toWordCase } from "#modules/string/utils/toWordCase.ts";
 import type { CamelCased, CasingOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -49,7 +49,7 @@ export function toCamelCase(
 
   return join(
     map(words, (word, index) => {
-      return toWordCase(word, { ...options, capitalized: index > 0 });
+      return caseWord(word, options.locale, index > 0);
     }),
     "",
   );

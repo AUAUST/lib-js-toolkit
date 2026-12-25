@@ -1,5 +1,6 @@
 import { toPromise } from "#modules/async/utils/toPromise.ts";
-import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toCachedOptions } from "#modules/function/internals/toCachedOptions.ts";
+import { toKeying } from "#modules/function/internals/toKeying.ts";
 import {
   cache,
   type CachedOptions,
@@ -7,7 +8,6 @@ import {
   type KeyResolver,
 } from "#modules/function/utils/cache.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { identity } from "#modules/general/utils/identity.ts";
 import { assign } from "#modules/object/utils/assign.ts";
 import type {
   Callee,
@@ -103,18 +103,9 @@ export function cacheAsync(
   closure: Callee,
   options: CachedOptions | Callee = {},
 ): CachedAsync<Callee> {
-  const { cachePrimitives = true, resolveKey } = isCallable(options)
-    ? {
-        cachePrimitives: true,
-        resolveKey: options,
-      }
-    : options;
+  const { cachePrimitives = true, resolveKey } = toCachedOptions(options);
 
-  const hasKeyResolver = isCallable(resolveKey);
-
-  const keyFor = hasKeyResolver
-    ? toFunction(resolveKey, resolveKey)
-    : identity.bind(undefined);
+  const { keyFor, isBypassed } = toKeying(resolveKey);
 
   const resolveValue = toFunction(closure, closure);
 
@@ -156,7 +147,7 @@ export function cacheAsync(
   function cached(this: void, ...args: unknown[]): unknown {
     const key = keyFor(...args);
 
-    const entry = hasKeyResolver && key === undefined
+    const entry = isBypassed(key)
       ? createEntry(key, ...args)
       : entries(key, ...args);
 

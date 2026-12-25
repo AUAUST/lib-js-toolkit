@@ -1,8 +1,7 @@
 import { compose } from "#modules/composer/utils/compose.ts";
 import { methods } from "#modules/composer/utils/methods.ts";
-import { isCallable } from "#modules/function/guards/isCallable.ts";
+import { toKeying } from "#modules/function/internals/toKeying.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
-import { identity } from "#modules/general/utils/identity.ts";
 import { defineProperty } from "#modules/object/utils/defineProperty.ts";
 import type { Cached } from "#modules/function/utils/cache.ts";
 import type { Callee } from "#types";
@@ -29,11 +28,7 @@ export function cacheIn(
   resolveKey: Callee | undefined,
   name: string,
 ): Cached<Callee> {
-  const hasKeyResolver = isCallable(resolveKey);
-
-  const keyFor = hasKeyResolver
-    ? toFunction(resolveKey, resolveKey)
-    : identity.bind(undefined);
+  const { keyFor, isBypassed } = toKeying(resolveKey);
 
   const resolveValue = toFunction(closure, closure);
 
@@ -41,7 +36,7 @@ export function cacheIn(
   function cached(this: void, ...args: unknown[]): unknown {
     const key = keyFor(...args);
 
-    if (hasKeyResolver && key === undefined) {
+    if (isBypassed(key)) {
       return resolveValue(...args);
     }
 

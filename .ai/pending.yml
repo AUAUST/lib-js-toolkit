@@ -17,3 +17,9 @@ entries:
     why: wait on consumer search and user answers
     owner: cleanup pass
     created: 2026-12-25T01:50:22Z
+  - id: PD-46205a
+    subject: cleanup decisions for the user
+    what: put .ai/handoffs/cleanup-decisions.md to the user, then dispatch what each answer frees
+    why: the run is autonomous and sets decisions aside
+    owner: cleanup pass
+    created: 2026-12-25T02:04:28Z

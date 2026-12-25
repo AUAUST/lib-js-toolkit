@@ -9,7 +9,7 @@ export const otherObjectsLeaf = "(object)";
  * The type tree: each type name mapped to its parent, the root `unknown` to
  * `null`. Leaves partition every value; groups are unions of leaves.
  */
-export const typeParents = freeze({
+export const typeParents = /* @__PURE__ */ freeze({
   unknown: null,
   primitive: "unknown",
   nullish: "primitive",

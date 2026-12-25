@@ -2,54 +2,44 @@ import { ReadonlyError } from "#errors/ReadonlyError.ts";
 import { cache } from "#modules/function/utils/cache.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { finalize } from "#modules/object/utils/finalize.ts";
-import { hasOwn } from "#modules/object/utils/hasOwn.ts";
-
-const readonlySymbol = Symbol("readonly");
-
-const readonlyPropertyDescriptor: PropertyDescriptor = {
-  configurable: true,
-  enumerable: false,
-  writable: false,
-};
+import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 
 const readonlyHandler: ProxyHandler<object> = {
-  has(target, property) {
-    return Reflect.has(target, property) || property === readonlySymbol;
-  },
   set(target, property) {
     throw new ReadonlyError(
-      `Cannot assign property '${String(property)}' to readonly '${target}'`,
+      `Cannot assign property '${String(property)}' to readonly '${toStringOrTag(target)}'`,
     );
   },
   deleteProperty(target, property) {
     throw new ReadonlyError(
-      `Cannot delete property '${String(property)}' from readonly '${target}'`,
+      `Cannot delete property '${String(property)}' from readonly '${toStringOrTag(target)}'`,
     );
   },
   defineProperty(target, property) {
     throw new ReadonlyError(
-      `Cannot define property '${String(property)}' on readonly '${target}'`,
+      `Cannot define property '${String(property)}' on readonly '${toStringOrTag(target)}'`,
     );
   },
   preventExtensions(target) {
     throw new ReadonlyError(
-      `Cannot prevent extensions on readonly '${target}'`,
+      `Cannot prevent extensions on readonly '${toStringOrTag(target)}'`,
     );
   },
   setPrototypeOf(target) {
-    throw new ReadonlyError(`Cannot set prototype of readonly '${target}'`);
-  },
-  getOwnPropertyDescriptor(target, property) {
-    if (property === readonlySymbol) {
-      return readonlyPropertyDescriptor;
-    }
-
-    return Reflect.getOwnPropertyDescriptor(target, property);
+    throw new ReadonlyError(
+      `Cannot set prototype of readonly '${toStringOrTag(target)}'`,
+    );
   },
 };
 
+const proxies = /* @__PURE__ */ new WeakSet();
+
 const proxyOf = /* @__PURE__ */ cache((object: object) => {
-  return new Proxy(object, readonlyHandler);
+  const proxy = new Proxy(object, readonlyHandler);
+
+  proxies.add(proxy);
+
+  return proxy;
 });
 
 function doReadonly<Target extends readonly any[]>(
@@ -63,7 +53,7 @@ function doReadonly(object: any): any {
     throw new TypeError("Expected an object or function");
   }
 
-  if (hasOwn(object, readonlySymbol)) {
+  if (isReadonly(object)) {
     return object;
   }
 
@@ -71,11 +61,9 @@ function doReadonly(object: any): any {
 }
 
 function isReadonly(object: unknown): boolean {
-  return object != null && hasOwn(object, readonlySymbol);
+  return isContainer(object) && proxies.has(object);
 }
 
-// @debt The module-level `finalize(...)` call carries no `/* @__PURE__ */` annotation, unlike `createWhen` and `uint32Source` sites, so bundlers keep it in shared chunks when the export is unused.
-/** @confined */
-export const readonly = finalize(doReadonly, {
+export const readonly = /* @__PURE__ */ finalize(doReadonly, {
   isReadonly,
 });

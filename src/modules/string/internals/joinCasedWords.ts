@@ -1,22 +1,21 @@
 import { join } from "#modules/array/utils/join.ts";
 import { map } from "#modules/array/utils/map.ts";
-import { toWordCase } from "#modules/string/utils/toWordCase.ts";
+import { caseWord } from "#modules/string/internals/caseWord.ts";
 import type { WordCaseOptions } from "#modules/string/types";
 
 /**
- * Cases each word through `toWordCase` with `options` and joins them
- * with `delimiter`.
+ * Cases each word with resolved options and joins them with `delimiter`.
  *
  * @pure
  */
 export function joinCasedWords(
   words: readonly string[],
   delimiter: string,
-  options: WordCaseOptions,
+  { locale, capitalized }: WordCaseOptions,
 ): string {
   return join(
     map(words, (word) => {
-      return toWordCase(word, options);
+      return caseWord(word, locale, capitalized);
     }),
     delimiter,
   );

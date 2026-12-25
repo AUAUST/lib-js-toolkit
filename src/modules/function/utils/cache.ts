@@ -1,5 +1,5 @@
-import { isCallable } from "#modules/function/guards/isCallable.ts";
 import { cacheIn } from "#modules/function/internals/cacheIn.ts";
+import { toCachedOptions } from "#modules/function/internals/toCachedOptions.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import type { Callable } from "#modules/protocol/types";
 import type {
@@ -103,12 +103,7 @@ export function cache(
   closure: Callee,
   options: CachedOptions | Callee = {},
 ): Cached<Callee> {
-  const { cachePrimitives = false, resolveKey } = isCallable(options)
-    ? {
-        cachePrimitives: true,
-        resolveKey: options,
-      }
-    : options;
+  const { cachePrimitives = false, resolveKey } = toCachedOptions(options);
 
   const primitives = cachePrimitives ? new Map<unknown, unknown>() : undefined;
 

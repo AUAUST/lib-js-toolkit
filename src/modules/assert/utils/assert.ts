@@ -117,7 +117,7 @@ export interface Assert {
  * attached. Importing it bundles them all.
  * @pure
  */
-export const assert: Assert = assign<
+export const assert: Assert = /* @__PURE__ */ assign<
   (condition: unknown, message?: string) => asserts condition,
   [Omit<Assert, never>]
 >(
