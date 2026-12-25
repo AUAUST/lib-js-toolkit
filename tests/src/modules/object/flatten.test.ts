@@ -89,3 +89,29 @@ describe("flatten", () => {
     expect(Object.entries(result)).toEqual([["__proto__", 1]]);
   });
 });
+
+test("types nested interfaces by their methods", () => {
+  interface Inner {
+    count: number;
+    note?: string;
+  }
+
+  interface Outer {
+    inner: Inner;
+    optional: Inner | undefined;
+    items: number[];
+    date: Date;
+    run(): void;
+    loose: object;
+  }
+
+  expectTypeOf<ReturnType<typeof flatten<Outer, ".">>>().toEqualTypeOf<{
+    "inner.count": number;
+    "inner.note": string | undefined;
+    "optional": Inner | undefined;
+    "items": number[];
+    "date": Date;
+    "run"(): void;
+    "loose": object;
+  }>();
+});
