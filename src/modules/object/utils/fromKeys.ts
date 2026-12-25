@@ -1,5 +1,5 @@
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
-import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { setOwn } from "#modules/object/internals/setOwn.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 
 /**
@@ -30,12 +30,7 @@ export function fromKeys(
   const result: Record<PropertyKey, unknown> = {};
 
   for (const key of keys) {
-    defineProperty(result, key, {
-      value: resolver(key),
-      writable: true,
-      enumerable: true,
-      configurable: true,
-    });
+    setOwn(result, key, resolver(key));
   }
 
   return result;

@@ -1,5 +1,9 @@
 export type StringToNumber<T extends string> = T extends infer S
   ? S extends `${infer N extends number}`
-    ? N
+    ? number extends N
+      ? `${number}` extends S
+        ? N
+        : never
+      : N
     : never
   : never;

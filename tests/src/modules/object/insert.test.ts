@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import { StateError } from "@auaust/toolkit/errors";
 import { insert } from "@auaust/toolkit/object";
 
 describe("insert", () => {
@@ -16,7 +17,7 @@ describe("insert", () => {
     const target = { a: 1 };
 
     expect(() => insert(target, "a", 2)).toThrow(
-      new TypeError('Key "a" is already set.'),
+      new StateError('Key "a" is already set.'),
     );
 
     expect(target.a).toBe(1);

@@ -58,7 +58,7 @@ function renderObject(value: object, level: number, context: InspectContext) {
     return "Proxy (revoked)";
   }
 
-  const leaf = inspectLeaf(value, context.maxStringLength);
+  const leaf = array ? undefined : inspectLeaf(value, context.maxStringLength);
 
   if (leaf !== undefined) {
     return leaf;

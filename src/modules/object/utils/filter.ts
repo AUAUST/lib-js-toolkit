@@ -1,4 +1,4 @@
-import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { setOwn } from "#modules/object/internals/setOwn.ts";
 import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
 import type { EntriesWithout } from "#modules/object/internals/EntriesWithout.ts";
 
@@ -58,12 +58,7 @@ export function filter(
     const value = target[key];
 
     if (predicate(value, key, target)) {
-      defineProperty(result, key, {
-        value,
-        writable: true,
-        enumerable: true,
-        configurable: true,
-      });
+      setOwn(result, key, value);
     }
   }
 

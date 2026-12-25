@@ -23,7 +23,8 @@ describe("has", () => {
     expect(has(undefined, "key")).toBe(false);
   });
 
-  test("throws on primitive targets other than null and undefined", () => {
-    expect(() => has(0, "a")).toThrow(TypeError);
+  test("reads the members of primitive targets", () => {
+    expect(has("abc", "length")).toBe(true);
+    expect(has(1, "missing")).toBe(false);
   });
 });

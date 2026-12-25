@@ -1,3 +1,4 @@
+import { lowercaseIn } from "#modules/string/internals/lowercaseIn.ts";
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
 import type { LocaleOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
@@ -36,7 +37,5 @@ export function toLocaleLowerCase(
     locale,
   } = resolveOptions<LocaleOptions, "locale">(optionsOrField, "locale");
 
-  return locale == null
-    ? string.toLowerCase()
-    : string.toLocaleLowerCase(locale);
+  return lowercaseIn(string, locale);
 }

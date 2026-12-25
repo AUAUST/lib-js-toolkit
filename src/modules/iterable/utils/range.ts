@@ -40,7 +40,11 @@ function* ranged(
   end: number,
   step: number,
 ): Generator<number, undefined, unknown> {
-  for (let value = start; step > 0 ? value < end : value > end; value += step) {
+  let value = start;
+
+  for (let index = 1; step > 0 ? value < end : value > end; index++) {
     yield value;
+
+    value = start + index * step;
   }
 }

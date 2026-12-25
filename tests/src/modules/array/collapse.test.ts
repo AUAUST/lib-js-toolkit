@@ -18,4 +18,15 @@ describe("collapse", () => {
   test("passes nullish through", () => {
     expect(collapse(undefined)).toBeUndefined();
   });
+
+  test("rejects an array-like that is not an array", () => {
+    const arrayLike = {
+      0: { id: 1 },
+      length: 1,
+    };
+
+    expect(() => collapse(arrayLike as never)).toThrow(
+      new TypeError("Expected an array."),
+    );
+  });
 });

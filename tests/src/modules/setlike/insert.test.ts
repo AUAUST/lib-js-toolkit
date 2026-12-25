@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import { StateError } from "@auaust/toolkit/errors";
 import { insert } from "@auaust/toolkit/setlike";
 
 describe("insert", () => {
@@ -12,9 +13,15 @@ describe("insert", () => {
     expectTypeOf(result).toEqualTypeOf<Set<number>>();
   });
 
-  test("throws a TypeError naming a value already present, NaN included", () => {
+  test("throws a StateError naming a value already present, NaN included", () => {
     expect(() => insert(new Set([NaN]), NaN)).toThrow(
-      new TypeError('Value "NaN" is already in the set.'),
+      new StateError('Value "NaN" is already in the set.'),
     );
+  });
+
+  test("names a taken object without a prototype", () => {
+    const key = Object.create(null);
+
+    expect(() => insert(new Set([key]), key)).toThrow(StateError);
   });
 });

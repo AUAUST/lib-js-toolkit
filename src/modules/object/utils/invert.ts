@@ -1,6 +1,6 @@
 import { isPrimitive } from "#modules/guard/guards/isPrimitive.ts";
 import { isSymbol } from "#modules/guard/guards/isSymbol.ts";
-import { defineProperty } from "#modules/object/utils/defineProperty.ts";
+import { setOwn } from "#modules/object/internals/setOwn.ts";
 import { keys } from "#modules/object/utils/keys.ts";
 
 type InvertedKey<Value> = Value extends string | symbol
@@ -42,12 +42,7 @@ export function invert(
       throw new TypeError(`Value of key "${key}" is not a primitive.`);
     }
 
-    defineProperty(result, isSymbol(value) ? value : String(value), {
-      value: key,
-      writable: true,
-      enumerable: true,
-      configurable: true,
-    });
+    setOwn(result, isSymbol(value) ? value : String(value), key);
   }
 
   return result;

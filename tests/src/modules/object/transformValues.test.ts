@@ -64,4 +64,12 @@ describe("transformValues", () => {
       entry: "8:entry:entry",
     });
   });
+
+  test("leaves inherited keys on the prototype", () => {
+    const target = Object.assign(Object.create({ inherited: 1 }), { own: 1 });
+
+    transformValues(target, () => 2);
+
+    expect(Object.entries(target)).toEqual([["own", 2]]);
+  });
 });

@@ -28,9 +28,9 @@ export function retain(
     return;
   }
 
-  const regex = toGlobalRegExp(
-    isString(pattern) ? new RegExp(escapeRegExp(pattern), "u") : pattern,
-  );
+  const regex = isString(pattern)
+    ? new RegExp(escapeRegExp(pattern), "gu")
+    : toGlobalRegExp(pattern);
 
   return join(string.match(regex), "") ?? "";
 }

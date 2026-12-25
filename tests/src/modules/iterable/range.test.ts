@@ -23,4 +23,9 @@ describe("range", () => {
     expect(() => range(0, 3, Infinity)).toThrow(RangeError);
     expect(() => range("3" as never)).toThrow(TypeError);
   });
+
+  test("accumulates no rounding error and ends past safe integers", () => {
+    expect([...range(0, 1, 0.1)]).toHaveLength(10);
+    expect([...range(2 ** 53, 2 ** 53 + 4)]).toHaveLength(3);
+  });
 });

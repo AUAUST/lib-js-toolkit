@@ -1,4 +1,3 @@
-import { toReversed } from "#modules/array/utils/toReversed.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { ownDescriptor } from "#modules/object/utils/ownDescriptor.ts";
 import { ownKeys } from "#modules/object/utils/ownKeys.ts";
@@ -53,7 +52,10 @@ function pushProperties(
   container: object,
   path: readonly PropertyKey[],
 ): void {
-  for (const key of toReversed(ownKeys(container))) {
+  const keys = ownKeys(container);
+
+  for (let index = keys.length - 1; index >= 0; index--) {
+    const key = keys[index];
     const descriptor = ownDescriptor(container, key);
 
     if (descriptor) {

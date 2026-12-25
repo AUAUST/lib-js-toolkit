@@ -6,8 +6,6 @@ import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types values as records so `memberValue` accepts any property key; the overloads hold the real contract.
 
-// @debt A nullish-accepting source loses the type-predicate overload, since a type predicate cannot return `undefined`.
-
 /**
  * Tells whether the predicate accepts every value of an iterable, reading no
  * further and closing the source once one is rejected. The predicate receives

@@ -12,4 +12,10 @@ export type IsLiteral<
     ? IsNumberLiteral<T, IfTrue, IfFalse>
     : T extends symbol
       ? IsSymbolLiteral<T, IfTrue, IfFalse>
-      : IfFalse;
+      : T extends boolean
+        ? IfTrue
+        : T extends bigint
+          ? bigint extends T
+            ? IfFalse
+            : IfTrue
+          : IfFalse;

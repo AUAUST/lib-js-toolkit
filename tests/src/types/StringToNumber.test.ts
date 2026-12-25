@@ -6,6 +6,7 @@ describe("StringToNumber", () => {
   test("works", () => {
     expectTypeOf<StringToNumber<"123">>().toEqualTypeOf<123>();
     expectTypeOf<StringToNumber<`${number}`>>().toEqualTypeOf<number>();
+    expectTypeOf<StringToNumber<"01">>().toBeNever();
     expectTypeOf<StringToNumber<"any">>().toBeNever();
   });
 });

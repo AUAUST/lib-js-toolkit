@@ -4,6 +4,8 @@ export type MinLengthTuple<
   Accumulator extends Item[] = [],
 > = number extends Length
   ? Item[]
-  : Accumulator["length"] extends Length
-    ? [...Accumulator, ...Item[]]
-    : MinLengthTuple<Item, Length, [...Accumulator, Item]>;
+  : `${Length}` extends `-${string}`
+    ? Item[]
+    : Accumulator["length"] extends Length
+      ? [...Accumulator, ...Item[]]
+      : MinLengthTuple<Item, Length, [...Accumulator, Item]>;

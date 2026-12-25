@@ -36,4 +36,12 @@ describe("pick", () => {
       1: "a",
     });
   });
+
+  test("keeps an own `__proto__` key without changing the prototype", () => {
+    const source = JSON.parse('{"__proto__":{"a":1}}');
+    const result = pick(source, "__proto__");
+
+    expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
+    expect(Object.entries(result)).toEqual([["__proto__", { a: 1 }]]);
+  });
 });

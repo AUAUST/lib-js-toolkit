@@ -1,4 +1,3 @@
-import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
 import { max } from "#modules/math/utils/max.ts";
 import { trunc } from "#modules/math/utils/trunc.ts";
 import { isNaN } from "#modules/number/guards/isNaN.ts";
@@ -32,11 +31,15 @@ export function indexOf(
     return;
   }
 
+  if (!isNaN(value)) {
+    return array.indexOf(value, fromIndex);
+  }
+
   const position = isNaN(fromIndex) ? 0 : trunc(fromIndex);
   const start = position < 0 ? max(array.length + position, 0) : position;
 
   for (let index = start; index < array.length; index++) {
-    if (index in array && sameValueZero(array[index], value)) {
+    if (isNaN(array[index])) {
       return index;
     }
   }

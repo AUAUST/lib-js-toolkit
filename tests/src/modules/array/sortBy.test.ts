@@ -92,4 +92,15 @@ describe("sortBy", () => {
   test("passes nullish through", () => {
     expect(sortBy(null, String)).toBeUndefined();
   });
+
+  test("rejects an array-like that is not an array", () => {
+    const arrayLike = {
+      0: { id: 1 },
+      length: 1,
+    };
+
+    expect(() => sortBy(arrayLike as never, "id" as never)).toThrow(
+      new TypeError("Expected an array."),
+    );
+  });
 });

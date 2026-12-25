@@ -33,4 +33,8 @@ describe("join", () => {
     expect(join(sparse)).toBe("1,,");
     expect(join(null, "-")).toBeUndefined();
   });
+
+  test("throws on a separator that is not a string", () => {
+    expect(() => join([1, 2], 0 as never)).toThrow(TypeError);
+  });
 });

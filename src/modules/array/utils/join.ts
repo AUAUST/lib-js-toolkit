@@ -1,3 +1,4 @@
+import { isString } from "#modules/string/guards/isString.ts";
 import type { Joined, Maybe } from "#types";
 
 /**
@@ -24,5 +25,13 @@ export function join(
   array: Maybe<readonly unknown[]>,
   separator?: string,
 ): string | undefined {
-  return array?.join(separator);
+  if (array == null) {
+    return;
+  }
+
+  if (separator !== undefined && !isString(separator)) {
+    throw new TypeError("Expected a string separator.");
+  }
+
+  return array.join(separator);
 }

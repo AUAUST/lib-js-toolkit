@@ -1,4 +1,3 @@
-import { assign } from "#modules/object/utils/assign.ts";
 import type { ToRecordKey } from "#types";
 
 /**
@@ -24,7 +23,7 @@ export function omit(
   target: object,
   ...keys: PropertyKey[]
 ): Record<PropertyKey, unknown> {
-  const copy: Record<PropertyKey, unknown> = assign({}, target);
+  const copy: Record<PropertyKey, unknown> = { ...target };
 
   for (const key of keys) {
     delete copy[key];

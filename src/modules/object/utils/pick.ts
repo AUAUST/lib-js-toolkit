@@ -1,3 +1,4 @@
+import { setOwn } from "#modules/object/internals/setOwn.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { ToRecordKey } from "#types";
 
@@ -28,7 +29,7 @@ export function pick(
 
   for (const key of keys) {
     if (hasOwn(target, key)) {
-      picked[key] = target[key];
+      setOwn(picked, key, target[key]);
     }
   }
 

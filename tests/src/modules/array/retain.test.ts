@@ -61,4 +61,15 @@ describe("retain", () => {
 
     expectTypeOf(retain(array, isString)).toEqualTypeOf<string[]>();
   });
+
+  test("rejects an array-like that is not an array", () => {
+    const arrayLike = {
+      0: { id: 1 },
+      length: 1,
+    };
+
+    expect(() => retain(arrayLike as never, () => true)).toThrow(
+      new TypeError("Expected an array."),
+    );
+  });
 });

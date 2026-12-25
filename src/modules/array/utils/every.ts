@@ -4,7 +4,6 @@ import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
 import type { BivariantTypeGuard, Maybe } from "#types";
 
 // @debt The implementation signature types items as records so `memberValue` accepts any property key; the overloads hold the real contract.
-// @debt A nullish-accepting array loses the type-predicate overload, since a type predicate cannot return `undefined`.
 
 /**
  * Tells whether the predicate accepts every item of an array, stopping at the

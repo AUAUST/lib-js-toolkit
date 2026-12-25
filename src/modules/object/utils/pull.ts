@@ -1,4 +1,5 @@
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
+import { setOwn } from "#modules/object/internals/setOwn.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import type { PropertyValue, ToRecordKey } from "#types";
 
@@ -31,28 +32,21 @@ export function pull(
   keyOrKeys: PropertyKey | readonly PropertyKey[],
 ): unknown {
   if (isPropertyKey(keyOrKeys)) {
-    return pullOwn(target, keyOrKeys);
+    return hasOwn(target, keyOrKeys) ? take(target, keyOrKeys) : undefined;
   }
 
   const pulled: Record<PropertyKey, unknown> = {};
 
   for (const key of keyOrKeys) {
     if (hasOwn(target, key)) {
-      pulled[key] = pullOwn(target, key);
+      setOwn(pulled, key, take(target, key));
     }
   }
 
   return pulled;
 }
 
-function pullOwn(
-  target: Record<PropertyKey, unknown>,
-  key: PropertyKey,
-): unknown {
-  if (!hasOwn(target, key)) {
-    return;
-  }
-
+function take(target: Record<PropertyKey, unknown>, key: PropertyKey): unknown {
   const value = target[key];
 
   delete target[key];

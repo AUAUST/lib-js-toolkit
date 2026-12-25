@@ -1,3 +1,4 @@
+import { lowercaseIn } from "#modules/string/internals/lowercaseIn.ts";
 import { uppercaseFirst } from "#modules/string/internals/uppercaseFirst.ts";
 import type { WordCaseOptions } from "#modules/string/types";
 
@@ -12,9 +13,7 @@ export function caseWord(
   locale: WordCaseOptions["locale"],
   capitalized: boolean | undefined,
 ): string {
-  const lowered = locale == null
-    ? word.toLowerCase()
-    : word.toLocaleLowerCase(locale);
+  const lowered = lowercaseIn(word, locale);
 
   return capitalized === true ? uppercaseFirst(lowered, locale) : lowered;
 }

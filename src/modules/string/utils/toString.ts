@@ -13,33 +13,29 @@ import { isString } from "#modules/string/guards/isString.ts";
 export function toString<Input extends string>(input: Input): Input;
 export function toString(input: unknown): string;
 export function toString(input: unknown): string {
-  return convert(input, new Set());
+  return isArray(input) ? convertArray(input, new Set()) : convertItem(input);
 }
 
-function convert(input: unknown, seen: Set<unknown>): string {
+function convertItem(input: unknown): string {
   if (input == null) {
     return "";
   }
 
-  if (isString(input)) {
-    return input;
-  }
+  return isString(input) ? input : String(input);
+}
 
-  if (!isArray(input)) {
-    return String(input);
-  }
-
-  if (seen.has(input)) {
+function convertArray(array: readonly unknown[], seen: Set<unknown>): string {
+  if (seen.has(array)) {
     return "";
   }
 
-  seen.add(input);
+  seen.add(array);
 
-  const converted = map(input, (element) => convert(element, seen));
+  const converted = map(array, (item) => {
+    return isArray(item) ? convertArray(item, seen) : convertItem(item);
+  });
 
-  const result = join(converted, ",");
+  seen.delete(array);
 
-  seen.delete(input);
-
-  return result;
+  return join(converted, ",");
 }

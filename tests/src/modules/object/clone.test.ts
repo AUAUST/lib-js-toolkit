@@ -42,4 +42,12 @@ describe("clone", () => {
     expect(result[0]).not.toBe(target[0]);
     expect(clone(1)).toBe(1);
   });
+
+  test("keeps an own `__proto__` key without changing the prototype", () => {
+    const source = JSON.parse('{"__proto__":{"a":1}}');
+    const result = clone(source);
+
+    expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
+    expect(Object.entries(result)).toEqual([["__proto__", { a: 1 }]]);
+  });
 });

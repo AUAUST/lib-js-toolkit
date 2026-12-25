@@ -1,4 +1,4 @@
-import { isArray } from "#modules/array/guards/isArray.ts";
+import { assertArray } from "#modules/array/internals/assertArray.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { callMethod } from "#modules/function/utils/callMethod.ts";
 import { isPropertyKey } from "#modules/guard/guards/isPropertyKey.ts";
@@ -60,9 +60,7 @@ export function transform(
     return;
   }
 
-  if (!isArray(array)) {
-    throw new TypeError("Expected an array.");
-  }
+  assertArray(array);
 
   if (!isFunction(mapper) && !isPropertyKey(mapper)) {
     throw new TypeError("Expected a mapper function or a method name.");

@@ -1,4 +1,3 @@
-import { sameValueZero } from "#modules/general/utils/sameValueZero.ts";
 import { min } from "#modules/math/utils/min.ts";
 import { trunc } from "#modules/math/utils/trunc.ts";
 import { isNaN } from "#modules/number/guards/isNaN.ts";
@@ -33,6 +32,10 @@ export function lastIndexOf(
     return;
   }
 
+  if (!isNaN(value)) {
+    return array.lastIndexOf(value, ...position);
+  }
+
   const [fromIndex] = position;
 
   const from = position.length === 0
@@ -44,7 +47,7 @@ export function lastIndexOf(
   const start = from < 0 ? array.length + from : min(from, array.length - 1);
 
   for (let index = start; index >= 0; index--) {
-    if (index in array && sameValueZero(array[index], value)) {
+    if (isNaN(array[index])) {
       return index;
     }
   }

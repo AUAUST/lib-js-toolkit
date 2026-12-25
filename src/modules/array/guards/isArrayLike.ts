@@ -1,4 +1,3 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { isObject } from "#modules/object/guards/isObject.ts";
 import { get } from "#modules/object/utils/get.ts";
@@ -18,7 +17,7 @@ export function isArrayLike(
     return true;
   }
 
-  if (!isObject(candidate) || isFunction(candidate)) {
+  if (!isObject(candidate)) {
     return false;
   }
 

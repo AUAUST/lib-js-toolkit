@@ -1,3 +1,4 @@
+import { assertArray } from "#modules/array/internals/assertArray.ts";
 import { isFunction } from "#modules/function/guards/isFunction.ts";
 import type { Maybe } from "#types";
 
@@ -25,6 +26,8 @@ export function pullBy(
   if (array == null) {
     return;
   }
+
+  assertArray(array);
 
   if (!isFunction(predicate)) {
     throw new TypeError("Expected a predicate function.");

@@ -1,4 +1,5 @@
 import { resolveOptions } from "#modules/string/internals/resolveOptions.ts";
+import { uppercaseIn } from "#modules/string/internals/uppercaseIn.ts";
 import type { LocaleOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -36,7 +37,5 @@ export function toLocaleUpperCase(
     locale,
   } = resolveOptions<LocaleOptions, "locale">(optionsOrField, "locale");
 
-  return locale == null
-    ? string.toUpperCase()
-    : string.toLocaleUpperCase(locale);
+  return uppercaseIn(string, locale);
 }

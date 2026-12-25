@@ -2,7 +2,6 @@ import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { isFlattenable } from "#modules/iterable/internals/isFlattenable.ts";
 import type { Maybe } from "#types";
 
-// @debt The depth decrement tuple duplicates the lib's `FlatArray` table; a shared depth-decrement type would own it.
 /**
  * The values `flat` yields from an iterable of `Value` flattened `Depth` levels
  * deep, as the lib's `FlatArray`; strings are never flattened.

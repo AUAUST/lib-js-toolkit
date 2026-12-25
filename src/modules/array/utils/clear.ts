@@ -1,4 +1,4 @@
-import { isArray } from "#modules/array/guards/isArray.ts";
+import { assertArray } from "#modules/array/internals/assertArray.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -18,9 +18,7 @@ export function clear(array: Maybe<unknown[]>): unknown[] | undefined {
     return;
   }
 
-  if (!isArray(array)) {
-    throw new TypeError("Expected an array.");
-  }
+  assertArray(array);
 
   array.length = 0;
 

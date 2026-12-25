@@ -15,4 +15,15 @@ describe("deduplicate", () => {
   test("passes nullish through", () => {
     expect(deduplicate(null)).toBeUndefined();
   });
+
+  test("rejects an array-like that is not an array", () => {
+    const arrayLike = {
+      0: { id: 1 },
+      length: 1,
+    };
+
+    expect(() => deduplicate(arrayLike as never)).toThrow(
+      new TypeError("Expected an array."),
+    );
+  });
 });

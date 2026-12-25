@@ -50,13 +50,9 @@ export function mapValues(
 export function mapValues(source: any, transform: Callee = (value) => value) {
   const objectSource = isContainer(source) && !isArray(source);
 
-  if (!transform && !objectSource) {
-    return toNullPrototype(source);
-  }
-
   const result = toNullPrototype<Record<PropertyKey, any>>();
 
-  const transformer = toFunction(transform || ((value) => value));
+  const transformer = toFunction(transform);
 
   if (objectSource) {
     for (const key of ownKeys(source)) {

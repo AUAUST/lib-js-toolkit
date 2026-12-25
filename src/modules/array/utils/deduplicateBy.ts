@@ -1,3 +1,4 @@
+import { assertArray } from "#modules/array/internals/assertArray.ts";
 import { uniqueBy } from "#modules/iterable/utils/uniqueBy.ts";
 import type { Maybe } from "#types";
 
@@ -24,6 +25,8 @@ export function deduplicateBy(
   if (array == null) {
     return;
   }
+
+  assertArray(array);
 
   let length = 0;
 

@@ -80,4 +80,12 @@ describe("flatten", () => {
       );
     }).toThrow(TypeError);
   });
+
+  test("keeps an own `__proto__` key without changing the prototype", () => {
+    const source = JSON.parse('{"__proto__":{"a":1}}');
+    const result = flatten(source, (path) => path[0]);
+
+    expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
+    expect(Object.entries(result)).toEqual([["__proto__", 1]]);
+  });
 });

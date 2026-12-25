@@ -16,10 +16,10 @@ const defaultTagPattern = /^\[object [^\]]+\]$/;
  * @pure
  */
 export function parseString(input: unknown): string | undefined {
-  return parse(input, new Set());
+  return isArray(input) ? parseItems(input, new Set()) : parseItem(input);
 }
 
-function parse(input: unknown, seen: Set<unknown>): string | undefined {
+function parseItem(input: unknown): string | undefined {
   if (input == null || isFunction(input) || isNaN(input)) {
     return;
   }
@@ -32,23 +32,26 @@ function parse(input: unknown, seen: Set<unknown>): string | undefined {
     return input.description;
   }
 
-  if (isArray(input)) {
-    if (seen.has(input)) {
-      return;
-    }
-
-    seen.add(input);
-
-    const elements = filterMap(input, (element) => {
-      return parse(element, seen);
-    });
-
-    seen.delete(input);
-
-    return elements.length ? join(elements, ", ") : undefined;
-  }
-
   const result = toString(input);
 
   return defaultTagPattern.test(result) ? undefined : result;
+}
+
+function parseItems(
+  array: readonly unknown[],
+  seen: Set<unknown>,
+): string | undefined {
+  if (seen.has(array)) {
+    return;
+  }
+
+  seen.add(array);
+
+  const items = filterMap(array, (item) => {
+    return isArray(item) ? parseItems(item, seen) : parseItem(item);
+  });
+
+  seen.delete(array);
+
+  return items.length ? join(items, ", ") : undefined;
 }

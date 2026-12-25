@@ -1,3 +1,4 @@
+import { assertArray } from "#modules/array/internals/assertArray.ts";
 import { sortItemsBy } from "#modules/array/internals/sortItemsBy.ts";
 import { toCollapsed } from "#modules/array/utils/toCollapsed.ts";
 import type { Comparator, SortOptions } from "#modules/array/types";
@@ -61,6 +62,8 @@ export function sortBy(
   if (array == null) {
     return;
   }
+
+  assertArray(array);
 
   const sorted = sortItemsBy(
     toCollapsed(array),

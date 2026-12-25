@@ -1,4 +1,5 @@
 import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 import type { Callee, CallReturnType } from "#types";
 
 /** @confined */
@@ -24,17 +25,14 @@ export function transformValues(
   target: Record<string, any>,
   transformer?: Callee<any, [value: any, key: PropertyKey, sourceKey: string]>,
 ): Record<string, any>;
-export function transformValues(
-  target: any,
-  transform: Callee = (value) => value,
-) {
+export function transformValues(target: any, transform?: Callee) {
   if (!transform) {
     return target;
   }
 
   const transformer = toFunction(transform);
 
-  for (const key in target) {
+  for (const key of keys(target)) {
     target[key] = transformer(target[key], key, key);
   }
 

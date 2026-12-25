@@ -1,9 +1,11 @@
+import { StateError } from "#errors";
+import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
 import type { MapLike } from "#modules/maplike/types";
 
 /**
  * Stores `value` under `key` and returns `map`.
  *
- * @throws {TypeError} When `map.has(key)`, leaving the stored value unchanged.
+ * @throws {StateError} When `map.has(key)`, leaving the stored value unchanged.
  * @confined
  */
 export function insert<Target extends MapLike<Key, Value>, Key, Value>(
@@ -12,7 +14,7 @@ export function insert<Target extends MapLike<Key, Value>, Key, Value>(
   value: Value,
 ): Target {
   if (map.has(key)) {
-    throw new TypeError(`Key "${String(key)}" is already set.`);
+    throw new StateError(`Key "${toStringOrTag(key)}" is already set.`);
   }
 
   map.set(key, value);

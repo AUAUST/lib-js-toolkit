@@ -34,4 +34,15 @@ describe("deduplicateBy", () => {
     expect(() => deduplicateBy([1], {} as never)).toThrow(TypeError);
     expect(deduplicateBy(null as number[] | null, () => 0)).toBeUndefined();
   });
+
+  test("rejects an array-like that is not an array", () => {
+    const arrayLike = {
+      0: { id: 1 },
+      length: 1,
+    };
+
+    expect(() => deduplicateBy(arrayLike as never, "id")).toThrow(
+      new TypeError("Expected an array."),
+    );
+  });
 });

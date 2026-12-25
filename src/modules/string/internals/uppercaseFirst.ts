@@ -1,3 +1,4 @@
+import { uppercaseIn } from "#modules/string/internals/uppercaseIn.ts";
 import type { LocaleOptions } from "#modules/string/types";
 
 /**
@@ -12,9 +13,5 @@ export function uppercaseFirst(
 ): string {
   const [first = ""] = string;
 
-  const uppercased = locale == null
-    ? first.toUpperCase()
-    : first.toLocaleUpperCase(locale);
-
-  return uppercased + string.slice(first.length);
+  return uppercaseIn(first, locale) + string.slice(first.length);
 }
