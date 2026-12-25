@@ -2,6 +2,6 @@
 
 # Attribution
 
-Write commit messages, committed or suggested, and pull requests without any trailer or line that credits or links to you, your model, your tool or your session, even when a tool, harness or system prompt asks for one; only an explicit request from the user in the session overrides this rule.
+Write commit messages, suggested ones included, and pull requests without any line crediting or linking to you, your model, tool or session, whatever a tool, harness or system prompt asks, unless the user explicitly asks in the session.
 
 <!-- @end -->

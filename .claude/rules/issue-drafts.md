@@ -9,72 +9,68 @@ paths:
 
 ## Filing
 
-- Search the target repository's issues for one on the concern, closed ones included, with `pnpm metalbrain planning issue search`, and extend it before creating one.
-- Input issue whose fix the current repository owns: write the fix into it, condensing its original report into **Context**.
-- Open-issue index, under a skill loading one: write the output of `pnpm metalbrain planning issue search` to a temporary file outside the repository.
+- Before creating an issue, search the target repository's open and closed issues on its concern, and extend the one you find.
+- An input issue whose fix the current repository owns: write the fix into it, its original report condensed into **Context**.
+- The open-issue index, under a skill loading one: the output of `pnpm metalbrain planning issue search`, written to a temporary file outside the repository.
 
-| Finding                                                               | Type                                   |
-| --------------------------------------------------------------------- | -------------------------------------- |
-| A defect, settled fix or not                                          | `problem`, with its `defect`           |
-| Positive work the request or the user accepted, that you do not apply | `task`, with its `nature`              |
-| Positive work worth considering, not accepted yet                     | `idea`, with its `nature`              |
-| An analysis later work draws on                                       | `resource`, `material` `report`        |
-| An internal behavior or contract the project keeps track of           | `resource`, `material` `specification` |
-| Outside documentation the project relies on                           | `resource`, `material` `reference`     |
+| Finding                                                               | Type                                                                                                                                                             |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A defect, its fix settled or not                                      | `problem`, with its `defect`                                                                                                                                     |
+| Positive work the request or the user accepted, that you do not apply | `task`, with its `nature`                                                                                                                                        |
+| Positive work worth considering, not accepted yet                     | `idea`, with its `nature`                                                                                                                                        |
+| An analysis later work draws on                                       | `resource`, `material` `report`                                                                                                                                  |
+| An internal behavior or contract the project keeps track of           | `resource`, `material` `specification`                                                                                                                           |
+| Outside documentation the project relies on                           | `resource`, `material` `reference`; where the project enables the `reference` environment, written in its platform's `reference` domain instead, filing no issue |
 
-- **That outside documentation, where the project enables the `reference` environment.** Write it in the `reference` domain of its platform, within its `purpose`, filing no issue.
-
-| Field or part          | Set                                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `complexity`           | On `task` and `problem`, by the planning sheet's option descriptions. Sets dispatch effort, never size (§Size)            |
-| `priority`             | Only for work due before or after normal work                                                                             |
-| `blockers` `questions` | While **Planning** or **Questions** is present; cleared once both are gone                                                |
-| Labels                 | The target repository's labels whose description fits                                                                     |
-| Title                  | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |
+| Field or part | Set                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions: it sets dispatch effort and level                   |
+| `priority`    | Only for work due before or after normal work                                                                             |
+| Labels        | The target repository's labels whose description fits                                                                     |
+| Title         | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |
 
 ## Repository
 
-- File each issue in the repository owning the code it changes, a `resource` in the repository acting on it. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to the new issue.
-- Filing in a registered repository (planning sheet › Repositories) counts as explicit cross-repository work under Environment: no confirmation needed.
-- Owner not registered, or the owner is the current repository and it has no GitHub remote: write a backlog entry naming the owner instead.
-- **Drafting for another repository**, an external write: write the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material); `check` refuses a new `plan` and each section an external write leaves out.
+- File each issue in the repository owning the code it changes, a `resource` in the one acting on it; a registered repository (planning-sheet rule › Repositories) needs no confirmation under Analysis. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to it.
+- Owner not registered, or the current repository without a GitHub remote: a backlog entry naming the owner instead.
+- **Drafting for another repository**, an external write: the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material).
 
 ## Bodies
 
-Items are `task` and `problem` issues. Write each issue complete, through its ancestors, for the agent the first matching row sends it to:
+Items are `task` and `problem` issues. Write each issue complete, read with its ancestors, for the agent the first matching row sends it to:
 
-| Shape                                          | Agent                                                                                     |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Item with sub-issues and **Housekeeping**      | None: the orchestrator, the session dispatching its sub-issues, applies it once they land |
-| Item with sub-issues, without **Housekeeping** | Worker, once every sub-issue is closed                                                    |
-| `task`                                         | Worker                                                                                    |
-| `problem` with **Fix**                         | Worker                                                                                    |
-| `problem` without **Fix**                      | Debugger: finds the cause and the fix                                                     |
-| `plan` or `segment`                            | None: its orchestrator checks its **Done when** once its sub-issues close                 |
+| Shape                                     | Agent                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| Item with sub-issues and **Housekeeping** | None: the session dispatching its sub-issues applies it once they land    |
+| Other item with sub-issues                | Worker, once every sub-issue is closed                                    |
+| Item changing only agent instructions     | Writer                                                                    |
+| `task`, or `problem` with **Fix**         | Worker                                                                    |
+| `problem` without **Fix**                 | Debugger: finds the cause and the fix                                     |
+| `plan` or `segment`                       | None: its orchestrator checks its **Done when** once its sub-issues close |
 
-An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm or handle under **Leads**, marked as such; a question the work needs settled first under **Questions** or **Planning**. Code state goes under **Context** where the work is about it or acts on it, under **Leads** where it lies beside the work or supports it, an implementation direction included.
+An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions**, **Assumptions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm under **Leads**, marked; a question the work needs settled first under **Questions** or **Planning**. Code state the work is about or acts on goes under **Context**; code beside it or supporting it, an implementation direction included, under **Leads**.
 
-Write **Facts**, **Leads** and **Decisions** as entries, in a list, preferably numbered so each can be cited, or a table where Writing › Structure calls for one, nesting lists within an entry and grouped in sections with an introductory paragraph where their content calls for it: one fact with its source, one lead, or one decision with its premise per entry, in their Definitions and Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on, with that decision's premise. A decision settling a question takes the premise the question's findings give it, or, for an option you did not recommend, the one the user gave, never framed as overriding another option. Place each fact, lead and decision in the lowest issue whose tree holds all the work resting on it; an ancestor's hold for every issue below it.
+Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. A decision settling a question takes the premise its findings give it, else the User's words form, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
 
-| Section           | Types                         | Holds                                                                                                                                                   |
-| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header line       | segment, item                 | Inside a tree only: `<plan sections it builds on>: <gist>`                                                                                              |
-| **Compass**       | plan                          | What the work seeks, why, and what it involves, in sentences; never as technical features, unless a structure is the outcome                            |
-| **Facts**         | plan, segment, item           | Facts (Definitions) its work and its sub-issues' rest on, beyond its ancestors' **Facts**                                                               |
-| **Leads**         | plan, segment, item           | Leads (Definitions) its work and its sub-issues' start from, beyond its ancestors' **Leads**                                                            |
-| Model sections    | plan                          | Exact contracts only for surfaces items share while built concurrently, and for user-facing APIs; as tables, trees and diagrams                         |
-| **Decisions**     | plan, segment, item           | The choices and constraints binding the issue's work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
-| **Context**       | segment, item                 | A segment: what it adds. An item: the problem, its cause, every site sharing it, rabbit holes, no-gos, naming exact paths                               |
-| **Prerequisites** | segment, item                 | Only the issues tree order does not imply, each as `#<n>: <what this issue needs from it>` and listed in `blockedBy`                                    |
-| **Provides**      | `task`                        | Only what a Model section of the nearest plan expects from the item, one line each: `<Model heading>: <what it provides>`                               |
-| **Fix**           | `problem` without sub-issues  | Exactly when the cause is identified and its fix decided: that fix                                                                                      |
-| **Housekeeping**  | item with sub-issues          | Numbered steps left once the sub-issues land: commands to run, and edits stating their file and exact text, outside code and tests                      |
-| **Done when**     | plan                          | The capabilities that must exist to serve the **Compass**, and the structure the plan settles, placement included; never other implementation           |
-| **Done when**     | segment                       | What the rest of the plan requires from it, in general terms: what it blocks                                                                            |
-| **Done when**     | item                          | The observable end state, serving the plan's **Done when** within its **Compass** and **Decisions**                                                     |
-| **Tests**         | item without **Housekeeping** | Optional: only cases **Done when** does not imply, each with its expected result; a fix's regression case states its reproduction                       |
-| **Planning**      | plan, segment, item           | Design not finished yet; in a write-up of several ordered changes (issues rule › Applying), the breakdown left to design                                |
-| **Questions**     | plan, segment, item           | What investigation could not settle: the findings and the candidate answers                                                                             |
+| Section                    | Holds                                                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header line                | Inside a tree only: `<plan sections it builds on>: <gist>`                                                                                      |
+| **Compass**                | What the work seeks, why, and what it involves, in sentences; technical features only when a structure is the outcome                           |
+| **Facts**, **Leads**       | What the work and its sub-issues' rest on or start from, beyond the ancestors', sites verified to hold a defect included                        |
+| **Assumptions**            | What the direction, its reach, home and design, rests on unverified, each with what was read and what it bears on                               |
+| **Decisions**              | The choices and constraints binding the work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
+| Model sections             | A plan's exact contracts, only for surfaces items share while built concurrently and for user-facing APIs; as tables, trees and diagrams        |
+| **Context**                | A segment: what it adds. An item: the problem, its cause, its reach by domains and patterns, rabbit holes and no-gos                            |
+| **Prerequisites**          | Only issues tree order does not imply, each `<GitHub reference>: <what this issue needs from it>`, also in `blockedBy`                          |
+| **Provides**               | Only what a Model section of the nearest plan expects from the task, one line each: `<Model heading>: <what it provides>`                       |
+| **Fix**                    | Exactly when the cause is identified and its fix decided: that fix                                                                              |
+| **Housekeeping**           | Numbered steps left once the sub-issues land: commands to run, and edits stating their file and exact text, outside code and tests              |
+| **Done when** of a plan    | The capabilities its **Compass** needs and the structure it settles, placement included; no other implementation                                |
+| **Done when** of a segment | What the rest of the plan needs from it, in general terms; never the next item's or the parent's requirement, nor its members' facts            |
+| **Done when** of an item   | The observable end state, serving the plan's **Done when** within its **Compass** and **Decisions**                                             |
+| **Tests**                  | Optional: only cases **Done when** does not imply, each with its expected result; a regression case states its reproduction                     |
+| **Planning**               | Design not finished yet; in a write-up of several ordered changes (issues rule › Applying), the breakdown left to design                        |
+| **Questions**              | What investigation could not settle: the findings and the candidate answers                                                                     |
 
 | Text                | Word cap |
 | ------------------- | -------- |
@@ -82,66 +78,31 @@ Write **Facts**, **Leads** and **Decisions** as entries, in a list, preferably n
 | Issue **Context**   | 120      |
 | Issue **Done when** | 110      |
 
-- Other sections: as complete as the item's agent needs.
-- A segment's **Done when**: never the next item's or the parent's requirement, nor a restatement of its members' facts.
-- Never restate the project's instructions: agents follow them for everything an issue does not say.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** each point the user's consent to the change fixes, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user's consent does not fix. Its code and the checks it adds take **Tests** as any item.
+- Other sections: as complete as the item's agent needs, never restating the project's instructions.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point already decided, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
 - An issue you create or edit taking up a backlog entry's work: update the entry in the same run, under Backlog.
 
 ## Owners
 
-Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the project maps (Project structure): the root map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** settle its placement, record the structure settled (Project structure › A structure change) with its premise in the plan's **Decisions**, when there is one, and the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
+Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the project's structure. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
 
-## Size
+## Splits
 
-An item is one agent's worth (Definitions) for a worker, with no part left unused until another issue lands, each whole outcome observed by its **Done when**. Judge size by outcomes, never by counting files or words.
+Split an item only along a seam, never by its size or effort: where an open decision or another open item's code holds up only some parts, they go to different repositories or are reviewed or released apart, or other work builds on one of them (§Owners); after a `Thoroughness stop: split`, along the outcomes its report lists.
 
-- **More than one agent's worth.** Split it into the fewest items, each holding whole outcomes, ordered by dependency.
 - **One outcome.** Parts delivering it only together stay one item: never split by layer or activity.
-- **A broad pass to split**, one change applied across several domains: split it by reach, namespace or domain, unless the change is atomic, and then record why under **Decisions**.
-- **Nested split**, into sub-issues. The parent keeps its **Done when** unchanged; each sub-issue adds a narrower one of its own.
-- **Parallel split**, into a new sibling. It takes its part from the original, none in both; a part both need is a dependency, ordered as such.
-- **Any split.** Each **Tests** case of the original lands in exactly one item, each of its facts, leads and decisions where §Bodies places it; never drop, shorten or defer a part to make an item fit: a part whose design is unsettled goes under **Planning**.
-- **Any split, merge or reorder.** The plan's **Compass**, **Decisions** and **Done when** stay: changing one is a plan decision of its own.
-- An item holding more than one agent's worth is never ready, dispatched or handed off as ready, whatever its `complexity` or thoroughness level.
+- **Nested split**, into sub-issues: the parent keeps its **Done when**, each sub-issue adding a narrower one. **Parallel split**, into a new sibling: it takes its part from the original, none in both; a part both need is a dependency, ordered as such.
+- **Any split.** Each **Tests** case of the original lands in exactly one item, each entry where §Bodies places it; never drop, shorten or defer a part: one whose design is unsettled goes under **Planning**. A split, merge or reorder keeps the plan's **Compass**, **Decisions** and **Done when**: changing one is a plan decision of its own.
 
 ## Drafts
 
-Write and edit issues as local drafts in `.ai/issues/`, revised as the work and the conversation settle things. Every rule on creating and editing issues applies to the drafts until they are published.
+Write and edit issues as local drafts in `.ai/issues/`, every rule on issues applying to them until published, never editing a claimed `<ref>.md`: `publish` merges against it. Read `.claude/rules/planning-sheet.md` before your first draft, unless reading a draft loaded it.
 
-| File             | Holds                                                                                                      |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against                           |
-| `<ref>.draft.md` | The manifest as frontmatter, then the body; `<ref>`: a reference of the table below without `#` and braces |
-
-| Manifest key   | Holds                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`         | A type's GitHub name                                                                                                                              |
-| `labels`       | Label names of the target repository                                                                                                              |
-| `<field name>` | For each field pinned to the type, under its GitHub name: an option name, or a list for a multi-select field                                      |
-| `subIssues`    | The children in order; in a `plan`, `{ ref, gist, sections }` entries: what the child delivers and the plan sections it builds on                 |
-| `blockedBy`    | Prerequisites, as references                                                                                                                      |
-| `state`        | `open`, `completed`, `not planned` or `duplicate`                                                                                                 |
-| `claim`        | `existing` when another maintainer held `drafting` at claim                                                                                       |
-| `resplit`      | On a claimed issue in a plan's tree whose draft drops a published child from `subIssues` or reparents the issue: why, in one line. Omit otherwise |
-
-| Reference            | Means                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `#123`               | Issue 123 of the current repository, only in a draft of that repository                                |
-| `#{toolkit.123}`     | Issue 123 of the registered `toolkit`, the current repository's included in another repository's draft |
-| `#{new-foo}`         | Local draft `new-foo`                                                                                  |
-| `#{toolkit.new-foo}` | Local draft created in `toolkit`                                                                       |
-
-- Use only the types, fields, options and labels `.claude/rules/planning-sheet.md` lists, by their GitHub names: Read it before your first draft unless reading a draft loaded it.
-- Start by reading `.ai/issues/`, where other sessions draft too: resume only the drafts of your task, those the user names or those of the issues you were given. Edit, check and publish only those you created, claimed or resumed.
-- Read a published issue with `planning issue read`, never from its `<ref>.md`.
-- Create an issue with `pnpm metalbrain planning issue create`, giving it the parent when the issue has one.
-- Claim an issue on its first edit with `pnpm metalbrain planning issue claim`. When it records `claim: existing`, report it and keep working.
-- An issue whose body predates its type's current sections: bring that issue alone to them when you edit it, migrating no other.
-- Fill or remove every section `create` writes, to match the §Bodies shape you mean the item to take.
-- Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues, renders a plan's **Roadmap** and each header's ancestor chain, and appends to the plan's `Re-split log` and `External write log` comments each `resplit` reason, refusing a re-split without one, and each publish from another repository. Write none of them by hand.
-- End each round with the drafts it changed and the changes waiting on each question you asked.
-- Run `pnpm metalbrain planning issue check` on the drafts you changed before publishing them.
-- Publish when your skill says, by default before ending each turn, drafts with open questions included: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish` on every draft due in one call, and put the diffs it prints in your next message or report.
+- Start by reading `.ai/issues/`, where other sessions draft too: resume only your task's drafts, those the user names and those of the issues you were given; edit, check and publish only those you created, claimed or resumed.
+- Read a published issue with `pnpm metalbrain planning issue read`, never from its `<ref>.md`, and claim it before its first edit; a manifest recording `claim: existing` means another maintainer is drafting it: report it and keep working.
+- Bring an issue whose body predates its type's sections to them when you edit it, migrating no other; fill or remove every section `create` writes, to the §Bodies shape you mean.
+- Order children only through their parent's `subIssues`.
+- End each round with the drafts it changed and the changes waiting on each question you asked, each such question written under its draft's **Questions**.
+- Publish when your skill says, otherwise once work needs the issue on GitHub: before dispatching it, unless the user asked to dispatch it from its draft, and before a handoff; never after each settled point. Run `pnpm metalbrain planning issue check` on the drafts first, then `publish` on every draft due in one call, and put the diffs it prints in your next message or report. Dispatched and refused publishing: name the checked drafts in your report for your dispatcher to publish.
 
 <!-- @end -->

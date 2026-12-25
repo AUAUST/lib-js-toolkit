@@ -1,10 +1,10 @@
 ---
 name: analysis
 description: Examine any material for contradictions, gaps, costs and
-  dependencies, and record or report the findings with a recommendation. Use
-  only when a skill you follow or the user asks for an analyser; never for
-  implementing a decided change, for reviewing a diff or pull request for bugs,
-  or for reviewing planned issues.
+  dependencies, to understand a problem, weigh options or settle a design, and
+  deliver the outcome the request needs. Use only when a skill you follow or the
+  user asks for an analyser; never for implementing a decided change, for
+  reviewing a diff or pull request for bugs, or for reviewing planned issues.
 disable-model-invocation: true
 ---
 
@@ -12,84 +12,80 @@ disable-model-invocation: true
 
 # Analysis
 
-Examine the material your request or brief names by the analysis method in these files and by §Design criteria, record what it finds under the issues rule and report it:
+Examine the material your request or brief names by the analysis method in these files and by §Design criteria:
 
 `.claude/skills/analysis/analysis.md`
 
 `.claude/skills/analysis/request-analysis.md`
 
-Read `.claude/rules/issues.md` before deciding what to apply or writing anything up.
+Before your first dispatch, read this file:
+
+`.claude/skills/analysis/dispatching.md`
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by its size:
+Judge a design by these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
-| Contracts    | States each contract explicitly                                                                                                                     |
-| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
-| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                                 |
-| Roles        | Fits each module to its role's contract and effect level                                                                                            |
-| Execution    | Keeps execution and each state's lifetime predictable                                                                                               |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
+| Ownership    | Gives each concern one owner placed by the project's structure, and each contract one authoritative, explicit definition                            |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
-| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them    |
+| Anticipation | Builds only what a current outcome gains from, locking the work's later items and known follow-ups out of no layer, split or relationship they need |
 | Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
-| Basis        | Weighs statements by their author only to decide who may permit or control an action, or as a fact's source, as evidence (Precedence and conflicts) |
 
 ### Cost
 
-Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with each dependent one change cannot update under the repository's checks, another repository costing a breaking release and a migration there.
+Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search each other repository you can reach, those the planning sheet registers included, for consumers depending on it; an absence you could not check is no finding. None found: remove it as a breaking change, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh removing against keeping it by §Cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; when it would rest on guessing consumers' projects, write the note.
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+
+`.claude/skills/analysis/compatibility.md`
 
 ### New structure
 
-Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh a design adding or changing structure against one placing its code in the existing structure by the criteria above and these merits:
+Structure is what the project's instructions place code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
-- **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
-- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
+- **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
 
-### Leaks
+## Outcome
 
-A capability outside its host's `purpose` or Compass:
-
-- Weigh splitting it out now against leaving it, by each option's cost and what depends on it.
-- A split not worth its cost yet: prepare it, grouping the capability in its own namespace reached only through its public surface, so a later move is mechanical.
-
-## Outside material
-
-- Reading material outside the repository is no work in another repository under Environment: read it without stopping.
-- A finding with no owner in the repository stays in your report: no issue or backlog entry.
-
-## Edits
-
-In every row, also edit the agent records, and the report file given a report path.
-
-| Request or brief                      | Edit                                                                                                                |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Read-only brief, whatever the request | Nothing else; report every finding, with the issues and backlog entries it would lead to, for your caller to record |
-| An answer, an assessment or a review  | Issues and the backlog                                                                                              |
-| A change                              | Issues, the backlog, and the change itself when the issues rule › Applying lets you apply it                        |
-
-Give a `report` issue the parts of your report as `##` sections, linking each issue it leads to.
+Deliver the outcome your request implies or requires, in the shape it needs; when the request neither states nor implies one, propose a shape to whoever sent it, or ask. Change code only when your request asks for or implies a change, by `.claude/rules/issues.md` › Applying, read first. A finding no part of the repository owns stays in your report. Reading material outside the repository needs no stop under Analysis.
 
 ## Report
 
-A brief listing the findings wanted back sets your report's parts. Otherwise report these, dropping a part that would be empty:
+Unless your brief lists the findings wanted back, report, leaving out empty parts: the concern and its cause, with any reading you doubt beside yours; for a change, the ideal, how far what exists supports it, and its reach; what to adopt now with its premise, and each alternative discarded with the premise it was set aside on; the findings; your questions, by the decision protocol. Name each issue, backlog entry and record you wrote, with what it now holds.
 
-| Part           | Holds                                                                                                                             |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Concern        | The question asked of the material, or the concern behind the request, and its cause; any reading of them you doubt, beside yours |
-| Ideal          | For a change: the soundest solution, and how far what exists already supports it                                                  |
-| Reach          | For a change, what the ideal alters against what the request names; otherwise what the findings affect                            |
-| Recommendation | What to adopt now and the premise it rests on, with the alternatives discarded, each with the premise it was set aside on         |
-| Findings       | The findings of the method's passes                                                                                               |
-| Questions      | Worded by the decision protocol                                                                                                   |
+## As a dispatched agent
 
-Name each issue and backlog entry you created or edited with what it now records, or with its diff where the issue-drafts rule has you report one.
+### Start
+
+- **Briefed a `Base: <sha>` line under worktree isolation.** First check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
+- **Worktree isolation.** Claude Code refuses compound commands, heredocs and text naming git: run each git command alone.
+
+### Thoroughness
+
+A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
+
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
+
+On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
+
+- List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
+
+### Report
+
+Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
+
+- Send one final message, once every command you started has finished.
+- Name each file repo-relative in each point about it, never in a closing list.
+- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
+
+In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.
 
 <!-- @end -->

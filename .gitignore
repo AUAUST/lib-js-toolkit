@@ -56,9 +56,9 @@ ehthumbs.db
 /.ai/stats
 
 # Linked checkouts
-/.engrenage/links.json
+/.config/engrenage/links.json
 
 # Build sources
-/.engrenage/build-sources.json
+/.config/engrenage/build-sources.json
 
 # @end

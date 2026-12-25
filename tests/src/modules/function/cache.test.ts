@@ -4,7 +4,7 @@ import { cache, type Cached } from "@auaust/toolkit/function";
 
 import { createSpies, signature } from "#tests/fixtures/callbacks.ts";
 import { primitiveValues } from "#tests/fixtures/values.ts";
-import { describeCaching } from "#tests/testutils/describeCaching.ts";
+import { describeCaching } from "#tests/helpers/describeCaching.ts";
 
 describe("cache", () => {
   describeCaching(cache, {

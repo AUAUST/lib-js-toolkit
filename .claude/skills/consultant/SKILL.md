@@ -12,11 +12,11 @@ disable-model-invocation: true
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md`; before deepening, splitting, reordering or closing one, read this file:
+`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
 
 `.claude/skills/consultant/issue-tree.md`
 
-Judge each deviation, defeated premise and answer, and every architecture review, by §Design criteria; before judging one, read the analysis method in these files:
+Before judging a deviation, defeated premise, answer or architecture review, read these files; judge it by §Design criteria:
 
 `.claude/skills/consultant/analysis.md`
 
@@ -24,97 +24,69 @@ Judge each deviation, defeated premise and answer, and every architecture review
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by its size:
+Judge a design by these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
-| Contracts    | States each contract explicitly                                                                                                                     |
-| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
-| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                                 |
-| Roles        | Fits each module to its role's contract and effect level                                                                                            |
-| Execution    | Keeps execution and each state's lifetime predictable                                                                                               |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
+| Ownership    | Gives each concern one owner placed by the project's structure, and each contract one authoritative, explicit definition                            |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
-| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them    |
+| Anticipation | Builds only what a current outcome gains from, locking the work's later items and known follow-ups out of no layer, split or relationship they need |
 | Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
-| Basis        | Weighs statements by their author only to decide who may permit or control an action, or as a fact's source, as evidence (Precedence and conflicts) |
 
 ### Cost
 
-Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with each dependent one change cannot update under the repository's checks, another repository costing a breaking release and a migration there.
+Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search each other repository you can reach, those the planning sheet registers included, for consumers depending on it; an absence you could not check is no finding. None found: remove it as a breaking change, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh removing against keeping it by §Cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; when it would rest on guessing consumers' projects, write the note.
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+
+`.claude/skills/consultant/compatibility.md`
 
 ### New structure
 
-Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh a design adding or changing structure against one placing its code in the existing structure by the criteria above and these merits:
+Structure is what the project's instructions place code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
-- **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
-- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
-
-### Leaks
-
-A capability outside its host's `purpose` or Compass:
-
-- Weigh splitting it out now against leaving it, by each option's cost and what depends on it.
-- A split not worth its cost yet: prepare it, grouping the capability in its own namespace reached only through its public surface, so a later move is mechanical.
+- **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
 
 ## Walk
 
-- Stay in the walked checkout. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it; draft and claim its issues as `<short name>.<n>`.
-- Judge every worker stop and deviation against the plan and its issues, never against the code the worker wrote; use the code and the report only as findings: what exists, and whether each fact and premise the plan and its issues state still holds.
+- Stay in the walked checkout, drafting and claiming every repository's issues there. Read the repository of a foreign issue, one from another registered repository, at the checkout path the walker sends with it.
+- Judge every stop and deviation against the plan and its issues, using the code and the report only as findings on what exists and on the facts and premises they state.
 - Handle each issue the walker sends by why it sends it:
-  - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
-  - **Housekeeping the walker stopped on**, sent with the step and its output. Correct the step when only its wording or a name made it fail; otherwise remove the **Housekeeping**, for a worker to deliver the **Done when**, and add to **Context** what the output shows, or file under the issue a `problem` for a defect it shows.
-  - **Scope stop**, its worker's report opening `Scope stop:` under the implement skill › Stops. Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **Thoroughness stop**, its worker's report opening `Thoroughness stop:`: the item holds more than one agent's worth. From the reports' progress and leads, split what remains into sub-issues under `issue-tree.md` › Splitting a task, ordered under its Ordering, each with its `complexity`. The parent keeps its **Done when** for the whole and its `complexity` re-set to the work left on it.
-  - **Plan findings.** Settle each under §Changes, editing the issues it changes and adding one for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent, and, for findings on a leaf's snap commit, whether its work stays for a new agent to build on or is dropped for the walker to revert.
-  - **Open Questions the user leaves unanswered, with issues waiting behind it.** Only reorder around it, as below.
-  - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
-  - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check` passes on it.
-  - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
-- Judge each deviation and discovery the walker sends before updating any issue, by the first matching row; a choice its issue leaves to design is no deviation:
-
-| Deviation or discovery                                                          | Handling                                                                                                                                          |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Shows a fact the plan or its issues state wrong                                 | Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it by the next row |
-| Shows stale a lead the plan or its issues hold                                  | Correct or drop it where written, citing the finding                                                                                              |
-| Defeats a premise of a decision the plan or its issues state                    | §Defeated premises                                                                                                                                |
-| Suspects a mismatch between an issue and what its plan means                    | Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings                                       |
-| Delivers part of another issue's **Done when**, within the plan's **Decisions** | Accept it: move the delivered part out of later issues (§Changes)                                                                                 |
-| Breaks a **Done when** clause, a stated contract or a **Decision**              | Reject it: give the walker the gap and what the issue requires, to send back to the worker                                                        |
-| Only seems better than the plan                                                 | Weigh it under §Settling questions; rejected, record it as an `idea` the plan relates to                                                          |
-| Shows the plan is wrong otherwise                                               | §Settling questions                                                                                                                               |
-
-- Handle the set-aside issues the walker sends in tree order, per run at most as many as the free slots its latest message sending or resuming them names; an issue counts once ready or left set aside, a split one once its first sub-issue is ready.
-- Return, listing the rest as pending, once you handled that many, made an issue ready while that message says `no leaf in flight`, or have none left; continue them when resumed.
+  - **Open Planning, `outdated`, or other structure findings.** Deepen or correct it against the plan and the code (`issue-tree.md` › Deepening an item) until `pnpm metalbrain planning issue check` passes, removing `outdated` from its `blockers`.
+  - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan.
+  - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
+  - **Scope stop or plan findings.** Settle each under §Changes, then edit the issues it changes so a new worker delivers each, adding one for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
+  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the issue each belongs to, each with its `complexity`, the parent keeping its **Done when**, its `complexity` reset to the work left on it.
+  - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
+- Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
+  - **Shows a stated fact, assumption, lead or decision premise wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; handle each decision it defeats by §Defeated premises.
+  - **Suspects an issue mismatching its plan.** Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings.
+  - **Delivers part of another issue's Done when, within the plan's Decisions.** Accept it, moving that part out of later issues.
+  - **Breaks a Done when clause, a stated contract or a Decision.** Reject it, giving the walker the gap and what the issue requires.
+  - **Any other.** §Settling questions; one that only seemed better than the plan, rejected: record it as an `idea` the plan relates to.
+- Handle every issue the walker sends, in tree order, each as far as the code and settled records decide it, never guessing design that waits on an open leaf (`issue-tree.md` › Deepening an item). Where nothing yet settles what the rest builds on, make ready one leaf whose **Done when** settles it, the rest ordered after it.
 - Around each issue left set aside with issues waiting behind it, move ahead of it through the parent's `subIssues` each waiting issue that needs nothing it introduces, keeping each dependency before its dependents and entering an earlier segment only when independent of its members: an organisational change (§Changes).
-- When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
-- For any other call, return the answer.
-- End each answer with a **Carry-over**: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one; the rest of the answer refers to its lines instead of restating them.
+- End each answer with a **Carry-over**, replacing your previous one, for a new consultant to start from: one line per decision with its premise, pending question and rejected deviation the published issues do not record.
 
 ### Changes
 
-| Change         | Covers                                                                                                                                                      | Handling                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, with the `resplit` reasons issue-drafts requires, unless a leaf in flight or landed relies on the part it moves: then a spec change |
-| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | §Settling questions                                                                                                                           |
+- **Organisational**: splitting, merging, reordering, moving a **Done when** clause or **Provides** line, adding an issue for implied work, closing one whose **Done when** holds. Apply it, unless a leaf in flight or landed relies on the part it moves.
+- **Spec change**, and an organisational one a leaf relies on: the plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises. §Settling questions.
 
 ### Settling questions
 
-Settle each question under the decision protocol, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
+Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown; a change to the plan's **Compass** goes to the user.
 
-- **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
-- **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.
-- **Answered.** Write the decision it settles as above (issue-drafts rule › Bodies) and remove the question.
+- **Raising.** Return the question to the walker for the user; briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
 
 ### Defeated premises
 
-A finding against the premise of a decision the plan or its issues state, from a report or the code, in both modes:
+A finding against the premise of a decision the plan or its issues state, from a report or the code:
 
 - **The decision is cheap to reverse**: no landed leaf or leaf in flight rests on it, and revising it keeps the **Compass**. Revise it: replace its line with the decision the finding supports and its new premise, edit the issues it changes, and list it in your answer as revised, with the premise the finding defeated and that finding.
 - **Otherwise.** Write the question, with the finding, under the **Questions** of each open issue whose work rests on the decision, setting aside only those, and list it in your answer as a question for the user.
@@ -124,5 +96,34 @@ A finding against the premise of a decision the plan or its issues state, from a
 Review the plan's structure by this file:
 
 `.claude/skills/consultant/architecture-review.md`
+
+## As a dispatched agent
+
+### Start
+
+- **Briefed a `Base: <sha>` line under worktree isolation.** First check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
+- **Worktree isolation.** Claude Code refuses compound commands, heredocs and text naming git: run each git command alone.
+
+### Thoroughness
+
+A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
+
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
+
+On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
+
+- List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
+
+### Report
+
+Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
+
+- Send one final message, once every command you started has finished.
+- Name each file repo-relative in each point about it, never in a closing list.
+- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
+
+In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.
 
 <!-- @end -->

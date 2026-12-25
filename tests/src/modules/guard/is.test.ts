@@ -14,7 +14,7 @@ import { otherObjectsLeaf, typeParents } from "@auaust/toolkit/guard/constants";
 import { keys } from "@auaust/toolkit/object";
 
 import { createTypeLeafValues, createValues } from "#tests/fixtures/values.ts";
-import { typeChainOf } from "#tests/testutils/typeChainOf.ts";
+import { typeChainOf } from "#tests/helpers/typeChainOf.ts";
 
 describe("is", () => {
   test("matches any of the given type names", () => {

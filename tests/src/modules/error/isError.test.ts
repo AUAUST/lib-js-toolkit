@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, expectTypeOf, test } from "vitest";
 import type { isError } from "@auaust/toolkit/error";
 
 import { createFunctions, primitiveValues } from "#tests/fixtures/values.ts";
-import { importWithout } from "#tests/testutils/importWithout.ts";
+import { importWithout } from "#tests/helpers/importWithout.ts";
 
 type IsError = typeof isError;
 

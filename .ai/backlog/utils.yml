@@ -207,3 +207,39 @@ entries:
     facts:
       - cacheAsync resolves keyFor, the undefined bypass and toFunction itself, as cacheIn does (cacheAsync.ts, cacheIn.ts, 2026-12-07)
     created: 2026-12-07T13:53:58Z
+  - id: BL-c8461f
+    title: object.defined, object.filter and array.assemble widen literal types where their result fills a typed slot
+    sites:
+      - src/modules/object/utils/defined.ts
+      - src/modules/object/utils/filter.ts
+      - src/modules/object/internals/EntriesWithout.ts
+      - src/modules/array/utils/assemble.ts
+    why: 'Engrenage keeps literal keys outside the call, { kind: "line", ...defined({ source }) }, at a dozen sites'
+    want: Literal properties and tuples keep their types when the result is returned or assigned to a declared type
+    facts:
+      - 'In engrenage, a LineEntry-typed return of defined({ kind: "line", text }) fails TS2375, kind typed string (tsc trial, toolkit 0.10.1)'
+      - A const type parameter keeps kind literal but turns array properties into readonly tuples (tsc trial, toolkit 0.10.1)
+      - assemble with an as-const item lost the contextual readonly tuple type in engrenage src/project/package/utils/createScopeFields.ts (tsc, toolkit 0.10.1)
+    leads:
+      - Return types built through EntriesWithout's key remapping and Simplify likely block inference from the contextual type; observed 2026-12-07
+    created: 2026-12-07T14:38:28Z
+  - id: BL-977033
+    title: No positive conditional maps a value only when it is not undefined
+    sites:
+      - src/modules/when/utils/whenUndefined.ts
+    want: "A defined value transforms through a readable call, so defined({ end: <mapped end> }) replaces each conditional spread"
+    facts:
+      - whenUndefined(x, undefined, f) returns x when undefined, otherwise f(x), per createWhen's JSDoc in src/modules/when/utils/createWhen.ts
+      - "Engrenage writes ...(x === undefined ? {} : { k: f(x) }) at about 15 sites, e.g. src/metalbrain/records/utils/splitRecordSite.ts:24 (grep, 2026-12-07)"
+    created: 2026-12-07T14:38:30Z
+  - id: BL-87c1c4
+    title: array.join and array.flatJoin accept a non-string separator, while iterable.join and iterable.flatJoin throw
+    sites:
+      - src/modules/array/utils/join.ts
+      - src/modules/iterable/utils/join.ts
+      - src/modules/array/utils/flatJoin.ts
+      - src/modules/iterable/utils/flatJoin.ts
+    want: Both modules give a non-string separator the same contract
+    facts:
+      - array.join forwards to Array.prototype.join, which stringifies the separator; iterable.join documents a TypeError for it (sources, 0.10.1)
+    created: 2026-12-07T14:38:30Z

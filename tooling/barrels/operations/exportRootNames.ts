@@ -25,7 +25,7 @@ async function listModuleRootExports(
         split?.prefix === "to" && lowerFirst(split.type) === module.name
       );
 
-      const variant = split != null && split.prefix === module.name;
+      const variant = split?.prefix === module.name;
 
       const tags = await readJsdocTags(config, file, binding);
 
@@ -63,11 +63,7 @@ export async function exportRootNames(
 ): Promise<readonly BarrelExport[]> {
   const { src } = await config.resolve("structure");
 
-  if (
-    src == null ||
-    node.path !== src.root.path ||
-    node.name !== src.root.name
-  ) {
+  if (node.path !== src?.root.path || node.name !== src.root.name) {
     return exports;
   }
 

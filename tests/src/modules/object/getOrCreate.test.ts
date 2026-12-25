@@ -43,7 +43,7 @@ describe("getOrCreate", () => {
       return;
     }
 
-    // eslint-disable-next-line auaust/no-extraneous-class
+    // eslint-disable-next-line engrenage/no-extraneous-class
     class RequiresArgument {
       constructor(ignored: number) {}
     }

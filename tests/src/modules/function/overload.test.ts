@@ -6,7 +6,7 @@ import { keys } from "@auaust/toolkit/object";
 import type { UnknownFn } from "@auaust/toolkit/types";
 
 import { createTypeLeafValues } from "#tests/fixtures/values.ts";
-import { typeChainOf } from "#tests/testutils/typeChainOf.ts";
+import { typeChainOf } from "#tests/helpers/typeChainOf.ts";
 
 describe("overload", () => {
   test("calls the trap of each leaf", () => {

@@ -54,7 +54,7 @@ export async function readJsdocTags(
       const name = jsdocTag.tagName.text;
       const comment = (ts.getTextOfJSDocComment(jsdocTag.comment) ?? "").trim();
 
-      tags.set(name, (tags.get(name) ?? new Set()).add(comment));
+      tags.set(name, new Set([...(tags.get(name) ?? []), comment]));
     }
   }
 

@@ -1,4 +1,5 @@
 import { ReadonlyError } from "#errors/ReadonlyError.ts";
+import { cache } from "#modules/function/utils/cache.ts";
 import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { finalize } from "#modules/object/utils/finalize.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
@@ -47,7 +48,9 @@ const readonlyHandler: ProxyHandler<object> = {
   },
 };
 
-const readonlyProxies = new WeakMap<object, object>();
+const proxyOf = /* @__PURE__ */ cache((object: object) => {
+  return new Proxy(object, readonlyHandler);
+});
 
 function doReadonly<Target extends readonly any[]>(
   array: Target,
@@ -64,15 +67,7 @@ function doReadonly(object: any): any {
     return object;
   }
 
-  if (readonlyProxies.has(object)) {
-    return readonlyProxies.get(object);
-  }
-
-  const proxy = new Proxy(object, readonlyHandler);
-
-  readonlyProxies.set(object, proxy);
-
-  return proxy;
+  return proxyOf(object);
 }
 
 function isReadonly(object: unknown): boolean {

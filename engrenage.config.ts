@@ -3,11 +3,13 @@ import {
   constants,
   entry,
   errors,
-  fixtures,
   index,
   operations,
   role,
-  testutils,
+  services,
+  testdoubles,
+  testfixtures,
+  testhelpers,
   types,
   utils,
 } from "@auaust/engrenage/roles";
@@ -87,6 +89,14 @@ export default defineConfig({
         public: true,
         collected: true,
       }),
+      services({
+        exports: {
+          values: "named-match",
+          types: "named",
+        },
+        public: true,
+        collected: true,
+      }),
       types({
         public: true,
         collected: true,
@@ -113,7 +123,7 @@ export default defineConfig({
     },
   },
   tests: {
-    roles: [testutils(), fixtures()],
+    roles: [testhelpers(), testfixtures(), testdoubles()],
     mirror: true,
     structure: {
       purpose: "Tests of the library's public behavior.",

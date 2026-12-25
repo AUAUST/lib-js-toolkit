@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, expectTypeOf, test, vi } from "vitest";
 
 import type { escapeRegExp } from "@auaust/toolkit/string";
 
-import { importWithout } from "#tests/testutils/importWithout.ts";
+import { importWithout } from "#tests/helpers/importWithout.ts";
 
 type EscapeRegExp = typeof escapeRegExp;
 

@@ -2,41 +2,27 @@
 
 # Analysis method
 
-Examines any material for contradictions, gaps, costs and dependencies; `§…` names this file's sections.
+Examines any material for contradictions, gaps, costs and dependencies.
 
 ## Scope
 
-- Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
-- Stop the examination, never the rest of your task, once each finding your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
-
-## Material
-
-Before calling anything a conflict:
-
-1. List the sources, each with its owner, and its version or date where it has one.
-2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by what it solves and its premise against the facts (Precedence and conflicts › Conflicts).
+- Read what your thoroughness level covers, past it only a source a finding's basis needs. Stop once each finding wanted back is settled, otherwise once every pass has covered the scope, reporting what you left unread that could change a finding.
+- Before calling anything a conflict, list the sources with their owners and versions: a source ranks above each source it binds; weigh the others by Precedence and conflicts.
 
 ## Passes
 
-| Pass                  | Find                                                                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contradictions        | Two statements prescribing different behavior for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
-| Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
-| Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
+- **Contradictions.** Two statements prescribing different behavior for one case, in one source or across sources; one fact stated twice.
+- **Gaps and coverage.** Terms undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches.
+- **Cost and dependencies.** Per option: effort, risk, reversibility, maintenance and debt; what it depends on and what depends on it. Compare options by the same criteria against the current need and by what each leaves open toward the ideal.
 
-- Compare options by the same criteria against the need they serve now, and by what each leaves open toward the ideal.
-- Take the request analysis: all its steps on a change or options for one, only Compass, Concern and Reach on other material, the last two as the question asked of it and what each finding affects.
+Take the request analysis whole on a change or options for one; on other material, only its Compass, Concern and Reach.
 
 ## Findings
 
-Give each finding:
-
-- **Site.** The narrowest location the source offers.
-- **Severity.** `high`: breaks a binding source or the outcome the request names; `medium`: costs rework or misleads a reader; `low`: local or cosmetic.
-- **Confidence and basis.** `proven`: the material, a run or a check shows it; `likely`: inferred from evidence you name; `possible`: plausible, unverified. Name the passage, run or reasoning it rests on. A stated grade replaces hedging words; it is not hedging.
+Give each finding its narrowest site, a severity and a confidence naming what it rests on. Severity: `high` when it breaks a binding source or the requested outcome, `medium` when it costs rework or misleads, `low` otherwise. Confidence: `proven` only when the material, a run or a check covers the whole claim; `likely` when inferred from evidence you name; `possible` otherwise. A stated grade replaces hedging words.
 
 ## Decisions
 
-A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.
+A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports, with its new premise, unless your skill settles it.
 
 <!-- @end -->

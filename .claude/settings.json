@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse guardToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse guardToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'"
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse guardToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse guardToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'"
           }
         ]
       },
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PreToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PreToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse limitOutput; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse limitOutput; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse limitOutput; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse limitOutput; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse lintEdit; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse lintEdit; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse lintEdit; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse lintEdit; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -47,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude PostToolUse; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude PostToolUse; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -59,7 +59,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStart; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStart; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStart; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStart; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude Stop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude Stop; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude Stop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude Stop; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]
@@ -83,7 +83,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStop; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
+            "command": "r=\"${CLAUDE_PROJECT_DIR:-}\"; if [ -z \"$r\" ]; then r=\"${PWD%%/node_modules/*}\"; while [ ! -x \"$r/node_modules/.bin/metalbrain\" ] && [ ! -f \"$r/bin/metalbrain/executable.ts\" ] && [ ! -e \"$r/.git\" ] && [ ! -f \"$r/pnpm-workspace.yaml\" ] && [ \"$r\" != / ]; do r=\"$(dirname -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x node_modules/.bin/metalbrain ]; then exec node_modules/.bin/metalbrain hook claude SubagentStop; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node bin/metalbrain/executable.ts hook claude SubagentStop; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not installed in this project; run pnpm install\"}'",
             "async": true
           }
         ]

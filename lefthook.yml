@@ -3,13 +3,15 @@ pre-commit:
     engrenage:
       only:
         - run: test -n "$CLAUDECODE"
-      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged
+      run:
+        pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged
+        --defer
     engrenage-local:
       skip:
         - run: test -n "$CLAUDECODE"
       run:
         pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged
-        --everyone
+        --defer --everyone
 commit-msg:
   commands:
     engrenage:

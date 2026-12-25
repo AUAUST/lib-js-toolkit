@@ -41,9 +41,8 @@ A `Migrate:` note holds at most 50 words, code spans and paths included, and 5 n
 
 ## Not checked by tools
 
-- Write each user-facing change as its own line, never two in one, stating what changes for users, without implementation detail.
-- Mark each breaking change `!`, each change holding a `Migrate:` note included.
+- One line per user-facing change, stating what changes for users without implementation detail; `!` on each breaking change.
 - Bump `major` only on the user's explicit decision.
-- Give a change a `Migrate:` note only for a concrete action a consumer must perform that neither sync nor automations that always run perform, never for running a command every upgrade already runs. A migration past the note's caps: split the change into smaller changes, a line each.
+- A `Migrate:` note only for an action a consumer must perform that neither sync nor an automation always run performs; split a migration past the note's caps into smaller changes, a line each.
 
 <!-- @end -->

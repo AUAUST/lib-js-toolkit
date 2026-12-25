@@ -26,7 +26,7 @@
     "lint:fix": "engrenage eslint:fix",
     "lint:suppress": "engrenage eslint:suppress",
     "prepare": "lefthook install && pnpm engrenage link --restore",
-    "ready": "pnpm install --frozen-lockfile && engrenage sync && pnpm run ci && echo 'Ready!'",
+    "ready": "pnpm install --frozen-lockfile && engrenage sync && pnpm run ci",
     "test": "engrenage vitest && engrenage typecheck",
     "typecheck": "engrenage typecheck",
     "typecheck:dist": "engrenage typecheck:dist",
@@ -93,7 +93,7 @@
   ],
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@auaust/engrenage": "^0.24.1",
+    "@auaust/engrenage": "^0.32.0",
     "@changesets/cli": "^3.0.3",
     "@types/node": "^26.6.5",
     "@vitest/coverage-istanbul": "^5.0.5",

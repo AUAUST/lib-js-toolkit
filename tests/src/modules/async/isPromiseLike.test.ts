@@ -1,4 +1,4 @@
-/* eslint-disable auaust/no-thenable */
+/* eslint-disable engrenage/no-thenable */
 import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
 import { isPromiseLike } from "@auaust/toolkit/guard";

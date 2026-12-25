@@ -1,4 +1,4 @@
-/* eslint-disable auaust/no-invalid-void-type */
+/* eslint-disable engrenage/no-invalid-void-type */
 
 import { expect, expectTypeOf, test } from "vitest";
 

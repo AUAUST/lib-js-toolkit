@@ -9,7 +9,7 @@ describe("toPromise", () => {
 
   test("adopts a promise and a thenable without nesting", async () => {
     const thenable: PromiseLike<number> = {
-      // eslint-disable-next-line auaust/no-thenable -- the case under test adopts a thenable
+      // eslint-disable-next-line engrenage/no-thenable -- the case under test adopts a thenable
       then: (resolve) => Promise.resolve(2).then(resolve),
     };
 

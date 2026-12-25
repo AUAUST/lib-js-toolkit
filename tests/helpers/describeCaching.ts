@@ -1,4 +1,4 @@
-/* eslint-disable auaust/no-invalid-void-type */
+/* eslint-disable engrenage/no-invalid-void-type */
 
 import { expect, expectTypeOf, test, vi } from "vitest";
 
@@ -12,7 +12,7 @@ import {
   createValues,
   primitiveValues,
 } from "#tests/fixtures/values.ts";
-import { describeCachingSignatures } from "#tests/testutils/describeCachingSignatures.ts";
+import { describeCachingSignatures } from "#tests/helpers/describeCachingSignatures.ts";
 
 function describeEntries(
   helper: typeof cache,

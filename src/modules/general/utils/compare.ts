@@ -82,7 +82,7 @@ export function compare(
     }
 
     case "==": {
-      // eslint-disable-next-line auaust/no-loose-equal -- implements the "==" operator
+      // eslint-disable-next-line engrenage/no-loose-equal -- implements the "==" operator
       return a == b;
     }
 
@@ -91,7 +91,7 @@ export function compare(
     }
 
     case "!=": {
-      // eslint-disable-next-line auaust/no-loose-equal -- implements the "!=" operator
+      // eslint-disable-next-line engrenage/no-loose-equal -- implements the "!=" operator
       return a != b;
     }
 

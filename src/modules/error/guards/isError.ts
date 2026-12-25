@@ -1,6 +1,6 @@
 import { getTag } from "#modules/object/utils/getTag.ts";
 
-// eslint-disable-next-line auaust/thrown-errors -- the block names the `Error.isError` builtin and throws nothing
+// eslint-disable-next-line engrenage/thrown-errors -- the block names the `Error.isError` builtin and throws nothing
 /**
  * Tells whether the candidate is a native error, subclasses and errors from other
  * realms included: `Error.isError` itself where the runtime has it. Elsewhere,

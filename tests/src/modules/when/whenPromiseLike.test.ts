@@ -4,7 +4,7 @@ import { whenPromiseLike } from "@auaust/toolkit";
 
 describe("whenPromiseLike", () => {
   test("resolves the branch the guard selects", () => {
-    // eslint-disable-next-line auaust/no-thenable -- the guard accepts only thenables
+    // eslint-disable-next-line engrenage/no-thenable -- the guard accepts only thenables
     expect(whenPromiseLike({ then() {} }, true, false)).toBe(true);
     expect(whenPromiseLike(1, true, false)).toBe(false);
   });

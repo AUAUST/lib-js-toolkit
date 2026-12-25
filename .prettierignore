@@ -15,19 +15,19 @@ bun.lockb
 /coverage
 
 # Sync record
-/.engrenage/sync.json
+/.config/engrenage/sync.json
 
 # Changelog
 /**/CHANGELOG.md
 
 # Migration record
-/.engrenage/migrations.json
+/.config/engrenage/migrations.json
+
+# ESLint rule types
+/.config/eslint.d.ts
 
 # ESLint
 /eslint-suppressions.json
-
-# GitHub snapshot
-/.engrenage/github.json
 
 # Agent stats
 /.ai/stats
@@ -46,13 +46,16 @@ bun.lockb
 /.claude/rules/planning-sheet.md
 /.claude/rules/planning-sheet/**/*.md
 
+# GitHub snapshot
+/.config/metalbrain/github.json
+
 # pnpm
 /pnpm-lock.yaml
 
 # Linked checkouts
-/.engrenage/links.json
+/.config/engrenage/links.json
 
 # Build sources
-/.engrenage/build-sources.json
+/.config/engrenage/build-sources.json
 
 # @end

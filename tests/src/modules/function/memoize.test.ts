@@ -7,7 +7,7 @@ import {
 } from "@auaust/toolkit/function";
 
 import { signature } from "#tests/fixtures/callbacks.ts";
-import { describeCaching } from "#tests/testutils/describeCaching.ts";
+import { describeCaching } from "#tests/helpers/describeCaching.ts";
 
 describe("memoize", () => {
   describeCaching(memoize);

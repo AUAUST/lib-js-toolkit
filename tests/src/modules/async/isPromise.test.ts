@@ -17,7 +17,7 @@ describe("isPromise", () => {
     ...createFunctions(),
     {},
     {
-      // eslint-disable-next-line auaust/no-thenable
+      // eslint-disable-next-line engrenage/no-thenable
       then() {},
     },
   ])("rejects values that are not Promise instances: %s", (input) => {
