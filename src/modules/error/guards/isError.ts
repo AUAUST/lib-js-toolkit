@@ -9,7 +9,9 @@ import { getTag } from "#modules/object/utils/getTag.ts";
  * @pure
  * @native variant Error.isError
  */
-export const isError = Error.isError ?? isTaggedError;
+export const isError = (
+  /* @__PURE__ */ Reflect.get(Error, "isError") ?? isTaggedError
+);
 
 function isTaggedError(candidate: unknown): candidate is Error {
   return getTag(candidate) === "[object Error]";

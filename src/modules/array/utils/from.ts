@@ -6,4 +6,4 @@
  * @pure
  * @native equal Array.from
  */
-export const from = Array.from;
+export const from = /* @__PURE__ */ Reflect.get(Array, "from");

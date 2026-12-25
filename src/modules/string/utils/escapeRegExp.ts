@@ -19,7 +19,7 @@ const loneSurrogatePattern = /^[\uD800-\uDFFF]$/u;
 
 const leadingAlphanumericPattern = /^[\dA-Za-z]/u;
 
-const escape = RegExp.escape ?? escapeFallback;
+const escape = /* @__PURE__ */ Reflect.get(RegExp, "escape") ?? escapeFallback;
 
 /**
  * Escapes a string for literal use in a `RegExp`: `RegExp.escape` where the

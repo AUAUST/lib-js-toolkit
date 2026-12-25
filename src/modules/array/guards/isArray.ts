@@ -9,6 +9,8 @@ import type { ArrayMember } from "#modules/array/types";
  * @pure
  * @native equal Array.isArray
  */
-export const isArray = Array.isArray as <Candidate>(
+export const isArray = /* @__PURE__ */ Reflect.get(Array, "isArray") as <
+  Candidate,
+>(
   candidate: Candidate,
 ) => candidate is ArrayMember<Candidate>;

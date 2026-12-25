@@ -6,4 +6,4 @@
  * @pure
  * @native equal String.raw
  */
-export const raw = String.raw;
+export const raw = /* @__PURE__ */ Reflect.get(String, "raw");
