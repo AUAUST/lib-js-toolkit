@@ -16,6 +16,11 @@ describe("sample", () => {
     expect(sample([1, 2, 3], 4).toSorted()).toEqual([1, 2, 3]);
   });
 
+  test("skips holes, which count for no position", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the case under test
+    expect(sample([1, , 3], 3).toSorted()).toEqual([1, 3]);
+  });
+
   test("passes nullish through before checking count", () => {
     expect(sample(null, 2.5)).toBeUndefined();
   });

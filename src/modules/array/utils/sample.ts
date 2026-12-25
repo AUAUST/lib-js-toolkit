@@ -1,4 +1,4 @@
-import { copyIterable } from "#modules/array/internals/copyIterable.ts";
+import { toCollapsed } from "#modules/array/utils/toCollapsed.ts";
 import { min } from "#modules/math/utils/min.ts";
 import { isSafeInteger } from "#modules/number/guards/isSafeInteger.ts";
 import { randomInteger } from "#modules/random/utils/randomInteger.ts";
@@ -6,9 +6,9 @@ import type { Maybe } from "#types";
 
 /**
  * Returns the items at `count` distinct random positions, in draw order, drawing
- * from `random.randomInteger`. A `count` past the array's length returns every
- * item. Any other iterable but a string is copied once first. A nullish iterable
- * returns `undefined` before `count` is checked.
+ * from `random.randomInteger`; holes are skipped. A `count` past the number of
+ * items returns every item. Any other iterable but a string is copied once first.
+ * A nullish iterable returns `undefined` before `count` is checked.
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @throws {RangeError} when `count` is negative or not an integer.
@@ -42,7 +42,7 @@ export function sample(
     throw new RangeError("Count must be a non-negative safe integer.");
   }
 
-  const drawn = copyIterable(iterable);
+  const drawn = toCollapsed(iterable);
   const size = min(count, drawn.length);
 
   for (let index = 0; index < size; index++) {
