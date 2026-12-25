@@ -18,3 +18,34 @@
 `compose.when(condition, property, value)` = `if (condition) { target[propery] = value }`
 
 `compose.when(condition, assignable)` = `if (condition) { assign(target, assignable) }`
+
+===
+
+a "is recursive array of type" helper:
+
+```
+export function isTranslationKey(value: unknown): value is TranslationKey {
+  return isString(value) || (isArray(value) && every(value, isTranslationKey));
+}
+```
+
+really just means: "is either a string, or an array with only strings or other arrays of the same shape"; a helper like `isOrRecursiveArrayOfType(isString)` could make it easy to implement for other types. The name obviously doesn't fit. It should also be strongly typed, per what the callback itself guards
+
+===
+
+engrenage has
+
+export function describeThrown(value: unknown): string {
+if (isError(value)) {
+return value.message;
+}
+
+return isString(value) ? value : inspect(value);
+}
+
+which reads as a general, reasonable util for toolkit; even more given it exactly wraps toolkit helpers
+limit: the name doesn't quite work
+
+===
+
+following the above, an equivalent to get an error code could help; it's frequent to check i.e. fs error with `.code === "ERR_..."`, which a `getOwn()` wrapper, optionally with `isError()` before, could provide
