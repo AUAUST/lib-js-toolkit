@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/compatibility.md -->
+<!-- @reference @auaust/metalbrain/shared/compatibility.md -->
 
 # Compatibility
 

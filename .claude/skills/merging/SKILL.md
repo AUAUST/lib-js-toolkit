@@ -6,7 +6,7 @@ description: Review the files a commit range changed as they stand now, starting
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/merging.md -->
+<!-- @reference @auaust/metalbrain/skills/merging.md -->
 
 # Merging
 

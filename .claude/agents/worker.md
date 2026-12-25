@@ -48,7 +48,7 @@ tools:
   - ToolSearch
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/implement.md -->
+<!-- @reference @auaust/metalbrain/skills/implement.md -->
 
 # Implementation
 

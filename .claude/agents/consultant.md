@@ -31,7 +31,7 @@ hooks:
             metalbrain is not installed in this project; run pnpm install\"}'"
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/consultant.md -->
+<!-- @reference @auaust/metalbrain/skills/consultant.md -->
 
 # Consultant
 

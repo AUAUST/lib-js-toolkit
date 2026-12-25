@@ -3,7 +3,7 @@ paths:
   - .ai/backlog/*.yml
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/rules/backlog.md -->
+<!-- @reference @auaust/metalbrain/rules/backlog.md -->
 
 # Backlog
 

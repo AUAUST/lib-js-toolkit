@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/rules/git.md -->
+<!-- @reference @auaust/metalbrain/rules/git.md -->
 
 # Git and GitHub
 

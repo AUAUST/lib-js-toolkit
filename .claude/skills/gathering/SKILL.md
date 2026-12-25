@@ -6,7 +6,7 @@ description: Locate strings and files and run searches scoped to some domains,
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/gathering.md -->
+<!-- @reference @auaust/metalbrain/skills/gathering.md -->
 
 # Gathering
 

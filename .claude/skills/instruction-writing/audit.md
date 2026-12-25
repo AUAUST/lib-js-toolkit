@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/instruction-writing/audit.md -->
+<!-- @reference @auaust/metalbrain/skills/instruction-writing/audit.md -->
 
 # Audit
 

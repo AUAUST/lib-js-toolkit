@@ -13,6 +13,7 @@ taps:
   - {id: FR-ca636a, at: 2026-12-25T03:35:52Z, note: unquoted globs and missing rg in the shell}
   - {id: FR-6d17e1, at: 2026-12-25T04:05:43Z, note: git grep \b on macOS}
   - {id: FR-e1d099, at: 2026-12-25T10:12:49Z, note: echo of an equals-sign separator refused by the hook}
+  - {id: FR-e1d099, at: 2026-12-25T22:47:41Z}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -404,3 +405,13 @@ entries:
     tried: git add with a newline-separated variable, unquoted grep --include globs
     stopped: zsh neither splits variables nor passes unmatched globs; named the paths, quoted the glob
     created: 2026-12-25T04:05:34Z
+  - id: FR-a1df20
+    subject: metalbrain hooks off mid-migration
+    tried: install @auaust/metalbrain, then write its config, as the engrenage 0.33.0 note orders
+    stopped: every hook fails open until .config/metalbrain.ts exists and agents.compass has moved; created both next
+    created: 2026-12-25T22:47:43Z
+  - id: FR-65de36
+    subject: GitHub snapshot lacks a newly registered repository
+    tried: metalbrain:rename then sync, as the engrenage 0.33.0 note orders
+    stopped: planning sheet said to run metalbrain github fetch, which the note omits; ran it and synced again
+    created: 2026-12-25T22:47:45Z

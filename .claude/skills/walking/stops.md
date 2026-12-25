@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/walking/stops.md -->
+<!-- @reference @auaust/metalbrain/skills/walking/stops.md -->
 
 # Holds, stops and restarts
 

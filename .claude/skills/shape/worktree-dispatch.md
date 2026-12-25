@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/worktree-dispatch.md -->
+<!-- @reference @auaust/metalbrain/shared/worktree-dispatch.md -->
 
 # Worktree dispatch
 

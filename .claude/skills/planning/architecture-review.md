@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/architecture-review.md -->
+<!-- @reference @auaust/metalbrain/shared/architecture-review.md -->
 
 # Architecture review
 

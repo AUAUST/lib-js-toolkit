@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/foreign-checkouts.md -->
+<!-- @reference @auaust/metalbrain/shared/foreign-checkouts.md -->
 
 # Foreign checkouts
 

@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/request-analysis.md -->
+<!-- @reference @auaust/metalbrain/shared/request-analysis.md -->
 
 # Request analysis
 

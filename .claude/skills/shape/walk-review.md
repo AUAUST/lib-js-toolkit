@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/shape/walk-review.md -->
+<!-- @reference @auaust/metalbrain/skills/shape/walk-review.md -->
 
 # Walk review
 

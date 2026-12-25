@@ -3,7 +3,7 @@ paths:
   - "**/*.ts"
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->
+<!-- @reference @auaust/metalbrain/rules/debt.md -->
 
 # Debt markers
 

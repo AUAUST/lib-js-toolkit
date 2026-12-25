@@ -6,7 +6,7 @@ description: Settle, against a walked plan and its issues, the stops,
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/consultant.md -->
+<!-- @reference @auaust/metalbrain/skills/consultant.md -->
 
 # Consultant
 

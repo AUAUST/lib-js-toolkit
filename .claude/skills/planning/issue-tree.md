@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/issue-tree.md -->
+<!-- @reference @auaust/metalbrain/shared/issue-tree.md -->
 
 # Issue tree
 

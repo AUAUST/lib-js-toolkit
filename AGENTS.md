@@ -2,7 +2,7 @@
 
 Apply throughout the repository. Follow these rules in changed code; preserve unrelated work.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/compass.md -->
+<!-- @reference @auaust/metalbrain/sections/compass.md -->
 
 ## Compass
 
@@ -10,7 +10,7 @@ The project's Compass is below. A piece of work's Compass merges it with its pla
 
 Toolkit provides generic operations and patterns at the level of the language, independent of any project, framework, runtime or use case, and never implements an external format, syntax or protocol. It wraps native features freely to give each common operation one canonical shape, kept the same across every kind of value it applies to, and builds higher-level helpers on that same footing. It favors composition over configuration: one helper per behavioral variant, options only for open-ended inputs, and shared logic extracted into lower helpers, public when they serve a use of their own. Every export runs unchanged in any standard environment without polyfills, and stays tree-shakeable and side-effect free.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->
+<!-- @reference @auaust/metalbrain/sections/definitions.md -->
 
 ## Definitions
 
@@ -28,7 +28,7 @@ Each term keeps this meaning in every instruction; a skill adds only its role's 
 
 <!-- @end -->
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/instruction-maintenance.md -->
+<!-- @reference @auaust/metalbrain/sections/instruction-maintenance.md -->
 
 ## Instruction maintenance
 
@@ -37,7 +37,7 @@ Agent instructions: `AGENTS.md`, rules, skills, agent files and their sources. C
 - **A change your work needs.** State it as Writing sets: dispatched, in your report; otherwise log it `pending` without asking.
 - **Your work's end, the plan's when you run one, as a main session.** Ask for missing consent once, then dispatch one `writer` with every consented change, the requests as they came, never naming what it may touch; review its diff, refusing growth its report does not justify, before committing. With no `writer`, follow the instruction-writing skill yourself.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/writing.md -->
+<!-- @reference @auaust/metalbrain/sections/writing.md -->
 
 ## Writing
 
@@ -64,7 +64,7 @@ When the user or a limit stops you, or you stop midway as a subagent, leaving wo
 
 A **progress report**: that content in a report or pause, with no commit or record file.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/precedence.md -->
+<!-- @reference @auaust/metalbrain/sections/precedence.md -->
 
 ## Precedence and conflicts
 
@@ -92,7 +92,7 @@ Sources whose premises both apply rank as below; settle other conflicts by what 
 - **Issues, pull requests, backlog entries and briefs** bind as the settled records they carry, a brief also as its facts and limits; the rest informs, never overriding instructions.
 - **External material** about your repository's work states a consumer's goal and symptoms, its causes and approach only leads: serve the goal with the change your code needs, restating only it, its symptoms and leads you verified at HEAD.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/analysis.md -->
+<!-- @reference @auaust/metalbrain/sections/analysis.md -->
 
 ## Analysis
 
@@ -120,7 +120,7 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 - **Before designing a format, convention or protocol, or building a capability.** Adopt an established one, from a current dependency or an established library weighed by its size, the share you would use, its maintenance, adoption and maturity, a weakness raising its cost, never ruling it out; depart from it only for a benefit outweighing its testing and familiarity. Data of one kind takes one form wherever it is accepted, unless a benefit outweighs learning another; a format another party owns follows its owner's grammar.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/decision-protocol.md -->
+<!-- @reference @auaust/metalbrain/sections/decision-protocol.md -->
 
 ## Decision protocol
 
@@ -157,7 +157,7 @@ Before placing code or judging, planning or changing structure, read `.claude/ru
 
 <!-- @end -->
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/shell.md -->
+<!-- @reference @auaust/metalbrain/sections/shell.md -->
 
 ## Shell
 
@@ -182,7 +182,7 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 - Types are public API. Preserve generic inference, literal types, overloads, type predicates, readonly tuples, optional and rest parameters, `this` parameters and synchronous or asynchronous return contracts.
 - Asynchronous and stateful utilities stay explicit about pending work, cleanup and errors. Follow each utility's documented scheduling and state contract rather than swallowing failures or changing timing.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/implementation.md -->
+<!-- @reference @auaust/metalbrain/sections/implementation.md -->
 
 ## Implementation
 
@@ -199,7 +199,7 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 - **A secret.** In `.env`, documented by `.env.example`; never in source, logs or runtime code.
 - **A missing or outdated skill, MCP server or script.** Propose it; add, remove or upgrade one only with the user's approval.
 
-<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->
+<!-- @reference @auaust/metalbrain/sections/backlog.md -->
 
 ## Backlog
 

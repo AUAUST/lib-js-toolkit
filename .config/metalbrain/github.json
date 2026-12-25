@@ -133,6 +133,199 @@
         }
       ]
     },
+    "metalbrain": {
+      "repository": "AUAUST/lib-js-metalbrain",
+      "id": 1464373387,
+      "nodeId": "R_kgDOV0iQiw",
+      "labels": [
+        {
+          "id": 13624137994,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_ZCg",
+          "name": "Agents",
+          "description": "Agent runtimes: their settings, hooks, guards, dispatch, models and efforts."
+        },
+        {
+          "id": 13624138061,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_ZTQ",
+          "name": "CLI",
+          "description": "Commands, actions and process handling."
+        },
+        {
+          "id": 13624138106,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_Zeg",
+          "name": "Configuration",
+          "description": "Metalbrain's config file, its options, and the host answering for a project."
+        },
+        {
+          "id": 13624138137,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_ZmQ",
+          "name": "Dependencies",
+          "description": "Dependencies and their upgrades, `@auaust/engrenage` included."
+        },
+        {
+          "id": 13624138165,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_ZtQ",
+          "name": "Documentation",
+          "description": "Public documentation: README, JSDoc and contract docs."
+        },
+        {
+          "id": 13624138227,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_Z8w",
+          "name": "Extensions",
+          "description": "Packages contributing instructions, and the registry holding them."
+        },
+        {
+          "id": 13624138293,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_aNQ",
+          "name": "Foundations",
+          "description": "The low-level modules every domain builds on: files, options, references."
+        },
+        {
+          "id": 13624138341,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_aZQ",
+          "name": "Instructions",
+          "description": "Instruction content: AGENTS.md sections, rule files, skills and shared files."
+        },
+        {
+          "id": 13624138379,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_aiw",
+          "name": "Linting",
+          "description": "Lint rules and conventions, other than structure boundaries."
+        },
+        {
+          "id": 13624138421,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_atQ",
+          "name": "Packaging",
+          "description": "Build outputs, entries and exports, the emitted manifest and bundling."
+        },
+        {
+          "id": 13624138449,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_a0Q",
+          "name": "Planning",
+          "description": "The issue contract, drafts, planning commands and the GitHub snapshot."
+        },
+        {
+          "id": 13624138473,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_a6Q",
+          "name": "Records",
+          "description": "The backlog, agent logs and debt markers."
+        },
+        {
+          "id": 13624138524,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_bHA",
+          "name": "Release",
+          "description": "Changesets, versions, changelogs and publishing workflows."
+        },
+        {
+          "id": 13624138569,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_bSQ",
+          "name": "Structure",
+          "description": "Namespaces, domains, roles, aliases, barrels, project maps and import boundaries."
+        },
+        {
+          "id": 13624138612,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_bdA",
+          "name": "Sync",
+          "description": "Writing the agent files of a project and checking them."
+        },
+        {
+          "id": 13624138664,
+          "nodeId": "LA_kwDOV0iQi88AAAADLA_bqA",
+          "name": "Tests",
+          "description": "The test suites, their layout, helpers and fixtures."
+        },
+        {
+          "id": 13146739231,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSHw",
+          "name": "⏳️ — Awaiting others",
+          "description": "Waiting for approval, information or feedback from non-developers"
+        },
+        {
+          "id": 13146739255,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSNw",
+          "name": "⏳️ — Delayed",
+          "description": "Waiting for a better time to work on this."
+        },
+        {
+          "id": 13146739275,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSSw",
+          "name": "⏳️ — High priority",
+          "description": "The sooner the better!"
+        },
+        {
+          "id": 13146739299,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSYw",
+          "name": "⏳️ — On Hold",
+          "description": "Blocked by something out of our reach, such as a dependency's issue."
+        },
+        {
+          "id": 13146739323,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSew",
+          "name": "🐛 – Bug: Medium",
+          "description": "Something isn't working. The sooner the fix the better."
+        },
+        {
+          "id": 13146739346,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSkg",
+          "name": "🐛 — Bug: Critical",
+          "description": "Something isn't working, and it's really bad."
+        },
+        {
+          "id": 13146739368,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSqA",
+          "name": "🐛 — Bug: Soft",
+          "description": "Something isn't working but has little consequences."
+        },
+        {
+          "id": 13146739391,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tSvw",
+          "name": "🔁 — Duplicate",
+          "description": "This will not be worked on."
+        },
+        {
+          "id": 13146739415,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tS1w",
+          "name": "🔍 — Discussion",
+          "description": "Let's think about it twice, with twice as much brains"
+        },
+        {
+          "id": 13146739436,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tS7A",
+          "name": "🔍 — Information required",
+          "description": "Further information is requested"
+        },
+        {
+          "id": 13146739462,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tTBg",
+          "name": "🗓️ — Low priority",
+          "description": "Consider working on it when you get bored."
+        },
+        {
+          "id": 13146739491,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tTIw",
+          "name": "🚀 — Feature",
+          "description": "An entirely new feature that should be implemented."
+        },
+        {
+          "id": 13146739520,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tTQA",
+          "name": "🚀 — Improvement",
+          "description": "Enhancement, feature request or suggestion."
+        },
+        {
+          "id": 13146739549,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tTXQ",
+          "name": "🧠 — Documentation",
+          "description": "Improvements or additions to the documentation or wiki."
+        },
+        {
+          "id": 13146739575,
+          "nodeId": "LA_kwDOV0iQi88AAAADD5tTdw",
+          "name": "🧪 — Tests",
+          "description": "Related to test suites, code security and quality."
+        }
+      ]
+    },
     "toolkit": {
       "repository": "AUAUST/lib-js-toolkit",
       "id": 1111170564,
@@ -386,7 +579,7 @@
           "nodeId": "IFSS_kgDOAW1DTA",
           "name": "Complexity",
           "description": "Relative level of effort required for completing this issue.",
-          "visibility": "organization_members_only",
+          "visibility": "all",
           "dataType": "single_select",
           "options": [
             {
@@ -491,7 +684,7 @@
           "nodeId": "IFSS_kgDOAW1DSQ",
           "name": "Priority",
           "description": "Current importance level assigned to this issue",
-          "visibility": "organization_members_only",
+          "visibility": "all",
           "dataType": "single_select",
           "options": [
             {

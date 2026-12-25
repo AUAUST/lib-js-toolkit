@@ -8,7 +8,7 @@ description: Turn a request about agent instructions, in whatever form it
   audits of them.
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/instruction-writing.md -->
+<!-- @reference @auaust/metalbrain/skills/instruction-writing.md -->
 
 # Instruction writing
 

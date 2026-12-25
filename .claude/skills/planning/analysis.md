@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/analysis.md -->
+<!-- @reference @auaust/metalbrain/shared/analysis.md -->
 
 # Analysis method
 

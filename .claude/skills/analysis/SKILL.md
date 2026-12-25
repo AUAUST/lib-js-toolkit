@@ -8,7 +8,7 @@ description: Examine any material for contradictions, gaps, costs and
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/analysis.md -->
+<!-- @reference @auaust/metalbrain/skills/analysis.md -->
 
 # Analysis
 

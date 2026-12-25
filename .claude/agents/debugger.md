@@ -49,7 +49,7 @@ tools:
   - Agent
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/debugging.md -->
+<!-- @reference @auaust/metalbrain/skills/debugging.md -->
 
 # Debugging
 

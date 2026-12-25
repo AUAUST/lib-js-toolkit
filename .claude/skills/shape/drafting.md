@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/shape/drafting.md -->
+<!-- @reference @auaust/metalbrain/skills/shape/drafting.md -->
 
 # Drafting
 

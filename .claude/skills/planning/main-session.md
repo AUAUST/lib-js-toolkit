@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/planning/main-session.md -->
+<!-- @reference @auaust/metalbrain/skills/planning/main-session.md -->
 
 # Main session
 

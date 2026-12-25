@@ -3,7 +3,7 @@ paths:
   - .ai/issues/**
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/rules/issues.md -->
+<!-- @reference @auaust/metalbrain/rules/issues.md -->
 
 # Issues
 

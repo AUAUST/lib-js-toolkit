@@ -38,7 +38,7 @@ hooks:
             metalbrain is not installed in this project; run pnpm install\"}'"
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/instruction-writing.md -->
+<!-- @reference @auaust/metalbrain/skills/instruction-writing.md -->
 
 # Instruction writing
 

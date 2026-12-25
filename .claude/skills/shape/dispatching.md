@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/dispatching.md -->
+<!-- @reference @auaust/metalbrain/shared/dispatching.md -->
 
 # Dispatching
 

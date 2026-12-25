@@ -9,7 +9,7 @@ description: Plan work as a tree of GitHub issues (a plan, ordered items, and
   directly.
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/planning.md -->
+<!-- @reference @auaust/metalbrain/skills/planning.md -->
 
 # Planning
 

@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/handoffs.md -->
+<!-- @reference @auaust/metalbrain/shared/handoffs.md -->
 
 # Resume prompts and handoffs
 

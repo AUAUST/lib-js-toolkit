@@ -6,7 +6,7 @@ description: Turn the scratchpad, `@debt` markers, code clones and agent logs
   agent logs, or update, settle or file backlog entries.
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/curation.md -->
+<!-- @reference @auaust/metalbrain/skills/curation.md -->
 
 # Curation
 

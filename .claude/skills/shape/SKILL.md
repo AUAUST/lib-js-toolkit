@@ -7,7 +7,7 @@ description: Shape, with the user, an idea whose definition or approach is not
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/shape.md -->
+<!-- @reference @auaust/metalbrain/skills/shape.md -->
 
 # Shape
 

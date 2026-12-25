@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/shape/planning.md -->
+<!-- @reference @auaust/metalbrain/skills/shape/planning.md -->
 
 # Planning draft
 

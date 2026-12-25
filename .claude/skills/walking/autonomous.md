@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/walking/autonomous.md -->
+<!-- @reference @auaust/metalbrain/skills/walking/autonomous.md -->
 
 # Autonomous walks
 

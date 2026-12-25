@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/instruction-writing/model-facts.md -->
+<!-- @reference @auaust/metalbrain/skills/instruction-writing/model-facts.md -->
 
 # Model facts
 

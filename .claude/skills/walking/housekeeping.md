@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/shared/housekeeping.md -->
+<!-- @reference @auaust/metalbrain/shared/housekeeping.md -->
 
 # Housekeeping
 

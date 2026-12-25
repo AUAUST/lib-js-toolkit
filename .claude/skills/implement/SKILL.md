@@ -6,7 +6,7 @@ description: Implement specified changes, designing the code that delivers the
 disable-model-invocation: true
 ---
 
-<!-- @reference @auaust/engrenage/metalbrain/skills/implement.md -->
+<!-- @reference @auaust/metalbrain/skills/implement.md -->
 
 # Implementation
 

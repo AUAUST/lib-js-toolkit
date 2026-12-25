@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/rules/agent-records.md -->
+<!-- @reference @auaust/metalbrain/rules/agent-records.md -->
 
 # Agent records
 

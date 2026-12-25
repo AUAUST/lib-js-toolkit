@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/debugging/main-session.md -->
+<!-- @reference @auaust/metalbrain/skills/debugging/main-session.md -->
 
 # Debugging as the main session
 

@@ -1,4 +1,4 @@
-<!-- @reference @auaust/engrenage/metalbrain/skills/walking/cross-repository.md -->
+<!-- @reference @auaust/metalbrain/skills/walking/cross-repository.md -->
 
 # Cross-repository walks
 
