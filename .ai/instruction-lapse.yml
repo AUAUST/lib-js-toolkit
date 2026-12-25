@@ -71,3 +71,8 @@ entries:
     happened: Added a second type to an internals file; the lint refused it at the gate
     expected: Read the structure rule before adding a type or module
     created: 2026-12-25T10:12:56Z
+  - id: IL-974f64
+    subject: unverified fact stated in a brief
+    happened: told the user and a writer that thrower did not exist, from a search output cut by head
+    expected: a fact only once verified at HEAD
+    created: 2026-12-25T10:16:32Z

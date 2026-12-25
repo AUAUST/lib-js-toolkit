@@ -223,3 +223,11 @@ entries:
       - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
       - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
     created: 2026-12-25T03:24:00Z
+  - id: BL-7e09ca
+    title: comparator and pipeComparator return unnamed functions
+    sites:
+      - src/modules/general/utils/comparator.ts
+      - src/modules/general/utils/pipeComparator.ts
+    why: the naming rule names a returned function after the past participle of its verb
+    done: both return named functions
+    created: 2026-12-25T10:16:44Z

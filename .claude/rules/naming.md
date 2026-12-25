@@ -11,8 +11,9 @@ paths:
 - Prefer the standard name over a home-made one: `uncapitalize`, after TypeScript's `Uncapitalize`, not `decapitalize`.
 - The native or established name is canonical, and a concise alias sits next to it: `toUpperCase`, aliased `upper`. Families follow the same pattern (`toKebabCase`, aliased `kebab`), and a main use is named like its variants: `afterFirst` next to `afterLast`, aliased `after`.
 - Asynchronous variants take the `Async` suffix: `attempt`, `attemptAsync`.
-- When the infinitive is a reserved word, use the past participle, never an affix: `voided`, not `void_`.
-- A function returned by a helper is named after the past participle of the helper's verb: `spy` returns `function spied`, `cache` returns `function cached`.
+- A helper building another takes the agent noun of the built one's verb, reserved or not: `comparator` builds a `compare`, `thrower` a throwing function.
+- Any other reserved verb becomes its past participle, never affixed: `voided`, not `void_`.
+- A function a helper returns takes the past participle of the helper's verb: `spy` returns `function spied`, `thrower` `function thrown`.
 
 ## Signatures
 
@@ -25,7 +26,6 @@ paths:
 - A helper mutates its subject only when its verb acts on it: `sort`, `reverse`, `pull`, `pop`. Verbs that read or derive never mutate: `map`, `pluck`, `get`, `last`, `forEach`.
 - The copying variant of a mutating helper is `to` plus the past participle, as native ones: `sort`/`toSorted`, `reverse`/`toReversed`. Converters are `to` plus a type: `toArray`.
 - A non-mutating helper never gets a mutating homonym or a `to…` copy: never `map`/`toMapped`. A mutating counterpart, when worth it, takes its own verb: `map`/`transform`.
-- A helper copying by design has no in-place variant and no `to…` form: `pluck`, never `toPlucked`.
 
 ## Guards, protocols, modules, types and constants
 

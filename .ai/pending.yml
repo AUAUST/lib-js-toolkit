@@ -5,9 +5,3 @@ entries:
     why: "design choice: effectful utils in own role vs effectful utils ceiling"
     owner: BL-0578df
     created: 2026-12-06T13:56:16Z
-  - id: PD-8ba9fa
-    subject: "#257 instruction change"
-    what: "dispatch one writer with #257 and the session instruction changes"
-    why: instruction changes go together at the pass end
-    owner: cleanup pass
-    created: 2026-12-25T01:50:20Z
