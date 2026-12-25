@@ -243,15 +243,6 @@ entries:
     leads:
       - A client project tests ISO dates against optional bounds in one helper (project scan, 2026-12-25)
     created: 2026-12-25T01:54:36Z
-  - id: BL-088b85
-    title: escapeRegExp calls a native method outside the baseline
-    sites:
-      - src/modules/string/utils/escapeRegExp.ts
-      - AUAUST/lib-js-toolkit#152
-    want: The fallback alone until the baseline has RegExp.escape, or a recorded exception
-    facts:
-      - "#152 settles that a native method outside the baseline is never called; escapeRegExp uses RegExp.escape ?? escapeFallback since 18a04ccf."
-    created: 2026-12-25T02:04:24Z
   - id: BL-12fa4e
     title: Public types duplicate others or have no use
     sites:
@@ -291,3 +282,12 @@ entries:
     leads:
       - Private members are absent from keyof, so testing for methods misses data classes (2026-12-25)
     created: 2026-12-25T02:59:50Z
+  - id: BL-37a5c0
+    title: error.toError pulls inspect into every bundle importing it
+    sites:
+      - src/modules/error/utils/toMessage.ts
+    want: Decide whether naming thrown objects is worth the size
+    facts:
+      - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
+      - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
+    created: 2026-12-25T03:24:00Z

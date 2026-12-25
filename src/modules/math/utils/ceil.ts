@@ -1,4 +1,3 @@
-// @debt ceil lacks bigint support.
 /**
  * @pure
  * @native equal Math.ceil

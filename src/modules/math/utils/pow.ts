@@ -1,4 +1,3 @@
-// @debt pow lacks bigint support.
 /**
  * @pure
  * @native equal Math.pow

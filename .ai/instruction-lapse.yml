@@ -61,3 +61,8 @@ entries:
     happened: reviewed two worker diffs in full and committed their closures itself
     expected: "dispatch with `Commit: closing`, sparing the main session the diffs"
     created: 2026-12-25T02:11:08Z
+  - id: IL-1f57f7
+    subject: disabling commit hooks
+    happened: tried committing in a scratch copy with core.hooksPath overridden; a hook refused it
+    expected: no hook override, scratch repositories included
+    created: 2026-12-25T03:24:13Z

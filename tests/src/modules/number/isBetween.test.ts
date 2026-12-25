@@ -12,3 +12,8 @@ test("compares infinities as ordinary bounds", () => {
   expect(isBetween(Infinity, 0, Infinity)).toBe(true);
   expect(isBetween(NaN, -Infinity, Infinity)).toBe(false);
 });
+
+test("compares numbers with bigints", () => {
+  expect(isBetween(1.5, 1n, 2n)).toBe(true);
+  expect(isBetween(3n, 0, 2.5)).toBe(false);
+});

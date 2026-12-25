@@ -35,5 +35,6 @@ describe("between", () => {
     expect(between(1, 3)(Infinity)).toBe(isBetween(Infinity, 1, 3));
     expect(between(1, 3)(2)).toBe(true);
     expect(between(1n, 3n)(3n)).toBe(true);
+    expect(between(1n, 3)(2.5)).toBe(true);
   });
 });

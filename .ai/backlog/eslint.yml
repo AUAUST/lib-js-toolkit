@@ -132,3 +132,9 @@ entries:
     leads:
       - expose and readonly lack it, their markers saying bundlers then keep the call (issue 324; core audit, 2026-12-25)
     created: 2026-12-25T01:56:18Z
+  - id: BL-b0877c
+    title: "preferences: setTimeout alone in a new promise instead of sleep"
+    sites:
+      - src/modules/async/utils/sleep.ts
+    want: A rule rewriting it to sleep, autofixed
+    created: 2026-12-25T03:22:45Z

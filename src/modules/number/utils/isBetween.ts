@@ -1,11 +1,10 @@
 /**
  * Returns whether the value lies within `min` and `max`, both inclusive;
- * infinities compare as ordinary bounds and any `NaN` gives `false`.
+ * infinities compare as ordinary bounds, any `NaN` gives `false`, and numbers
+ * compare with bigints by their mathematical values.
  *
  * @pure
  */
-export function isBetween(value: number, min: number, max: number): boolean;
-export function isBetween(value: bigint, min: bigint, max: bigint): boolean;
 export function isBetween(
   value: number | bigint,
   min: number | bigint,

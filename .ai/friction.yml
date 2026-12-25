@@ -381,3 +381,13 @@ entries:
     tried: use error.toMessage in src/errors/PipelineError.ts
     stopped: import-surfaces and import-effects refuse it; left the ad hoc form
     created: 2026-12-25T02:59:53Z
+  - id: FR-84b96e
+    subject: offline tests of a consumer copy
+    tried: engrenage's test suite in a sandbox without network
+    stopped: pnpm fetches its pinned version, so pnpmBuiltins fails; compared both toolkit builds instead
+    created: 2026-12-25T03:24:03Z
+  - id: FR-d22104
+    subject: commit hook refusing hooksPath override
+    tried: commit with hooks disabled in a scratch copy
+    stopped: Hook refused it; staged the files without committing
+    created: 2026-12-25T03:24:05Z
