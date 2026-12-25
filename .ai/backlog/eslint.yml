@@ -1,0 +1,134 @@
+purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
+entries:
+  - id: BL-77fa09
+    title: "preferences: native namespace calls a toolkit helper covers"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+      - AUAUST/lib-js-toolkit#183
+      - AUAUST/lib-js-toolkit#184
+    want: One rule per native interface (`no-math`, …), each native call reported with its toolkit helper, as `min` for `Math.min`
+    leads:
+      - "The @native tags of #183 could generate the native-to-helper map instead of a handwritten one (issue bodies, 2026-12-25)"
+      - About 55 Math calls in one client project, 53 Object calls in engrenage, 34 over the smaller projects; no type information needed (scans, 2026-12-25)
+    created: 2026-12-25T01:30:59Z
+  - id: BL-d349bb
+    title: "recommended: results wrapped in a conversion a sibling helper avoids"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`array.toArray(iterable.x(…))` becomes `array.x(…)` wherever the array module has the twin"
+    leads:
+      - "Same rule: iterable helpers over an array drained at once, and copies before a mutator, as sort([...x]) for toSorted (collections audit, 2026-12-25)"
+    created: 2026-12-25T01:31:05Z
+  - id: BL-e08ca6
+    title: "preferences: helpers imported from several module entries instead of the root"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: One root import when a file imports root-exported helpers from several entries, as `isString` from `/string` with `isNumber` from `/number`
+    leads:
+      - "Safe only when the root exports each name unchanged: short names such as number from parse differ (core audit, 2026-12-25)"
+    created: 2026-12-25T01:31:09Z
+  - id: BL-bad6a4
+    title: "preferences: .at(-1) instead of last"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`last(x)`, reported from syntax alone"
+    leads:
+      - "About 75 uses over three projects: 43 engrenage, 23 a client project, 8 extendo; strings also have at (scans, 2026-12-25)"
+    created: 2026-12-25T01:54:38Z
+  - id: BL-3cac8e
+    title: "preferences: a Set spread into an array instead of toDeduplicated"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`toDeduplicated(x)` for `[...new Set(x)]`, reported from syntax alone"
+    leads:
+      - "About 30 uses: 22 a client project, 7 engrenage, 2 easy-i18n; the results differ for -0, which Set turns into 0 (scans, probe, 2026-12-25)"
+    created: 2026-12-25T01:54:38Z
+  - id: BL-a3bbc5
+    title: "preferences: hand-written get-or-create on a map instead of getOrSet"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: maplike getOrSet where a `get(k) ?? fallback` is followed by a `set` of the same key
+    leads:
+      - engrenage has 53 such reads, plain reads included, which must not be reported; extendo has two sites (scans, 2026-12-25)
+    created: 2026-12-25T01:54:38Z
+  - id: BL-eb9b70
+    title: "preferences: native array and string methods a helper covers"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: One type-aware rule in the type-checked pack
+    leads:
+      - One client project has about 1100 array and 290 string calls; syntax cannot tell receivers apart (project scan, 2026-12-25)
+      - extendo mixes 3 native joins with 44 helper ones (project scan, 2026-12-25)
+    created: 2026-12-25T01:56:16Z
+  - id: BL-d76306
+    title: "preferences: typeof and instanceof Error tests a guard covers"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: The guard, as `isString(x)` and `isError(x)`; instanceof as a suggestion only, other realms differing
+    leads:
+      - Code loading no dependency, as engrenage hooks, needs an exemption; 16 typeof tests in smaller projects (scans, 2026-12-25)
+    created: 2026-12-25T01:56:17Z
+  - id: BL-418488
+    title: "preferences: a negated guard or predicate instead of its named form"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`isNotString(x)` for `!isString(x)`, `negate(f)` for `(...a) => !f(...a)`; suggestion only"
+    leads:
+      - Narrowing of unknown differs for the guards; this and length differ for negate (core audit, 2026-12-25)
+    created: 2026-12-25T01:56:17Z
+  - id: BL-7c12ee
+    title: "preferences: an optional callback defaulted with ??"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: A test for undefined, so that null is not taken as omitted
+    leads:
+      - Cause of whenString("a", null) returning "a" (core audit B5, 2026-12-25)
+    created: 2026-12-25T01:56:17Z
+  - id: BL-3a89dd
+    title: "recommended: a factory called where it is created"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "The direct form: `throw new E(…)` for `thrower(E)()`, `isBetween(…)` for `between(…)(x)`; fix safe for thrower statements only"
+    leads:
+      - Each call allocates a closure; fail and matchesPredicate do it in toolkit itself (core audit O1, O7, 2026-12-25)
+    created: 2026-12-25T01:56:17Z
+  - id: BL-12dc8e
+    title: "recommended: a value converted to a promise before await"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`await x` for `await toPromise(x)` and `await Promise.resolve(x)`; safe fix"
+    leads:
+      - attemptAsync and measureAsync do it in toolkit itself (core audit O10, 2026-12-25)
+    created: 2026-12-25T01:56:18Z
+  - id: BL-7f8020
+    title: "recommended: compositions a single helper names"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`tryCall(f)` for `attempt(f).result`, `isContainer(x)` for `isObject(x) || isFunction(x)`, `value(x)` for `isCallable(x) ? call(x) : x`, `filled(x)` for `!empty(x)`"
+    leads:
+      - Safe fix when x is an identifier; valueOf and toStringOrTag hand-write isContainer in toolkit itself (core audit O20, 2026-12-25)
+    created: 2026-12-25T01:56:18Z
+  - id: BL-b9da70
+    title: "recommended: a list built whole to read one answer from it"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`find` for `first(filter(…))`, `some` for `filter(…).length > 0`, `filterMap` for a filter over a map"
+    leads:
+      - array filterMap took 8.6us against 0.7us for a loop over 100 items; speed it up first (probe, 215dfc28, 2026-12-25)
+    created: 2026-12-25T01:56:18Z
+  - id: BL-ca8a04
+    title: "recommended: a resolver passed bare to an array method"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`map(args, (arg) => value(arg))` for `map(args, value)`; suggestion only"
+    leads:
+      - "Array methods pass index and array, which the resolver forwards: the cause of the leak in on (core audit B3, 2026-12-25)"
+    created: 2026-12-25T01:56:18Z
+  - id: BL-2ed2f7
+    title: "recommended: a module-level call without a pure annotation"
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    want: "`/* @__PURE__ */` before the call, in toolkit only"
+    leads:
+      - expose and readonly lack it, their markers saying bundlers then keep the call (issue 324; core audit, 2026-12-25)
+    created: 2026-12-25T01:56:18Z

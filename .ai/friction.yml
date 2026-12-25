@@ -7,6 +7,8 @@ taps:
   - {id: FR-64f986, at: 2026-12-07T13:37:07Z, note: gate verification on shared checkout}
   - {id: FR-025534, at: 2026-12-07T13:44:26Z, note: helper doc length limit}
   - {id: FR-1390fe, at: 2026-12-25T01:33:10Z, note: gh issue view hook refusal}
+  - {id: FR-f4cf93, at: 2026-12-25T01:56:57Z, note: timeout missing on macOS}
+  - {id: FR-a7b0bd, at: 2026-12-25T01:56:59Z, note: backlog hook refuses "$@"}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
