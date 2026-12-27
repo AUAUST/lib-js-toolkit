@@ -9,4 +9,5 @@ export type HandwrittenRule =
   | "prefer-negate"
   | "prefer-negated-guard"
   | "prefer-sleep"
+  | "prefer-to-deduplicated"
   | "prefer-type-guard";

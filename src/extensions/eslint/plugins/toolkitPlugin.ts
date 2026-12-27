@@ -7,6 +7,7 @@ import { preferIsError } from "#extensions/eslint/rules/preferIsError.ts";
 import { preferNegate } from "#extensions/eslint/rules/preferNegate.ts";
 import { preferNegatedGuard } from "#extensions/eslint/rules/preferNegatedGuard.ts";
 import { preferSleep } from "#extensions/eslint/rules/preferSleep.ts";
+import { preferToDeduplicated } from "#extensions/eslint/rules/preferToDeduplicated.ts";
 import { preferTypeGuard } from "#extensions/eslint/rules/preferTypeGuard.ts";
 import { createMethodRule } from "#extensions/eslint/utils/createMethodRule.ts";
 import { createNativeRule } from "#extensions/eslint/utils/createNativeRule.ts";
@@ -30,6 +31,7 @@ const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
   "prefer-negate": preferNegate,
   "prefer-negated-guard": preferNegatedGuard,
   "prefer-sleep": preferSleep,
+  "prefer-to-deduplicated": preferToDeduplicated,
   "prefer-type-guard": preferTypeGuard,
 };
 
@@ -101,6 +103,7 @@ export const toolkitPlugin: ESLint.Plugin & {
       "prefer-is-error",
       "prefer-negate",
       "prefer-sleep",
+      "prefer-to-deduplicated",
       "prefer-type-guard",
     ]),
     "preferences-type-checked": createPack([

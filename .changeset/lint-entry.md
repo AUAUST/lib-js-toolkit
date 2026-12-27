@@ -12,3 +12,4 @@
 - Add the lint rule `prefer-negate`, in the `preferences` pack of `@auaust/toolkit/eslint`, suggesting `negate(f)` instead of `(...args) => !f(...args)`
 - Add the lint rule `prefer-negated-guard`, in the `preferences-type-checked` pack of `@auaust/toolkit/eslint`, suggesting `isNotString(x)` instead of `!isString(x)` where the type of `x` is a union
 - Add the lint rule `prefer-get-or-set`, in the `preferences` pack of `@auaust/toolkit/eslint`, suggesting `getOrSet` instead of a lookup whose fallback is stored back under the same key
+- Add the lint rule `prefer-to-deduplicated`, in the `preferences` pack of `@auaust/toolkit/eslint`, suggesting `toDeduplicated(items)` instead of `[...new Set(items)]`

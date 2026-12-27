@@ -255,6 +255,7 @@ describe("toolkitPlugin", () => {
       "toolkit/prefer-is-error": "error",
       "toolkit/prefer-negate": "error",
       "toolkit/prefer-sleep": "error",
+      "toolkit/prefer-to-deduplicated": "error",
       "toolkit/prefer-type-guard": "error",
     } satisfies Rules);
   });
@@ -902,6 +903,29 @@ class Own { map(fn: () => void) {} }
       "const x = a.map.get(k) ?? [];\nf(a);\na.map.set(k, x);",
       "const x = map.get(k) ?? [];\nk = 1;\nmap.set(k, x);",
       "const x = map.get(item.id) ?? [];\nitem.id++;\nmap.set(item.id, x);",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("prefer-to-deduplicated", () => {
+    it("only suggests `toDeduplicated`", () => {
+      const code = "[...new Set(a.concat(b))]";
+
+      expect(fix(code)).toBe(code);
+
+      expect(suggest(code)).toEqual([
+        'import { toDeduplicated } from "@auaust/toolkit/array";\n\ntoDeduplicated(a.concat(b))',
+      ]);
+    });
+
+    test.each([
+      "[...new Set()]",
+      "[...new Set(...x)]",
+      "[x, ...new Set(y)]",
+      "[...set]",
+      "f(...new Set(x))",
+      "class Set {}\n[...new Set(x)]",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });
