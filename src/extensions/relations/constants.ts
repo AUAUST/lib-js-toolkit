@@ -3,399 +3,399 @@
 import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
- * The helpers covering each native, with their relation to it and the package
- * entry exporting them.
+ * The helpers covering each native, with their relation to it, the package entry
+ * exporting them and how many arguments they take, a `null` maximum being none.
  */
 export const relations = freeze({
   "Array.from": [
-    {"relation":"equal","helper":"from","entry":"@auaust/toolkit/array"},
+    {"relation":"equal","helper":"from","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":3}},
   ],
   "Array.isArray": [
-    {"relation":"equal","helper":"isArray","entry":"@auaust/toolkit/array"},
+    {"relation":"equal","helper":"isArray","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":1}},
   ],
   "Array.prototype.at": [
-    {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.concat": [
-    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":null}},
   ],
   "Array.prototype.every": [
-    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.fill": [
-    {"relation":"nullsafe","helper":"fill","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"fill","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":4}},
   ],
   "Array.prototype.filter": [
-    {"relation":"nullsafe","helper":"filter","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"filter","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.find": [
-    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.findIndex": [
-    {"relation":"nullsafe","helper":"findIndex","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findIndex","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.findLast": [
-    {"relation":"nullsafe","helper":"findLast","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findLast","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.findLastIndex": [
-    {"relation":"nullsafe","helper":"findLastIndex","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findLastIndex","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.flat": [
-    {"relation":"nullsafe","helper":"flat","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"flat","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":2}},
   ],
   "Array.prototype.flatMap": [
-    {"relation":"nullsafe","helper":"flatMap","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"flatMap","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.forEach": [
-    {"relation":"nullsafe","helper":"forEach","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"forEach","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.includes": [
-    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":3}},
   ],
   "Array.prototype.indexOf": [
-    {"relation":"variant","helper":"indexOf","entry":"@auaust/toolkit/array"},
+    {"relation":"variant","helper":"indexOf","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":3}},
   ],
   "Array.prototype.join": [
-    {"relation":"nullsafe","helper":"join","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"join","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":2}},
   ],
   "Array.prototype.keys": [
-    {"relation":"nullsafe","helper":"keys","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"keys","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":1}},
   ],
   "Array.prototype.lastIndexOf": [
-    {"relation":"variant","helper":"lastIndexOf","entry":"@auaust/toolkit/array"},
+    {"relation":"variant","helper":"lastIndexOf","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":3}},
   ],
   "Array.prototype.map": [
-    {"relation":"nullsafe","helper":"map","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"map","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":null}},
   ],
   "Array.prototype.reverse": [
-    {"relation":"nullsafe","helper":"reverse","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"reverse","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":1}},
   ],
   "Array.prototype.some": [
-    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
   ],
   "Array.prototype.sort": [
-    {"relation":"nullsafe","helper":"sort","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"sort","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":3}},
   ],
   "Array.prototype.toReversed": [
-    {"relation":"nullsafe","helper":"toReversed","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"toReversed","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":1}},
   ],
   "Array.prototype.toSorted": [
-    {"relation":"nullsafe","helper":"toSorted","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"toSorted","entry":"@auaust/toolkit/array","parameters":{"minimum":1,"maximum":3}},
   ],
   "Array.prototype.with": [
-    {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array","parameters":{"minimum":3,"maximum":3}},
   ],
   "Boolean": [
-    {"relation":"equal","helper":"toBoolean","entry":"@auaust/toolkit/boolean"},
+    {"relation":"equal","helper":"toBoolean","entry":"@auaust/toolkit/boolean","parameters":{"minimum":1,"maximum":1}},
   ],
   "Error.isError": [
-    {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error"},
+    {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error","parameters":{"minimum":1,"maximum":1}},
   ],
   "Function.prototype.call": [
-    {"relation":"equal","helper":"callWith","entry":"@auaust/toolkit/function"},
+    {"relation":"equal","helper":"callWith","entry":"@auaust/toolkit/function","parameters":{"minimum":2,"maximum":null}},
   ],
   "Iterator.prototype.every": [
-    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Iterator.prototype.filter": [
-    {"relation":"variant","helper":"filter","entry":"@auaust/toolkit/iterable"},
+    {"relation":"variant","helper":"filter","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Iterator.prototype.find": [
-    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Iterator.prototype.flatMap": [
-    {"relation":"variant","helper":"flatMap","entry":"@auaust/toolkit/iterable"},
+    {"relation":"variant","helper":"flatMap","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Iterator.prototype.map": [
-    {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable"},
+    {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":null}},
   ],
   "Iterator.prototype.some": [
-    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/array"},
-    {"relation":"nullsafe","helper":"groupByToMap","entry":"@auaust/toolkit/iterable"},
+    {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
+    {"relation":"nullsafe","helper":"groupByToMap","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Math.abs": [
-    {"relation":"equal","helper":"abs","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"abs","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.acos": [
-    {"relation":"equal","helper":"acos","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"acos","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.acosh": [
-    {"relation":"equal","helper":"acosh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"acosh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.asin": [
-    {"relation":"equal","helper":"asin","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"asin","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.asinh": [
-    {"relation":"equal","helper":"asinh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"asinh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.atan": [
-    {"relation":"equal","helper":"atan","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"atan","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.atan2": [
-    {"relation":"equal","helper":"atan2","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"atan2","entry":"@auaust/toolkit/math","parameters":{"minimum":2,"maximum":2}},
   ],
   "Math.atanh": [
-    {"relation":"equal","helper":"atanh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"atanh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.cbrt": [
-    {"relation":"equal","helper":"cbrt","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"cbrt","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.ceil": [
-    {"relation":"equal","helper":"ceil","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"ceil","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.clz32": [
-    {"relation":"equal","helper":"clz32","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"clz32","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.cos": [
-    {"relation":"equal","helper":"cos","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"cos","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.cosh": [
-    {"relation":"equal","helper":"cosh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"cosh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.exp": [
-    {"relation":"equal","helper":"exp","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"exp","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.expm1": [
-    {"relation":"equal","helper":"expm1","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"expm1","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.floor": [
-    {"relation":"equal","helper":"floor","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"floor","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.fround": [
-    {"relation":"equal","helper":"fround","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"fround","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.hypot": [
-    {"relation":"equal","helper":"hypot","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"hypot","entry":"@auaust/toolkit/math","parameters":{"minimum":0,"maximum":null}},
   ],
   "Math.imul": [
-    {"relation":"equal","helper":"imul","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"imul","entry":"@auaust/toolkit/math","parameters":{"minimum":2,"maximum":2}},
   ],
   "Math.log": [
-    {"relation":"equal","helper":"log","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"log","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.log10": [
-    {"relation":"equal","helper":"log10","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"log10","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.log1p": [
-    {"relation":"equal","helper":"log1p","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"log1p","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.log2": [
-    {"relation":"equal","helper":"log2","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"log2","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.max": [
-    {"relation":"equal","helper":"max","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"max","entry":"@auaust/toolkit/math","parameters":{"minimum":0,"maximum":null}},
   ],
   "Math.min": [
-    {"relation":"equal","helper":"min","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"min","entry":"@auaust/toolkit/math","parameters":{"minimum":0,"maximum":null}},
   ],
   "Math.pow": [
-    {"relation":"equal","helper":"pow","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"pow","entry":"@auaust/toolkit/math","parameters":{"minimum":2,"maximum":2}},
   ],
   "Math.random": [
-    {"relation":"equal","helper":"insecureRandom","entry":"@auaust/toolkit/random"},
+    {"relation":"equal","helper":"insecureRandom","entry":"@auaust/toolkit/random","parameters":{"minimum":0,"maximum":0}},
   ],
   "Math.round": [
-    {"relation":"equal","helper":"round","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"round","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.sign": [
-    {"relation":"equal","helper":"sign","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"sign","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.sin": [
-    {"relation":"equal","helper":"sin","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"sin","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.sinh": [
-    {"relation":"equal","helper":"sinh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"sinh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.sqrt": [
-    {"relation":"equal","helper":"sqrt","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"sqrt","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.tan": [
-    {"relation":"equal","helper":"tan","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"tan","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.tanh": [
-    {"relation":"equal","helper":"tanh","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"tanh","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Math.trunc": [
-    {"relation":"equal","helper":"trunc","entry":"@auaust/toolkit/math"},
+    {"relation":"equal","helper":"trunc","entry":"@auaust/toolkit/math","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number": [
-    {"relation":"equal","helper":"toNumber","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"toNumber","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number.isFinite": [
-    {"relation":"equal","helper":"isFinite","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"isFinite","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number.isInteger": [
-    {"relation":"equal","helper":"isInteger","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"isInteger","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number.isNaN": [
-    {"relation":"equal","helper":"isNaN","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"isNaN","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number.isSafeInteger": [
-    {"relation":"equal","helper":"isSafeInteger","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"isSafeInteger","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":1}},
   ],
   "Number.prototype.toExponential": [
-    {"relation":"equal","helper":"toExponential","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"toExponential","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":2}},
   ],
   "Number.prototype.toFixed": [
-    {"relation":"equal","helper":"toFixed","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"toFixed","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":2}},
   ],
   "Number.prototype.toLocaleString": [
-    {"relation":"equal","helper":"toLocaleString","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"toLocaleString","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":3}},
   ],
   "Number.prototype.toPrecision": [
-    {"relation":"equal","helper":"toPrecision","entry":"@auaust/toolkit/number"},
+    {"relation":"equal","helper":"toPrecision","entry":"@auaust/toolkit/number","parameters":{"minimum":1,"maximum":2}},
   ],
   "Object": [
-    {"relation":"equal","helper":"toObject","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"toObject","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.assign": [
-    {"relation":"variant","helper":"merge","entry":"@auaust/toolkit/merger"},
-    {"relation":"variant","helper":"toMerged","entry":"@auaust/toolkit/merger"},
-    {"relation":"equal","helper":"assign","entry":"@auaust/toolkit/object"},
+    {"relation":"variant","helper":"merge","entry":"@auaust/toolkit/merger","parameters":{"minimum":1,"maximum":null}},
+    {"relation":"variant","helper":"toMerged","entry":"@auaust/toolkit/merger","parameters":{"minimum":0,"maximum":null}},
+    {"relation":"equal","helper":"assign","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":null}},
   ],
   "Object.create": [
-    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":2}},
   ],
   "Object.defineProperties": [
-    {"relation":"equal","helper":"defineProperties","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"defineProperties","entry":"@auaust/toolkit/object","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.defineProperty": [
-    {"relation":"equal","helper":"defineProperty","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"defineProperty","entry":"@auaust/toolkit/object","parameters":{"minimum":3,"maximum":3}},
   ],
   "Object.entries": [
-    {"relation":"equal","helper":"entries","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"entries","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.freeze": [
-    {"relation":"equal","helper":"freeze","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"freeze","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.fromEntries": [
-    {"relation":"equal","helper":"fromEntries","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"fromEntries","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.getOwnPropertyDescriptor": [
-    {"relation":"equal","helper":"ownDescriptor","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"ownDescriptor","entry":"@auaust/toolkit/object","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.getOwnPropertyNames": [
-    {"relation":"variant","helper":"ownNames","entry":"@auaust/toolkit/object"},
+    {"relation":"variant","helper":"ownNames","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.getOwnPropertySymbols": [
-    {"relation":"variant","helper":"ownSymbols","entry":"@auaust/toolkit/object"},
+    {"relation":"variant","helper":"ownSymbols","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.getPrototypeOf": [
-    {"relation":"nullsafe","helper":"proto","entry":"@auaust/toolkit/object"},
+    {"relation":"nullsafe","helper":"proto","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.groupBy": [
-    {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/array"},
-    {"relation":"nullsafe","helper":"groupBy","entry":"@auaust/toolkit/iterable"},
+    {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/array","parameters":{"minimum":2,"maximum":2}},
+    {"relation":"nullsafe","helper":"groupBy","entry":"@auaust/toolkit/iterable","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.hasOwn": [
-    {"relation":"equal","helper":"hasOwn","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"hasOwn","entry":"@auaust/toolkit/object","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.is": [
-    {"relation":"equal","helper":"isSelf","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"isSelf","entry":"@auaust/toolkit/object","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.isExtensible": [
-    {"relation":"equal","helper":"isExtensible","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"isExtensible","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.isFrozen": [
-    {"relation":"equal","helper":"isFrozen","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"isFrozen","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.isSealed": [
-    {"relation":"equal","helper":"isSealed","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"isSealed","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.keys": [
-    {"relation":"equal","helper":"keys","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"keys","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.preventExtensions": [
-    {"relation":"equal","helper":"preventExtensions","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"preventExtensions","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.prototype.propertyIsEnumerable": [
-    {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object","parameters":{"minimum":2,"maximum":2}},
   ],
   "Object.prototype.toString": [
-    {"relation":"variant","helper":"getTag","entry":"@auaust/toolkit/object"},
+    {"relation":"variant","helper":"getTag","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.seal": [
-    {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Object.values": [
-    {"relation":"equal","helper":"values","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"values","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "Promise.all": [
-    {"relation":"equal","helper":"awaitAll","entry":"@auaust/toolkit/async"},
+    {"relation":"equal","helper":"awaitAll","entry":"@auaust/toolkit/async","parameters":{"minimum":1,"maximum":1}},
   ],
   "Promise.allSettled": [
-    {"relation":"variant","helper":"awaitAllSettled","entry":"@auaust/toolkit/async"},
+    {"relation":"variant","helper":"awaitAllSettled","entry":"@auaust/toolkit/async","parameters":{"minimum":1,"maximum":1}},
   ],
   "Promise.resolve": [
-    {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async"},
+    {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async","parameters":{"minimum":1,"maximum":1}},
   ],
   "Reflect.apply": [
-    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function"},
+    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function","parameters":{"minimum":2,"maximum":3}},
   ],
   "Reflect.ownKeys": [
-    {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":1}},
   ],
   "RegExp.escape": [
-    {"relation":"nullsafe","helper":"escapeRegExp","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"escapeRegExp","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":1}},
   ],
   "String.prototype.concat": [
-    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":null}},
   ],
   "String.prototype.endsWith": [
-    {"relation":"nullsafe","helper":"endsWith","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"endsWith","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.includes": [
-    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.normalize": [
-    {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":1}},
   ],
   "String.prototype.padEnd": [
-    {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.padStart": [
-    {"relation":"nullsafe","helper":"padStart","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"padStart","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.repeat": [
-    {"relation":"nullsafe","helper":"repeat","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"repeat","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":2}},
   ],
   "String.prototype.replaceAll": [
-    {"relation":"variant","helper":"remove","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"remove","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":2}},
   ],
   "String.prototype.split": [
-    {"relation":"nullsafe","helper":"split","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"split","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.startsWith": [
-    {"relation":"nullsafe","helper":"startsWith","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"startsWith","entry":"@auaust/toolkit/string","parameters":{"minimum":2,"maximum":3}},
   ],
   "String.prototype.toLocaleLowerCase": [
-    {"relation":"variant","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":2}},
   ],
   "String.prototype.toLocaleUpperCase": [
-    {"relation":"variant","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":2}},
   ],
   "String.prototype.toLowerCase": [
-    {"relation":"nullsafe","helper":"toLowerCase","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"toLowerCase","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":1}},
   ],
   "String.prototype.toUpperCase": [
-    {"relation":"nullsafe","helper":"toUpperCase","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"toUpperCase","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":1}},
   ],
   "String.prototype.trim": [
-    {"relation":"nullsafe","helper":"trim","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"trim","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":2}},
   ],
   "String.prototype.trimEnd": [
-    {"relation":"nullsafe","helper":"trimEnd","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"trimEnd","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":2}},
   ],
   "String.prototype.trimStart": [
-    {"relation":"nullsafe","helper":"trimStart","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"trimStart","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":2}},
   ],
   "String.raw": [
-    {"relation":"equal","helper":"raw","entry":"@auaust/toolkit/string"},
+    {"relation":"equal","helper":"raw","entry":"@auaust/toolkit/string","parameters":{"minimum":1,"maximum":null}},
   ],
   "structuredClone": [
-    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object"},
+    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object","parameters":{"minimum":1,"maximum":2}},
   ],
 } as const);

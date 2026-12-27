@@ -448,3 +448,8 @@ entries:
     tried: Listed `guards/*.ts` in modules without guards
     stopped: No matches; listed those modules again with find
     created: 2026-12-27T03:32:51Z
+  - id: FR-89c555
+    subject: issue draft Decisions caps
+    tried: "adding a decision to #224 and lengthening entries of #358 and #352"
+    stopped: check refuses over 40 words an entry and 15 entries, caps the issue-drafts rule does not state; split entries and moved one to leaves
+    created: 2026-12-27T03:36:06Z

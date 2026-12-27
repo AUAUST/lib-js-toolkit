@@ -8,6 +8,7 @@ paths:
 ```
 src/  modules < extensions  The library's published code.  (global roles: errors types *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json constants.ts symbols.ts)
 ├─ extensions/  #extensions/…  What lets consumers keep to toolkit's canonical patterns, one domain per tool.
+│  ├─ eslint*  Toolkit's ESLint plugin: the rules holding code to toolkit's helpers, the packs grouping them and their types.
 │  └─ relations  Relations between helpers and the natives they cover.
 └─ modules/  #modules/…  [domains]  One module per kind of value, each a package entry, and the internals they share.
    ├─ array*  Helpers over arrays.

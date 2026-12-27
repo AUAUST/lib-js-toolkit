@@ -11,3 +11,9 @@ entries:
     why: metalbrain 0.3.0 skill names .ai/handoffs/depop.md, absent before a first run, which the check refuses
     owner: AUAUST/lib-js-metalbrain
     created: 2026-12-27T01:32:37Z
+  - id: PD-e112bd
+    subject: follow-up lint plan
+    what: "once #224 closes, dispatch a planner on extending the ESLint plugin to the listed rules and conventions, from the backlog and #224 findings, then walk that plan straight away, autonomous, K=1"
+    why: "asked by the user during the walk of #224, to start at its end"
+    owner: "#224"
+    created: 2026-12-27T03:39:47Z

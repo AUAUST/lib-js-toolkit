@@ -10,7 +10,7 @@ function collectDomains(node: StructureNode): StructureNode[] {
 }
 
 /**
- * Lists the public domains of the src environment, toolkit's modules.
+ * Lists the public domains of the `modules` namespace, toolkit's modules.
  */
 export async function listModules(
   config: LoadedConfig,
@@ -21,5 +21,7 @@ export async function listModules(
     return [];
   }
 
-  return collectDomains(src.root);
+  return src.root.children.flatMap((child) => {
+    return child.name === "modules" ? collectDomains(child) : [];
+  });
 }

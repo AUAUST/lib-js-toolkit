@@ -19,15 +19,18 @@ export function renderRelations(
 
   const natives = [...groupByToMap(sorted, ({ native }) => native)].map(
     ([native, covering]) => {
-      const helpers = covering.map(({ relation, helper, module }) => {
-        const entry = `${packageName}/${module}`;
+      const helpers = covering.map(
+        ({ relation, helper, module, parameters }) => {
+          const entry = `${packageName}/${module}`;
 
-        return `    ${JSON.stringify({
-          relation,
-          helper,
-          entry,
-        })},\n`;
-      });
+          return `    ${JSON.stringify({
+            relation,
+            helper,
+            entry,
+            parameters,
+          })},\n`;
+        },
+      );
 
       return `  ${JSON.stringify(native)}: [\n${helpers.join("")}  ],\n`;
     },
@@ -38,8 +41,8 @@ export function renderRelations(
 import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
- * The helpers covering each native, with their relation to it and the package
- * entry exporting them.
+ * The helpers covering each native, with their relation to it, the package entry
+ * exporting them and how many arguments they take, a \`null\` maximum being none.
  */
 export const relations = freeze({
 ${natives.join("")}} as const);

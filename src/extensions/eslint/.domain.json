@@ -1,0 +1,4 @@
+{
+  "purpose": "Toolkit's ESLint plugin: the rules holding code to toolkit's helpers, the packs grouping them and their types.",
+  "public": true
+}

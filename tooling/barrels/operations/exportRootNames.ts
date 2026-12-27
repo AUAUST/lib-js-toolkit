@@ -54,7 +54,8 @@ async function listModuleRootExports(
 /**
  * Adds to the root `domains` block each converter, each `assert<Type>`,
  * `ensure<Type>` and `when<Type>`, and each helper tagged `@root`, under their
- * own names and their shorthands.
+ * own names and their shorthands; leaves out the domains of `extensions`, which
+ * importing a helper must not load.
  */
 export async function exportRootNames(
   node: StructureNode,
@@ -75,5 +76,14 @@ export async function exportRootNames(
     }),
   );
 
-  return [...exports, ...added.flat()];
+  // @debt the exclusion belongs in the domain's own configuration, which engrenage has no option for yet (AUAUST/lib-js-engrenage#497)
+  const extensions = src.root.children.find(({ name }) => {
+    return name === "extensions";
+  });
+
+  const reexported = exports.filter(({ file }) => {
+    return extensions === undefined || !file.startsWith(`${extensions.path}/`);
+  });
+
+  return [...reexported, ...added.flat()];
 }

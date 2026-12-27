@@ -47,6 +47,14 @@ const internals = role({
   public: false,
 });
 
+const plugins = role({
+  name: "plugins",
+  purpose: "Plugins for consumers' tools, each the default export of its domain's entry.",
+  exports: "named-match",
+  effects: { evaluation: "confined", invocation: "effectful" },
+  public: false,
+});
+
 export default defineConfig({
   preset: "library",
   visibility: "private",
@@ -134,6 +142,7 @@ export default defineConfig({
       guards,
       symbols,
       internals,
+      plugins,
     ],
     structure: {
       layers: ["modules", "extensions"],

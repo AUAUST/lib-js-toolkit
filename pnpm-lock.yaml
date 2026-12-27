@@ -178,9 +178,15 @@ importers:
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.0.3
+      '@eslint-community/eslint-utils':
+        specifier: ^4.10.1
+        version: 4.10.1(eslint@10.14.0(jiti@2.7.0))
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.6
+      '@typescript-eslint/parser':
+        specifier: ^8.72.2
+        version: 8.72.2(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3)
       '@vitest/coverage-istanbul':
         specifier: ^5.0.5
         version: 5.0.5(vitest@5.0.5)

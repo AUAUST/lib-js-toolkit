@@ -24,6 +24,7 @@ export default defineConfig({
     structure: {
       namespaces: {
         modules: { children: "domains", purpose: "Modules.", domains: { "*": { public: true } } },
+        extensions: { children: "domains", purpose: "Extensions.", domains: { "*": { public: true } } },
       },
     },
   },
@@ -34,6 +35,8 @@ const baseFiles: Record<string, string> = {
   "package.json": `{ "name": "fixture", "version": "0.0.0", "type": "module", "private": true }\n`,
   "engrenage.config.ts": config,
   "src/entry.ts": "// @barrel domains\n// @end\n",
+  "src/extensions/lint/.domain.json": `{ "purpose": "Lint." }\n`,
+  "src/extensions/lint/utils/toLint.ts": "/** @root */\nexport function toLint(value: string): string {\n  return value;\n}\n",
   "src/modules/string/.domain.json": `{ "purpose": "Strings." }\n`,
   "src/modules/parse/.domain.json": `{ "purpose": "Parsers.", "collects": ["utils"] }\n`,
   "src/modules/assert/.domain.json": `{ "purpose": "Assertions." }\n`,
@@ -104,6 +107,8 @@ describe("createBarrelsExtension", () => {
       expect(rootEntry).toContain("export { toUpperCase }");
       expect(rootEntry).toContain("export { toUpperCase as upper }");
       expect(rootEntry).not.toContain("export { assert }");
+      expect(rootEntry).toContain("export * as string");
+      expect(rootEntry).not.toContain("extensions/lint");
     },
   );
 

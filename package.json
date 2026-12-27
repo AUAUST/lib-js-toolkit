@@ -36,6 +36,8 @@
     "#errors": "./src/errors/index.ts",
     "#errors/*": "./src/errors/*",
     "#extensions/*": "./src/extensions/*",
+    "#extensions/eslint": "./src/extensions/eslint/index.ts",
+    "#extensions/eslint/types": "./src/extensions/eslint/types/index.ts",
     "#extensions/relations/constants": "./src/extensions/relations/constants.ts",
     "#modules/*": "./src/modules/*",
     "#modules/array/types": "./src/modules/array/types/index.ts",
@@ -68,6 +70,7 @@
     "./ensure": "./dist/ensure.mjs",
     "./error": "./dist/error.mjs",
     "./errors": "./dist/errors.mjs",
+    "./eslint": "./dist/eslint.mjs",
     "./function": "./dist/function.mjs",
     "./general": "./dist/general.mjs",
     "./guard": "./dist/guard.mjs",
@@ -100,7 +103,9 @@
     "@auaust/engrenage": "^0.35.0",
     "@auaust/metalbrain": "^0.3.0",
     "@changesets/cli": "^3.0.3",
+    "@eslint-community/eslint-utils": "^4.10.1",
     "@types/node": "^26.6.5",
+    "@typescript-eslint/parser": "^8.72.2",
     "@vitest/coverage-istanbul": "^5.0.5",
     "baseline-browser-mapping": "^2.11.0",
     "cleye": "^2.7.0",
@@ -115,6 +120,18 @@
     "typescript": "6.0.3",
     "typescript-baseline-lib": "^0.1.1",
     "vitest": "^5.0.5"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "inlinedDependencies": {
+    "@eslint-community/eslint-utils": "4.10.1",
+    "eslint-visitor-keys": "3.4.3"
   },
   "sideEffects": false,
   "prettier": "@auaust/engrenage/prettier/config",

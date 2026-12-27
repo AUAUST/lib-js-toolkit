@@ -60,7 +60,7 @@ async function syncRelations(helpers: Record<string, string>): Promise<string> {
 
 describe("createRelationsExtension", () => {
   it(
-    "maps a native to every helper covering it",
+    "maps a native to every helper covering it and the arguments each takes",
     { timeout: 60_000 },
     async () => {
       const map = await syncRelations({
@@ -68,15 +68,16 @@ describe("createRelationsExtension", () => {
           "groupByToMap",
           "variant Map.groupBy",
         ),
-        "src/modules/iterable/utils/groupByToMap.ts": createHelper(
-          "groupByToMap",
-          "variant Map.groupBy",
-        ),
+        "src/modules/iterable/utils/groupByToMap.ts": `/** @native variant Map.groupBy */
+export function groupByToMap(a: string, b: string, c?: string): void;
+export function groupByToMap(a: string, b: string, ...c: string[]): void;
+export function groupByToMap(): void {}
+`,
       });
 
       expect(map).toContain(`  "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array"},
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable"},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","parameters":{"minimum":0,"maximum":0}},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","parameters":{"minimum":2,"maximum":null}},
   ],`);
     },
   );

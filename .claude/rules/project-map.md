@@ -89,6 +89,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `guards` | Type predicates over a candidate, exported by the module and the guard entry. |  |  | values `named-match`, types `named` | confined | public, collected | `src` |
 | `symbols` | Symbols a module defines, re-exported by its entry. | `symbols.ts` |  |  | pure | public, collected | `src` |
 | `internals` | Helpers shared inside a module, never re-exported. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
+| `plugins` | Plugins for consumers' tools, each the default export of its domain's entry. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `tests`, `tooling` |
 | `types` | Types only, one per module. |  |  | `index`, values `none`, types `named-match` |  | type-only | `tests`, `tooling` |
 | `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match` | pure | public | `tests`, `tooling` |

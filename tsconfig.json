@@ -5,6 +5,7 @@
       "@auaust/toolkit": ["./src/entry.ts"],
       "@auaust/toolkit/errors": ["./src/errors/index.ts"],
       "@auaust/toolkit/types": ["./src/types/index.ts"],
+      "@auaust/toolkit/eslint": ["./src/extensions/eslint/entry.ts"],
       "@auaust/toolkit/array": ["./src/modules/array/entry.ts"],
       "@auaust/toolkit/assert": ["./src/modules/assert/entry.ts"],
       "@auaust/toolkit/async": ["./src/modules/async/entry.ts"],

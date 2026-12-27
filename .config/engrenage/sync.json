@@ -3,6 +3,8 @@
     "#errors",
     "#errors/*",
     "#extensions/*",
+    "#extensions/eslint",
+    "#extensions/eslint/types",
     "#extensions/relations/constants",
     "#modules/*",
     "#modules/array/types",
