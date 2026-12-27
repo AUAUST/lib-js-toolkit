@@ -68,6 +68,10 @@ describe("createRelationsExtension", () => {
           "groupByToMap",
           "variant Map.groupBy",
         ),
+        "src/modules/iterable/utils/lookUp.ts": createHelper(
+          "lookUp",
+          "variant Map.prototype.get",
+        ),
         "src/modules/iterable/utils/groupByToMap.ts": `/** @native variant Map.groupBy */
 export function groupByToMap(a: string, b: (c: string, d?: string) => void, c?: string): void;
 export function groupByToMap(a: string, b: string, ...c: string[]): void;
@@ -76,6 +80,8 @@ export function groupByToMap(a?: string | ((...b: string[]) => void)): void;
 export function groupByToMap(): void {}
 `,
       });
+
+      expect(map).toContain('  "Map.prototype.get": [');
 
       expect(map).toContain(`  "Map.groupBy": [
     {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}]},
@@ -97,6 +103,23 @@ export function groupByToMap(): void {}
 
       await expect(sync).rejects.toThrow(
         "src/modules/array/utils/map.ts declares `@native equal Array.prototype.mpa`",
+      );
+    },
+  );
+
+  it(
+    "fails on a method of an interface not ruled on, naming it",
+    { timeout: 60_000 },
+    async () => {
+      const sync = syncRelations({
+        "src/modules/array/utils/settle.ts": createHelper(
+          "settle",
+          "variant Promise.prototype.then",
+        ),
+      });
+
+      await expect(sync).rejects.toThrow(
+        "declares `@native variant Promise.prototype.then` on settle, but `findInterfaceGlobal` rules on no PromiseLike",
       );
     },
   );

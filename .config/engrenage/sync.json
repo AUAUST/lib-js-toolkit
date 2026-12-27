@@ -5,6 +5,7 @@
     "#extensions/*",
     "#extensions/eslint",
     "#extensions/eslint/types",
+    "#extensions/relations",
     "#extensions/relations/constants",
     "#extensions/relations/types",
     "#modules/*",

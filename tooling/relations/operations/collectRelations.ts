@@ -2,14 +2,14 @@ import type { LoadedConfig } from "@auaust/engrenage/extensions";
 
 import { isString } from "#modules/string/guards/isString.ts";
 import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
-import { createNativeMatcher } from "#tooling/relations/operations/createNativeMatcher.ts";
+import { createNativeChecker } from "#tooling/relations/operations/createNativeChecker.ts";
 import { createSignatureReader } from "#tooling/relations/operations/createSignatureReader.ts";
 import { listNativeTags } from "#tooling/relations/utils/listNativeTags.ts";
 import type { Relation } from "#tooling/relations/types";
 
 /**
  * Lists the relations the `@native` tags of the source declare, failing on a tag
- * naming no native or on what no module entry exports or nothing can call.
+ * it cannot hold or on what no module entry exports or nothing can call.
  */
 export async function collectRelations(
   config: LoadedConfig,
@@ -20,7 +20,7 @@ export async function collectRelations(
 
   const locateExport = await createExportLocator(config);
 
-  const isNative = createNativeMatcher();
+  const checkNative = createNativeChecker();
 
   const files = await filesystem.glob("src/**/*.ts");
 
@@ -58,8 +58,10 @@ export async function collectRelations(
           const native = words.join(" ");
           const declaration = `${file} declares \`@native ${tag.value}\` on ${exported.name}`;
 
-          if (!isNative(native)) {
-            throw new Error(`${declaration}, but no native is named ${native}`);
+          const refusal = checkNative(native);
+
+          if (refusal !== undefined) {
+            throw new Error(`${declaration}, but ${refusal}`);
           }
 
           const module = locateExport(file);

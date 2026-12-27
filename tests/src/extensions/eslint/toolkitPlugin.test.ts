@@ -380,6 +380,10 @@ class Own { map(fn: () => void) {} }
         "indexOf((input as readonly string[]), 'a');",
       ],
       [
+        "(input as readonly string[]).join();",
+        "join((input as readonly string[]));",
+      ],
+      [
         "(count as number | undefined)?.toFixed();",
         "toFixed((count as number | undefined));",
       ],
@@ -408,6 +412,7 @@ class Own { map(fn: () => void) {} }
       "new Date().toString();",
       "[1].toString();",
       "'text'.at(-1);",
+      "([] as ConcatArray<string>).join();",
       "new Uint8Array(2).at(-1);",
       "context.toString();",
       "Object.prototype.toString.call(count);",

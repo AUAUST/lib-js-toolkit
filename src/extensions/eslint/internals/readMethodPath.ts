@@ -4,19 +4,12 @@ import type { SourceCode } from "eslint";
 import type { Declaration, Symbol as TypeSymbol } from "typescript";
 
 import { readType } from "#extensions/eslint/internals/readType.ts";
+import { findInterfaceGlobal } from "#extensions/relations";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
-import { getOwn } from "#modules/object/utils/getOwn.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 import type { NodeOf } from "#extensions/eslint/types";
 
 type Services = ParserServicesWithTypeInformation;
-
-const globals = {
-  CallableFunction: "Function",
-  IteratorObject: "Iterator",
-  NewableFunction: "Function",
-  ReadonlyArray: "Array",
-};
 
 /**
  * Reads the global whose interface holds a member, `undefined` for what
@@ -29,7 +22,7 @@ function readGlobal({ parent }: Declaration): string | undefined {
 
   const { text } = parent.name as { text?: unknown };
 
-  return isString(text) ? (getOwn(globals, text) ?? text) : undefined;
+  return isString(text) ? (findInterfaceGlobal(text) ?? text) : undefined;
 }
 
 /**
