@@ -265,7 +265,7 @@ export const relations = freeze({
     {"relation":"equal","helper":"assign","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.create": [
-    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
+    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}},{"minimum":2,"maximum":2,"callbacks":{}},{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.defineProperties": [
     {"relation":"equal","helper":"defineProperties","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
@@ -341,7 +341,7 @@ export const relations = freeze({
     {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Reflect.apply": [
-    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":3,"callbacks":{}},{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":false},
+    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":2,"callbacks":{}},{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Reflect.ownKeys": [
     {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
@@ -357,9 +357,6 @@ export const relations = freeze({
   ],
   "String.prototype.includes": [
     {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
-  ],
-  "String.prototype.normalize": [
-    {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.padEnd": [
     {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
@@ -404,6 +401,6 @@ export const relations = freeze({
     {"relation":"equal","helper":"raw","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "structuredClone": [
-    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
+    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
 } as const);

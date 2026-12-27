@@ -3,14 +3,20 @@ import type { Rule } from "eslint";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
 import { rewriteWithHelper } from "#extensions/eslint/internals/rewriteWithHelper.ts";
+import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import type { Native, NativeUse, Relation } from "#extensions/eslint/types";
 
 const closeness = ["equal", "nullsafe", "variant"] as const;
 
 /**
- * Lists the helpers closest to a native, those only related further left out.
+ * Lists the helpers closest to the native of a use, those only related further
+ * left out, as is a variant the use does not fit.
  */
-function listClosest(covering: readonly Relation[]): readonly Relation[] {
+function listClosest({ native, fits }: NativeUse): readonly Relation[] {
+  const covering = native.covering.filter((candidate) => {
+    return candidate.relation !== "variant" || fits(candidate);
+  });
+
   const closest = closeness.find((relation) => {
     return covering.some((candidate) => candidate.relation === relation);
   });
@@ -18,13 +24,15 @@ function listClosest(covering: readonly Relation[]): readonly Relation[] {
   return covering.filter(({ relation }) => relation === closest);
 }
 
-function report(
-  context: Rule.RuleContext,
-  { node, native, write, isNullable = false, isDropIn }: NativeUse,
-): void {
+function report(context: Rule.RuleContext, use: NativeUse): void {
   const { sourceCode } = context;
+  const { node, native, write, isNullable = false, isDropIn } = use;
 
-  const closest = listClosest(native.covering);
+  const closest = listClosest(use);
+
+  if (!isNonEmptyArray(closest)) {
+    return;
+  }
 
   const offers = closest.flatMap((relation) => {
     const rewrite = (

@@ -60,9 +60,14 @@ export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
           return;
         }
 
+        function fits(relation: Relation): boolean {
+          return fitsCall(node, relation);
+        }
+
         report({
           node,
           native,
+          fits,
           write: node.type === "Property"
             ? undefined
             : (name) => {
@@ -78,7 +83,7 @@ export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
                 passesLiteral(node.parent)
               ) &&
               readTypeArguments(sourceCode, node.parent) === undefined &&
-              (fitsCall(node, relation) ||
+              (fits(relation) ||
                 readHelper(relation) === readNative(native.path))
             );
           },

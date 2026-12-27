@@ -5,6 +5,15 @@ import { deduplicateBy } from "#modules/array/utils/deduplicateBy.ts";
 import { fromEntries } from "#modules/object/utils/fromEntries.ts";
 import type { Signature } from "#extensions/relations/types";
 
+/**
+ * The native a helper covers, `leading` being how many arguments the helper takes
+ * before those of the native.
+ */
+interface CoveredNative {
+  readonly type: ts.Type;
+  readonly leading: number;
+}
+
 function findDeclaration({
   valueDeclaration,
 }: ts.Symbol): ts.ParameterDeclaration | undefined {
@@ -13,12 +22,14 @@ function findDeclaration({
     : undefined;
 }
 
+function isRest(parameter: ts.Symbol): boolean {
+  return findDeclaration(parameter)?.dotDotDotToken !== undefined;
+}
+
 function readMaximum({ parameters }: ts.Signature): number | null {
   const last = parameters.at(-1);
 
-  return last && findDeclaration(last)?.dotDotDotToken !== undefined
-    ? null
-    : parameters.length;
+  return last && isRest(last) ? null : parameters.length;
 }
 
 /**
@@ -44,9 +55,53 @@ function readPassed(
   return bounded.length < maximums.length ? null : Math.max(...bounded);
 }
 
+/**
+ * Reads the widest type `parameter` takes, whatever its type parameters.
+ */
+function readTaken(checker: ts.TypeChecker, parameter: ts.Symbol): ts.Type {
+  const type = checker.getTypeOfSymbol(parameter);
+
+  return checker.getBaseConstraintOfType(type) ?? type;
+}
+
+/**
+ * Tells whether `parameter` takes nothing a native accepts there, `position`
+ * counting the arguments of the native; `false` when it accepts none, or either
+ * takes a list of arguments.
+ */
+function refusesNative(
+  checker: ts.TypeChecker,
+  parameter: ts.Symbol,
+  native: ts.Type,
+  position: number,
+): boolean {
+  if (isRest(parameter)) {
+    return false;
+  }
+
+  const taken = readTaken(checker, parameter);
+
+  const counterparts = native.getCallSignatures().flatMap((signature) => {
+    const counterpart = signature.parameters[position];
+
+    return counterpart ? [counterpart] : [];
+  });
+
+  return (
+    isNonEmptyArray(counterparts) &&
+    !counterparts.some((counterpart) => {
+      return (
+        isRest(counterpart) ||
+        checker.isTypeAssignableTo(readTaken(checker, counterpart), taken)
+      );
+    })
+  );
+}
+
 function readSignature(
   checker: ts.TypeChecker,
   signature: ts.Signature,
+  covered: CoveredNative | undefined,
 ): Signature {
   const { parameters } = signature;
 
@@ -66,25 +121,42 @@ function readSignature(
     return passed === undefined ? [] : [[String(position), passed] as const];
   });
 
+  const minimum = required === -1 ? parameters.length : required;
+
+  const refused = parameters.findIndex((parameter, position) => {
+    return (
+      covered !== undefined &&
+      position >= minimum &&
+      refusesNative(
+        checker,
+        parameter,
+        covered.type,
+        position - covered.leading,
+      )
+    );
+  });
+
   return {
-    minimum: required === -1 ? parameters.length : required,
-    maximum: readMaximum(signature),
+    minimum,
+    maximum: refused === -1 ? readMaximum(signature) : refused,
     callbacks: fromEntries(callbacks),
   };
 }
 
 /**
- * Lists the distinct ways to call what has the type `type`, none when it
- * has no call signature.
+ * Lists the distinct ways to call what has the type `type` in place of the
+ * native `covered`, up to an optional argument it takes otherwise, none when
+ * it has no call signature.
  */
 export function listSignatures(
   checker: ts.TypeChecker,
   type: ts.Type,
+  covered: CoveredNative | undefined,
 ): readonly Signature[] {
   return deduplicateBy(
     type
       .getCallSignatures()
-      .map((signature) => readSignature(checker, signature)),
+      .map((signature) => readSignature(checker, signature, covered)),
     (signature) => JSON.stringify(signature),
   );
 }

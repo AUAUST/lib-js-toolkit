@@ -126,6 +126,7 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
           }
 
           const object = callee.object as Rule.Node;
+          const values = native.hasArguments ? [] : call.arguments;
           const isNullable = isShortCircuited(callee);
           const continuation = isNullable ? findContinuation(call) : undefined;
 
@@ -149,9 +150,14 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
             );
           }
 
+          function fits(relation: Relation): boolean {
+            return fitsMethodCall(services, values, relation);
+          }
+
           report({
             node: callee,
             native,
+            fits,
             isNullable,
             write(name) {
               return [
@@ -184,11 +190,7 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
                 keepsTypes(relation) &&
                 !call.optional &&
                 readTypeArguments(sourceCode, call) === undefined &&
-                fitsMethodCall(
-                  services,
-                  native.hasArguments ? [] : call.arguments,
-                  relation,
-                )
+                fits(relation)
               );
             },
           });

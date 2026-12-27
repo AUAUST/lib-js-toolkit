@@ -85,14 +85,20 @@ export async function collectRelations(
             exported.name,
           );
 
-          const signatures = type ? listSignatures(checker, type) : [];
+          const { global, members, isMethod } = parseNative(native);
+          const covered = readNativeType(checker, global, members);
+
+          const signatures = type
+            ? listSignatures(
+                checker,
+                type,
+                covered && { type: covered, leading: isMethod ? 1 : 0 },
+              )
+            : [];
 
           if (type === undefined || signatures.length === 0) {
             throw new Error(`${declaration}, whose type has no call signature`);
           }
-
-          const { global, members } = parseNative(native);
-          const covered = readNativeType(checker, global, members);
 
           return {
             native,

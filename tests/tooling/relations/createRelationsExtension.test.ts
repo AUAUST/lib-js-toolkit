@@ -76,7 +76,7 @@ describe("createRelationsExtension", () => {
 export function groupByToMap(a: string, b: (c: string, d?: string) => void, c?: string): void;
 export function groupByToMap(a: string, b: string, ...c: string[]): void;
 export function groupByToMap(a: number, b: string, ...c: string[]): void;
-export function groupByToMap(a?: string | ((...b: string[]) => void)): void;
+export function groupByToMap(a?: Iterable<unknown> | ((...b: string[]) => void)): void;
 export function groupByToMap(): void {}
 `,
       });
@@ -87,6 +87,31 @@ export function groupByToMap(): void {}
     {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false,"isConst":false},
     {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}],"isRefined":false,"isConst":false},
   ],`);
+    },
+  );
+
+  it(
+    "stops a helper's arguments at the first it takes otherwise than the native",
+    { timeout: 60_000 },
+    async () => {
+      const map = await syncRelations({
+        "src/modules/array/utils/clone.ts": `/** @native variant structuredClone */
+export function clone<Value>(value: Value, options?: { arrays?: boolean }): Value {
+  return value;
+}
+`,
+        "src/modules/array/utils/join.ts": `/** @native nullsafe Array.prototype.join */
+export function join<Separator extends string>(items: unknown[], separator?: Separator): void {}
+`,
+      });
+
+      expect(map).toContain(
+        '"helper":"clone","entry":"fixture/array","signatures":[{"minimum":1,"maximum":1,',
+      );
+
+      expect(map).toContain(
+        '"helper":"join","entry":"fixture/array","signatures":[{"minimum":1,"maximum":2,',
+      );
     },
   );
 

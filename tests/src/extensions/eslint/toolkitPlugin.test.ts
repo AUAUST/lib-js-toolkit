@@ -170,6 +170,8 @@ describe("toolkitPlugin", () => {
     "Array.prototype.map.call(x, f)",
     "const Object = o; Object.prototype.toString.call(x)",
     "structuredClone?.(a)",
+    "structuredClone(a, { transfer: [b] })",
+    "items.map(structuredClone)",
   ])("reports nothing for %j", (code) => {
     expect(verify(code)).toEqual([]);
   });
@@ -519,6 +521,9 @@ class Own { map(fn: () => void) {} }
       "(input as string[] | Own).map(() => '');",
       "(input as string[] | string).includes('a');",
       "f(input!.map);",
+      "user!.name.replaceAll('a', '_');",
+      "user!.name.replaceAll('a', (match) => match);",
+      "user!.name.normalize('NFC');",
       "class Items extends Array<string> { map() { return super.map(format) as any; } }",
       'import * as self from "./typed"; export const run = () => {}; self.run();',
     ])("reports nothing for %j", (code) => {

@@ -17,7 +17,6 @@ const unaccentPattern = /* @__PURE__ */ createUnaccentPattern();
  * returns `undefined`.
  *
  * @pure
- * @native variant String.prototype.normalize
  */
 export function unaccent(string: string): string;
 export function unaccent(string: null | undefined): undefined;
