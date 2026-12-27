@@ -109,3 +109,12 @@ entries:
     leads:
       - Cause of whenString("a", null) returning "a" (core audit B5, 2026-12-25)
     created: 2026-12-25T01:56:17Z
+  - id: BL-9bb8de
+    title: A listed library's lint packs run in workspaces not depending on it
+    sites:
+      - AUAUST/lib-js-toolkit#352
+    why: A fix can import the library where it is not a dependency
+    want: Packs of a library run only in scopes depending on it
+    leads:
+      - Packs apply to the whole project (engrenage issue 1348, Library choices, read 2026-12-27)
+    created: 2026-12-27T02:15:29Z

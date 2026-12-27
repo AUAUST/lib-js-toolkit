@@ -1,16 +1,5 @@
 purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
 entries:
-  - id: BL-77fa09
-    title: "preferences: native namespace calls a toolkit helper covers, Math aside"
-    sites:
-      - AUAUST/lib-js-toolkit#352
-      - AUAUST/lib-js-toolkit#183
-      - AUAUST/lib-js-toolkit#184
-    want: "One rule per native interface after the `Math` one of #352, each native call reported with its toolkit helper"
-    leads:
-      - "The @native tags of #183 could generate the native-to-helper map instead of a handwritten one (issue bodies, 2026-12-25)"
-      - About 55 Math calls in one client project, 53 Object calls in engrenage, 34 over the smaller projects; no type information needed (scans, 2026-12-25)
-    created: 2026-12-25T01:30:59Z
   - id: BL-d349bb
     title: "recommended: results wrapped in a conversion a sibling helper avoids"
     sites:
@@ -31,8 +20,9 @@ entries:
     title: "preferences: .at(-1) instead of last"
     sites:
       - AUAUST/lib-js-toolkit#352
-    want: "`last(x)`, reported from syntax alone"
+    want: last(x), reported with type information
     leads:
+      - Syntax cannot tell a string receiver, which last refuses by type; needs the typed rules of issue 360 first (planning, 2026-12-27)
       - "About 75 uses over three projects: 43 engrenage, 23 a client project, 8 extendo; strings also have at (scans, 2026-12-25)"
     created: 2026-12-25T01:54:38Z
   - id: BL-3cac8e
@@ -51,15 +41,6 @@ entries:
     leads:
       - engrenage has 53 such reads, plain reads included, which must not be reported; extendo has two sites (scans, 2026-12-25)
     created: 2026-12-25T01:54:38Z
-  - id: BL-eb9b70
-    title: "preferences: native array and string methods a helper covers"
-    sites:
-      - AUAUST/lib-js-toolkit#352
-    want: One type-aware rule in the type-checked pack
-    leads:
-      - One client project has about 1100 array and 290 string calls; syntax cannot tell receivers apart (project scan, 2026-12-25)
-      - extendo mixes 3 native joins with 44 helper ones (project scan, 2026-12-25)
-    created: 2026-12-25T01:56:16Z
   - id: BL-d76306
     title: "preferences: typeof and instanceof Error tests a guard covers"
     sites:
@@ -85,14 +66,6 @@ entries:
     leads:
       - Each call allocates a closure; fail and matchesPredicate do it in toolkit itself (core audit O1, O7, 2026-12-25)
     created: 2026-12-25T01:56:17Z
-  - id: BL-12dc8e
-    title: "recommended: a value converted to a promise before await"
-    sites:
-      - AUAUST/lib-js-toolkit#352
-    want: "`await x` for `await toPromise(x)` and `await Promise.resolve(x)`; safe fix"
-    leads:
-      - attemptAsync and measureAsync do it in toolkit itself (core audit O10, 2026-12-25)
-    created: 2026-12-25T01:56:18Z
   - id: BL-7f8020
     title: "recommended: compositions a single helper names"
     sites:
@@ -117,9 +90,3 @@ entries:
     leads:
       - "Array methods pass index and array, which the resolver forwards: the cause of the leak in on (core audit B3, 2026-12-25)"
     created: 2026-12-25T01:56:18Z
-  - id: BL-b0877c
-    title: "preferences: setTimeout alone in a new promise instead of sleep"
-    sites:
-      - src/modules/async/utils/sleep.ts
-    want: A rule rewriting it to sleep, autofixed
-    created: 2026-12-25T03:22:45Z

@@ -214,3 +214,10 @@ entries:
     leads:
       - a non-public domain src/modules/internal passed sync and lint with receivedMessage (2026-12-25)
     created: 2026-12-25T03:35:45Z
+  - id: DS-677b2c
+    subject: second top-level directory for toolkit's consumer extensions
+    need: a home for the lint plugin the root entry never loads
+    reason: splits the published source in two; src/extensions with a barrels filter gives the same
+    leads:
+      - Spanning src needed one barrels fix, and its boundary held (trial at 256698eb, 2026-12-27)
+    created: 2026-12-27T02:15:27Z

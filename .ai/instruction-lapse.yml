@@ -76,3 +76,8 @@ entries:
     happened: told the user and a writer that thrower did not exist, from a search output cut by head
     expected: a fact only once verified at HEAD
     created: 2026-12-25T10:16:32Z
+  - id: IL-305c41
+    subject: placing a new kind of code without weighing its later siblings
+    happened: plan 224 put the lint plugin alone under src, as src/eslint
+    expected: a home named for the concern, holding each later one
+    created: 2026-12-27T02:15:31Z

@@ -14,6 +14,7 @@ taps:
   - {id: FR-6d17e1, at: 2026-12-25T04:05:43Z, note: git grep \b on macOS}
   - {id: FR-e1d099, at: 2026-12-25T10:12:49Z, note: echo of an equals-sign separator refused by the hook}
   - {id: FR-e1d099, at: 2026-12-25T22:47:41Z}
+  - {id: FR-f4cf93, at: 2026-12-27T02:15:17Z, note: "again, wrapping lint in a planning trial; refused by the hook"}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -430,3 +431,8 @@ entries:
     tried: cd into node_modules/@auaust/engrenage to read it, then pnpm metalbrain in the next call
     stopped: the kept directory made pnpm install engrenage dependencies there; removed them and read by path since
     created: 2026-12-27T01:36:35Z
+  - id: FR-debb39
+    subject: wording of a backlog category's purpose
+    tried: replacing suggested by preferences in the eslint category
+    stopped: no backlog command edits a purpose; left as is
+    created: 2026-12-27T02:19:50Z
