@@ -525,3 +525,8 @@ entries:
     tried: sed with a \| alternation on macOS to extract sections
     stopped: matched nothing silently; used grep instead
     created: 2026-12-27T08:31:48Z
+  - id: FR-9d7379
+    subject: tsc -p . on a solution-style tsconfig
+    tried: Typechecking consumers with tsc --noEmit -p .
+    stopped: It checks no file and exits 0; ran tsc -p src instead
+    created: 2026-12-27T12:07:22Z

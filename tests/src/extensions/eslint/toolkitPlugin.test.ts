@@ -433,6 +433,7 @@ class Own { map(fn: () => void) {} }
       "(input as string[] | string).includes('a');",
       "f(input!.map);",
       "class Items extends Array<string> { map() { return super.map(format) as any; } }",
+      'import * as self from "./typed"; export const run = () => {}; self.run();',
     ])("reports nothing for %j", (code) => {
       expect(verifyTyped(`${declarations}${code}`)).toEqual([]);
     });

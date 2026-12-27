@@ -37,3 +37,18 @@ entries:
     facts:
       - Four sites map findHelperCalls of each helper of a list to that helper's value (the three rules named as sites).
     created: 2026-12-27T08:18:26Z
+  - id: BL-90f666
+    title: Autofixes to a helper can lose the narrowing or inference of the native they replace
+    sites:
+      - src/extensions/eslint/utils/createMethodRule.ts
+      - src/extensions/eslint/utils/createNativeRule.ts
+    why: "#366 keeps autofixes to those keeping type narrowing; six of 707 broke the typecheck of three consumers"
+    want: A suggestion only where the call's result narrows its receiver, as in a condition or comparison
+    facts:
+      - text?.startsWith('-') === true narrows text to a string; startsWith(text, '-') === true does not (TypeScript 6.0.3)
+    leads:
+      - "Three sites lose narrowing of an optional call: engrenage syncPrepare.ts, metalbrain resolveStemRepository.ts and findShellTrap.ts (copies linted 2026-12-27)"
+      - "Three lose inference: entries in metalbrain resolveRecordWriteOptions.ts, hasOwn or values in findModelFact.ts, map in nexus checkSamples.ts (2026-12-27)"
+    related:
+      - BL-864b95
+    created: 2026-12-27T12:07:16Z

@@ -1,7 +1,7 @@
 import { getPropertyName } from "@eslint-community/eslint-utils";
 import type { ParserServicesWithTypeInformation } from "@typescript-eslint/parser";
 import type { SourceCode } from "eslint";
-import type { Declaration, Symbol as TypeSymbol } from "typescript";
+import type { Node, Symbol as TypeSymbol } from "typescript";
 
 import { readType } from "#extensions/eslint/internals/readType.ts";
 import { findInterfaceGlobal } from "#extensions/relations";
@@ -12,11 +12,15 @@ import type { NodeOf } from "#extensions/eslint/types";
 type Services = ParserServicesWithTypeInformation;
 
 /**
- * Reads the global whose interface holds a member, `undefined` for what
- * no interface holds.
+ * Reads the global whose interface holds a member, `undefined` for what no
+ * interface holds, as a module, which has no parent.
  */
-function readGlobal({ parent }: Declaration): string | undefined {
-  if (!("members" in parent) || !("name" in parent)) {
+function readGlobal({
+  parent,
+}: {
+  readonly parent?: Node;
+}): string | undefined {
+  if (parent === undefined || !("members" in parent) || !("name" in parent)) {
     return;
   }
 
