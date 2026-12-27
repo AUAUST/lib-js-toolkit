@@ -3,7 +3,7 @@
  * `Symbol.toStringTag` property overrides the name; the tag matches across realms.
  *
  * @pure
- * @native variant Object.prototype.toString
+ * @native equal Object.prototype.toString.call
  */
 export function getTag(value: unknown): string {
   return Reflect.apply(Object.prototype.toString, value, []);

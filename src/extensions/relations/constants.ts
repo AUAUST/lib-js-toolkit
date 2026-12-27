@@ -314,8 +314,8 @@ export const relations = freeze({
   "Object.prototype.propertyIsEnumerable": [
     {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}]},
   ],
-  "Object.prototype.toString": [
-    {"relation":"variant","helper":"getTag","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}]},
+  "Object.prototype.toString.call": [
+    {"relation":"equal","helper":"getTag","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}]},
   ],
   "Object.seal": [
     {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}]},

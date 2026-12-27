@@ -2,6 +2,8 @@ import { relations } from "#extensions/relations/constants";
 import { entries } from "#modules/object/utils/entries.ts";
 import type { Native } from "#extensions/eslint/types";
 
+const methodPattern = /^[^.]+\.prototype\.[^.]+$/u;
+
 /**
  * Lists the natives a helper covers.
  *
@@ -14,7 +16,7 @@ export function listNatives(): readonly Native[] {
     return {
       path,
       global,
-      isMethod: path.startsWith(`${global}.prototype.`),
+      isMethod: methodPattern.test(path),
       covering,
     };
   });

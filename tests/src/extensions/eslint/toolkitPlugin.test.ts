@@ -72,6 +72,10 @@ describe("toolkitPlugin", () => {
       'import type { min } from "@auaust/toolkit/math";\nimport { min as toolkitMin } from "@auaust/toolkit/math";\ntoolkitMin(1);',
     ],
     [
+      "Object.prototype.toString.call(x);",
+      'import { getTag } from "@auaust/toolkit/object";\n\ngetTag(x);',
+    ],
+    [
       '"use strict";\n/** Doc. */\nexport const x = [1].map(Math.abs);',
       '"use strict";\nimport { abs } from "@auaust/toolkit/math";\n\n/** Doc. */\nexport const x = [1].map(abs);',
     ],
@@ -159,6 +163,9 @@ describe("toolkitPlugin", () => {
     "null == Object?.hasOwn",
     "Object.groupBy ?? fallback",
     "Object.hasOwn?.(a, k)",
+    "Object.prototype.toString.apply(x)",
+    "Array.prototype.map.call(x, f)",
+    "const Object = o; Object.prototype.toString.call(x)",
     "structuredClone?.(a)",
   ])("reports nothing for %j", (code) => {
     expect(verify(code)).toEqual([]);
@@ -197,6 +204,14 @@ describe("toolkitPlugin", () => {
     [
       "Object.getPrototypeOf(x)",
       'import { proto } from "@auaust/toolkit/object";\n\nproto(x)',
+    ],
+    [
+      "Object.prototype.toString.call()",
+      'import { getTag } from "@auaust/toolkit/object";\n\ngetTag()',
+    ],
+    [
+      "Object.prototype.toString.call(...x)",
+      'import { getTag } from "@auaust/toolkit/object";\n\ngetTag(...x)',
     ],
     [
       "structuredClone(x)",
@@ -385,6 +400,7 @@ class Own { map(fn: () => void) {} }
       "(input as any)?.map(format);",
       "new Date().toString();",
       "[1].toString();",
+      "context.toString();",
       "Object.prototype.toString.call(count);",
       "const { slice } = Array.prototype; slice.call([1]);",
       "(input as string[] | Own).map(() => '');",
@@ -397,7 +413,7 @@ class Own { map(fn: () => void) {} }
 
     it("reports each method by the rule of its global", () => {
       const ids = verifyTyped(
-        `${declarations}input?.at(0); text?.trim(); count.toFixed(); format.call(0, ""); [1].values().some(Boolean); context.toString();`,
+        `${declarations}input?.at(0); text?.trim(); count.toFixed(); format.call(0, ""); [1].values().some(Boolean); context.propertyIsEnumerable("a");`,
       ).map(({ ruleId }) => ruleId);
 
       const rules = {

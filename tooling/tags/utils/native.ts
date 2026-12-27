@@ -4,7 +4,8 @@ import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema.ts"
 
 /**
  * Declares `@native`: the builtin a helper relates to, as a modifier then the
- * builtin's dotted global path.
+ * builtin's dotted global path, ending in `.call` for a method borrowed for any
+ * value, as `Object.prototype.toString.call`.
  *
  * - `equal`: the helper gives the same result, errors and effects.
  * - `nullsafe`: as `equal`, and a nullish input gives `undefined`.
