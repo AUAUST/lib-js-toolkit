@@ -28,6 +28,7 @@ taps:
   - {id: FR-5590df, at: 2026-12-27T08:09:24Z, note: zsh = expansion in echo separators}
   - {id: FR-1792d1, at: 2026-12-27T08:19:26Z, note: metalbrain planning issue read}
   - {id: FR-5590df, at: 2026-12-27T08:25:20Z, note: echo separator of equal signs}
+  - {id: FR-5590df, at: 2026-12-27T08:31:46Z, note: echo separator of equal signs again}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -519,3 +520,8 @@ entries:
     tried: fn namespace and array.js in dist
     stopped: the root exports function and dist holds .mjs; read src/entry.ts
     created: 2026-12-27T08:08:44Z
+  - id: FR-cda9da
+    subject: BSD sed alternation
+    tried: sed with a \| alternation on macOS to extract sections
+    stopped: matched nothing silently; used grep instead
+    created: 2026-12-27T08:31:48Z

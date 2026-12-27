@@ -14,36 +14,26 @@ interface Messages {
 }
 
 /**
- * Lists the rewrites to apply along with `rewrite`: all of `fixes` using the same
- * import when they leave it unused, as each alone would keep it, else itself.
+ * Groups the rewrites of `fixes` using the same import when together they leave
+ * it unused, as each alone would keep it.
  */
-function listJoined(
+function groupJoined(
   sourceCode: SourceCode,
-  rewrite: Rewrite,
   fixes: readonly Rewrite[],
-): readonly Rewrite[] {
-  if (!fixes.includes(rewrite)) {
-    return [rewrite];
-  }
-
-  for (const specifier of findUnusedImports(sourceCode, fixes).keys()) {
+): readonly (readonly Rewrite[])[] {
+  return [...findUnusedImports(sourceCode, fixes).keys()].map((specifier) => {
     const references = listReferences(sourceCode, specifier);
 
-    const joined = fixes.filter(({ edits }) => {
+    return fixes.filter(({ edits }) => {
       return references.some((range) => isDropped(edits, range));
     });
-
-    if (joined.includes(rewrite)) {
-      return joined;
-    }
-  }
-
-  return [rewrite];
+  });
 }
 
 /**
- * Reports the uses of a helper a rule replaces in a file, all at once: autofixes
- * replace them together when that leaves the helper's import unused, and drop it.
+ * Reports code a rule replaces, each under the same messages. Autofixes
+ * given at once replace together the uses of an import that this leaves
+ * unused, and drop it.
  */
 export function reportUses(
   context: Rule.RuleContext,
@@ -58,6 +48,8 @@ export function reportUses(
       : [];
   });
 
+  const groups = groupJoined(sourceCode, fixes);
+
   for (const { node, isDropIn, rewrite } of uses) {
     reportReplacement(
       context,
@@ -71,7 +63,7 @@ export function reportUses(
             {
               ...replaceCode(
                 sourceCode,
-                listJoined(sourceCode, rewrite, fixes),
+                groups.find((group) => group.includes(rewrite)) ?? [rewrite],
               ),
               isDropIn,
               messageId: offerId,

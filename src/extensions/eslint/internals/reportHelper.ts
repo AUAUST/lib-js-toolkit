@@ -1,7 +1,6 @@
 import type { Rule } from "eslint";
 
-import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
 import { rewriteWithHelper } from "#extensions/eslint/internals/rewriteWithHelper.ts";
 import type { Edit, Helper } from "#extensions/eslint/types";
 
@@ -27,27 +26,23 @@ export function reportHelper(
   context: Rule.RuleContext,
   { node, helper, messageId, offerId, isDropIn, write }: HelperReport,
 ): void {
-  const { sourceCode } = context;
+  const rewrite = (
+    write && rewriteWithHelper(context.sourceCode, node, helper, write)
+  );
 
-  const data = { ...helper };
-  const rewrite = write && rewriteWithHelper(sourceCode, node, helper, write);
-
-  reportReplacement(
+  reportUses(
     context,
+    [
+      {
+        node,
+        isDropIn,
+        rewrite,
+      },
+    ],
     {
-      node,
       messageId,
-      data,
+      offerId,
+      data: { ...helper },
     },
-    rewrite
-      ? [
-          {
-            ...replaceCode(sourceCode, [rewrite]),
-            isDropIn,
-            messageId: offerId,
-            data,
-          },
-        ]
-      : [],
   );
 }

@@ -4,8 +4,7 @@ import type { Rule, SourceCode } from "eslint";
 import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperUses } from "#extensions/eslint/internals/findHelperUses.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
-import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
 import { rewriteCode } from "#extensions/eslint/internals/rewriteCode.ts";
 import type { Helper } from "#extensions/eslint/types";
 
@@ -190,20 +189,20 @@ export const noBareResolver: Rule.RuleModule = {
               `(${name})`,
             ]);
 
-            reportReplacement(
+            reportUses(
               context,
-              {
-                node,
-                messageId: "bare",
-                data: { helper: resolver.helper },
-              },
               [
                 {
-                  ...replaceCode(sourceCode, [{ edits: [edit] }]),
+                  node,
                   isDropIn: false,
-                  messageId: "wrap",
+                  rewrite: { edits: [edit] },
                 },
               ],
+              {
+                messageId: "bare",
+                offerId: "wrap",
+                data: { helper: resolver.helper },
+              },
             );
           }
         }

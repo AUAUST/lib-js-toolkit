@@ -6,6 +6,7 @@ import { findUnusedImports } from "#extensions/eslint/internals/findUnusedImport
 import { isRootExport } from "#extensions/eslint/internals/isRootExport.ts";
 import { placeImport } from "#extensions/eslint/internals/placeImport.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
+import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import type {
   Edit,
   ImportDeclaration,
@@ -58,8 +59,9 @@ function importHelper(
 
 /**
  * Edits the imports of toolkit along with `rewrites`, applied together: drops
- * those they leave unused and imports the helper they use, the same one for all
- * those whose helper the file does not import.
+ * those they leave unused and imports the helper they use.
+ *
+ * @throws {Error} When they use several helpers the file does not import.
  */
 export function editImports(
   sourceCode: SourceCode,
@@ -67,9 +69,17 @@ export function editImports(
 ): readonly Edit[] {
   const unused = findUnusedImports(sourceCode, rewrites);
 
-  const missing = rewrites.find(({ helper }) => {
-    return helper !== undefined && helper.specifier === undefined;
-  })?.helper;
+  const [missing, ...others] = new Map(
+    rewrites.flatMap(({ helper }) => {
+      return helper && !helper.specifier
+        ? [[helper.name, helper] as const]
+        : [];
+    }),
+  ).values();
+
+  if (isNonEmptyArray(others)) {
+    throw new Error("Rewrites applied together import one helper at most.");
+  }
 
   const placed = missing && importHelper(sourceCode, missing, unused);
   const kept = new Set(placed?.replaced);

@@ -11,9 +11,7 @@ import { readSpan } from "#extensions/eslint/internals/readSpan.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
-import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
 import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
 import { rewriteCode } from "#extensions/eslint/internals/rewriteCode.ts";
 import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
@@ -82,57 +80,38 @@ function isBareOperand(sourceCode: SourceCode, node: Rule.Node): boolean {
 }
 
 /**
- * Reports `node` with `syntax`, written as `parts`, offered in its place.
- */
-function reportSyntax(
-  context: Rule.RuleContext,
-  node: Rule.Node,
-  syntax: string,
-  messageId: string,
-  parts: readonly Part[],
-): void {
-  const { sourceCode } = context;
-
-  const data = { syntax };
-
-  reportReplacement(
-    context,
-    {
-      node,
-      messageId: "syntax",
-      data,
-    },
-    [
-      {
-        ...replaceCode(sourceCode, [
-          { edits: [rewriteCode(sourceCode, node, parts)] },
-        ]),
-        isDropIn: false,
-        messageId,
-        data,
-      },
-    ],
-  );
-}
-
-/**
- * Reports `node` with an operation offered in its place.
+ * Reports `node` with the operation `syntax`, written as `parts`, offered
+ * in its place.
  */
 function reportOperation(
   context: Rule.RuleContext,
   node: Rule.Node,
   syntax: string,
-  messageId: string,
+  offerId: string,
   parts: readonly Part[],
 ): void {
   const { sourceCode } = context;
 
-  reportSyntax(
-    context,
+  const edit = rewriteCode(
+    sourceCode,
     node,
-    syntax,
-    messageId,
     isDelimited(sourceCode, node) ? parts : ["(", ...parts, ")"],
+  );
+
+  reportUses(
+    context,
+    [
+      {
+        node,
+        isDropIn: false,
+        rewrite: { edits: [edit] },
+      },
+    ],
+    {
+      messageId: "syntax",
+      offerId,
+      data: { syntax },
+    },
   );
 }
 
