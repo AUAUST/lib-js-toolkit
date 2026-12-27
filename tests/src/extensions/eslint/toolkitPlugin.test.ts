@@ -199,6 +199,17 @@ describe("toolkitPlugin", () => {
     expect(message?.suggestions).toHaveLength(1);
   });
 
+  test.each([
+    ["Promise.all([a, 1]);", false],
+    ["Promise.all([b ? 'x' : c]);", false],
+    ["Promise.all([...[1]]);", false],
+    ["Promise.all([a(1), b]);", true],
+    ["Promise.all(xs.map(f));", true],
+    ["Promise.resolve(1);", true],
+  ])("fixes %j unless a literal turns constant: %j", (code, isFixed) => {
+    expect(verify(code)[0]?.fix !== undefined).toBe(isFixed);
+  });
+
   it("reports a destructured native without a replacement", () => {
     const [message, ...others] = verify("const { max } = Math; max(1);");
 

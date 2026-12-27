@@ -4,6 +4,7 @@ import { acceptsCount } from "#extensions/eslint/internals/acceptsCount.ts";
 import { defineNativeRule } from "#extensions/eslint/internals/defineNativeRule.ts";
 import { isExistenceTest } from "#extensions/eslint/internals/isExistenceTest.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
+import { passesLiteral } from "#extensions/eslint/internals/passesLiteral.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
@@ -71,6 +72,11 @@ export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
             return (
               relation.relation === "equal" &&
               !relation.isRefined &&
+              !(
+                relation.isConst &&
+                isCallee(node) &&
+                passesLiteral(node.parent)
+              ) &&
               readTypeArguments(sourceCode, node.parent) === undefined &&
               (fitsCall(node, relation) ||
                 readHelper(relation) === readNative(native.path))

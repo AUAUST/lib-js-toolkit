@@ -14,3 +14,8 @@ entries:
     need: drop an import a lint fix leaves unused, without breaking fixes of the same pass
     instead: src/extensions/eslint/internals/replaceCode.ts and dropImports.ts
     created: 2026-12-27T04:04:44Z
+  - id: MI-4281c7
+    subject: crash test of a lint plugin over consumer repositories
+    need: comparing reports, types and tests before and after autofixes
+    instead: "scripts in the session scratchpad: copies, lint.mjs, check.sh, fix.sh"
+    created: 2026-12-27T13:45:28Z

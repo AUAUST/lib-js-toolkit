@@ -242,3 +242,16 @@ entries:
     leads:
       - map's mapped return type may stop the expected type from reaching the callback, seen in nexus checkSamples.ts (2026-12-27)
     created: 2026-12-27T13:17:14Z
+  - id: BL-5c63ba
+    title: Array helpers from and concat type some calls otherwise than the natives they are autofixed for
+    sites:
+      - src/modules/array/utils/from.ts
+      - src/modules/array/utils/concat.ts
+    want: Both type a call as the native does, or the lint only suggests them where they do not
+    facts:
+      - "from(new Set(['a','b'])) fails where ('a' | 'b')[] is expected: the published overloads stand in another order than TypeScript's (probe, 2026-12-27)"
+      - let w = concat(list, 'a') refuses w = [], its type being [...string[], string] (probe, 2026-12-27)
+    related:
+      - BL-2a8204
+      - BL-c93215
+    created: 2026-12-27T13:43:45Z

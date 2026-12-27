@@ -20,7 +20,7 @@ export function renderRelations(
   const natives = [...groupByToMap(sorted, ({ native }) => native)].map(
     ([native, covering]) => {
       const helpers = covering.map(
-        ({ relation, helper, module, signatures, isRefined }) => {
+        ({ relation, helper, module, signatures, isRefined, isConst }) => {
           const entry = `${packageName}/${module}`;
 
           return `    ${JSON.stringify({
@@ -29,6 +29,7 @@ export function renderRelations(
             entry,
             signatures,
             isRefined,
+            isConst,
           })},\n`;
         },
       );
@@ -43,8 +44,9 @@ import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
  * The helpers covering each native, with their relation to it, the package entry
- * exporting them, the distinct ways to call them, as \`Signature\` states them, and
- * whether they type their result from their input in a way the native does not.
+ * exporting them, the distinct ways to call them, as \`Signature\` states them,
+ * whether they type their result from their input in a way the native does not,
+ * and whether they alone infer the literals written in a call as constants.
  */
 export const relations = freeze({
 ${natives.join("")}} as const);

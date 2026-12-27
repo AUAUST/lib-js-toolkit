@@ -4,405 +4,406 @@ import { freeze } from "#modules/object/utils/freeze.ts";
 
 /**
  * The helpers covering each native, with their relation to it, the package entry
- * exporting them, the distinct ways to call them, as `Signature` states them, and
- * whether they type their result from their input in a way the native does not.
+ * exporting them, the distinct ways to call them, as `Signature` states them,
+ * whether they type their result from their input in a way the native does not,
+ * and whether they alone infer the literals written in a call as constants.
  */
 export const relations = freeze({
   "Array.from": [
-    {"relation":"equal","helper":"from","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}},{"minimum":2,"maximum":3,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"equal","helper":"from","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}},{"minimum":2,"maximum":3,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Array.isArray": [
-    {"relation":"equal","helper":"isArray","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"isArray","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.at": [
-    {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.at(-1)": [
-    {"relation":"nullsafe","helper":"last","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"last","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.at(0)": [
-    {"relation":"nullsafe","helper":"first","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"first","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.concat": [
-    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.every": [
-    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.fill": [
-    {"relation":"nullsafe","helper":"fill","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":4,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"fill","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":4,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.filter": [
-    {"relation":"nullsafe","helper":"filter","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"filter","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.find": [
-    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.findIndex": [
-    {"relation":"nullsafe","helper":"findIndex","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"findIndex","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.findLast": [
-    {"relation":"nullsafe","helper":"findLast","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"findLast","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.findLastIndex": [
-    {"relation":"nullsafe","helper":"findLastIndex","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"findLastIndex","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.flat": [
-    {"relation":"nullsafe","helper":"flat","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"flat","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.flatMap": [
-    {"relation":"nullsafe","helper":"flatMap","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"flatMap","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Array.prototype.forEach": [
-    {"relation":"nullsafe","helper":"forEach","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"forEach","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.includes": [
-    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.indexOf": [
-    {"relation":"variant","helper":"indexOf","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"indexOf","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.join": [
-    {"relation":"nullsafe","helper":"join","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"join","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Array.prototype.keys": [
-    {"relation":"nullsafe","helper":"keys","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"keys","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.lastIndexOf": [
-    {"relation":"variant","helper":"lastIndexOf","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"lastIndexOf","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.map": [
-    {"relation":"nullsafe","helper":"map","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"map","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Array.prototype.reverse": [
-    {"relation":"nullsafe","helper":"reverse","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"reverse","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.some": [
-    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Array.prototype.sort": [
-    {"relation":"nullsafe","helper":"sort","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"sort","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.toReversed": [
-    {"relation":"nullsafe","helper":"toReversed","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"toReversed","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.toSorted": [
-    {"relation":"nullsafe","helper":"toSorted","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"toSorted","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Array.prototype.with": [
-    {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array","signatures":[{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array","signatures":[{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Boolean": [
-    {"relation":"equal","helper":"toBoolean","entry":"@auaust/toolkit/boolean","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"toBoolean","entry":"@auaust/toolkit/boolean","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Error.isError": [
-    {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Function.prototype.call": [
-    {"relation":"equal","helper":"callWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"callWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Iterator.prototype.every": [
-    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Iterator.prototype.filter": [
-    {"relation":"variant","helper":"filter","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"variant","helper":"filter","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Iterator.prototype.find": [
-    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":true,"isConst":false},
   ],
   "Iterator.prototype.flatMap": [
-    {"relation":"variant","helper":"flatMap","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"flatMap","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Iterator.prototype.map": [
-    {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Iterator.prototype.some": [
-    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}}],"isRefined":false,"isConst":false},
   ],
   "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
-    {"relation":"nullsafe","helper":"groupByToMap","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
+    {"relation":"nullsafe","helper":"groupByToMap","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Math.abs": [
-    {"relation":"equal","helper":"abs","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"abs","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.acos": [
-    {"relation":"equal","helper":"acos","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"acos","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.acosh": [
-    {"relation":"equal","helper":"acosh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"acosh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.asin": [
-    {"relation":"equal","helper":"asin","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"asin","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.asinh": [
-    {"relation":"equal","helper":"asinh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"asinh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.atan": [
-    {"relation":"equal","helper":"atan","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"atan","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.atan2": [
-    {"relation":"equal","helper":"atan2","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"atan2","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.atanh": [
-    {"relation":"equal","helper":"atanh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"atanh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.cbrt": [
-    {"relation":"equal","helper":"cbrt","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"cbrt","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.ceil": [
-    {"relation":"equal","helper":"ceil","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"ceil","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.clz32": [
-    {"relation":"equal","helper":"clz32","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"clz32","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.cos": [
-    {"relation":"equal","helper":"cos","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"cos","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.cosh": [
-    {"relation":"equal","helper":"cosh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"cosh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.exp": [
-    {"relation":"equal","helper":"exp","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"exp","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.expm1": [
-    {"relation":"equal","helper":"expm1","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"expm1","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.floor": [
-    {"relation":"equal","helper":"floor","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"floor","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.fround": [
-    {"relation":"equal","helper":"fround","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"fround","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.hypot": [
-    {"relation":"equal","helper":"hypot","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"hypot","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.imul": [
-    {"relation":"equal","helper":"imul","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"imul","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.log": [
-    {"relation":"equal","helper":"log","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"log","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.log10": [
-    {"relation":"equal","helper":"log10","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"log10","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.log1p": [
-    {"relation":"equal","helper":"log1p","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"log1p","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.log2": [
-    {"relation":"equal","helper":"log2","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"log2","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.max": [
-    {"relation":"equal","helper":"max","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"max","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.min": [
-    {"relation":"equal","helper":"min","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"min","entry":"@auaust/toolkit/math","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.pow": [
-    {"relation":"equal","helper":"pow","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"pow","entry":"@auaust/toolkit/math","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.random": [
-    {"relation":"equal","helper":"insecureRandom","entry":"@auaust/toolkit/random","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"insecureRandom","entry":"@auaust/toolkit/random","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.round": [
-    {"relation":"equal","helper":"round","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"round","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.sign": [
-    {"relation":"equal","helper":"sign","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"sign","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.sin": [
-    {"relation":"equal","helper":"sin","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"sin","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.sinh": [
-    {"relation":"equal","helper":"sinh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"sinh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.sqrt": [
-    {"relation":"equal","helper":"sqrt","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"sqrt","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.tan": [
-    {"relation":"equal","helper":"tan","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"tan","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.tanh": [
-    {"relation":"equal","helper":"tanh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"tanh","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Math.trunc": [
-    {"relation":"equal","helper":"trunc","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"trunc","entry":"@auaust/toolkit/math","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Number": [
-    {"relation":"equal","helper":"toNumber","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"toNumber","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Number.isFinite": [
-    {"relation":"equal","helper":"isFinite","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"isFinite","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Number.isInteger": [
-    {"relation":"equal","helper":"isInteger","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"isInteger","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Number.isNaN": [
-    {"relation":"equal","helper":"isNaN","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"isNaN","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Number.isSafeInteger": [
-    {"relation":"equal","helper":"isSafeInteger","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"isSafeInteger","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Number.prototype.toExponential": [
-    {"relation":"equal","helper":"toExponential","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"toExponential","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Number.prototype.toFixed": [
-    {"relation":"equal","helper":"toFixed","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"toFixed","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Number.prototype.toLocaleString": [
-    {"relation":"equal","helper":"toLocaleString","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"toLocaleString","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Number.prototype.toPrecision": [
-    {"relation":"equal","helper":"toPrecision","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"toPrecision","entry":"@auaust/toolkit/number","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object": [
-    {"relation":"equal","helper":"toObject","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"toObject","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.assign": [
-    {"relation":"variant","helper":"merge","entry":"@auaust/toolkit/merger","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true},
-    {"relation":"variant","helper":"toMerged","entry":"@auaust/toolkit/merger","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":true},
-    {"relation":"equal","helper":"assign","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"merge","entry":"@auaust/toolkit/merger","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
+    {"relation":"variant","helper":"toMerged","entry":"@auaust/toolkit/merger","signatures":[{"minimum":0,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
+    {"relation":"equal","helper":"assign","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.create": [
-    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"create","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.defineProperties": [
-    {"relation":"equal","helper":"defineProperties","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"defineProperties","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.defineProperty": [
-    {"relation":"equal","helper":"defineProperty","entry":"@auaust/toolkit/object","signatures":[{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"defineProperty","entry":"@auaust/toolkit/object","signatures":[{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.entries": [
-    {"relation":"equal","helper":"entries","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"entries","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.freeze": [
-    {"relation":"equal","helper":"freeze","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"freeze","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.fromEntries": [
-    {"relation":"equal","helper":"fromEntries","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"fromEntries","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "Object.getOwnPropertyDescriptor": [
-    {"relation":"equal","helper":"ownDescriptor","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"ownDescriptor","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.getOwnPropertyNames": [
-    {"relation":"variant","helper":"ownNames","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"ownNames","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.getOwnPropertySymbols": [
-    {"relation":"variant","helper":"ownSymbols","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"variant","helper":"ownSymbols","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.getPrototypeOf": [
-    {"relation":"nullsafe","helper":"proto","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"proto","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.groupBy": [
-    {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
-    {"relation":"nullsafe","helper":"groupBy","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":true},
+    {"relation":"nullsafe","helper":"groupBy","entry":"@auaust/toolkit/iterable","signatures":[{"minimum":2,"maximum":2,"callbacks":{"1":2}},{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":true},
   ],
   "Object.hasOwn": [
-    {"relation":"equal","helper":"hasOwn","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"hasOwn","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.is": [
-    {"relation":"equal","helper":"isSelf","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isSelf","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.isExtensible": [
-    {"relation":"equal","helper":"isExtensible","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isExtensible","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.isFrozen": [
-    {"relation":"equal","helper":"isFrozen","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isFrozen","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.isSealed": [
-    {"relation":"equal","helper":"isSealed","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isSealed","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.keys": [
-    {"relation":"equal","helper":"keys","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"keys","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Object.preventExtensions": [
-    {"relation":"equal","helper":"preventExtensions","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"preventExtensions","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.prototype.propertyIsEnumerable": [
-    {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.prototype.toString.call": [
-    {"relation":"equal","helper":"getTag","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"getTag","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.seal": [
-    {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Object.values": [
-    {"relation":"equal","helper":"values","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"values","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Promise.all": [
-    {"relation":"equal","helper":"awaitAll","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"awaitAll","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":true},
   ],
   "Promise.allSettled": [
-    {"relation":"variant","helper":"awaitAllSettled","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"awaitAllSettled","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Promise.resolve": [
-    {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "Reflect.apply": [
-    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":3,"callbacks":{}},{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function","signatures":[{"minimum":2,"maximum":3,"callbacks":{}},{"minimum":3,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "Reflect.ownKeys": [
-    {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "RegExp.escape": [
-    {"relation":"nullsafe","helper":"escapeRegExp","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"escapeRegExp","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.concat": [
-    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.endsWith": [
-    {"relation":"nullsafe","helper":"endsWith","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"endsWith","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.includes": [
-    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.normalize": [
-    {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.padEnd": [
-    {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.padStart": [
-    {"relation":"nullsafe","helper":"padStart","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"padStart","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.repeat": [
-    {"relation":"nullsafe","helper":"repeat","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"repeat","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.replaceAll": [
-    {"relation":"variant","helper":"remove","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"remove","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.split": [
-    {"relation":"nullsafe","helper":"split","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}},{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"split","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":2,"callbacks":{}},{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":true,"isConst":true},
   ],
   "String.prototype.startsWith": [
-    {"relation":"nullsafe","helper":"startsWith","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"startsWith","entry":"@auaust/toolkit/string","signatures":[{"minimum":2,"maximum":3,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.toLocaleLowerCase": [
-    {"relation":"variant","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.toLocaleUpperCase": [
-    {"relation":"variant","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.toLowerCase": [
-    {"relation":"nullsafe","helper":"toLowerCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"toLowerCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "String.prototype.toUpperCase": [
-    {"relation":"nullsafe","helper":"toUpperCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true},
+    {"relation":"nullsafe","helper":"toUpperCase","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":true,"isConst":false},
   ],
   "String.prototype.trim": [
-    {"relation":"nullsafe","helper":"trim","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"trim","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.trimEnd": [
-    {"relation":"nullsafe","helper":"trimEnd","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"trimEnd","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.prototype.trimStart": [
-    {"relation":"nullsafe","helper":"trimStart","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"nullsafe","helper":"trimStart","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "String.raw": [
-    {"relation":"equal","helper":"raw","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":false},
+    {"relation":"equal","helper":"raw","entry":"@auaust/toolkit/string","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
   "structuredClone": [
-    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"clone","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
 } as const);

@@ -84,8 +84,8 @@ export function groupByToMap(): void {}
       expect(map).toContain('  "Map.prototype.get": [');
 
       expect(map).toContain(`  "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false},
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}],"isRefined":false},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false,"isConst":false},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}],"isRefined":false,"isConst":false},
   ],`);
     },
   );
@@ -104,6 +104,24 @@ export function groupByToMap(): void {}
       await expect(sync).rejects.toThrow(
         "src/modules/array/utils/map.ts declares `@native equal Array.prototype.mpa`",
       );
+    },
+  );
+
+  it(
+    "tells helpers inferring literals as constants",
+    { timeout: 60_000 },
+    async () => {
+      const map = await syncRelations({
+        "src/modules/array/utils/awaitAll.ts": `/** @native equal Promise.all */
+export async function awaitAll<const Values extends readonly unknown[]>(values: Values): Promise<Values> { return values; }
+`,
+        "src/modules/array/utils/toPromise.ts": `/** @native equal Promise.resolve */
+export async function toPromise<Value>(value: Value): Promise<Value> { return value; }
+`,
+      });
+
+      expect(map).toMatch(/"helper":"awaitAll".*"isConst":true/u);
+      expect(map).toMatch(/"helper":"toPromise".*"isConst":false/u);
     },
   );
 

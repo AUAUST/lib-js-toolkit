@@ -7,6 +7,7 @@ import { isString } from "#modules/string/guards/isString.ts";
 import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
 import { createNativeChecker } from "#tooling/relations/operations/createNativeChecker.ts";
 import { createSourceProgram } from "#tooling/relations/operations/createSourceProgram.ts";
+import { isConst } from "#tooling/relations/utils/isConst.ts";
 import { isRefined } from "#tooling/relations/utils/isRefined.ts";
 import { listNativeTags } from "#tooling/relations/utils/listNativeTags.ts";
 import { listSignatures } from "#tooling/relations/utils/listSignatures.ts";
@@ -102,6 +103,7 @@ export async function collectRelations(
             isRefined: (
               covered === undefined || isRefined(checker, type, covered)
             ),
+            isConst: covered === undefined || isConst(type, covered),
           };
         });
       });

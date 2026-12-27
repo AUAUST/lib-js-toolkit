@@ -535,3 +535,8 @@ entries:
     tried: pnpm exec tsc on copies of consumers, counting its errors
     stopped: pnpm refused before running tsc, so no error was counted; ran the binary through node
     created: 2026-12-27T13:18:10Z
+  - id: FR-0423e6
+    subject: eslint binary refuses TypeScript config
+    tried: eslint run directly in a consumer copy, for JSON output
+    stopped: asked for jiti; --flag unstable_native_nodejs_ts_config passed it
+    created: 2026-12-27T13:45:25Z

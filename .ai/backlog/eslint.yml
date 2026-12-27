@@ -63,3 +63,15 @@ entries:
     related:
       - BL-2a8204
     created: 2026-12-27T13:20:29Z
+  - id: BL-9f6b8f
+    title: Autofixing a project on first adoption is slow and stops before every fix is written
+    sites:
+      - src/extensions/eslint/internals/replaceCode.ts
+      - src/extensions/eslint/internals/editImports.ts
+    why: A fix adding an import spans from the imports to the call, so each pass over a file mostly brings one new helper; ESLint stops after ten passes and types are computed anew for each
+    want: A file is fully fixed in few passes
+    facts:
+      - Autofixing engrenage took 4,501 passes over 2,643 files and left 9 autofixes, metalbrain 2,600 over 1,334 and left 13 (crash test, 2026-12-27)
+    leads:
+      - Running the fix again writes what is left (probe files, 2026-12-27)
+    created: 2026-12-27T13:43:42Z
