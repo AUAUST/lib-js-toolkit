@@ -33,6 +33,7 @@ eslint:
   purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
   entries:
     - BL-864b95
+    - BL-fbb8f0
 issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:

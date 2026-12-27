@@ -4,4 +4,6 @@
 export type HandwrittenRule =
   | "no-redundant-to-promise"
   | "no-verbose-composition"
-  | "prefer-sleep";
+  | "prefer-is-error"
+  | "prefer-sleep"
+  | "prefer-type-guard";

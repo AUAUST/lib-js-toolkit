@@ -250,10 +250,11 @@ describe("toolkitPlugin", () => {
       expect(preferences.rules).not.toHaveProperty(rule);
     }
 
-    expect(preferences.rules).toHaveProperty(
-      "toolkit/prefer-sleep" satisfies keyof Rules,
-      "error",
-    );
+    expect(preferences.rules).toMatchObject({
+      "toolkit/prefer-is-error": "error",
+      "toolkit/prefer-sleep": "error",
+      "toolkit/prefer-type-guard": "error",
+    } satisfies Rules);
   });
 
   describe("preferences-type-checked", () => {
@@ -685,6 +686,78 @@ class Own { map(fn: () => void) {} }
       `${resolving}isCallable(x) ? call(x) : y;`,
       `${resolving}isCallable(x) ? call(x, a) : x;`,
       "const empty = (x) => !x;\n!empty(x);",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("prefer-type-guard", () => {
+    const from = (name: string) => {
+      return `import { ${name} } from "@auaust/toolkit/guard";\n\n`;
+    };
+
+    const declared = "let x, a;\n";
+
+    test.each([
+      ['typeof a.b === "string"', "isString(a.b)", "isString"],
+      ['"string" === typeof x', "isString(x)", "isString"],
+      ['typeof x !== "number"', "!isNumber(x)", "isNumber"],
+      ['typeof x != "bigint"', "!isBigInt(x)", "isBigInt"],
+      ['typeof (x, a) == "undefined"', "isUndefined((x, a))", "isUndefined"],
+    ])("fixes %j", (code, fixed, name) => {
+      expect(fix(`${declared}${code}`)).toBe(
+        `${from(name)}${declared}${fixed}`,
+      );
+    });
+
+    it("reads the arguments of a function as no global", () => {
+      const code = (test: string) => `function f() { return ${test}; }`;
+
+      expect(fix(code('typeof arguments[0] === "symbol"'))).toBe(
+        `${from("isSymbol")}${code("isSymbol(arguments[0])")}`,
+      );
+    });
+
+    test.each([
+      ['typeof x === "function"', "isFunction(x)", "isFunction"],
+      ['typeof /* why */ x === "boolean"', "isBoolean(x)", "isBoolean"],
+    ])("only suggests a replacement for %j", (code, suggested, name) => {
+      expect(fix(`${declared}${code}`)).toBe(`${declared}${code}`);
+
+      expect(suggest(`${declared}${code}`)).toEqual([
+        `${from(name)}${declared}${suggested}`,
+      ]);
+    });
+
+    test.each([
+      'typeof window === "undefined"',
+      'typeof Error.isError === "function"',
+      'typeof globalThis.x === "string"',
+      'typeof (globalThis as any)?.[x] === "string"',
+      'declare const flag: boolean; typeof flag === "undefined"',
+      'typeof x === "object"',
+      "typeof x === y",
+      'typeof x > "string"',
+    ])("reports nothing for %j", (code) => {
+      expect(verify(`${declared}${code}`)).toEqual([]);
+    });
+  });
+
+  describe("prefer-is-error", () => {
+    it("only suggests `isError`", () => {
+      const code = "(a ?? b) instanceof Error;";
+
+      expect(fix(code)).toBe(code);
+
+      expect(suggest(code)).toEqual([
+        'import { isError } from "@auaust/toolkit/error";\n\nisError((a ?? b));',
+      ]);
+    });
+
+    test.each([
+      "x instanceof TypeError",
+      "class Error {}\nx instanceof Error",
+      "Error in x",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });

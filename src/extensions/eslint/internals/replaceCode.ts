@@ -51,7 +51,7 @@ export function replaceCode(
       ]
     : [];
 
-  const all = [...edits, ...imports, ...bounds].map((edit) => {
+  const all = [...imports, ...edits, ...bounds].map((edit) => {
     return separate(sourceCode, edit);
   });
 

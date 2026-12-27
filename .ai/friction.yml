@@ -23,6 +23,7 @@ taps:
   - {id: FR-1390fe, at: 2026-12-27T04:46:21Z, note: reading an issue with gh}
   - {id: FR-89c555, at: 2026-12-27T04:51:10Z, note: Word cap on numbered issue entries}
   - {id: FR-1390fe, at: 2026-12-27T05:10:10Z, note: gh issue view refused by hook}
+  - {id: FR-484abe, at: 2026-12-27T05:21:18Z, note: Unquoted glob in a grep option under zsh}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -494,3 +495,8 @@ entries:
     tried: one worker brief with 14 Issue lines, as the walk asks, three times
     stopped: secondary rate limit from the parallel checks, though each issue checked alone passes; briefed five issues instead
     created: 2026-12-27T04:59:19Z
+  - id: FR-ca0039
+    subject: engrenage sync needing an import alias it generates
+    tried: pnpm engrenage sync after adding an index.ts the toolkit relations extension imports
+    stopped: the extension failed to load before the alias was written; added the package.json imports line by hand, then synced
+    created: 2026-12-27T05:18:28Z

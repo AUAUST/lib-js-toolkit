@@ -3,8 +3,7 @@ import type { Rule, SourceCode } from "eslint";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
-import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { attempt } from "#modules/function/utils/attempt.ts";
 import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
@@ -158,11 +157,18 @@ export const preferSleep: Rule.RuleModule = {
 
         const { delay } = timer;
 
-        const replacement = replaceWithHelper(
-          sourceCode,
+        const typeArguments = readTypeArguments(sourceCode, node);
+
+        reportHelper(context, {
           node,
-          sleep,
-          (name) => {
+          helper: sleep,
+          messageId: "timer",
+          offerId: "sleep",
+          isDropIn: (
+            isAccepted(delay) &&
+            (typeArguments === undefined || typeArguments === "<void>")
+          ),
+          write(name) {
             return delay
               ? replaceAround(
                   sourceCode,
@@ -173,35 +179,7 @@ export const preferSleep: Rule.RuleModule = {
                 )
               : [{ range: sourceCode.getRange(node), text: `${name}(0)` }];
           },
-        );
-
-        const typeArguments = readTypeArguments(sourceCode, node);
-
-        const isDropIn = (
-          isAccepted(delay) &&
-          (typeArguments === undefined || typeArguments === "<void>")
-        );
-
-        const data = { ...sleep };
-
-        reportReplacement(
-          context,
-          {
-            node,
-            messageId: "timer",
-            data,
-          },
-          replacement
-            ? [
-                {
-                  ...replacement,
-                  isDropIn,
-                  messageId: "sleep",
-                  data,
-                },
-              ]
-            : [],
-        );
+        });
       },
     };
   },

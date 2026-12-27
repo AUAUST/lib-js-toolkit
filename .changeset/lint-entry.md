@@ -7,3 +7,5 @@
 - Add the lint rule `prefer-sleep`, in the `preferences` pack of `@auaust/toolkit/eslint`, replacing a promise that only waits for `setTimeout` with `sleep`
 - Add the lint rule `no-redundant-to-promise`, in a new `recommended` pack of `@auaust/toolkit/eslint`, removing `toPromise` from a value awaited at once
 - Add the lint rule `no-verbose-composition`, in the `recommended` pack of `@auaust/toolkit/eslint`, replacing helpers combined into what a single one names, as `attempt(f).result` with `tryCall(f)` or `!empty(x)` with `filled(x)`
+- Add the lint rule `prefer-type-guard`, in the `preferences` pack of `@auaust/toolkit/eslint`, replacing `typeof` tests with guards, as `typeof x === "string"` with `isString(x)`
+- Add the lint rule `prefer-is-error`, in the `preferences` pack of `@auaust/toolkit/eslint`, suggesting `isError(x)` instead of `x instanceof Error`

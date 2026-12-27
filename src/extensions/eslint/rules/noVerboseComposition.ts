@@ -5,8 +5,7 @@ import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts
 import { isCalledAsMethod } from "#extensions/eslint/internals/isCalledAsMethod.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
-import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import type { Helper, NodeOf } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
@@ -113,13 +112,14 @@ export const noVerboseComposition: Rule.RuleModule = {
     function report(composition: Composition): void {
       const { node, kept, single, messageId, isDropIn } = composition;
       const { callee } = composition.call as Call;
-      const data = { ...single };
 
-      const replacement = replaceWithHelper(
-        sourceCode,
+      reportHelper(context, {
         node,
-        single,
-        (name) => {
+        helper: single,
+        messageId: "composition",
+        offerId: messageId,
+        isDropIn,
+        write(name) {
           return [
             { range: sourceCode.getRange(callee), text: name },
             ...replaceAround(
@@ -131,26 +131,7 @@ export const noVerboseComposition: Rule.RuleModule = {
             ),
           ];
         },
-      );
-
-      reportReplacement(
-        context,
-        {
-          node,
-          messageId: "composition",
-          data,
-        },
-        replacement
-          ? [
-              {
-                ...replacement,
-                isDropIn,
-                messageId,
-                data,
-              },
-            ]
-          : [],
-      );
+      });
     }
 
     return {

@@ -14,3 +14,16 @@ entries:
       questions:
         - May the lint autofix ordinary calls such as items.map(f) to a nullsafe helper where types show the receiver cannot be nullish?
     created: 2026-12-27T03:29:36Z
+  - id: BL-fbb8f0
+    title: Tags on instance methods are not checked against interfaces only the DOM library declares
+    sites:
+      - tooling/relations/operations/createNativeChecker.ts
+      - AUAUST/lib-js-toolkit#374
+    why: Such a tag generates without a ruling, so the rule silently misses the interface
+    want: The generation refuses it until the interface is ruled on
+    done: Before a tag on Map.prototype.get, or any method the DOM library alone declares again
+    facts:
+      - MediaKeyStatusMap declares get and Map instances fit it (TypeScript 6.0.3 lib.dom.d.ts)
+    leads:
+      - None of the 54 tagged methods gains an interface from the DOM library (probe at 2ec709fa, 2026-12-27)
+    created: 2026-12-27T05:20:45Z

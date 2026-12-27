@@ -2,7 +2,9 @@ import type { ESLint, Linter, Rule } from "eslint";
 
 import { noRedundantToPromise } from "#extensions/eslint/rules/noRedundantToPromise.ts";
 import { noVerboseComposition } from "#extensions/eslint/rules/noVerboseComposition.ts";
+import { preferIsError } from "#extensions/eslint/rules/preferIsError.ts";
 import { preferSleep } from "#extensions/eslint/rules/preferSleep.ts";
+import { preferTypeGuard } from "#extensions/eslint/rules/preferTypeGuard.ts";
 import { createMethodRule } from "#extensions/eslint/utils/createMethodRule.ts";
 import { createNativeRule } from "#extensions/eslint/utils/createNativeRule.ts";
 import { listNatives } from "#extensions/eslint/utils/listNatives.ts";
@@ -20,7 +22,9 @@ interface Pack {
 const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
   "no-redundant-to-promise": noRedundantToPromise,
   "no-verbose-composition": noVerboseComposition,
+  "prefer-is-error": preferIsError,
   "prefer-sleep": preferSleep,
+  "prefer-type-guard": preferTypeGuard,
 };
 
 const [methods, statics] = partition(listNatives(), "isMethod");
@@ -85,7 +89,12 @@ export const toolkitPlugin: ESLint.Plugin & {
       "no-redundant-to-promise",
       "no-verbose-composition",
     ]),
-    "preferences": createPack([...keys(nativeRules), "prefer-sleep"]),
+    "preferences": createPack([
+      ...keys(nativeRules),
+      "prefer-is-error",
+      "prefer-sleep",
+      "prefer-type-guard",
+    ]),
     "preferences-type-checked": createPack(keys(methodRules)),
   },
 };
