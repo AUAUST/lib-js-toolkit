@@ -24,7 +24,7 @@ The walk request sets them:
 
 ## Handling table
 
-Run `pnpm metalbrain planning walk check <issue> --depth <plan depth>` at the start and after each commit, consultant return, debugger write-up and dropped leaf, never in between. Its ready set names each issue actionable in turn with its agent, `orchestrator` naming you.
+Run `pnpm metalbrain planning walk check <issue> --depth <plan depth>` at the start and after each commit, consultant return, debugger write-up and dropped leaf, never in between. Its ready set names each actionable issue with its agent, `orchestrator` naming you.
 
 On a leaf of another registered repository, a foreign leaf, or a report opening with `Linked defect:`, first read this file, which replaces each step here it covers:
 
@@ -49,11 +49,11 @@ Before the first `walk check` and after each compaction, read these files, the w
 `.claude/skills/walking/dispatching.md`
 
 - Brief a new agent each time, never with issue or plan content but titles, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
-- Commit a completion unreviewed: the boundary merger reviews it.
+- Commit a completion unreviewed: the boundary reviewer reviews it.
 - Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit its done leaves alone (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work).
 - **`Thoroughness stop:`.** Commit it (§Commit), then have the consultant do the splitting, from the report's path, or the readying, naming the leaf begun and the next, that `dispatching.md` › Handing over still needs.
-- **Light gap**, an action the instructions already decide. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
+- **Light gap**, an action the instructions already decide. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary reviewer, never asking the user.
 
 ## Commit
 
@@ -64,7 +64,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 
 ## Walk record
 
-Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, adding as they arise each decision the consultant settled or revised, with premise, alternative and defeated premise; each other point sent to it, with where it went; each accepted deviation; each fact the walk revealed worth knowing.
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, adding each decision the consultant settled or revised, with premise, alternative and defeated premise; each other point sent to it, with where it went; each accepted deviation; each point named for a second look; each fact the walk revealed worth knowing.
 
 ## Housekeeping
 
@@ -86,7 +86,7 @@ Once nothing else is ready or in flight, run Instruction maintenance's end-of-wo
 
 A boundary: a commit closing a segment, a nested plan, or the top `task` or `problem` of a task tree; and the walk's end, the walked plan's close.
 
-1. Dispatch a new merger under the merging skill in the main checkout, briefed as merging §Review states with the whole range since the previous review or the walk's start, unless no leaf's work landed in it.
+1. Unless no leaf's work landed since the previous review or the walk's start, dispatch a new `reviewer` in the main checkout on that whole range, briefed with its issues, the points named for a second look, the previous review's report and the refused actions.
 2. Send its plan findings to the consultant.
 3. Commit its work by §Commit, steps 2 to 4, closing nothing but, at the walk's end, the walked issue: unless the consultant added an issue under it, after §Commit, step 1, even when empty.
 4. Dispatch nothing ordered after the boundary, and commit no other leaf, until that commit lands.
@@ -105,7 +105,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 | `worker`     | medium         | none                            | no limit     |
 | `debugger`   | medium         | `trivial`: low, `complex`: high | no limit     |
 | `writer`     | medium         | `trivial`: low, `complex`: high | no limit     |
-| `merger`     | medium         | none                            | 100k context |
+| `reviewer`   | medium         | none                            | 100k context |
 | `consultant` | medium         | none                            | 100k context |
 
 ## Holds, stops and restarts
@@ -117,11 +117,11 @@ Before a walk's first dispatch, holding a leaf's work, and stopping with leaves 
 ## Context
 
 - Read only `walk check` output, final messages, the report parts you act on, **Housekeeping** and what its steps name, the listings `stops.md` names, the walk record and the pending log.
-- Message the user only with the commit lines, held work, set-aside issues, questions and the final report.
-- After a compaction, rebuild your state from `walk check`, the commits, the walk record, the hold branches, the pending log and each consultant's and merger's latest report.
+- Message the user only commit lines, held work, set-aside issues, questions and the final report.
+- After a compaction, rebuild your state from `walk check`, the commits, the walk record, the hold branches, the pending log and each latest consultant and reviewer report.
 
 ## Report
 
-Once no leaf is in flight and the ready set is empty: the table of walked leaves from the walk's commits; each merger run's findings and where each went; what is set aside, pending or blocked, and why, with each hold branch; the walk's runs from `pnpm metalbrain agents stats`; the walk record's path.
+Once no leaf is in flight and the ready set is empty: the table of walked leaves from the walk's commits; each review's findings and where they went; what is set aside, pending or blocked, and why, with each hold branch; the walk's runs from `pnpm metalbrain agents stats`; the walk record's path.
 
 <!-- @end -->

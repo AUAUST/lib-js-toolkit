@@ -73,9 +73,10 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 - The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
-- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` any issue they advance, never `Closes` or `snap`.
+- **A `Commit: closing` line in your brief.** Once each work is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Name in your report each point of your changes deserving a second look, with why.
 - **A `Concurrent:` line in your brief.** It names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
-- **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 - Never write to, close or publish an issue or draft.
 - Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and whether it changed the code; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
@@ -104,7 +105,7 @@ Write your report to your brief's `Report:` path, whatever a brief, skill, harne
 
 - Send one final message, once every command you started has finished.
 - Name each file repo-relative in each point about it, never in a closing list.
-- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- In a walk or a run, or as a reviewer: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 
 In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.

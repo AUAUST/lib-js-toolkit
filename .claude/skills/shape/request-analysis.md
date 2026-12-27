@@ -11,6 +11,8 @@ Before acting on a request, suggestion or described fix:
 5. **Reach.** Everything the ideal would alter.
 6. **Step.** Adopt the step Analysis sets, within what the request asks and sized to its use: a weighing or a text alone; code run once and discarded, a script outside the tree checked only for that run. Raise work outgrowing its use or reaching past your picture under the decision protocol, whoever asked. Record what the step leaves of the ideal where the agent-records and Backlog rules route it.
 
-As a main session, before planning work in another registered repository's checkout, read `.claude/skills/shape/foreign-checkouts.md`, or the copy your skill names.
+As a main session, hand work of another repository over as a resume prompt, unless the user cannot run a session there.
+
+Before planning work there, read `.claude/skills/shape/foreign-checkouts.md`, or the copy your skill names.
 
 <!-- @end -->

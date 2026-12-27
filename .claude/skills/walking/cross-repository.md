@@ -17,7 +17,7 @@ Before the first foreign dispatch, extending walking §Holds, stops and restarts
 
 ## Dispatch
 
-- **Start and resume.** By `foreign-checkouts.md` › Dispatch, with the brief walking §Dispatching or the merging skill's §Review sets, `--agent` `worker`, `debugger` or `merger`, and the effort walking §Agent limits gives.
+- **Start and resume.** By `foreign-checkouts.md` › Dispatch, with the brief walking §Dispatching or §Boundary reviews sets, `--agent` `worker`, `debugger` or `reviewer`, and the effort walking §Agent limits gives.
 - **Denied tools.** Each a light gap a permission refused: name it in the commit line.
 
 ## Commit
@@ -43,6 +43,6 @@ On a worker report opening with `Linked defect:`, from any leaf:
 
 ## Boundary reviews
 
-In each foreign checkout holding foreign leaves committed since its previous review or the walk's start, run walking §Boundary reviews, steps 1–3, there too: its merger dispatched through §Dispatch on that checkout's range, the commit made there.
+In each foreign checkout holding foreign leaves committed since its previous review or the walk's start, run walking §Boundary reviews, steps 1–3, there too: its reviewer dispatched through §Dispatch on that checkout's range, the commit made there.
 
 <!-- @end -->

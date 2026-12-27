@@ -10,7 +10,7 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 - **Only records uncommitted**: leave them, across turns, for your next commit; commit them alone only when you send a handoff.
 - **A question on the work pending**: leave it uncommitted, its suggested commit message in your report, unless Writing › Stop records applies.
 - Stage by path only your changes and the records, whoever wrote them, never naming the records in a commit message or report; a task whose work is the records commits like any other.
-- Backlog entries the commit gate lists as related: as a subagent, name their IDs in your report unless the commit is a checkpoint; in the main session, close each one the commit resolves and reduce each one it advances to what remains.
+- Backlog entries the commit gate lists as related: as a subagent, name their IDs in your report unless the commit is a checkpoint; in the main session, close or reduce each by what the commit settles.
 
 A message is `<type>: <summary>`, then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced; the commit gate checks this form. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and".
 

@@ -71,6 +71,14 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - **A linked repository, one used from its local checkout.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
 - **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
+## Runs
+
+A `Run:` line in your brief names a record whose limits and decisions bind you; never edit it.
+
+- The briefed entries are a start, not a boundary: within those limits, also take what shares their code or cause, defects first, and clean the code you touch, committing each settled piece before starting the next. Little to change is a valid outcome.
+- Close an entry the code proves false. Write up as an issue only a piece of work of its own, anything else as an entry.
+- Report state, never a next step: each entry closed, reduced, set aside, added or left unfinished, with why, and each change the user should know of.
+
 ## Finishing
 
 - Raise questions batched, with your diagnosis so far.
@@ -78,9 +86,10 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Remove the backlog entries and debt markers your fix resolves.
 - Report **Fixed**, alone counting as done, with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong.
 
-- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` any issue they advance, never `Closes` or `snap`.
+- **A `Commit: closing` line in your brief.** Once each work is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Name in your report each point of your changes deserving a second look, with why.
 - **A `Concurrent:` line in your brief.** It names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
-- **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 ## As a dispatched agent
 
@@ -106,7 +115,7 @@ Write your report to your brief's `Report:` path, whatever a brief, skill, harne
 
 - Send one final message, once every command you started has finished.
 - Name each file repo-relative in each point about it, never in a closing list.
-- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- In a walk or a run, or as a reviewer: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 
 In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.

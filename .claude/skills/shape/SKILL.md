@@ -64,7 +64,7 @@ Keep your context for the discussion and its decisions. Read yourself only the d
 - Run a gatherer on the smallest, fastest model your runtime lets you pass, and an analyser read-only at low or medium effort; either at high effort only on the user's request.
 - For each new topic, read the backlog categories covering it and have a gatherer locate the agent records on its subject, before weighing which it eases, worsens or takes up.
 - A gatherer's report missing what you asked: dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
-- **A commit of yours closing a boundary, as the walking skill's §Boundary reviews defines it.** Dispatch a merger unasked, briefed as that section's step 1 states, with the range since the previous review run or the plan's start, never a commit list.
+- **A commit of yours closing a boundary, as the walking skill's §Boundary reviews defines it.** Dispatch a reviewer unasked, briefed as that section's step 1 states, with the range since the previous review run or the plan's start, never a commit list.
 
 ## Dispatching
 
@@ -80,7 +80,7 @@ Before the first dispatch of an agent changing files, and after each compaction,
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when it is among your own edits (§Agents); otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold the work it stopped (§Holding) and bring its findings into the discussion.
 
-For work in another registered repository, once the user confirmed the location under Analysis, read this file too:
+For work in another registered repository you dispatch from here, read this file too:
 
 `.claude/skills/shape/foreign-checkouts.md`
 

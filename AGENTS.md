@@ -203,11 +203,12 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 
 ## Backlog
 
-Record out-of-scope findings and user-deferred work in the shared backlog through the `pnpm metalbrain backlog` commands: a finding outside your task that no agent record holds at once, named in your report; read-only, name it in your report for your caller to record.
+Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog`, naming it in your report; read-only, only name it, for your caller to record.
 
-- **Category.** The one owning the dependency family or project subsystem that must change, one per tool, never per vendor or integration, local conventions and linting under `coding-style`; when none owns it, create one naming the product or behavior it owns.
+- **Category.** The one owning the dependency family or project subsystem that must change, one per tool, never per vendor or integration, local conventions and linting under `coding-style`; when none does, create one naming the product or behavior it owns.
 - **Entry.** Title: the problem or need, exactly; at most three values across `--why`, `--want` and `--done`, none restating the title. For an instruction change, only what Writing sets, as an issue when it needs more.
-- **Closing.** Once resolved, obsolete or fully tracked by a GitHub issue; one an issue tracks in part: reduce it to what the issue leaves, linking it.
+- **Setting aside.** State on the entry the questions the user must answer, or what else it waits on and why, with the commit you read its code at, if you did. Relate entries to weigh together.
+- **Closing.** Once resolved, obsolete or fully tracked by a GitHub issue; reduce one tracked in part to what the issue leaves, linking it.
 - Cite an entry by its ID, only within this repository.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/auaust-libraries.md -->

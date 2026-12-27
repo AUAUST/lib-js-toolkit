@@ -2,7 +2,7 @@
 
 # Review
 
-Review a diff, from its agent's dispatch base to its tree, or a merger's files as they stand, against the specification of each issue or draft it delivers, otherwise its brief. A finding when:
+Review a diff, from its agent's dispatch base to its tree, or a reviewer's files as they stand, against the specification of each issue or draft it delivers, otherwise its brief. A finding when:
 
 - **Done when.** A **Done when** clause, or the outcome the brief states, does not hold.
 - **Contracts.** The code departs from a **Decision** the issue or its plan states, or from a contract the issue's **Provides** or a plan's Model section above it states.

@@ -139,7 +139,7 @@ Write your report to your brief's `Report:` path, whatever a brief, skill, harne
 
 - Send one final message, once every command you started has finished.
 - Name each file repo-relative in each point about it, never in a closing list.
-- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- In a walk or a run, or as a reviewer: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 
 In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.

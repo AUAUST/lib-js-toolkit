@@ -415,3 +415,13 @@ entries:
     tried: metalbrain:rename then sync, as the engrenage 0.33.0 note orders
     stopped: planning sheet said to run metalbrain github fetch, which the note omits; ran it and synced again
     created: 2026-12-25T22:47:45Z
+  - id: FR-3959b4
+    subject: renamed agent and skill not installed by sync
+    tried: rename merger word caps to reviewer, then sync, as the metalbrain 0.3.0 note orders
+    stopped: sync deleted merger and the renamed caps, never creating reviewer; ran agents skills add reviewing, restored the caps, synced again
+    created: 2026-12-27T01:18:12Z
+  - id: FR-ecaeec
+    subject: metalbrain help output too long
+    tried: metalbrain --help and agents --help to find how to install a skill
+    stopped: each prints the full contract of every command; searched the saved output
+    created: 2026-12-27T01:18:13Z

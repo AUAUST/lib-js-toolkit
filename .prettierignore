@@ -32,6 +32,9 @@ bun.lockb
 # Agent stats
 /.ai/stats
 
+# GitHub snapshot
+/.config/metalbrain/github.json
+
 # Agent records
 /.ai/backlog/*.yml
 /.ai/friction.yml
@@ -45,9 +48,6 @@ bun.lockb
 /.claude/rules/project-map/**/*.md
 /.claude/rules/planning-sheet.md
 /.claude/rules/planning-sheet/**/*.md
-
-# GitHub snapshot
-/.config/metalbrain/github.json
 
 # pnpm
 /pnpm-lock.yaml

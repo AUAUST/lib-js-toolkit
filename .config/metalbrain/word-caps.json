@@ -3,8 +3,8 @@
   "agent:consultant": 381,
   "agent:debugger": 406,
   "agent:gatherer": 381,
-  "agent:merger": 406,
   "agent:planner": 381,
+  "agent:reviewer": 406,
   "agent:worker": 406,
   "agent:writer": 381,
   "main": 381,
@@ -18,8 +18,8 @@
   "skill:gathering": 381,
   "skill:implement": 406,
   "skill:instruction-writing": 381,
-  "skill:merging": 406,
   "skill:planning": 381,
+  "skill:reviewing": 406,
   "skill:shape": 381,
   "skill:walking": 381
 }

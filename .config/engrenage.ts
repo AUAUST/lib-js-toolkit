@@ -54,6 +54,22 @@ export default defineConfig({
     preferred: ["claude"],
     attribution: false,
   },
+  github: {
+    repositories: {
+      engrenage: {
+        repository: "AUAUST/lib-js-engrenage",
+        visibility: "public",
+      },
+      metalbrain: {
+        repository: "AUAUST/lib-js-metalbrain",
+        visibility: "public",
+      },
+      toolkit: {
+        repository: "AUAUST/lib-js-toolkit",
+        visibility: "public",
+      },
+    },
+  },
   define: {
     values({ packageJson: { name, version, license } }) {
       return {
