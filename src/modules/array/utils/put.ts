@@ -7,7 +7,7 @@ import type { Maybe } from "#types";
  *
  * @throws {RangeError} when the index falls outside the array.
  * @pure
- * @native equal Array.prototype.with
+ * @native nullsafe Array.prototype.with
  */
 export function put<Items extends readonly unknown[]>(
   array: Items,

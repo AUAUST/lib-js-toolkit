@@ -9,7 +9,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @pure
- * @native equal Array.prototype.flat
+ * @native nullsafe Array.prototype.flat
  */
 export function flat<
   Items extends readonly unknown[],

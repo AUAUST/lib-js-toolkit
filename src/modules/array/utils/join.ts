@@ -8,7 +8,7 @@ import type { Joined, Maybe } from "#types";
  * `undefined`.
  *
  * @pure
- * @native equal Array.prototype.join
+ * @native nullsafe Array.prototype.join
  */
 export function join<
   const Items extends readonly unknown[],

@@ -17,6 +17,7 @@ import type {
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * mapper is neither a function nor a property key.
  * @pure
+ * @native nullsafe Array.prototype.map
  */
 export function map<Items extends readonly unknown[], Output>(
   iterable: Items,

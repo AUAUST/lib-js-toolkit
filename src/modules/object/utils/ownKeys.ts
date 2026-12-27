@@ -5,6 +5,7 @@ import { isContainer } from "#modules/guard/guards/isContainer.ts";
  * primitive has none.
  *
  * @pure
+ * @native equal Reflect.ownKeys
  */
 export function ownKeys<Target extends {}>(target: Target): (keyof Target)[] {
   return isContainer(target)

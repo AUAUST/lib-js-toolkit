@@ -14,6 +14,7 @@ import type {
  *
  * @throws {TypeError} when `callback` is not callable.
  * @pure
+ * @native equal Reflect.apply
  */
 export function applyWith<Target extends Callee<any, readonly []>>(
   callback: Target,

@@ -5,7 +5,7 @@ import type { Maybe } from "#types";
  * nullish string returns `undefined`.
  *
  * @pure
- * @native equal String.prototype.includes
+ * @native nullsafe String.prototype.includes
  */
 export function includes(
   string: string,

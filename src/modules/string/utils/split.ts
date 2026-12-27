@@ -6,7 +6,7 @@ import type { Maybe, Split } from "#types";
  * returns the tuple of its parts. A nullish string returns `undefined`.
  *
  * @pure
- * @native equal String.prototype.split
+ * @native nullsafe String.prototype.split
  */
 export function split<
   const Input extends string,

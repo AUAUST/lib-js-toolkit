@@ -1,13 +1,13 @@
 import type { LoadedConfig } from "@auaust/engrenage/extensions";
 
 import { isString } from "#modules/string/guards/isString.ts";
-import { listModules } from "#tooling/barrels";
+import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
 import { createNativeMatcher } from "#tooling/relations/operations/createNativeMatcher.ts";
 import type { Relation } from "#tooling/relations/types";
 
 /**
- * Lists the relations the `@native` tags of the modules' exports declare, by
- * native then helper, failing on a tag naming no native.
+ * Lists the relations the `@native` tags of the source declare, failing on a tag
+ * naming no native or on a function no module entry exports.
  */
 export async function collectRelations(
   config: LoadedConfig,
@@ -16,44 +16,43 @@ export async function collectRelations(
 
   const declarations = await config.resolve("declarations");
 
-  const modules = await listModules(config);
+  const locateExport = await createExportLocator(config);
 
   const isNative = createNativeMatcher();
 
+  const files = await filesystem.glob("src/**/*.ts");
+
   const relations = await Promise.all(
-    modules.map(async ({ name, path }) => {
-      const files = await filesystem.glob(`${path}/**/*.ts`);
+    files.map(async (file) => {
+      const exports = await declarations.of(file);
 
-      const declared = await Promise.all(
-        files.map(async (file) => {
-          const exports = await declarations.of(file);
+      return exports.flatMap((exported) => {
+        return exported.tags.flatMap((tag) => {
+          if (tag.name !== "native" || !isString(tag.value)) {
+            return [];
+          }
 
-          return exports.flatMap((exported) => {
-            return exported.tags.flatMap((tag) => {
-              if (tag.name !== "native" || !isString(tag.value)) {
-                return [];
-              }
+          const [relation = "", native = ""] = tag.value.split(" ");
+          const declaration = `${file} declares \`@native ${tag.value}\` on ${exported.name}`;
 
-              const [relation = "", native = ""] = tag.value.split(" ");
+          if (!isNative(native)) {
+            throw new Error(`${declaration}, but no native is named ${native}`);
+          }
 
-              if (!isNative(native)) {
-                throw new Error(
-                  `${file} declares \`@native ${tag.value}\` on ${exported.name}, but no native is named ${native}`,
-                );
-              }
+          const module = locateExport(file);
 
-              return {
-                native,
-                relation,
-                helper: exported.name,
-                module: name,
-              };
-            });
-          });
-        }),
-      );
+          if (module === undefined) {
+            throw new Error(`${declaration}, which no module entry exports`);
+          }
 
-      return declared.flat();
+          return {
+            native,
+            relation,
+            helper: exported.name,
+            module: module.name,
+          };
+        });
+      });
     }),
   );
 

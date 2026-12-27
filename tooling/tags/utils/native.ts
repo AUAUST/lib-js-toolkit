@@ -3,8 +3,17 @@ import { createTagPreset } from "@auaust/engrenage/docs";
 import { createPatternSchema } from "#tooling/tags/utils/createPatternSchema.ts";
 
 /**
- * Declares `@native`: the builtin a helper relates to, as `equal`, `nullsafe` or
- * `variant` then the builtin's dotted global path.
+ * Declares `@native`: the builtin a helper relates to, as a modifier then the
+ * builtin's dotted global path.
+ *
+ * - `equal`: the helper gives the same result, errors and effects.
+ * - `nullsafe`: as `equal`, and a nullish input gives `undefined`.
+ * - `variant`: anything differs.
+ *
+ * A modifier claims this only for calls the builtin's types accept and whose
+ * arguments the helper's parameters take; a callback fits when it takes no more
+ * arguments than the helper passes it. Inputs only the helper accepts leave
+ * the modifier unchanged.
  */
 export const native = createTagPreset({
   name: "native",

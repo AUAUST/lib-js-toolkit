@@ -17,7 +17,7 @@ type FlattenedMember<Value> = Value extends readonly (infer Item)[]
  * @throws {TypeError} when the iterable is a string or is not iterable, or the
  * mapper is neither a function nor a property key.
  * @pure
- * @native equal Array.prototype.flatMap
+ * @native nullsafe Array.prototype.flatMap
  */
 export function flatMap<Items extends readonly unknown[], Output>(
   iterable: Items,

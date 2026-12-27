@@ -11,7 +11,7 @@ import type { Maybe } from "#types";
  * @throws {TypeError} when the source is not iterable or the keyer is neither a
  * function nor a property key.
  * @pure
- * @native variant Map.groupBy
+ * @native nullsafe Map.groupBy
  */
 export function groupByToMap<Input, Key>(
   iterable: Iterable<Input>,

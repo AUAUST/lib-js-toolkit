@@ -9,7 +9,7 @@ import type { Maybe } from "#types";
  * array returns `undefined`.
  *
  * @confined
- * @native variant Array.prototype.sort
+ * @native nullsafe Array.prototype.sort
  */
 export function sort<Item>(
   array: Item[],

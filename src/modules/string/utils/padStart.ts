@@ -6,7 +6,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @pure
- * @native equal String.prototype.padStart
+ * @native nullsafe String.prototype.padStart
  */
 export function padStart(
   string: string,

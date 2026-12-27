@@ -6,7 +6,7 @@ import type { Maybe } from "#types";
  * Returns the same array. A nullish array returns `undefined`.
  *
  * @confined
- * @native equal Array.prototype.fill
+ * @native nullsafe Array.prototype.fill
  */
 export function fill<Item>(
   array: Item[],

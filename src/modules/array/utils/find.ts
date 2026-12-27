@@ -11,7 +11,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
  * @pure
- * @native equal Array.prototype.find
+ * @native nullsafe Array.prototype.find
  */
 export function find<
   Items extends readonly unknown[],

@@ -3,6 +3,7 @@
  * predictability does not matter.
  *
  * @observing
+ * @native equal Math.random
  */
 export function insecureRandom(): number {
   return Math.random();

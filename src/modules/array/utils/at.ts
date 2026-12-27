@@ -6,7 +6,7 @@ import type { Maybe } from "#types";
  * as with `Array.prototype.at`. A nullish array returns `undefined`.
  *
  * @pure
- * @native equal Array.prototype.at
+ * @native nullsafe Array.prototype.at
  */
 export function at<Items extends readonly unknown[]>(
   array: Maybe<Items>,

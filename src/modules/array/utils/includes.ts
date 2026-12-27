@@ -6,7 +6,7 @@ import type { Maybe } from "#types";
  * with `Array.prototype.includes`. A nullish array returns `undefined`.
  *
  * @pure
- * @native equal Array.prototype.includes
+ * @native nullsafe Array.prototype.includes
  */
 export function includes<Items extends readonly unknown[]>(
   array: Items,

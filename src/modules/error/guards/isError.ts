@@ -7,7 +7,7 @@ import { getTag } from "#modules/object/utils/getTag.ts";
  * it reads the `"Error"` tag, which `Symbol.toStringTag` can spoof.
  *
  * @pure
- * @native variant Error.isError
+ * @native equal Error.isError
  */
 export const isError = (
   /* @__PURE__ */ Reflect.get(Error, "isError") ?? isTaggedError

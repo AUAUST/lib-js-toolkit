@@ -14,92 +14,98 @@ export const relations = freeze({
     {"relation":"equal","helper":"isArray","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.at": [
-    {"relation":"equal","helper":"at","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.concat": [
-    {"relation":"equal","helper":"concat","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.every": [
-    {"relation":"equal","helper":"every","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.fill": [
-    {"relation":"equal","helper":"fill","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"fill","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.filter": [
-    {"relation":"equal","helper":"filter","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"filter","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.find": [
-    {"relation":"equal","helper":"find","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.findIndex": [
-    {"relation":"equal","helper":"findIndex","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findIndex","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.findLast": [
-    {"relation":"equal","helper":"findLast","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findLast","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.findLastIndex": [
-    {"relation":"equal","helper":"findLastIndex","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"findLastIndex","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.flat": [
-    {"relation":"equal","helper":"flat","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"flat","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.flatMap": [
-    {"relation":"equal","helper":"flatMap","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"flatMap","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.forEach": [
-    {"relation":"equal","helper":"forEach","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"forEach","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.includes": [
-    {"relation":"equal","helper":"includes","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.indexOf": [
     {"relation":"variant","helper":"indexOf","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.join": [
-    {"relation":"equal","helper":"join","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"join","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.keys": [
-    {"relation":"equal","helper":"keys","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"keys","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.lastIndexOf": [
     {"relation":"variant","helper":"lastIndexOf","entry":"@auaust/toolkit/array"},
   ],
+  "Array.prototype.map": [
+    {"relation":"nullsafe","helper":"map","entry":"@auaust/toolkit/array"},
+  ],
   "Array.prototype.reverse": [
-    {"relation":"equal","helper":"reverse","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"reverse","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.some": [
-    {"relation":"equal","helper":"some","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.sort": [
-    {"relation":"variant","helper":"sort","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"sort","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.toReversed": [
-    {"relation":"variant","helper":"toReversed","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"toReversed","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.toSorted": [
-    {"relation":"variant","helper":"toSorted","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"toSorted","entry":"@auaust/toolkit/array"},
   ],
   "Array.prototype.with": [
-    {"relation":"equal","helper":"put","entry":"@auaust/toolkit/array"},
+    {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array"},
   ],
   "Error.isError": [
-    {"relation":"variant","helper":"isError","entry":"@auaust/toolkit/error"},
+    {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error"},
+  ],
+  "Function.prototype.call": [
+    {"relation":"equal","helper":"callWith","entry":"@auaust/toolkit/function"},
   ],
   "Iterator.prototype.every": [
-    {"relation":"variant","helper":"every","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable"},
   ],
   "Iterator.prototype.find": [
-    {"relation":"variant","helper":"find","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable"},
   ],
   "Iterator.prototype.map": [
     {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable"},
   ],
   "Iterator.prototype.some": [
-    {"relation":"variant","helper":"some","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"some","entry":"@auaust/toolkit/iterable"},
   ],
   "Map.groupBy": [
     {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/array"},
-    {"relation":"variant","helper":"groupByToMap","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"groupByToMap","entry":"@auaust/toolkit/iterable"},
   ],
   "Math.abs": [
     {"relation":"equal","helper":"abs","entry":"@auaust/toolkit/math"},
@@ -179,6 +185,9 @@ export const relations = freeze({
   "Math.pow": [
     {"relation":"equal","helper":"pow","entry":"@auaust/toolkit/math"},
   ],
+  "Math.random": [
+    {"relation":"equal","helper":"insecureRandom","entry":"@auaust/toolkit/random"},
+  ],
   "Math.round": [
     {"relation":"equal","helper":"round","entry":"@auaust/toolkit/math"},
   ],
@@ -202,6 +211,9 @@ export const relations = freeze({
   ],
   "Math.trunc": [
     {"relation":"equal","helper":"trunc","entry":"@auaust/toolkit/math"},
+  ],
+  "Number": [
+    {"relation":"equal","helper":"toNumber","entry":"@auaust/toolkit/number"},
   ],
   "Number.isFinite": [
     {"relation":"equal","helper":"isFinite","entry":"@auaust/toolkit/number"},
@@ -228,7 +240,7 @@ export const relations = freeze({
     {"relation":"equal","helper":"toPrecision","entry":"@auaust/toolkit/number"},
   ],
   "Object": [
-    {"relation":"variant","helper":"toObject","entry":"@auaust/toolkit/object"},
+    {"relation":"equal","helper":"toObject","entry":"@auaust/toolkit/object"},
   ],
   "Object.assign": [
     {"relation":"variant","helper":"merge","entry":"@auaust/toolkit/merger"},
@@ -256,9 +268,18 @@ export const relations = freeze({
   "Object.getOwnPropertyDescriptor": [
     {"relation":"equal","helper":"ownDescriptor","entry":"@auaust/toolkit/object"},
   ],
+  "Object.getOwnPropertyNames": [
+    {"relation":"variant","helper":"ownNames","entry":"@auaust/toolkit/object"},
+  ],
+  "Object.getOwnPropertySymbols": [
+    {"relation":"variant","helper":"ownSymbols","entry":"@auaust/toolkit/object"},
+  ],
+  "Object.getPrototypeOf": [
+    {"relation":"nullsafe","helper":"proto","entry":"@auaust/toolkit/object"},
+  ],
   "Object.groupBy": [
     {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/array"},
-    {"relation":"variant","helper":"groupBy","entry":"@auaust/toolkit/iterable"},
+    {"relation":"nullsafe","helper":"groupBy","entry":"@auaust/toolkit/iterable"},
   ],
   "Object.hasOwn": [
     {"relation":"equal","helper":"hasOwn","entry":"@auaust/toolkit/object"},
@@ -284,6 +305,9 @@ export const relations = freeze({
   "Object.prototype.propertyIsEnumerable": [
     {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object"},
   ],
+  "Object.prototype.toString": [
+    {"relation":"variant","helper":"getTag","entry":"@auaust/toolkit/object"},
+  ],
   "Object.seal": [
     {"relation":"equal","helper":"seal","entry":"@auaust/toolkit/object"},
   ],
@@ -291,7 +315,7 @@ export const relations = freeze({
     {"relation":"equal","helper":"values","entry":"@auaust/toolkit/object"},
   ],
   "Promise.all": [
-    {"relation":"variant","helper":"awaitAll","entry":"@auaust/toolkit/async"},
+    {"relation":"equal","helper":"awaitAll","entry":"@auaust/toolkit/async"},
   ],
   "Promise.allSettled": [
     {"relation":"variant","helper":"awaitAllSettled","entry":"@auaust/toolkit/async"},
@@ -299,26 +323,32 @@ export const relations = freeze({
   "Promise.resolve": [
     {"relation":"equal","helper":"toPromise","entry":"@auaust/toolkit/async"},
   ],
+  "Reflect.apply": [
+    {"relation":"equal","helper":"applyWith","entry":"@auaust/toolkit/function"},
+  ],
+  "Reflect.ownKeys": [
+    {"relation":"equal","helper":"ownKeys","entry":"@auaust/toolkit/object"},
+  ],
   "RegExp.escape": [
     {"relation":"nullsafe","helper":"escapeRegExp","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.concat": [
-    {"relation":"variant","helper":"concat","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.endsWith": [
-    {"relation":"equal","helper":"endsWith","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"endsWith","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.includes": [
-    {"relation":"equal","helper":"includes","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"includes","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.normalize": [
     {"relation":"variant","helper":"unaccent","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.padEnd": [
-    {"relation":"equal","helper":"padEnd","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"padEnd","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.padStart": [
-    {"relation":"equal","helper":"padStart","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"padStart","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.repeat": [
     {"relation":"nullsafe","helper":"repeat","entry":"@auaust/toolkit/string"},
@@ -327,16 +357,16 @@ export const relations = freeze({
     {"relation":"variant","helper":"remove","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.split": [
-    {"relation":"equal","helper":"split","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"split","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.startsWith": [
-    {"relation":"equal","helper":"startsWith","entry":"@auaust/toolkit/string"},
+    {"relation":"nullsafe","helper":"startsWith","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.toLocaleLowerCase": [
-    {"relation":"nullsafe","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"toLocaleLowerCase","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.toLocaleUpperCase": [
-    {"relation":"nullsafe","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string"},
+    {"relation":"variant","helper":"toLocaleUpperCase","entry":"@auaust/toolkit/string"},
   ],
   "String.prototype.toLowerCase": [
     {"relation":"nullsafe","helper":"toLowerCase","entry":"@auaust/toolkit/string"},

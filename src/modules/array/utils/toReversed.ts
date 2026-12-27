@@ -9,7 +9,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @pure
- * @native variant Array.prototype.toReversed
+ * @native nullsafe Array.prototype.toReversed
  */
 export function toReversed<Items extends readonly unknown[]>(
   iterable: Items,

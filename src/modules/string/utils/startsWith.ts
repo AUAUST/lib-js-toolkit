@@ -5,7 +5,7 @@ import type { Maybe } from "#types";
  * nullish string returns `undefined`.
  *
  * @pure
- * @native equal String.prototype.startsWith
+ * @native nullsafe String.prototype.startsWith
  */
 export function startsWith(
   string: string,

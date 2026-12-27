@@ -22,7 +22,7 @@ type Spread<Values extends readonly unknown[]> = Values extends readonly [
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @pure
- * @native equal Array.prototype.concat
+ * @native nullsafe Array.prototype.concat
  */
 export function concat<
   Items extends readonly unknown[],

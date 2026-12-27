@@ -6,7 +6,7 @@ import type { Maybe } from "#types";
  * returns `undefined`.
  *
  * @confined
- * @native equal Array.prototype.reverse
+ * @native nullsafe Array.prototype.reverse
  */
 export function reverse<Item>(array: Item[]): Item[];
 export function reverse<Item>(array: Maybe<Item[]>): Item[] | undefined;

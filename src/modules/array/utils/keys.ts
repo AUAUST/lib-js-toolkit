@@ -5,7 +5,7 @@ import type { Maybe } from "#types";
  * `Array.prototype.keys`. A nullish array returns `undefined`.
  *
  * @pure
- * @native equal Array.prototype.keys
+ * @native nullsafe Array.prototype.keys
  */
 export function keys(array: readonly unknown[]): ArrayIterator<number>;
 export function keys(

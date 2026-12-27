@@ -3,6 +3,7 @@
  * none; a nullish target returns `undefined`.
  *
  * @pure
+ * @native nullsafe Object.getPrototypeOf
  */
 export function proto<Prototype = any>(target: {}): Prototype | null;
 export function proto<Prototype = any>(

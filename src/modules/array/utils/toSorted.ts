@@ -12,7 +12,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the iterable is a string or is not iterable.
  * @pure
- * @native variant Array.prototype.toSorted
+ * @native nullsafe Array.prototype.toSorted
  */
 export function toSorted<Items extends readonly unknown[]>(
   iterable: Items,

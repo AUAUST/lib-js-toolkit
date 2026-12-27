@@ -11,7 +11,7 @@ const run = promisify(execFile);
 const root = resolve(import.meta.dirname, "../../..");
 
 const config = `import { defineConfig } from "@auaust/engrenage/config";
-import { entry, index, utils } from "@auaust/engrenage/roles";
+import { entry, index, role, utils } from "@auaust/engrenage/roles";
 import { createRelationsExtension } from ${JSON.stringify(join(root, "tooling/relations/index.ts"))};
 import { native } from ${JSON.stringify(join(root, "tooling/tags/index.ts"))};
 
@@ -20,7 +20,12 @@ export default defineConfig({
   extensions: [createRelationsExtension()],
   docs: { tags: { append: [native()] } },
   src: {
-    roles: [entry(), index(), utils({ public: true, collected: true })],
+    roles: [
+      entry(),
+      index(),
+      utils({ public: true, collected: true }),
+      role({ name: "internals", purpose: "Internals.", exports: "named-match", public: false }),
+    ],
     structure: {
       namespaces: {
         modules: { children: "domains", purpose: "Modules.", domains: { "*": { public: true } } },
@@ -101,6 +106,23 @@ describe("createRelationsExtension", () => {
 
       await expect(sync).rejects.toThrow(
         "src/modules/array/utils/map.ts declares `@native equal Array.prototype.mpa`",
+      );
+    },
+  );
+
+  it(
+    "fails on a tagged function no module entry exports, naming its file",
+    { timeout: 60_000 },
+    async () => {
+      const sync = syncRelations({
+        "src/modules/array/internals/map.ts": createHelper(
+          "map",
+          "equal Array.prototype.map",
+        ),
+      });
+
+      await expect(sync).rejects.toThrow(
+        "src/modules/array/internals/map.ts declares `@native equal Array.prototype.map` on map, which no module entry exports",
       );
     },
   );

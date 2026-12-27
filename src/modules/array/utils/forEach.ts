@@ -7,7 +7,7 @@ import type { Maybe } from "#types";
  *
  * @throws {TypeError} when the function is not callable.
  * @pure
- * @native equal Array.prototype.forEach
+ * @native nullsafe Array.prototype.forEach
  */
 export function forEach<Items extends readonly unknown[]>(
   array: Maybe<Items>,

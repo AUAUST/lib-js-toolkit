@@ -11,7 +11,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  *
  * @throws {TypeError} when the predicate is neither a function nor a property key.
  * @pure
- * @native equal Array.prototype.findLast
+ * @native nullsafe Array.prototype.findLast
  */
 export function findLast<
   Items extends readonly unknown[],

@@ -12,7 +12,7 @@ import type { Maybe } from "#types";
  * @throws {TypeError} when the source is not iterable or the predicate is neither
  * a function nor a property key.
  * @pure
- * @native variant Iterator.prototype.some
+ * @native nullsafe Iterator.prototype.some
  */
 export function some<Input>(
   iterable: Iterable<Input>,

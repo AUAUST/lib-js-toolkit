@@ -14,7 +14,7 @@ import type { Maybe } from "#types";
  *
  * @pure
  * @shorthand concurrent
- * @native variant Promise.all
+ * @native equal Promise.all
  */
 export function awaitAll<const Values extends readonly unknown[] | []>(
   values: Values,

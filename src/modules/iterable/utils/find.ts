@@ -13,7 +13,7 @@ import type { BivariantTypeGuard, Maybe } from "#types";
  * @throws {TypeError} when the source is not iterable or the predicate is neither
  * a function nor a property key.
  * @pure
- * @native variant Iterator.prototype.find
+ * @native nullsafe Iterator.prototype.find
  */
 export function find<Input, Output extends Input>(
   iterable: Maybe<Iterable<Input>>,

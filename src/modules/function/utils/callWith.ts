@@ -11,6 +11,7 @@ import type {
  *
  * @throws {TypeError} when `callback` is not callable.
  * @pure
+ * @native equal Function.prototype.call
  */
 export function callWith<Target extends Callee>(
   callback: Target,

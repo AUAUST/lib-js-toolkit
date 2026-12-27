@@ -8,7 +8,7 @@ import type { Maybe } from "#types";
  * argument. Empty parts are kept. A nullish string returns `undefined`.
  *
  * @pure
- * @native variant String.prototype.concat
+ * @native nullsafe String.prototype.concat
  */
 export function concat(
   string: string,

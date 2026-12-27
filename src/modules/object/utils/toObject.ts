@@ -5,7 +5,7 @@ import type { ToObject } from "#types";
  * primitives give their wrapper objects and nullish values a new empty object.
  *
  * @pure
- * @native variant Object
+ * @native equal Object
  */
 export function toObject<const Input>(input: Input): ToObject<Input>;
 export function toObject(input: unknown): object {
