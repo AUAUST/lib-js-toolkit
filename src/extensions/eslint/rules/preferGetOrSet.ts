@@ -1,6 +1,7 @@
 import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findUses } from "#extensions/eslint/internals/findUses.ts";
 import { isPlace } from "#extensions/eslint/internals/isPlace.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
@@ -8,7 +9,7 @@ import { listNodes } from "#extensions/eslint/internals/listNodes.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
-import type { Edit, Helper, NodeOf, Place } from "#extensions/eslint/types";
+import type { Edit, NodeOf, Place } from "#extensions/eslint/types";
 
 type Declarator = NodeOf<"VariableDeclarator">;
 
@@ -28,10 +29,7 @@ interface Lookup {
   readonly fallback: Rule.Node;
 }
 
-const getOrSet: Helper = {
-  helper: "getOrSet",
-  entry: `${__NAME__}/maplike`,
-};
+const getOrSet = defineHelper("getOrSet", "maplike");
 
 const interruptions: ReadonlySet<string> = new Set([
   "AwaitExpression",
@@ -210,7 +208,10 @@ function writeCall(
 ): readonly Edit[] {
   const previous = sourceCode.getTokenBefore(store, { includeComments: true });
   const [storeStart, end] = sourceCode.getRange(store);
-  const start = previous ? sourceCode.getRange(previous)[1] : storeStart;
+
+  const start = previous && previous.type !== "Line"
+    ? sourceCode.getRange(previous)[1]
+    : storeStart;
 
   const isPrimitive = fallback.type === "Literal" && !("regex" in fallback);
 

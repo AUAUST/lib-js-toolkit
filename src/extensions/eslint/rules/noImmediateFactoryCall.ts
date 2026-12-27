@@ -1,6 +1,7 @@
 import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { isDelimited } from "#extensions/eslint/internals/isDelimited.ts";
 import { isOperand } from "#extensions/eslint/internals/isOperand.ts";
@@ -20,34 +21,21 @@ type Call = NodeOf<"CallExpression">;
 
 type Part = string | Edit["range"];
 
-function definePredicate(helper: string): Helper {
-  return { helper, entry: `${__NAME__}/predicate` };
-}
+const thrower = defineHelper("thrower", "function");
 
-const thrower: Helper = {
-  helper: "thrower",
-  entry: `${__NAME__}/function`,
-};
+const fail = defineHelper("fail", "function");
 
-const fail: Helper = {
-  helper: "fail",
-  entry: `${__NAME__}/function`,
-};
+const isBetween = defineHelper("isBetween", "number");
 
-const isBetween: Helper = {
-  helper: "isBetween",
-  entry: `${__NAME__}/number`,
-};
-
-const between = definePredicate("between");
-const negate = definePredicate("negate");
+const between = defineHelper("between", "predicate");
+const negate = defineHelper("negate", "predicate");
 
 const comparisons: readonly (readonly [helper: Helper, operator: string])[] = [
-  [definePredicate("greaterThan"), ">"],
-  [definePredicate("greaterThanOrEqual"), ">="],
-  [definePredicate("instanceOf"), "instanceof"],
-  [definePredicate("lessThan"), "<"],
-  [definePredicate("lessThanOrEqual"), "<="],
+  [defineHelper("greaterThan", "predicate"), ">"],
+  [defineHelper("greaterThanOrEqual", "predicate"), ">="],
+  [defineHelper("instanceOf", "predicate"), "instanceof"],
+  [defineHelper("lessThan", "predicate"), "<"],
+  [defineHelper("lessThanOrEqual", "predicate"), "<="],
 ];
 
 /**
@@ -300,7 +288,7 @@ export const noImmediateFactoryCall: Rule.RuleModule = {
       fail: "Replace with `{{helper}}` from `{{entry}}`, which reads a string in place of a class as a message.",
       isBetween: "Replace with `{{helper}}` from `{{entry}}`, which evaluates the value before the bounds.",
       operator: "Replace with `{{syntax}}`, which evaluates the value first.",
-      negation: "Replace with `!`, which calls the function itself.",
+      negation: "Replace with `!`, which calls the function itself, a method on its object.",
     },
     schema: [],
   },

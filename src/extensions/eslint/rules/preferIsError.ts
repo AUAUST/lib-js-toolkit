@@ -1,14 +1,11 @@
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import type { Helper } from "#extensions/eslint/types";
 
-const isError: Helper = {
-  helper: "isError",
-  entry: `${__NAME__}/error`,
-};
+const isError = defineHelper("isError", "error");
 
 /**
  * The rule reporting a class test on errors, which misses those of other realms.

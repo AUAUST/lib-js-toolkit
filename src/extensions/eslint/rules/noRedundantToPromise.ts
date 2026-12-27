@@ -1,6 +1,7 @@
 import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperUses } from "#extensions/eslint/internals/findHelperUses.ts";
 import { isOperand } from "#extensions/eslint/internals/isOperand.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
@@ -9,7 +10,7 @@ import { readTypeArguments } from "#extensions/eslint/internals/readTypeArgument
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
-import type { Edit, Helper } from "#extensions/eslint/types";
+import type { Edit } from "#extensions/eslint/types";
 
 type HelperUse = ReturnType<typeof findHelperUses>[number];
 
@@ -19,10 +20,7 @@ interface RedundantUse extends HelperUse {
   readonly isDropIn: boolean;
 }
 
-const toPromise: Helper = {
-  helper: "toPromise",
-  entry: `${__NAME__}/async`,
-};
+const toPromise = defineHelper("toPromise", "async");
 
 /**
  * Reads a use as the call of a value awaited at once, `undefined` for any other.

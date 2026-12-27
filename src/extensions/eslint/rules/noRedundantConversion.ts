@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { isNewSet } from "#extensions/eslint/internals/isNewSet.ts";
 import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
@@ -18,26 +19,22 @@ interface LazyHelper extends Replaced {
   readonly offerId: "assemble" | "sibling";
 }
 
-function defineHelper(helper: string, module = "array"): Helper {
-  return { helper, entry: `${__NAME__}/${module}` };
-}
-
-const from = defineHelper("from");
-const toArray = defineHelper("toArray");
+const from = defineHelper("from", "array");
+const toArray = defineHelper("toArray", "array");
 
 const lazyHelpers: readonly LazyHelper[] = [
   ...["difference", "filter", "filterMap", "intersection", "map", "pluck"].map(
     (name) => {
       return {
         replaced: defineHelper(name, "iterable"),
-        helper: defineHelper(name),
+        helper: defineHelper(name, "array"),
         offerId: "sibling",
       } as const;
     },
   ),
   {
     replaced: defineHelper("concat", "iterable"),
-    helper: defineHelper("assemble"),
+    helper: defineHelper("assemble", "array"),
     offerId: "assemble",
   },
 ];
@@ -51,7 +48,10 @@ const changingHelpers: readonly Replaced[] = [
   ["sort", "toSorted"] as const,
   ["sortBy", "toSortedBy"] as const,
 ].map(([changing, copying]) => {
-  return { replaced: defineHelper(changing), helper: defineHelper(copying) };
+  return {
+    replaced: defineHelper(changing, "array"),
+    helper: defineHelper(copying, "array"),
+  };
 });
 
 /**

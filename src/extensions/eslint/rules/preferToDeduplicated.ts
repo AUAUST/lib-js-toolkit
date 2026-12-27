@@ -1,16 +1,13 @@
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { isNewSet } from "#extensions/eslint/internals/isNewSet.ts";
 import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
 import { readOnlySpread } from "#extensions/eslint/internals/readOnlySpread.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import type { Helper } from "#extensions/eslint/types";
 
-const toDeduplicated: Helper = {
-  helper: "toDeduplicated",
-  entry: `${__NAME__}/array`,
-};
+const toDeduplicated = defineHelper("toDeduplicated", "array");
 
 /**
  * The rule reporting a new `Set` spread alone into an array, which

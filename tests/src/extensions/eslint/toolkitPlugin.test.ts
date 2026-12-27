@@ -1,9 +1,12 @@
 import { parseForESLint } from "@typescript-eslint/parser";
 import { Linter } from "eslint";
 import ts from "typescript";
-import { describe, expect, it, test } from "vitest";
+import { describe, expect, it, test, vi } from "vitest";
 
+import * as toolkit from "@auaust/toolkit";
 import plugin, { type Rules } from "@auaust/toolkit/eslint";
+import { attempt } from "@auaust/toolkit/function";
+import { isIterable } from "@auaust/toolkit/iterable";
 
 const config = {
   files: ["**/*.ts"],
@@ -892,6 +895,34 @@ class Own { map(fn: () => void) {} }
       },
     );
 
+    test.each(
+      (["array", "iterable"] as const).flatMap((entry) => {
+        return Object.entries(toolkit[entry]).map(([name, helper]) => {
+          return [
+            entry,
+            name,
+            helper as (...args: unknown[]) => unknown,
+          ] as const;
+        });
+      }),
+    )("reports %s's `%s` when it passes the index", (entry, name, helper) => {
+      const callback = vi.fn((..._args: unknown[]) => "a");
+
+      attempt(() => {
+        const result = helper(["a"], callback);
+
+        return isIterable(result) && [...result];
+      });
+
+      const isIndexed = callback.mock.calls.some(([, index]) => index === 0);
+
+      const ids = verify(
+        `import * as helpers from "@auaust/toolkit/${entry}";\n${valuing}helpers.${name}(inputs, value);`,
+      ).map(({ ruleId }) => ruleId);
+
+      expect(ids.includes("toolkit/no-bare-resolver")).toBe(isIndexed);
+    });
+
     it("names the parameter as nothing in scope", () => {
       const code = `${valuing}items.map((item) => item.map(value));`;
 
@@ -1125,6 +1156,16 @@ class Own { map(fn: () => void) {} }
       expect(suggest(source)).toEqual([
         `${imports}${before}${suggested}${after}`,
       ]);
+    });
+
+    it("keeps what follows the store out of a comment before it", () => {
+      const [
+        suggested,
+      ] = suggest("const x = map.get(k) ?? [];\n// why\nmap.set(k, x); f(x);");
+
+      expect(suggested).toContain(
+        "getOrSet(map, k, () => []);\n// why\n f(x);",
+      );
     });
 
     it("reports a fallback awaited without a replacement", () => {

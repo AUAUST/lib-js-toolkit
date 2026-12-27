@@ -1,5 +1,6 @@
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { isGlobalRead } from "#extensions/eslint/internals/isGlobalRead.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
@@ -86,7 +87,7 @@ export const preferTypeGuard: Rule.RuleModule = {
 
         reportHelper(context, {
           node,
-          helper: { helper: guard, entry: `${__NAME__}/guard` },
+          helper: defineHelper(guard, "guard"),
           messageId: "test",
           offerId: isLoose ? "function" : "guard",
           isDropIn: !isLoose,

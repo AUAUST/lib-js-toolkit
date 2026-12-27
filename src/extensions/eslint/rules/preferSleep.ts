@@ -1,5 +1,6 @@
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readOnlyExpression } from "#extensions/eslint/internals/readOnlyExpression.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
@@ -8,7 +9,7 @@ import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { attempt } from "#modules/function/utils/attempt.ts";
 import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
-import type { Helper, NodeOf } from "#extensions/eslint/types";
+import type { NodeOf } from "#extensions/eslint/types";
 
 type Promised = NodeOf<"NewExpression">;
 
@@ -17,10 +18,7 @@ type Argument = Promised["arguments"][number];
 type Executor = Argument &
   NodeOf<"ArrowFunctionExpression" | "FunctionExpression">;
 
-const sleep: Helper = {
-  helper: "sleep",
-  entry: `${__NAME__}/async`,
-};
+const sleep = defineHelper("sleep", "async");
 
 /**
  * Tells whether calling `node` only runs the body of a function written there.

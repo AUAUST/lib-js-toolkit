@@ -1,6 +1,7 @@
 import { getPropertyName } from "@eslint-community/eslint-utils";
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { isCalledAsMethod } from "#extensions/eslint/internals/isCalledAsMethod.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
@@ -25,10 +26,6 @@ interface Composition {
   readonly single: Helper;
   readonly messageId: "container" | "filled" | "single" | "value";
   readonly isDropIn: boolean;
-}
-
-function defineHelper(helper: string, module: string): Helper {
-  return { helper, entry: `${__NAME__}/${module}` };
 }
 
 const attempt = defineHelper("attempt", "function");

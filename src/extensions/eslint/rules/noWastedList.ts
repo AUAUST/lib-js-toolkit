@@ -1,6 +1,7 @@
 import { getPropertyName } from "@eslint-community/eslint-utils";
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { findHelperUses } from "#extensions/eslint/internals/findHelperUses.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
@@ -11,21 +12,14 @@ import type { Helper, NodeOf } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
 
-function defineHelper(helper: string): Helper {
-  return { helper, entry: `${__NAME__}/array` };
-}
+const filter = defineHelper("filter", "array");
+const filterMap = defineHelper("filterMap", "array");
+const find = defineHelper("find", "array");
+const first = defineHelper("first", "array");
+const map = defineHelper("map", "array");
+const some = defineHelper("some", "array");
 
-const filter = defineHelper("filter");
-const filterMap = defineHelper("filterMap");
-const find = defineHelper("find");
-const first = defineHelper("first");
-const map = defineHelper("map");
-const some = defineHelper("some");
-
-const isNotUndefined: Helper = {
-  helper: "isNotUndefined",
-  entry: `${__NAME__}/guard`,
-};
+const isNotUndefined = defineHelper("isNotUndefined", "guard");
 
 const filledTests: ReadonlySet<string> = new Set(["> 0", "!== 0", ">= 1"]);
 

@@ -1,6 +1,7 @@
 import { findVariable, getPropertyName } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperUses } from "#extensions/eslint/internals/findHelperUses.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
@@ -9,12 +10,10 @@ import { rewriteCode } from "#extensions/eslint/internals/rewriteCode.ts";
 import type { Helper } from "#extensions/eslint/types";
 
 function defineHelpers(
-  entry: string,
+  module: string,
   helpers: readonly string[],
 ): readonly Helper[] {
-  return helpers.map((helper) => {
-    return { helper, entry: `${__NAME__}/${entry}` };
-  });
+  return helpers.map((helper) => defineHelper(helper, module));
 }
 
 const resolvers: readonly Helper[] = [

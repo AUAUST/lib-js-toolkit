@@ -1,22 +1,17 @@
 import type { Rule } from "eslint";
 
+import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { readOnlyExpression } from "#extensions/eslint/internals/readOnlyExpression.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import type { Helper, NodeOf } from "#extensions/eslint/types";
+import type { NodeOf } from "#extensions/eslint/types";
 
 type Arrow = NodeOf<"ArrowFunctionExpression">;
 
-const negate: Helper = {
-  helper: "negate",
-  entry: `${__NAME__}/predicate`,
-};
+const negate = defineHelper("negate", "predicate");
 
-const empty: Helper = {
-  helper: "empty",
-  entry: `${__NAME__}/general`,
-};
+const empty = defineHelper("empty", "general");
 
 /**
  * Reads the call `node` negates, passing it each of its arguments and nothing
