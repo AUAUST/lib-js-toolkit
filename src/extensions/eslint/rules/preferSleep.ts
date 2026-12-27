@@ -140,7 +140,13 @@ export const preferSleep: Rule.RuleModule = {
           sleep,
           (name) => {
             return delay
-              ? replaceAround(sourceCode, node, delay, `${name}(`, ")")
+              ? replaceAround(
+                  sourceCode,
+                  sourceCode.getRange(node),
+                  delay,
+                  `${name}(`,
+                  ")",
+                )
               : [{ range: sourceCode.getRange(node), text: `${name}(0)` }];
           },
         );

@@ -17,6 +17,7 @@ taps:
   - {id: FR-f4cf93, at: 2026-12-27T02:15:17Z, note: "again, wrapping lint in a planning trial; refused by the hook"}
   - {id: FR-ca636a, at: 2026-12-27T03:19:45Z, note: zsh glob in grep --include}
   - {id: FR-e1d099, at: 2026-12-27T03:33:07Z, note: zsh expands words starting with =}
+  - {id: FR-1390fe, at: 2026-12-27T04:05:36Z, note: gh issue view refused by hook}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -463,8 +464,13 @@ entries:
     tried: "closing #359 after moving its members to #224"
     stopped: "issue check requires a sub-issue on a closed segment too, and publish refuses the move without #359; retyped it as a task to close it"
     created: 2026-12-27T03:56:56Z
-  - id: FR-647089
-    subject: gh issue view refused by hook
-    tried: reading an issue with gh issue view
-    stopped: hook refuses it; used pnpm metalbrain planning issue read
-    created: 2026-12-27T04:04:42Z
+  - id: FR-09b5d5
+    subject: estree types not importable
+    tried: import type from `estree` in the ESLint plugin
+    stopped: "`estree` is no direct dependency; derived node types from `Rule.Node` instead"
+    created: 2026-12-27T04:15:14Z
+  - id: FR-2f399c
+    subject: gh issue view refused
+    tried: gh issue view 360
+    stopped: hook refuses it; used `metalbrain planning issue read`
+    created: 2026-12-27T04:15:18Z

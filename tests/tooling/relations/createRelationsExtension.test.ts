@@ -60,7 +60,7 @@ async function syncRelations(helpers: Record<string, string>): Promise<string> {
 
 describe("createRelationsExtension", () => {
   it(
-    "maps a native to every helper covering it and the arguments each takes",
+    "maps a native to every helper covering it and the ways to call each",
     { timeout: 60_000 },
     async () => {
       const map = await syncRelations({
@@ -69,15 +69,17 @@ describe("createRelationsExtension", () => {
           "variant Map.groupBy",
         ),
         "src/modules/iterable/utils/groupByToMap.ts": `/** @native variant Map.groupBy */
-export function groupByToMap(a: string, b: string, c?: string): void;
+export function groupByToMap(a: string, b: (c: string, d?: string) => void, c?: string): void;
 export function groupByToMap(a: string, b: string, ...c: string[]): void;
+export function groupByToMap(a: number, b: string, ...c: string[]): void;
+export function groupByToMap(a?: string | ((...b: string[]) => void)): void;
 export function groupByToMap(): void {}
 `,
       });
 
       expect(map).toContain(`  "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","parameters":{"minimum":0,"maximum":0}},
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","parameters":{"minimum":2,"maximum":null}},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}]},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}]},
   ],`);
     },
   );

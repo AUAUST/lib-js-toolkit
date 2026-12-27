@@ -16,6 +16,10 @@ type StaticGlobal<
     ? Global
     : Native;
 
+type InstanceGlobal<
+  Native extends string,
+> = Native extends `${infer Global}.prototype.${string}` ? Global : never;
+
 /**
  * The rules of toolkit's ESLint plugin with the options each takes.
  */
@@ -26,5 +30,11 @@ export type Rules = {
     Native in keyof typeof relations as `toolkit/no-native-${KebabCased<
       StaticGlobal<Native>
     >}`
+  ]?: Linter.RuleEntry<[]>;
+} & {
+  [
+    Native in keyof typeof relations as `toolkit/no-native-${KebabCased<
+      InstanceGlobal<Native>
+    >}-methods`
   ]?: Linter.RuleEntry<[]>;
 };

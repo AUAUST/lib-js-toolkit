@@ -71,7 +71,7 @@ function readRedundant(
 
   const edits = replaceAround(
     sourceCode,
-    call,
+    sourceCode.getRange(call),
     input as Rule.Node,
     isOperand ? "" : "(",
     isOperand ? "" : ")",

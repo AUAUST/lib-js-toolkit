@@ -6,6 +6,7 @@
     "#extensions/eslint",
     "#extensions/eslint/types",
     "#extensions/relations/constants",
+    "#extensions/relations/types",
     "#modules/*",
     "#modules/array/types",
     "#modules/guard/constants",

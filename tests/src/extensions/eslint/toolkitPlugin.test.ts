@@ -1,5 +1,6 @@
 import { parseForESLint } from "@typescript-eslint/parser";
 import { Linter } from "eslint";
+import ts from "typescript";
 import { describe, expect, it, test } from "vitest";
 
 import plugin, { type Rules } from "@auaust/toolkit/eslint";
@@ -185,6 +186,196 @@ describe("toolkitPlugin", () => {
       "toolkit/prefer-sleep" satisfies keyof Rules,
       "error",
     );
+  });
+
+  describe("preferences-type-checked", () => {
+    const directory = import.meta.dirname;
+    const file = `${directory}/typed.ts`;
+
+    const options: ts.CompilerOptions = {
+      lib: ["lib.esnext.d.ts", "lib.dom.d.ts"],
+      strict: true,
+      types: [],
+    };
+
+    const host = ts.createCompilerHost(options, true);
+    const libraries = new Map<string, ts.SourceFile | undefined>();
+
+    function parseTyped(code: string, parserOptions: object) {
+      const program = ts.createProgram([file], options, {
+        ...host,
+        fileExists: (name) => {
+          return name === file || host.fileExists(name);
+        },
+        getSourceFile(name, target) {
+          if (name === file) {
+            return ts.createSourceFile(name, code, target, true);
+          }
+
+          if (!libraries.has(name)) {
+            libraries.set(name, host.getSourceFile(name, target));
+          }
+
+          return libraries.get(name);
+        },
+      });
+
+      return parseForESLint(code, { ...parserOptions, programs: [program] });
+    }
+
+    const typed = {
+      ...config,
+      languageOptions: {
+        parser: { parseForESLint: parseTyped },
+      },
+      rules: plugin.configs["preferences-type-checked"].rules,
+    } satisfies Linter.Config;
+
+    function verifyTyped(code: string): Linter.LintMessage[] {
+      return new Linter({ cwd: directory }).verify(code, typed, file);
+    }
+
+    function fixTyped(code: string): string {
+      return new Linter({ cwd: directory }).verifyAndFix(code, typed, file)
+        .output;
+    }
+
+    const declarations = `
+declare const input: string[] | undefined;
+declare const text: string | null;
+declare const count: number;
+declare const format: (item: string) => string;
+declare const context: object;
+declare const user: { names: string[]; name: string } | undefined;
+class Own { map(fn: () => void) {} }
+`;
+
+    const imported = (helper: string, entry: string) => {
+      return `import { ${helper} } from "@auaust/toolkit/${entry}";\n\n`;
+    };
+
+    test.each([
+      ["input?.map((item) => item);", "map(input, (item) => item);", "array"],
+      ["input?.map(format);", "map(input, format);", "array"],
+      [
+        "input?.forEach((item, i) => {});",
+        "forEach(input, (item, i) => {});",
+        "array",
+      ],
+      [
+        "input?.includes(\n  context,\n);",
+        "includes(input,\n  context,\n);",
+        "array",
+      ],
+      ["text?.trim();", "trim(text);", "string"],
+      ["(text ?? null)?.trim();", "trim((text ?? null));", "string"],
+      ["typeof(count).toFixed(2);", "typeof toFixed((count), 2);", "number"],
+      ["count.toFixed(2).length;", "toFixed(count, 2).length;", "number"],
+      [
+        "format.call(context, 'a');",
+        "callWith(format, context, 'a');",
+        "function",
+      ],
+    ])("fixes %j", (code, fixed, entry) => {
+      const helper = /(\w+)\(/u.exec(fixed)?.[1] ?? "";
+
+      expect(fixTyped(`${declarations}${code}`)).toBe(
+        `\n${imported(helper, entry)}${declarations.slice(1)}${fixed}`,
+      );
+    });
+
+    test.each([
+      [
+        "input?.map((item, index, all) => all);",
+        "map(input, (item, index, all) => all);",
+      ],
+      ["input?.map(format, context);", "map(input, format, context);"],
+      ["input?.map(format as any);", "map(input, format as any);"],
+      ["input?.forEach(console.log);", "forEach(input, console.log);"],
+      ["input?.map<string>((item) => item);", "map(input, (item) => item);"],
+      ["input?.at(input.length);", "at(input, input.length);"],
+      ["input /* why */?.map(format);", "map(input, format);"],
+      ["text?.trim().length;", "trim(text)?.length;"],
+      ["text?.trim()![0];", "trim(text)!?.[0];"],
+      ["user?.names.includes('a');", "includes(user?.names, 'a');"],
+      ["user!.names.map(format);", "map(user!.names, format);"],
+      ["[1].values().map(String);", "map([1].values(), String);"],
+      [
+        "(input as readonly string[]).indexOf('a');",
+        "indexOf((input as readonly string[]), 'a');",
+      ],
+      [
+        "(count as number | undefined)?.toFixed();",
+        "toFixed((count as number | undefined));",
+      ],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      const source = `${declarations}${code}`;
+      const messages = verifyTyped(source);
+
+      expect(messages).toHaveLength(1);
+      expect(messages[0]?.fix).toBeUndefined();
+
+      const [suggestion] = messages[0]?.suggestions ?? [];
+
+      const {
+        range: [start, end],
+        text,
+      } = suggestion.fix;
+
+      expect(`${source.slice(0, start)}${text}${source.slice(end)}`).toMatch(
+        new RegExp(String.raw`\n${RegExp.escape(suggested)}$`, "u"),
+      );
+    });
+
+    test.each([
+      "new Own().map(() => {});",
+      "(input as any)?.map(format);",
+      "new Date().toString();",
+      "[1].toString();",
+      "Object.prototype.toString.call(count);",
+      "const { slice } = Array.prototype; slice.call([1]);",
+      "(input as string[] | Own).map(() => '');",
+      "(input as string[] | string).includes('a');",
+      "f(input!.map);",
+      "class Items extends Array<string> { map() { return super.map(format) as any; } }",
+    ])("reports nothing for %j", (code) => {
+      expect(verifyTyped(`${declarations}${code}`)).toEqual([]);
+    });
+
+    it("reports each method by the rule of its global", () => {
+      const ids = verifyTyped(
+        `${declarations}input?.at(0); text?.trim(); count.toFixed(); format.call(0, ""); [1].values().some(Boolean); context.toString();`,
+      ).map(({ ruleId }) => ruleId);
+
+      const rules = {
+        "toolkit/no-native-array-methods": "error",
+        "toolkit/no-native-string-methods": "error",
+        "toolkit/no-native-number-methods": "error",
+        "toolkit/no-native-function-methods": "error",
+        "toolkit/no-native-iterator-methods": "error",
+        "toolkit/no-native-object-methods": "error",
+      } satisfies Rules;
+
+      expect(ids).toEqual(Object.keys(rules));
+
+      expect(
+        Object.keys(
+          plugin.configs["preferences-type-checked"].rules,
+        ).toSorted(),
+      ).toEqual(Object.keys(rules).toSorted());
+    });
+
+    it("needs type information, unlike the other packs", () => {
+      expect(() => {
+        new Linter().verify(
+          "input?.map(format);",
+          { ...config, rules: typed.rules },
+          "file.ts",
+        );
+      }).toThrow("needs type information");
+
+      expect(verify("input?.map(format);")).toEqual([]);
+    });
   });
 
   describe("prefer-sleep", () => {

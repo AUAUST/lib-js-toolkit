@@ -1,13 +1,13 @@
-import type { Parameters } from "#tooling/relations/types/Parameters.ts";
+import type { Signature } from "#extensions/relations/types";
 
 /**
- * What one `@native` tag declares, with the module exporting its helper and the
- * arguments the helper takes.
+ * What one `@native` tag declares, with the module exporting its helper and
+ * the ways to call it.
  */
 export interface Relation {
   readonly native: string;
   readonly relation: string;
   readonly helper: string;
   readonly module: string;
-  readonly parameters: Parameters;
+  readonly signatures: readonly Signature[];
 }

@@ -39,6 +39,7 @@
     "#extensions/eslint": "./src/extensions/eslint/index.ts",
     "#extensions/eslint/types": "./src/extensions/eslint/types/index.ts",
     "#extensions/relations/constants": "./src/extensions/relations/constants.ts",
+    "#extensions/relations/types": "./src/extensions/relations/types/index.ts",
     "#modules/*": "./src/modules/*",
     "#modules/array/types": "./src/modules/array/types/index.ts",
     "#modules/guard/constants": "./src/modules/guard/constants.ts",

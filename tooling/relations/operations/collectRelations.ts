@@ -3,7 +3,7 @@ import type { LoadedConfig } from "@auaust/engrenage/extensions";
 import { isString } from "#modules/string/guards/isString.ts";
 import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
 import { createNativeMatcher } from "#tooling/relations/operations/createNativeMatcher.ts";
-import { createParameterReader } from "#tooling/relations/operations/createParameterReader.ts";
+import { createSignatureReader } from "#tooling/relations/operations/createSignatureReader.ts";
 import { listNativeTags } from "#tooling/relations/utils/listNativeTags.ts";
 import type { Relation } from "#tooling/relations/types";
 
@@ -24,7 +24,7 @@ export async function collectRelations(
 
   const files = await filesystem.glob("src/**/*.ts");
 
-  const readParameters = createParameterReader(config, files);
+  const readSignatures = createSignatureReader(config, files);
 
   const relations = await Promise.all(
     files.map(async (file) => {
@@ -67,9 +67,9 @@ export async function collectRelations(
             throw new Error(`${declaration}, which no module entry exports`);
           }
 
-          const parameters = readParameters(file, exported.name);
+          const signatures = readSignatures(file, exported.name);
 
-          if (parameters === undefined) {
+          if (signatures.length === 0) {
             throw new Error(`${declaration}, whose type has no call signature`);
           }
 
@@ -78,7 +78,7 @@ export async function collectRelations(
             relation,
             helper: exported.name,
             module: module.name,
-            parameters,
+            signatures,
           };
         });
       });

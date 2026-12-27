@@ -4,18 +4,16 @@ import type { Rule, SourceCode } from "eslint";
 import type { Edit } from "#extensions/eslint/types";
 
 /**
- * Replaces the code of `node` around `inner`, an expression it holds, which stays
- * as written with the parentheses it stands in.
+ * Replaces the code of a range around `inner`, an expression it holds, which
+ * stays as written with the parentheses it stands in.
  */
 export function replaceAround(
   sourceCode: SourceCode,
-  node: Rule.Node,
+  [start, end]: Edit["range"],
   inner: Rule.Node,
   before: string,
   after: string,
 ): readonly Edit[] {
-  const [start, end] = sourceCode.getRange(node);
-
   let [innerStart, innerEnd] = sourceCode.getRange(inner);
 
   for (let depth = 1; isParenthesized(depth, inner, sourceCode); depth++) {
