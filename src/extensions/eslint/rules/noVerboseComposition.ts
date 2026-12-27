@@ -7,7 +7,9 @@ import { isCalledAsMethod } from "#extensions/eslint/internals/isCalledAsMethod.
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
 import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import type { Helper, NodeOf } from "#extensions/eslint/types";
+import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
+import { rewriteWithHelper } from "#extensions/eslint/internals/rewriteWithHelper.ts";
+import type { Helper, NodeOf, ReplacedUse } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
 
@@ -24,8 +26,7 @@ interface Composition {
   readonly kept: Expression;
   readonly call: Expression;
   readonly single: Helper;
-  readonly messageId: "container" | "filled" | "single" | "value";
-  readonly isDropIn: boolean;
+  readonly messageId: "container" | "filled" | "value";
 }
 
 const attempt = defineHelper("attempt", "function");
@@ -106,15 +107,17 @@ export const noVerboseComposition: Rule.RuleModule = {
     const functionTests = findHelperCalls(sourceCode, isFunction);
     const objectTests = findHelperCalls(sourceCode, isObject);
 
+    const results: ReplacedUse[] = [];
+
     function report(composition: Composition): void {
-      const { node, kept, single, messageId, isDropIn } = composition;
+      const { node, kept, single, messageId } = composition;
 
       reportHelper(context, {
         node,
         helper: single,
         messageId: "composition",
         offerId: messageId,
-        isDropIn,
+        isDropIn: false,
         write(name) {
           return reduceToCall(
             sourceCode,
@@ -128,27 +131,30 @@ export const noVerboseComposition: Rule.RuleModule = {
     }
 
     return {
-      MemberExpression(node) {
+      "MemberExpression"(node) {
         const { object } = node;
 
         if (
-          object.type === "CallExpression" &&
-          attempts.has(object) &&
-          !node.optional &&
-          getPropertyName(node, sourceCode.getScope(node)) === "result" &&
-          !isTarget(node)
+          object.type !== "CallExpression" ||
+          !attempts.has(object) ||
+          node.optional ||
+          getPropertyName(node, sourceCode.getScope(node)) !== "result" ||
+          isTarget(node)
         ) {
-          report({
-            node,
-            kept: object,
-            call: object,
-            single: tryCall,
-            messageId: "single",
-            isDropIn: !isCalledAsMethod(node),
-          });
+          return;
         }
+
+        const kept = object as Call;
+
+        results.push({
+          node,
+          isDropIn: !isCalledAsMethod(node),
+          rewrite: rewriteWithHelper(sourceCode, node, tryCall, (name) => {
+            return reduceToCall(sourceCode, node, kept, kept, name);
+          }),
+        });
       },
-      LogicalExpression(node) {
+      "LogicalExpression"(node) {
         const { left, operator, right } = node;
         const last = findLastAlternative(left);
 
@@ -165,11 +171,10 @@ export const noVerboseComposition: Rule.RuleModule = {
             call: last,
             single: isContainer,
             messageId: "container",
-            isDropIn: false,
           });
         }
       },
-      ConditionalExpression(node) {
+      "ConditionalExpression"(node) {
         const { test, consequent, alternate } = node;
 
         const isResolved = (
@@ -185,11 +190,10 @@ export const noVerboseComposition: Rule.RuleModule = {
             call: test,
             single: value,
             messageId: "value",
-            isDropIn: false,
           });
         }
       },
-      UnaryExpression(node) {
+      "UnaryExpression"(node) {
         const { argument, operator } = node;
 
         if (operator === "!" && emptyTests.has(argument)) {
@@ -199,9 +203,15 @@ export const noVerboseComposition: Rule.RuleModule = {
             call: argument,
             single: filled,
             messageId: "filled",
-            isDropIn: false,
           });
         }
+      },
+      "Program:exit"() {
+        reportUses(context, results, {
+          messageId: "composition",
+          offerId: "single",
+          data: { ...tryCall },
+        });
       },
     };
   },

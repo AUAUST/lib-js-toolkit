@@ -1,7 +1,8 @@
 import type { Rule } from "eslint";
 
-import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
+import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { rewriteWithHelper } from "#extensions/eslint/internals/rewriteWithHelper.ts";
 import type { Native, NativeUse, Relation } from "#extensions/eslint/types";
 
 const closeness = ["equal", "nullsafe", "variant"] as const;
@@ -21,16 +22,18 @@ function report(
   context: Rule.RuleContext,
   { node, native, write, isNullable = false, isDropIn }: NativeUse,
 ): void {
+  const { sourceCode } = context;
+
   const closest = listClosest(native.covering);
 
   const offers = closest.flatMap((relation) => {
-    const replacement = (
-      write && replaceWithHelper(context.sourceCode, node, relation, write)
+    const rewrite = (
+      write && rewriteWithHelper(sourceCode, node, relation, write)
     );
 
-    return replacement
+    return rewrite
       ? {
-          ...replacement,
+          ...replaceCode(sourceCode, [rewrite]),
           isDropIn: isDropIn(relation),
           messageId: isNullable && relation.relation === "equal"
             ? "unguarded"

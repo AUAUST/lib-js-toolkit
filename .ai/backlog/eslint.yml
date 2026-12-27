@@ -27,3 +27,13 @@ entries:
     leads:
       - None of the 54 tagged methods gains an interface from the DOM library (probe at 2ec709fa, 2026-12-27)
     created: 2026-12-27T05:20:45Z
+  - id: BL-5d3c46
+    title: Rules pairing the calls of several helpers with a value each build that map themselves
+    sites:
+      - src/extensions/eslint/rules/noImmediateFactoryCall.ts
+      - src/extensions/eslint/rules/noRedundantConversion.ts
+      - src/extensions/eslint/rules/preferNegatedGuard.ts
+    want: One shared step in the internals of the domain eslint, used by the three rules
+    facts:
+      - Four sites map findHelperCalls of each helper of a list to that helper's value (the three rules named as sites).
+    created: 2026-12-27T08:18:26Z

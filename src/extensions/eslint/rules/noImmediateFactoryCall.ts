@@ -10,12 +10,19 @@ import { readOuterRange } from "#extensions/eslint/internals/readOuterRange.ts";
 import { readSpan } from "#extensions/eslint/internals/readSpan.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
+import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
+import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
 import { rewriteCode } from "#extensions/eslint/internals/rewriteCode.ts";
 import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
-import type { Edit, Helper, NodeOf } from "#extensions/eslint/types";
+import type {
+  Edit,
+  Helper,
+  NodeOf,
+  ReplacedUse,
+} from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
 
@@ -83,7 +90,6 @@ function reportSyntax(
   syntax: string,
   messageId: string,
   parts: readonly Part[],
-  isDropIn = false,
 ): void {
   const { sourceCode } = context;
 
@@ -98,8 +104,10 @@ function reportSyntax(
     },
     [
       {
-        ...replaceCode(sourceCode, [rewriteCode(sourceCode, node, parts)]),
-        isDropIn,
+        ...replaceCode(sourceCode, [
+          { edits: [rewriteCode(sourceCode, node, parts)] },
+        ]),
+        isDropIn: false,
         messageId,
         data,
       },
@@ -129,45 +137,62 @@ function reportOperation(
 }
 
 /**
- * Offers a statement where one can stand, an expression elsewhere.
+ * Reads a call standing as a statement with the statement replacing it,
+ * `undefined` for an expression or where the class of the error is unknown.
+ */
+function readThrow(
+  sourceCode: SourceCode,
+  node: Call,
+  factory: Call,
+): ReplacedUse | undefined {
+  const [thrown, ...args] = factory.arguments;
+
+  if (
+    thrown === undefined ||
+    thrown.type === "SpreadElement" ||
+    node.parent.type !== "ExpressionStatement" ||
+    isParenthesized(node, sourceCode)
+  ) {
+    return;
+  }
+
+  const errorClass = thrown as Rule.Node;
+  const [start, end] = sourceCode.getRange(node);
+  const span = isEmptyArray(args) ? [end, end] : readSpan(sourceCode, args);
+  const [argsStart, argsEnd] = span;
+
+  const isBare = isPath(errorClass) || isParenthesized(errorClass, sourceCode);
+
+  return {
+    node,
+    isDropIn: (
+      isEmptyArray(node.arguments) &&
+      readTypeArguments(sourceCode, factory) === undefined
+    ),
+    rewrite: {
+      edits: [
+        ...replaceAround(
+          sourceCode,
+          [start, argsStart],
+          errorClass,
+          isBare ? "throw new " : "throw new (",
+          isBare ? "(" : ")(",
+        ),
+        { range: [argsEnd, end], text: ")" },
+      ],
+    },
+  };
+}
+
+/**
+ * Reports a call standing as an expression, `fail` offered in its place.
  */
 function checkThrower(
   context: Rule.RuleContext,
   node: Call,
   factory: Call,
 ): void {
-  const { sourceCode } = context;
-
-  const [thrown, ...args] = factory.arguments;
-
-  if (thrown === undefined) {
-    return;
-  }
-
-  const isStatement = (
-    node.parent.type === "ExpressionStatement" &&
-    !isParenthesized(node, sourceCode)
-  );
-
-  if (isStatement && thrown.type !== "SpreadElement") {
-    const errorClass = thrown as Rule.Node;
-
-    reportSyntax(
-      context,
-      node,
-      "throw",
-      "throw",
-      [
-        "throw new ",
-        ...writeOperand(sourceCode, errorClass, isPath(errorClass)),
-        "(",
-        readSpan(sourceCode, args),
-        ")",
-      ],
-      isEmptyArray(node.arguments) &&
-        readTypeArguments(sourceCode, factory) === undefined,
-    );
-
+  if (isEmptyArray(factory.arguments)) {
     return;
   }
 
@@ -178,7 +203,7 @@ function checkThrower(
     offerId: "fail",
     isDropIn: false,
     write: (name) => {
-      return reduceToCall(sourceCode, node, factory, factory, name);
+      return reduceToCall(context.sourceCode, node, factory, factory, name);
     },
   });
 }
@@ -285,7 +310,7 @@ export const noImmediateFactoryCall: Rule.RuleModule = {
       helper: "Use `{{helper}}` of `{{entry}}` instead of making a function only to call it.",
       syntax: "Use `{{syntax}}` instead of making a function only to call it.",
       throw: "Replace with `throw`, which evaluates no argument of the call.",
-      fail: "Replace with `{{helper}}` from `{{entry}}`, which reads a string in place of a class as a message.",
+      fail: "Replace with `{{helper}}` from `{{entry}}`, which evaluates no argument of the second call and reads a string in place of a class as a message.",
       isBetween: "Replace with `{{helper}}` from `{{entry}}`, which evaluates the value before the bounds.",
       operator: "Replace with `{{syntax}}`, which evaluates the value first.",
       negation: "Replace with `!`, which calls the function itself, a method on its object.",
@@ -307,8 +332,10 @@ export const noImmediateFactoryCall: Rule.RuleModule = {
       }),
     );
 
+    const throws: ReplacedUse[] = [];
+
     return {
-      CallExpression(node) {
+      "CallExpression"(node) {
         if (node.optional || node.callee.type !== "CallExpression") {
           return;
         }
@@ -317,7 +344,13 @@ export const noImmediateFactoryCall: Rule.RuleModule = {
         const operator = operators.get(factory);
 
         if (throwers.has(factory)) {
-          checkThrower(context, node, factory);
+          const use = readThrow(sourceCode, node, factory);
+
+          if (use) {
+            throws.push(use);
+          } else {
+            checkThrower(context, node, factory);
+          }
         } else if (betweens.has(factory)) {
           checkBetween(context, node, factory);
         } else if (negations.has(factory)) {
@@ -325,6 +358,13 @@ export const noImmediateFactoryCall: Rule.RuleModule = {
         } else if (operator !== undefined) {
           checkComparison(context, node, factory, operator);
         }
+      },
+      "Program:exit"() {
+        reportUses(context, throws, {
+          messageId: "syntax",
+          offerId: "throw",
+          data: { syntax: "throw" },
+        });
       },
     };
   },

@@ -2,24 +2,23 @@ import type { Rule, SourceCode } from "eslint";
 
 import { findFreeName } from "#extensions/eslint/internals/findFreeName.ts";
 import { findImportedHelper } from "#extensions/eslint/internals/findImportedHelper.ts";
-import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
-import type { Edit, Helper, Replacement } from "#extensions/eslint/types";
+import type { Edit, Helper, Rewrite } from "#extensions/eslint/types";
 
 /**
- * Replaces the code of `node` by a use of `helper`, imported unless the file
+ * Rewrites the code of `node` as a use of `helper`, imported unless the file
  * already does: `write` returns the edits, given the expression naming the
  * helper. Returns `undefined` in a script, which can hold no import.
  */
-export function replaceWithHelper(
+export function rewriteWithHelper(
   sourceCode: SourceCode,
   node: Rule.Node,
   helper: Helper,
   write: (name: string) => readonly Edit[],
-): Replacement | undefined {
+): Rewrite | undefined {
   const imported = findImportedHelper(sourceCode, node, helper);
 
   if (imported !== undefined) {
-    return replaceCode(sourceCode, write(imported.name), imported);
+    return { edits: write(imported.name), helper: imported };
   }
 
   if (sourceCode.ast.sourceType !== "module") {
@@ -28,5 +27,8 @@ export function replaceWithHelper(
 
   const name = findFreeName(sourceCode, helper.helper);
 
-  return replaceCode(sourceCode, write(name), { ...helper, name });
+  return {
+    edits: write(name),
+    helper: { ...helper, name },
+  };
 }

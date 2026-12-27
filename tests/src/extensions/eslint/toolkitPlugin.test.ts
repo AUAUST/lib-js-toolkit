@@ -664,6 +664,22 @@ class Own { map(fn: () => void) {} }
         `${from("thrower, call", "function")}thrower(pick(), call(f), /* why */ a)();`,
         `${from("call", "function")}throw new (pick())(call(f), /* why */ a);`,
       ],
+      [
+        `${throwing}if (x) thrower(E)();\nthrower(F, a)();`,
+        "if (x) throw new E();\nthrow new F(a);",
+      ],
+      [
+        `${throwing}thrower(E, () => { thrower(F)(); })();`,
+        "throw new E(() => { throw new F(); });",
+      ],
+      [
+        `${throwing}if (x) thrower(E)();\nif (y) thrower(F)();\nf(thrower(E));`,
+        `${throwing}if (x) throw new E();\nif (y) throw new F();\nf(thrower(E));`,
+      ],
+      [
+        `${throwing}if (x) thrower(E)();\nthrower(F /* why */)();`,
+        `${throwing}if (x) throw new E();\nthrower(F /* why */)();`,
+      ],
     ])("fixes %j", (code, fixed) => {
       expect(fix(code)).toBe(fixed);
     });
@@ -695,6 +711,14 @@ class Own { map(fn: () => void) {} }
     ])("only suggests a replacement for %j", (code, suggested) => {
       expect(fix(code)).toBe(code);
       expect(suggest(code)).toEqual([suggested]);
+    });
+
+    it("tells that `fail` leaves the arguments of the second call out", () => {
+      const [message] = verify(`${throwing}value ?? thrower(E)(log());`);
+
+      expect(message?.suggestions?.[0]?.desc).toContain(
+        "evaluates no argument of the second call",
+      );
     });
 
     it("keeps the import of a helper the moved code uses", () => {
@@ -737,6 +761,22 @@ class Own { map(fn: () => void) {} }
       [
         `${attempting}attempt(f).result;\nattempt(g).error;`,
         `${from("attempt, tryCall", "function")}tryCall(f);\nattempt(g).error;`,
+      ],
+      [
+        `${from("attempt, tryCall", "function")}attempt(f).result;\nattempt(g).result;`,
+        `${trying}tryCall(f);\ntryCall(g);`,
+      ],
+      [
+        `${attempting}attempt(f).result;\nattempt(g).result;\nattempt(h).result;`,
+        `${trying}tryCall(f);\ntryCall(g);\ntryCall(h);`,
+      ],
+      [
+        `${attempting}attempt(() => attempt(f).result).result;`,
+        `${trying}tryCall(() => tryCall(f));`,
+      ],
+      [
+        `import * as fn from "@auaust/toolkit/function";\n${from("attempt, tryCall", "function")}attempt(f).result;\n(tryCall) => attempt(g).result;`,
+        `import * as fn from "@auaust/toolkit/function";\n${trying}tryCall(f);\n(tryCall) => fn.tryCall(g);`,
       ],
       [
         `${from("call, attempt, tryCall as run", "function")}call(attempt(f).result);`,

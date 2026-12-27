@@ -3,11 +3,7 @@ import type { SourceCode } from "eslint";
 import { editImports } from "#extensions/eslint/internals/editImports.ts";
 import { isDropped } from "#extensions/eslint/internals/isDropped.ts";
 import { max } from "#modules/math/utils/max.ts";
-import type {
-  Edit,
-  ImportedHelper,
-  Replacement,
-} from "#extensions/eslint/types";
+import type { Edit, Replacement, Rewrite } from "#extensions/eslint/types";
 
 /**
  * Adds the spaces keeping the words an edit brings side by side apart, as in
@@ -33,17 +29,18 @@ function separate({ text }: SourceCode, edit: Edit): Edit {
 }
 
 /**
- * Replaces code by `edits`, which never overlap, with the imports of toolkit
- * they leave unused or, for `helper`, need. As another fix of the same pass may
- * come to use a dropped import, a replacement dropping one spans the file.
+ * Replaces code by `rewrites`, whose edits never overlap, with the imports
+ * of toolkit they leave unused or need, one helper at most. As another fix
+ * of the same pass may come to use a dropped import, a replacement dropping
+ * one spans the file.
  */
 export function replaceCode(
   sourceCode: SourceCode,
-  edits: readonly Edit[],
-  helper?: ImportedHelper,
+  rewrites: readonly Rewrite[],
 ): Replacement {
   const { length } = sourceCode.text;
-  const imports = editImports(sourceCode, edits, helper);
+  const edits = rewrites.flatMap((rewrite) => rewrite.edits);
+  const imports = editImports(sourceCode, rewrites);
   const isDropping = imports.some(({ range: [start, end] }) => start < end);
 
   const bounds: readonly Edit[] = isDropping

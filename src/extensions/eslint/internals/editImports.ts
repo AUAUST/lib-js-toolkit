@@ -1,49 +1,21 @@
-import type { Scope, SourceCode } from "eslint";
+import type { SourceCode } from "eslint";
 
 import { dropSpecifiers } from "#extensions/eslint/internals/dropSpecifiers.ts";
 import { findExtensibleImport } from "#extensions/eslint/internals/findExtensibleImport.ts";
-import { isDropped } from "#extensions/eslint/internals/isDropped.ts";
+import { findUnusedImports } from "#extensions/eslint/internals/findUnusedImports.ts";
 import { isRootExport } from "#extensions/eslint/internals/isRootExport.ts";
-import { listImports } from "#extensions/eslint/internals/listImports.ts";
 import { placeImport } from "#extensions/eslint/internals/placeImport.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
-import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import type {
   Edit,
   ImportDeclaration,
   ImportedHelper,
-  NodeOf,
+  Rewrite,
 } from "#extensions/eslint/types";
 
 type Specifier = ImportDeclaration["specifiers"][number];
 
-type Unused = ReadonlyMap<Specifier, ImportDeclaration>;
-
-/**
- * Finds the specifiers importing from toolkit that `edits`, dropping code, leave
- * without a use, each with its declaration.
- */
-function findUnused(sourceCode: SourceCode, edits: readonly Edit[]): Unused {
-  function isUseDropped({ identifier }: Scope.Reference): boolean {
-    return isDropped(
-      edits,
-      sourceCode.getRange(identifier as NodeOf<"Identifier">),
-    );
-  }
-
-  const unused = listImports(sourceCode).filter(({ specifier }) => {
-    return sourceCode.getDeclaredVariables(specifier).every((variable) => {
-      return (
-        isNonEmptyArray(variable.references) &&
-        variable.references.every(isUseDropped)
-      );
-    });
-  });
-
-  return new Map(
-    unused.map(({ specifier, declaration }) => [specifier, declaration]),
-  );
-}
+type Unused = ReturnType<typeof findUnusedImports>;
 
 /**
  * Imports `helper` in the place of what `unused` lets go, where it can: returns
@@ -85,21 +57,22 @@ function importHelper(
 }
 
 /**
- * Edits the imports of toolkit along with `edits`, dropping code: drops those
- * they leave unused and imports `helper`, which they use, unless the file does.
+ * Edits the imports of toolkit along with `rewrites`, applied together: drops
+ * those they leave unused and imports the helper they use, the same one for all
+ * those whose helper the file does not import.
  */
 export function editImports(
   sourceCode: SourceCode,
-  edits: readonly Edit[],
-  helper?: ImportedHelper,
+  rewrites: readonly Rewrite[],
 ): readonly Edit[] {
-  const unused = findUnused(sourceCode, edits);
+  const unused = findUnusedImports(sourceCode, rewrites);
 
-  const placed = helper && !helper.specifier
-    ? importHelper(sourceCode, helper, unused)
-    : undefined;
+  const missing = rewrites.find(({ helper }) => {
+    return helper !== undefined && helper.specifier === undefined;
+  })?.helper;
 
-  const kept = new Set([helper?.specifier, ...(placed?.replaced ?? [])]);
+  const placed = missing && importHelper(sourceCode, missing, unused);
+  const kept = new Set(placed?.replaced);
 
   const dropped = [...unused].filter(([specifier]) => !kept.has(specifier));
   const specifiers = new Set(dropped.map(([specifier]) => specifier));

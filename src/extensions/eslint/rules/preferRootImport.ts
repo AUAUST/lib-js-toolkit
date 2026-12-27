@@ -89,10 +89,9 @@ export const preferRootImport: Rule.RuleModule = {
           },
           [
             {
-              ...replaceCode(
-                sourceCode,
-                mergeImports(sourceCode, moved, target),
-              ),
+              ...replaceCode(sourceCode, [
+                { edits: mergeImports(sourceCode, moved, target) },
+              ]),
               isDropIn: true,
               messageId: "merge",
               data,

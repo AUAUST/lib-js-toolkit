@@ -199,7 +199,7 @@ export const noBareResolver: Rule.RuleModule = {
               },
               [
                 {
-                  ...replaceCode(sourceCode, [edit]),
+                  ...replaceCode(sourceCode, [{ edits: [edit] }]),
                   isDropIn: false,
                   messageId: "wrap",
                 },

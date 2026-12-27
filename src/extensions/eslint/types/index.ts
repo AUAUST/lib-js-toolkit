@@ -11,5 +11,7 @@ export type * from "#extensions/eslint/types/NodeOf.ts";
 export type * from "#extensions/eslint/types/Offer.ts";
 export type * from "#extensions/eslint/types/Place.ts";
 export type * from "#extensions/eslint/types/Relation.ts";
+export type * from "#extensions/eslint/types/ReplacedUse.ts";
 export type * from "#extensions/eslint/types/Replacement.ts";
+export type * from "#extensions/eslint/types/Rewrite.ts";
 export type * from "#extensions/eslint/types/Rules.ts";

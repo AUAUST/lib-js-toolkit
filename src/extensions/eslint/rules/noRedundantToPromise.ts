@@ -8,17 +8,8 @@ import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
-import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
-import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
-import type { Edit } from "#extensions/eslint/types";
-
-type HelperUse = ReturnType<typeof findHelperUses>[number];
-
-interface RedundantUse extends HelperUse {
-  readonly call: Rule.Node;
-  readonly edits: readonly Edit[];
-  readonly isDropIn: boolean;
-}
+import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
+import type { ReplacedUse } from "#extensions/eslint/types";
 
 const toPromise = defineHelper("toPromise", "async");
 
@@ -27,9 +18,8 @@ const toPromise = defineHelper("toPromise", "async");
  */
 function readRedundant(
   sourceCode: SourceCode,
-  use: HelperUse,
-): RedundantUse | undefined {
-  const { node } = use;
+  node: Rule.Node,
+): ReplacedUse | undefined {
   const call = node.parent;
 
   if (
@@ -60,29 +50,10 @@ function readRedundant(
   );
 
   return {
-    ...use,
-    call,
-    edits,
-    isDropIn: (
-      readTypeArguments(sourceCode, call) === undefined &&
-      replaceCode(sourceCode, edits).isLossless
-    ),
+    node: call,
+    isDropIn: readTypeArguments(sourceCode, call) === undefined,
+    rewrite: { edits },
   };
-}
-
-/**
- * Lists the uses to replace along with `use`: every use of its import when all can
- * go at once, as one left for a later pass would lose the import, else itself.
- */
-function listReplaced(
-  use: RedundantUse,
-  uses: readonly RedundantUse[],
-): readonly RedundantUse[] {
-  const replaced = uses.filter(({ variable, isDropIn }) => {
-    return isDropIn && variable === use.variable;
-  });
-
-  return replaced.length === use.variable.references.length ? replaced : [use];
 }
 
 /**
@@ -109,32 +80,15 @@ export const noRedundantToPromise: Rule.RuleModule = {
     return {
       "Program:exit"() {
         const uses = findHelperUses(sourceCode, readHelper(toPromise)).flatMap(
-          (use) => {
-            return readRedundant(sourceCode, use) ?? [];
+          ({ node }) => {
+            return readRedundant(sourceCode, node) ?? [];
           },
         );
 
-        for (const use of uses) {
-          const replacement = replaceCode(
-            sourceCode,
-            listReplaced(use, uses).flatMap(({ edits }) => edits),
-          );
-
-          reportReplacement(
-            context,
-            {
-              node: use.call,
-              messageId: "redundant",
-            },
-            [
-              {
-                ...replacement,
-                isDropIn: use.isDropIn,
-                messageId: "unwrap",
-              },
-            ],
-          );
-        }
+        reportUses(context, uses, {
+          messageId: "redundant",
+          offerId: "unwrap",
+        });
       },
     };
   },
