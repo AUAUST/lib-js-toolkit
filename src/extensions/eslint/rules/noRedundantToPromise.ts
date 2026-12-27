@@ -2,7 +2,9 @@ import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
 import { findHelperUses } from "#extensions/eslint/internals/findHelperUses.ts";
+import { isOperand } from "#extensions/eslint/internals/isOperand.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
+import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
@@ -22,21 +24,6 @@ const toPromise: Helper = {
   entry: `${__NAME__}/async`,
 };
 
-const operands: ReadonlySet<string> = new Set([
-  "ArrayExpression",
-  "AwaitExpression",
-  "CallExpression",
-  "ChainExpression",
-  "Identifier",
-  "ImportExpression",
-  "Literal",
-  "MemberExpression",
-  "NewExpression",
-  "ObjectExpression",
-  "TemplateLiteral",
-  "ThisExpression",
-]);
-
 /**
  * Reads a use as the call of a value awaited at once, `undefined` for any other.
  */
@@ -55,27 +42,23 @@ function readRedundant(
     return;
   }
 
-  const [input, ...others] = call.arguments;
+  const input = readOnlyArgument(call);
 
-  if (
-    input === undefined ||
-    input.type === "SpreadElement" ||
-    others.length > 0
-  ) {
+  if (input === undefined) {
     return;
   }
 
-  const isOperand = (
-    (operands.has(input.type) && !isParenthesized(node, sourceCode)) ||
+  const isBare = (
+    (isOperand(input) && !isParenthesized(node, sourceCode)) ||
     isParenthesized(input, sourceCode)
   );
 
   const edits = replaceAround(
     sourceCode,
     sourceCode.getRange(call),
-    input as Rule.Node,
-    isOperand ? "" : "(",
-    isOperand ? "" : ")",
+    input,
+    isBare ? "" : "(",
+    isBare ? "" : ")",
   );
 
   return {

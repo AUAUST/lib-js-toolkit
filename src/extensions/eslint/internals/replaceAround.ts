@@ -1,6 +1,6 @@
-import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
+import { readOuterRange } from "#extensions/eslint/internals/readOuterRange.ts";
 import type { Edit } from "#extensions/eslint/types";
 
 /**
@@ -14,15 +14,7 @@ export function replaceAround(
   before: string,
   after: string,
 ): readonly Edit[] {
-  let [innerStart, innerEnd] = sourceCode.getRange(inner);
-
-  for (let depth = 1; isParenthesized(depth, inner, sourceCode); depth++) {
-    const opening = sourceCode.getTokenBefore(inner, depth - 1);
-    const closing = sourceCode.getTokenAfter(inner, depth - 1);
-
-    innerStart = opening?.range[0] ?? innerStart;
-    innerEnd = closing?.range[1] ?? innerEnd;
-  }
+  const [innerStart, innerEnd] = readOuterRange(sourceCode, inner);
 
   return [
     { range: [start, innerStart], text: before },

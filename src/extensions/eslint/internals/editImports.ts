@@ -2,6 +2,7 @@ import type { Scope, SourceCode } from "eslint";
 
 import { dropSpecifiers } from "#extensions/eslint/internals/dropSpecifiers.ts";
 import { findExtensibleImport } from "#extensions/eslint/internals/findExtensibleImport.ts";
+import { isDropped } from "#extensions/eslint/internals/isDropped.ts";
 import { isRootExport } from "#extensions/eslint/internals/isRootExport.ts";
 import { listImports } from "#extensions/eslint/internals/listImports.ts";
 import { placeImport } from "#extensions/eslint/internals/placeImport.ts";
@@ -23,22 +24,18 @@ type Unused = ReadonlyMap<Specifier, ImportDeclaration>;
  * without a use, each with its declaration.
  */
 function findUnused(sourceCode: SourceCode, edits: readonly Edit[]): Unused {
-  function isDropped({ identifier }: Scope.Reference): boolean {
-    const [
-      start,
-      end,
-    ] = sourceCode.getRange(identifier as NodeOf<"Identifier">);
-
-    return edits.some(({ range }) => {
-      return range[0] <= start && end <= range[1];
-    });
+  function isUseDropped({ identifier }: Scope.Reference): boolean {
+    return isDropped(
+      edits,
+      sourceCode.getRange(identifier as NodeOf<"Identifier">),
+    );
   }
 
   const unused = listImports(sourceCode).filter(({ specifier }) => {
     return sourceCode.getDeclaredVariables(specifier).every((variable) => {
       return (
         isNonEmptyArray(variable.references) &&
-        variable.references.every(isDropped)
+        variable.references.every(isUseDropped)
       );
     });
   });

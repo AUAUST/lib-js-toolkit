@@ -240,6 +240,7 @@ describe("toolkitPlugin", () => {
     const { preferences, recommended } = plugin.configs;
 
     const rules = {
+      "toolkit/no-immediate-factory-call": "error",
       "toolkit/no-redundant-to-promise": "error",
       "toolkit/no-verbose-composition": "error",
     } satisfies Rules;
@@ -638,6 +639,72 @@ class Own { map(fn: () => void) {} }
       `${imports}(toPromise) => { f(async () => await toPromise(x)); }`,
       "function toPromise(x) {}\nawait toPromise(x);",
       'import { toPromise } from "./own";\nawait toPromise(x);',
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("no-immediate-factory-call", () => {
+    const from = (names: string, entry = "predicate") => {
+      return `import { ${names} } from "@auaust/toolkit/${entry}";\n`;
+    };
+
+    const throwing = from("thrower", "function");
+
+    test.each([
+      [`${throwing}thrower(TypeError, "x")();`, 'throw new TypeError("x");'],
+      [`${throwing}if (x) thrower(E)();`, "if (x) throw new E();"],
+      [
+        `${from("thrower, call", "function")}thrower(pick(), call(f), /* why */ a)();`,
+        `${from("call", "function")}throw new (pick())(call(f), /* why */ a);`,
+      ],
+    ])("fixes %j", (code, fixed) => {
+      expect(fix(code)).toBe(fixed);
+    });
+
+    const failing = from("fail", "function");
+
+    test.each([
+      [`${throwing}value ?? thrower(E)();`, `${failing}value ?? fail(E);`],
+      [`${throwing}thrower(E, a)(b());`, "throw new E(a);"],
+      [`${throwing}thrower(E, /* why */)();`, "throw new E();"],
+      [`${throwing}thrower<[string]>(E, a)();`, "throw new E(a);"],
+      [
+        `${from("between")}between(1, 5)(x);`,
+        `${from("isBetween", "number")}isBetween(x, 1, 5);`,
+      ],
+      [`${from("negate")}negate(f)(a, ...b);`, "!f(a, ...b);"],
+      [
+        `${from("not")}not((x) => x)(a).valueOf();`,
+        "(!((x) => x)(a)).valueOf();",
+      ],
+      [
+        `${from("instanceOf")}() => instanceOf(C)({});`,
+        "() => ({}) instanceof C;",
+      ],
+      [`${from("greaterThan")}!greaterThan(a)(b);`, "!(b > a);"],
+      [`${from("gte")}gte(a ? 1 : 2)(b);`, "b >= (a ? 1 : 2);"],
+      [`${from("lessThan")}lessThan(a)(b);`, "b < a;"],
+      [`${from("lessThanOrEqual")}lessThanOrEqual(a)(b);`, "b <= a;"],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([suggested]);
+    });
+
+    it("keeps the import of a helper the moved code uses", () => {
+      const array = from("last", "array");
+
+      expect(
+        suggest(`${array}${from("lessThan")}lessThan(2)(last(items));`),
+      ).toEqual([`${array}last(items) < 2;`]);
+    });
+
+    test.each([
+      `${from("between", "string")}between(1, 5)(x);`,
+      `${from("between")}const inRange = between(1, 5);`,
+      `${from("between")}between(...bounds)(x);`,
+      `${from("greaterThan")}greaterThan(a)?.(b);`,
+      `${from("once", "function")}once(f)();`,
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });

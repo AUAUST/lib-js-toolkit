@@ -1,6 +1,7 @@
 import type { SourceCode } from "eslint";
 
 import { editImports } from "#extensions/eslint/internals/editImports.ts";
+import { isDropped } from "#extensions/eslint/internals/isDropped.ts";
 import { max } from "#modules/math/utils/max.ts";
 import type {
   Edit,
@@ -12,7 +13,8 @@ import type {
  * Adds the spaces keeping the words an edit brings side by side apart, as in
  * `return(Math).max()`.
  */
-function separate({ text }: SourceCode, { range, text: added }: Edit): Edit {
+function separate({ text }: SourceCode, edit: Edit): Edit {
+  const { range, text: added } = edit;
   const [start, end] = range;
 
   const before = text.slice(max(start - 2, 0), start);
@@ -27,7 +29,7 @@ function separate({ text }: SourceCode, { range, text: added }: Edit): Edit {
   const leading = isGlued(before, added || after) ? " " : "";
   const trailing = isGlued(added, after) ? " " : "";
 
-  return { range, text: `${leading}${added}${trailing}` };
+  return { ...edit, text: `${leading}${added}${trailing}` };
 }
 
 /**
@@ -57,11 +59,7 @@ export function replaceCode(
 
   return {
     isLossless: !sourceCode.getAllComments().some((comment) => {
-      const [start, end] = sourceCode.getRange(comment);
-
-      return all.some(({ range }) => {
-        return range[0] < end && start < range[1];
-      });
+      return isDropped(all, sourceCode.getRange(comment));
     }),
     fix(fixer) {
       return all.map(({ range: [start, end], text }) => {

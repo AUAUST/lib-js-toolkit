@@ -505,3 +505,8 @@ entries:
     tried: JSDoc of a lint rule naming the native error class or its guard
     stopped: engrenage/thrown-errors flags any JSDoc holding the word Error; reworded without it
     created: 2026-12-27T05:37:57Z
+  - id: FR-0090da
+    subject: thrown-errors lint
+    tried: describing a function reporting `thrower` calls in JSDoc
+    stopped: prose naming a throw or failure is taken for a thrown error; reworded twice
+    created: 2026-12-27T05:47:55Z

@@ -3,6 +3,7 @@ import type { Rule } from "eslint";
 
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { readEntry } from "#extensions/eslint/internals/readEntry.ts";
+import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
 import { readType } from "#extensions/eslint/internals/readType.ts";
 import { readTypeServices } from "#extensions/eslint/internals/readTypeServices.ts";
 import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
@@ -10,8 +11,6 @@ import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { requireTypes } from "#extensions/eslint/internals/requireTypes.ts";
 import { keys } from "#modules/object/utils/keys.ts";
 import type { Helper, NodeOf } from "#extensions/eslint/types";
-
-type Argument = NodeOf<"CallExpression">["arguments"][number];
 
 type Services = ParserServicesWithTypeInformation;
 
@@ -44,7 +43,7 @@ function listNegated(): readonly (readonly [Helper, Helper])[] {
  * Tells whether `node` is declared by a type parameter, alone or in a union,
  * which its type where it is read may show as its constraint.
  */
-function isGeneric(services: Services, node: Argument): boolean {
+function isGeneric(services: Services, node: Rule.Node): boolean {
   const symbol = services.getSymbolAtLocation(node as TypedNode);
 
   if (symbol === undefined) {
@@ -61,7 +60,7 @@ function isGeneric(services: Services, node: Argument): boolean {
  * Tells whether a negated guard has members to exclude from the type of `node`:
  * a union, `boolean` aside, holding no type parameter.
  */
-function isExcludable(services: Services, node: Argument): boolean {
+function isExcludable(services: Services, node: Rule.Node): boolean {
   const type = readType(services, node);
 
   return (
@@ -114,18 +113,12 @@ export const preferNegatedGuard: Rule.RuleModule = /* @__PURE__ */ requireTypes(
             return;
           }
 
-          const [subject, ...others] = argument.arguments;
+          const call = argument as NodeOf<"CallExpression">;
+          const subject = readOnlyArgument(call);
 
-          if (
-            subject === undefined ||
-            subject.type === "SpreadElement" ||
-            others.length > 0 ||
-            !isExcludable(services, subject)
-          ) {
+          if (subject === undefined || !isExcludable(services, subject)) {
             return;
           }
-
-          const call = argument as NodeOf<"CallExpression">;
 
           reportHelper(context, {
             node,
