@@ -231,3 +231,14 @@ entries:
     why: the naming rule names a returned function after the past participle of its verb
     done: both return named functions
     created: 2026-12-25T10:16:44Z
+  - id: BL-2a8204
+    title: Array helpers infer less than the methods they replace from guards and from the expected type
+    sites:
+      - src/modules/array/utils/filter.ts
+      - src/modules/array/utils/map.ts
+    want: The lint can then autofix the calls it now only suggests
+    facts:
+      - filter over a type guard broke the typecheck of engrenage and metalbrain copies in five places when autofixed (2026-12-27)
+    leads:
+      - map's mapped return type may stop the expected type from reaching the callback, seen in nexus checkSamples.ts (2026-12-27)
+    created: 2026-12-27T13:17:14Z

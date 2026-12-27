@@ -6,6 +6,7 @@ import { apiSourceLibrary } from "@auaust/engrenage/baseline/constants";
 
 import { findInterfaceGlobal, parseNative } from "#extensions/relations";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
+import { readNativeType } from "#tooling/relations/utils/readNativeType.ts";
 
 /**
  * Creates a function telling why a tag cannot name a native, `undefined` when
@@ -30,29 +31,8 @@ export function createNativeChecker(): (native: string) => string | undefined {
       : [];
   });
 
-  function resolveType(
-    global: string,
-    members: readonly string[],
-  ): ts.Type | undefined {
-    const symbol = checker.resolveName(
-      global,
-      undefined,
-      ts.SymbolFlags.Value,
-      false,
-    );
-
-    return members.reduce<ts.Type | undefined>(
-      (type, member) => {
-        const property = type?.getProperty(member);
-
-        return property && checker.getTypeOfSymbol(property);
-      },
-      symbol && checker.getTypeOfSymbol(symbol),
-    );
-  }
-
   function listUnruled(global: string, method: string): readonly string[] {
-    const instance = resolveType(global, ["prototype"]);
+    const instance = readNativeType(checker, global, ["prototype"]);
 
     const unruled = interfaces.filter((symbol) => {
       return (
@@ -73,7 +53,7 @@ export function createNativeChecker(): (native: string) => string | undefined {
   return (native) => {
     const { global, members, isMethod } = parseNative(native);
 
-    if (resolveType(global, members) === undefined) {
+    if (readNativeType(checker, global, members) === undefined) {
       return `no native is named ${native}`;
     }
 

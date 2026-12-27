@@ -83,12 +83,12 @@ describe("toolkitPlugin", () => {
       '"use strict";\nimport { abs } from "@auaust/toolkit/math";\n\n/** Doc. */\nexport const x = [1].map(abs);',
     ],
     [
-      "isNaN(x); Number.isNaN(x);",
-      'import { isNaN as toolkitIsNaN } from "@auaust/toolkit/number";\n\nisNaN(x); toolkitIsNaN(x);',
+      "raw(x); String.raw(x);",
+      'import { raw as toolkitRaw } from "@auaust/toolkit/string";\n\nraw(x); toolkitRaw(x);',
     ],
     [
-      "Math.random(); Reflect.apply(a, b, c);",
-      'import { insecureRandom } from "@auaust/toolkit/random";\nimport { applyWith } from "@auaust/toolkit/function";\n\ninsecureRandom(); applyWith(a, b, c);',
+      "Math.random(); Object.seal(a);",
+      'import { insecureRandom } from "@auaust/toolkit/random";\nimport { seal } from "@auaust/toolkit/object";\n\ninsecureRandom(); seal(a);',
     ],
     [
       'import x from "x"; // why\nMath.min(1);',
@@ -118,7 +118,7 @@ describe("toolkitPlugin", () => {
   it("reuses a shorthand of the root entry", () => {
     const imports = 'import { n } from "@auaust/toolkit";';
 
-    expect(fix(`${imports}\nNumber(x);`)).toBe(`${imports}\nn(x);`);
+    expect(suggest(`${imports}\nNumber(x);`)).toEqual([`${imports}\nn(x);`]);
   });
 
   it.each(["general", "errors"])(
@@ -184,6 +184,19 @@ describe("toolkitPlugin", () => {
     ["Object.keys === other", 0],
   ])("reports only the use of a native in %j", (code, offset) => {
     expect(verify(code).map(({ column }) => column - 1)).toEqual([offset]);
+  });
+
+  test.each([
+    "new Map(Object.entries(x));",
+    "Object.keys(x);",
+    "Object.values(x);",
+    "Object.hasOwn(x, 'a');",
+    "Number.isInteger(x);",
+  ])("only suggests a helper typing more than the native in %j", (code) => {
+    const [message] = verify(code);
+
+    expect(message?.fix).toBeUndefined();
+    expect(message?.suggestions).toHaveLength(1);
   });
 
   it("reports a destructured native without a replacement", () => {
@@ -281,24 +294,34 @@ describe("toolkitPlugin", () => {
     const host = ts.createCompilerHost(options, true);
     const libraries = new Map<string, ts.SourceFile | undefined>();
 
-    function parseTyped(code: string, parserOptions: object) {
-      const program = ts.createProgram([file], options, {
-        ...host,
-        fileExists: (name) => {
-          return name === file || host.fileExists(name);
+    function parseTyped(
+      code: string,
+      parserOptions: { readonly overrides?: ts.CompilerOptions },
+    ) {
+      const program = ts.createProgram(
+        [file],
+        {
+          ...options,
+          ...parserOptions.overrides,
         },
-        getSourceFile(name, target) {
-          if (name === file) {
-            return ts.createSourceFile(name, code, target, true);
-          }
+        {
+          ...host,
+          fileExists: (name) => {
+            return name === file || host.fileExists(name);
+          },
+          getSourceFile(name, target) {
+            if (name === file) {
+              return ts.createSourceFile(name, code, target, true);
+            }
 
-          if (!libraries.has(name)) {
-            libraries.set(name, host.getSourceFile(name, target));
-          }
+            if (!libraries.has(name)) {
+              libraries.set(name, host.getSourceFile(name, target));
+            }
 
-          return libraries.get(name);
+            return libraries.get(name);
+          },
         },
-      });
+      );
 
       return parseForESLint(code, { ...parserOptions, programs: [program] });
     }
@@ -311,8 +334,20 @@ describe("toolkitPlugin", () => {
       rules: plugin.configs["preferences-type-checked"].rules,
     } satisfies Linter.Config;
 
-    function verifyTyped(code: string): Linter.LintMessage[] {
-      return new Linter({ cwd: directory }).verify(code, typed, file);
+    function verifyTyped(
+      code: string,
+      overrides: ts.CompilerOptions = {},
+    ): Linter.LintMessage[] {
+      const parserOptions = { overrides };
+
+      return new Linter({ cwd: directory }).verify(
+        code,
+        {
+          ...typed,
+          languageOptions: { ...typed.languageOptions, parserOptions },
+        },
+        file,
+      );
     }
 
     function fixTyped(code: string): string {
@@ -326,6 +361,11 @@ declare const text: string | null;
 declare const count: number;
 declare const format: (item: string) => string;
 declare const context: object;
+declare const lists: string[][];
+declare const pair: [string, string];
+declare const record: Record<string, string>;
+declare const toKind: (item: string) => Kind;
+interface Kind { kind: "a" }
 declare const user: { names: string[]; name: string } | undefined;
 class Own { map(fn: () => void) {} }
 `;
@@ -353,10 +393,13 @@ class Own { map(fn: () => void) {} }
       ["(text ?? null)?.trim();", "trim((text ?? null));", "string"],
       ["typeof(count).toFixed(2);", "typeof toFixed((count), 2);", "number"],
       ["count.toFixed(2).length;", "toFixed(count, 2).length;", "number"],
+      ["user!.names.map(format);", "map(user!.names, format);", "array"],
+      ["if (user!.name.trim()) {}", "if (trim(user!.name)) {}", "string"],
+      ["(text?.trim() ?? '').length;", "(trim(text) ?? '').length;", "string"],
       [
-        "format.call(context, 'a');",
-        "callWith(format, context, 'a');",
-        "function",
+        "const kinds: Kind[] = user!.names.map(toKind);",
+        "const kinds: Kind[] = map(user!.names, toKind);",
+        "array",
       ],
     ])("fixes %j", (code, fixed, entry) => {
       const helper = /(\w+)\(/u.exec(fixed)?.[1] ?? "";
@@ -385,7 +428,11 @@ class Own { map(fn: () => void) {} }
       ["text?.trim().length;", "trim(text)?.length;"],
       ["text?.trim()![0];", "trim(text)!?.[0];"],
       ["user?.names.includes('a');", "includes(user?.names, 'a');"],
-      ["user!.names.map(format);", "map(user!.names, format);"],
+      ["format.call(context, 'a');", "callWith(format, context, 'a');"],
+      ["lists[0].map(format);", "map(lists[0], format);"],
+      ["record.key.trim();", "trim(record.key);"],
+      ["['a'].join();", "join(['a']);"],
+      ["pair.map(format);", "map(pair, format);"],
       ["[1].values().map(String);", "map([1].values(), String);"],
       [
         "(input as readonly string[]).indexOf('a');",
@@ -416,6 +463,35 @@ class Own { map(fn: () => void) {} }
       expect(`${source.slice(0, start)}${text}${source.slice(end)}`).toMatch(
         new RegExp(String.raw`\n${RegExp.escape(suggested)}$`, "u"),
       );
+    });
+
+    test.each([
+      "if (text?.startsWith('-') === true) {}",
+      "while (text?.startsWith('-')) {}",
+      "text?.startsWith('-') && text.length;",
+      "text?.trim() === undefined || text.length;",
+      "text?.toLowerCase() === 'a' ? text : '';",
+      "const isFlag = text?.startsWith('-'); if (isFlag) {}",
+      "if (user!.names.every((name): name is 'a' => name === 'a')) {}",
+      "const kinds: Kind[] = user!.names.map(() => ({ kind: 'a' }));",
+      "user!.names.filter((name): name is 'a' => name === 'a');",
+      "[...lists, undefined].filter((list) => list !== undefined);",
+      "const kinds: Kind[] | undefined = input?.map(() => ({ kind: 'a' }));",
+    ])("only suggests a replacement losing types in %j", (code) => {
+      const messages = verifyTyped(`${declarations}${code}`);
+
+      expect(messages).toHaveLength(1);
+      expect(messages[0]?.fix).toBeUndefined();
+      expect(messages[0]?.suggestions).toHaveLength(1);
+    });
+
+    it("fixes no call on what may be nullish without strict types", () => {
+      const code = `${declarations}user!.name.trim();`;
+
+      const [message] = verifyTyped(code, { strict: false });
+
+      expect(message?.fix).toBeUndefined();
+      expect(message?.suggestions).toHaveLength(1);
     });
 
     test.each([
@@ -1322,16 +1398,16 @@ class Own { map(fn: () => void) {} }
 
     test.each([
       [
-        `${from("isNumber")}Object.keys(x);`,
-        `${from("isNumber")}${from("keys", "object")}keys(x);`,
+        `${from("isNumber")}Object.seal(x);`,
+        `${from("isNumber")}${from("seal", "object")}seal(x);`,
       ],
       [
-        `${from("isNumber")}Array.isArray(x);`,
-        `${from("isNumber, isArray")}isArray(x);`,
+        `${from("isNumber")}Object.freeze(x);`,
+        `${from("isNumber, freeze")}freeze(x);`,
       ],
       [
-        `${from("isNumber", "number")}Array.isArray(x);`,
-        `${from("isNumber, isArray")}isArray(x);`,
+        `${from("isNumber", "number")}Object.freeze(x);`,
+        `${from("isNumber, freeze")}freeze(x);`,
       ],
     ])("leaves nothing to report once %j is fixed", (code, fixed) => {
       expect(fix(code)).toBe(fixed);

@@ -1,10 +1,17 @@
+import { join } from "node:path";
+
 import type { LoadedConfig } from "@auaust/engrenage/extensions";
 
+import { parseNative } from "#extensions/relations";
 import { isString } from "#modules/string/guards/isString.ts";
 import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
 import { createNativeChecker } from "#tooling/relations/operations/createNativeChecker.ts";
-import { createSignatureReader } from "#tooling/relations/operations/createSignatureReader.ts";
+import { createSourceProgram } from "#tooling/relations/operations/createSourceProgram.ts";
+import { isRefined } from "#tooling/relations/utils/isRefined.ts";
 import { listNativeTags } from "#tooling/relations/utils/listNativeTags.ts";
+import { listSignatures } from "#tooling/relations/utils/listSignatures.ts";
+import { readExportType } from "#tooling/relations/utils/readExportType.ts";
+import { readNativeType } from "#tooling/relations/utils/readNativeType.ts";
 import type { Relation } from "#tooling/relations/types";
 
 /**
@@ -24,7 +31,8 @@ export async function collectRelations(
 
   const files = await filesystem.glob("src/**/*.ts");
 
-  const readSignatures = createSignatureReader(config, files);
+  const program = createSourceProgram(config, files);
+  const checker = program.getTypeChecker();
 
   const relations = await Promise.all(
     files.map(async (file) => {
@@ -70,11 +78,20 @@ export async function collectRelations(
             throw new Error(`${declaration}, which no module entry exports`);
           }
 
-          const signatures = readSignatures(file, exported.name);
+          const type = readExportType(
+            program,
+            join(config.context.root, file),
+            exported.name,
+          );
 
-          if (signatures.length === 0) {
+          const signatures = type ? listSignatures(checker, type) : [];
+
+          if (type === undefined || signatures.length === 0) {
             throw new Error(`${declaration}, whose type has no call signature`);
           }
+
+          const { global, members } = parseNative(native);
+          const covered = readNativeType(checker, global, members);
 
           return {
             native,
@@ -82,6 +99,9 @@ export async function collectRelations(
             helper: exported.name,
             module: module.name,
             signatures,
+            isRefined: (
+              covered === undefined || isRefined(checker, type, covered)
+            ),
           };
         });
       });

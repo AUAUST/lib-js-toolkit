@@ -3,16 +3,23 @@ import type { Rule, SourceCode } from "eslint";
 
 import { defineNativeRule } from "#extensions/eslint/internals/defineNativeRule.ts";
 import { fitsMethodCall } from "#extensions/eslint/internals/fitsMethodCall.ts";
+import { isCondition } from "#extensions/eslint/internals/isCondition.ts";
+import { isPlainType } from "#extensions/eslint/internals/isPlainType.ts";
 import { isShortCircuited } from "#extensions/eslint/internals/isShortCircuited.ts";
+import { isSurelyPresent } from "#extensions/eslint/internals/isSurelyPresent.ts";
 import { isTypeAssertedNonNull } from "#extensions/eslint/internals/isTypeAssertedNonNull.ts";
+import { isTypedByContext } from "#extensions/eslint/internals/isTypedByContext.ts";
+import { narrowsObject } from "#extensions/eslint/internals/narrowsObject.ts";
+import { passesTypeGuard } from "#extensions/eslint/internals/passesTypeGuard.ts";
 import { readMethodPath } from "#extensions/eslint/internals/readMethodPath.ts";
+import { readType } from "#extensions/eslint/internals/readType.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { readTypeServices } from "#extensions/eslint/internals/readTypeServices.ts";
 import { replaceMethodCall } from "#extensions/eslint/internals/replaceMethodCall.ts";
 import { requireTypes } from "#extensions/eslint/internals/requireTypes.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
-import type { Edit, Native, NodeOf } from "#extensions/eslint/types";
+import type { Edit, Native, NodeOf, Relation } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
 
@@ -118,8 +125,29 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
             return;
           }
 
+          const object = callee.object as Rule.Node;
           const isNullable = isShortCircuited(callee);
           const continuation = isNullable ? findContinuation(call) : undefined;
+
+          function keepsTypes({ isRefined }: Relation): boolean {
+            const isPlain = (
+              object.type !== "ArrayExpression" &&
+              isPlainType(
+                services.program.getTypeChecker(),
+                readType(services, object),
+              )
+            );
+
+            return (
+              (!isRefined || isPlain) &&
+              !(
+                isCondition(sourceCode, call) &&
+                narrowsObject(services, call, isNullable)
+              ) &&
+              !passesTypeGuard(services, call) &&
+              !isTypedByContext(services, call)
+            );
+          }
 
           report({
             node: callee,
@@ -145,10 +173,15 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
                     continuation === undefined &&
                     hasInertArguments(sourceCode, call)
                   )
-                : relation.relation === "equal";
+                : (
+                    relation.relation === "equal" ||
+                    (relation.relation === "nullsafe" &&
+                      isSurelyPresent(sourceCode, services, object))
+                  );
 
               return (
                 isEquivalent &&
+                keepsTypes(relation) &&
                 !call.optional &&
                 readTypeArguments(sourceCode, call) === undefined &&
                 fitsMethodCall(

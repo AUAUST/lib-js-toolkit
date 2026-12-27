@@ -70,6 +70,7 @@ export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
           isDropIn(relation) {
             return (
               relation.relation === "equal" &&
+              !relation.isRefined &&
               readTypeArguments(sourceCode, node.parent) === undefined &&
               (fitsCall(node, relation) ||
                 readHelper(relation) === readNative(native.path))

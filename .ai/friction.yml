@@ -530,3 +530,8 @@ entries:
     tried: Typechecking consumers with tsc --noEmit -p .
     stopped: It checks no file and exits 0; ran tsc -p src instead
     created: 2026-12-27T12:07:22Z
+  - id: FR-49ec9e
+    subject: pnpm exec in a copied project
+    tried: pnpm exec tsc on copies of consumers, counting its errors
+    stopped: pnpm refused before running tsc, so no error was counted; ran the binary through node
+    created: 2026-12-27T13:18:10Z

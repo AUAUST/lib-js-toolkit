@@ -84,8 +84,8 @@ export function groupByToMap(): void {}
       expect(map).toContain('  "Map.prototype.get": [');
 
       expect(map).toContain(`  "Map.groupBy": [
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}]},
-    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}]},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array","signatures":[{"minimum":0,"maximum":0,"callbacks":{}}],"isRefined":false},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable","signatures":[{"minimum":2,"maximum":3,"callbacks":{"1":2}},{"minimum":2,"maximum":null,"callbacks":{}},{"minimum":0,"maximum":1,"callbacks":{"0":null}}],"isRefined":false},
   ],`);
     },
   );

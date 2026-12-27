@@ -1,19 +1,5 @@
 purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
 entries:
-  - id: BL-864b95
-    title: "preferences: nullsafe helpers autofixed only on optional calls"
-    sites:
-      - AUAUST/lib-js-toolkit#224
-      - AUAUST/lib-js-toolkit#360
-    why: Most array and string methods now relate as nullsafe, so an ordinary `items.map(f)` gets a suggestion only.
-    want: Autofix where types show a receiver that cannot be nullish, if accepted
-    facts:
-      - 38 of the 52 instance methods in the native map are nullsafe, 6 equal (src/extensions/relations/constants.ts, 59a1275d)
-    wait:
-      on: user
-      questions:
-        - May the lint autofix ordinary calls such as items.map(f) to a nullsafe helper where types show the receiver cannot be nullish?
-    created: 2026-12-27T03:29:36Z
   - id: BL-fbb8f0
     title: Tags on instance methods are not checked against interfaces only the DOM library declares
     sites:
@@ -37,18 +23,43 @@ entries:
     facts:
       - Four sites map findHelperCalls of each helper of a list to that helper's value (the three rules named as sites).
     created: 2026-12-27T08:18:26Z
-  - id: BL-90f666
-    title: Autofixes to a helper can lose the narrowing or inference of the native they replace
+  - id: BL-4c36d8
+    title: No shared library holds the generic code of ESLint plugins, so toolkit and engrenage each write their own
     sites:
-      - src/extensions/eslint/utils/createMethodRule.ts
-      - src/extensions/eslint/utils/createNativeRule.ts
-    why: "#366 keeps autofixes to those keeping type narrowing; six of 707 broke the typecheck of three consumers"
-    want: A suggestion only where the call's result narrows its receiver, as in a condition or comparison
+      - src/extensions/eslint/internals
+      - src/extensions/eslint/types
+      - src/extensions/eslint/utils
+    why: Generic lint code sits outside toolkit's Compass and engrenage's configuration role
+    want: "One library for rule authors: AST reads, fixes, import edits, type access, rule definition, severity by fixability"
+    done: Worth starting once a third plugin, or a second copy of one of these parts, needs them
     facts:
-      - text?.startsWith('-') === true narrows text to a string; startsWith(text, '-') === true does not (TypeScript 6.0.3)
+      - "Import editing in toolkit's internals: listImports, insertImport, editImports, dropSpecifiers, findUnusedImports, listReferences (ab0dd187)"
+      - "Scope and AST reads in toolkit's internals: isGlobalRead, readGlobalPath, listNodes, findFreeName, isTarget, isOperand, isDropped, isShortCircuited, isExistenceTest (ab0dd187)"
+      - "Source ranges and fixes in toolkit's internals: readOuterRange, readSpan, isDelimited, replaceAround, rewriteCode, reportReplacement (ab0dd187)"
+      - "Type access in toolkit's internals: readTypeServices, requireTypes, readType, and the NodeOf type (ab0dd187)"
+      - "These stay toolkit's: readHelper, defineHelper, findHelperUses, isRootExport, readEntry, defineNativeRule, fitsMethodCall, listNatives, which know its helpers or relations (ab0dd187)"
+      - editImports, findUnusedImports and listImports reach readHelper, isRootExport or readEntry, so extracting them needs the library's name and exports as input (ab0dd187)
     leads:
-      - "Three sites lose narrowing of an optional call: engrenage syncPrepare.ts, metalbrain resolveStemRepository.ts and findShellTrap.ts (copies linted 2026-12-27)"
-      - "Three lose inference: entries in metalbrain resolveRecordWriteOptions.ts, hasOwn or values in findModelFact.ts, map in nexus checkSamples.ts (2026-12-27)"
+      - "From engrenage's src/tools/eslint: createRuleMeta, normalizeRuleSchema, defineRestriction, defineImportReplacement, replaceRule, stateTypeAwareness, resolveInfoRules (9e2a943a3, 2026-12-27, not investigated)"
+      - "From engrenage too: JSDoc and export readers, as readJsdocBlock and listModuleExports, and createTypeAwareLanguageOptions (names seen at 9e2a943a3, 2026-12-27)"
+      - Engrenage's packs, structure and role rules, gate and suppressions handling look project-specific and would stay there (9e2a943a3, 2026-12-27)
+      - Engrenage's BL-577bde wants typed typescript-eslint listeners instead of node casts, which the library could own (read 2026-12-27)
+      - "Severity by fixability, wanted by engrenage's BL-70bb98: a processor's postprocess, though a file takes one processor, or rules registered twice (reasoning, 2026-12-27)"
+      - The internals use toolkit's helpers, so toolkit/eslint depending on a library built on toolkit closes a package cycle (2026-12-27)
+      - "@eslint-community/eslint-utils, used by toolkit, and @typescript-eslint/utils already cover part of this; weigh them first (2026-12-27)"
+    wait:
+      on: design
+      why: where the library lives and what it depends on are open
+      read: ab0dd187455f
+    created: 2026-12-27T13:18:34Z
+  - id: BL-c93215
+    title: Static natives whose helper is typed differently are never autofixed, even where no type is lost
+    sites:
+      - src/extensions/eslint/utils/createNativeRule.ts
+    why: Their rules run without types, so Object.keys(x) or Array.isArray(x) is only suggested
+    want: An autofix where type information is available and shows the site keeps its types
+    leads:
+      - isCondition, isTypedByContext and isPlainType already judge this for method calls (2026-12-27)
     related:
-      - BL-864b95
-    created: 2026-12-27T12:07:16Z
+      - BL-2a8204
+    created: 2026-12-27T13:20:29Z

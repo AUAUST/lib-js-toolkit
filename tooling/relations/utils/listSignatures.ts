@@ -1,8 +1,4 @@
-import { join } from "node:path";
-
 import ts from "typescript";
-
-import type { LoadedConfig } from "@auaust/engrenage/extensions";
 
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { deduplicateBy } from "#modules/array/utils/deduplicateBy.ts";
@@ -78,41 +74,17 @@ function readSignature(
 }
 
 /**
- * Creates a function reading the distinct ways to call an export of one of
- * `files`, none when its type has no call signature.
+ * Lists the distinct ways to call what has the type `type`, none when it
+ * has no call signature.
  */
-export function createSignatureReader(
-  config: LoadedConfig,
-  files: readonly string[],
-): (file: string, name: string) => readonly Signature[] {
-  const directory = config.context.root;
-
-  const program = ts.createProgram(
-    files.map((file) => join(directory, file)),
-    {
-      allowImportingTsExtensions: true,
-      lib: ["lib.esnext.d.ts", "lib.webworker.d.ts"],
-      module: ts.ModuleKind.Preserve,
-      noEmit: true,
-      strict: true,
-      types: [],
-    },
+export function listSignatures(
+  checker: ts.TypeChecker,
+  type: ts.Type,
+): readonly Signature[] {
+  return deduplicateBy(
+    type
+      .getCallSignatures()
+      .map((signature) => readSignature(checker, signature)),
+    (signature) => JSON.stringify(signature),
   );
-
-  const checker = program.getTypeChecker();
-
-  return (file, name) => {
-    const source = program.getSourceFile(join(directory, file));
-    const module = source && checker.getSymbolAtLocation(source);
-    const symbol = module && checker.tryGetMemberInModuleExports(name, module);
-
-    const signatures = symbol
-      ? checker.getTypeOfSymbol(symbol).getCallSignatures()
-      : [];
-
-    return deduplicateBy(
-      signatures.map((signature) => readSignature(checker, signature)),
-      (signature) => JSON.stringify(signature),
-    );
-  };
 }

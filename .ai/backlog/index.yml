@@ -32,10 +32,10 @@ engrenage:
 eslint:
   purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
   entries:
-    - BL-864b95
     - BL-fbb8f0
     - BL-5d3c46
-    - BL-90f666
+    - BL-4c36d8
+    - BL-c93215
 issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:
@@ -82,3 +82,4 @@ utils:
     - BL-433efb
     - BL-37a5c0
     - BL-7e09ca
+    - BL-2a8204
