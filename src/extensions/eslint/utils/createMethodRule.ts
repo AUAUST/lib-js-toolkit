@@ -9,6 +9,7 @@ import { readMethodPath } from "#extensions/eslint/internals/readMethodPath.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { readTypeServices } from "#extensions/eslint/internals/readTypeServices.ts";
 import { replaceMethodCall } from "#extensions/eslint/internals/replaceMethodCall.ts";
+import { requireTypes } from "#extensions/eslint/internals/requireTypes.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
 import type { Edit, Native, NodeOf } from "#extensions/eslint/types";
@@ -163,11 +164,5 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
     },
   );
 
-  // @debt ESLint types a rule's `docs` without the `requiresTypeChecking` field typescript-eslint established
-  const docs: object = { ...rule.meta?.docs, requiresTypeChecking: true };
-
-  return {
-    ...rule,
-    meta: { ...rule.meta, docs },
-  };
+  return requireTypes(rule);
 }

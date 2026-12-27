@@ -4,7 +4,7 @@ import type { Rule } from "eslint";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
 import { isCalledAsMethod } from "#extensions/eslint/internals/isCalledAsMethod.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
-import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
+import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import type { Helper, NodeOf } from "#extensions/eslint/types";
 
@@ -111,7 +111,6 @@ export const noVerboseComposition: Rule.RuleModule = {
 
     function report(composition: Composition): void {
       const { node, kept, single, messageId, isDropIn } = composition;
-      const { callee } = composition.call as Call;
 
       reportHelper(context, {
         node,
@@ -120,16 +119,13 @@ export const noVerboseComposition: Rule.RuleModule = {
         offerId: messageId,
         isDropIn,
         write(name) {
-          return [
-            { range: sourceCode.getRange(callee), text: name },
-            ...replaceAround(
-              sourceCode,
-              sourceCode.getRange(node),
-              kept as Rule.Node,
-              "",
-              "",
-            ),
-          ];
+          return reduceToCall(
+            sourceCode,
+            node,
+            kept as Rule.Node,
+            composition.call as Call,
+            name,
+          );
         },
       });
     }

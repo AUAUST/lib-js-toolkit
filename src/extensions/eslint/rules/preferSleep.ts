@@ -1,6 +1,7 @@
 import type { Rule, SourceCode } from "eslint";
 
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
+import { readOnlyExpression } from "#extensions/eslint/internals/readOnlyExpression.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
@@ -43,21 +44,6 @@ function readExecutor({ arguments: values }: Promised): Executor | undefined {
 }
 
 /**
- * Reads the only expression a function evaluates, `undefined` when it does more.
- */
-function readOnlyExpression({ body }: Executor): Rule.Node | undefined {
-  if (body.type !== "BlockStatement") {
-    return body as Rule.Node;
-  }
-
-  const [statement, ...others] = body.body;
-
-  return statement?.type === "ExpressionStatement" && others.length === 0
-    ? (statement.expression as Rule.Node)
-    : undefined;
-}
-
-/**
  * Reads what a timer calls without arguments: `callback`, or the function
  * it only wraps.
  */
@@ -66,7 +52,7 @@ function readCalled(callback: Argument | undefined): Argument | undefined {
     return callback;
   }
 
-  const call = readOnlyExpression(callback);
+  const call = readOnlyExpression(callback, "ExpressionStatement");
 
   return call?.type === "CallExpression" && call.arguments.length === 0
     ? (call.callee as Argument)
@@ -82,7 +68,7 @@ function readTimer(
   node: Promised,
 ): { delay: Rule.Node | undefined } | undefined {
   const executor = readExecutor(node);
-  const call = executor && readOnlyExpression(executor);
+  const call = executor && readOnlyExpression(executor, "ExpressionStatement");
 
   if (
     call?.type !== "CallExpression" ||

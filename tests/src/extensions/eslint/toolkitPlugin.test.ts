@@ -252,6 +252,7 @@ describe("toolkitPlugin", () => {
 
     expect(preferences.rules).toMatchObject({
       "toolkit/prefer-is-error": "error",
+      "toolkit/prefer-negate": "error",
       "toolkit/prefer-sleep": "error",
       "toolkit/prefer-type-guard": "error",
     } satisfies Rules);
@@ -442,11 +443,51 @@ class Own { map(fn: () => void) {} }
 
       expect(ids).toEqual(Object.keys(rules));
 
-      expect(
-        Object.keys(
-          plugin.configs["preferences-type-checked"].rules,
-        ).toSorted(),
-      ).toEqual(Object.keys(rules).toSorted());
+      expect(plugin.configs["preferences-type-checked"].rules).toEqual({
+        ...rules,
+        "toolkit/prefer-negated-guard": "error",
+      } satisfies Rules);
+    });
+
+    describe("prefer-negated-guard", () => {
+      const guarding = (type: string) => {
+        return `<T extends string | null>(x: ${type}) => !isString(x);`;
+      };
+
+      it.each(["string | number", "'a' | null"])(
+        "only suggests the negated guard on %j",
+        (type) => {
+          const [message, ...others] = verifyTyped(
+            `import { isString } from "@auaust/toolkit/guard";\n${guarding(type)}`,
+          );
+
+          expect(others).toEqual([]);
+          expect(message?.fix).toBeUndefined();
+
+          expect(message?.suggestions?.[0]?.fix.text).toBe(
+            `import { isNotString } from "@auaust/toolkit/guard";\n${guarding(type).replace("!isString", "isNotString")}`,
+          );
+        },
+      );
+
+      test.each([
+        ["{ isString }", guarding("unknown")],
+        ["{ isString }", guarding("any")],
+        ["{ isString }", guarding("string")],
+        ["{ isString }", guarding("boolean")],
+        ["{ isString }", guarding("T")],
+        ["{ isString }", guarding("T | undefined")],
+        ["{ isString }", "(x: [string | number]) => !isString(...x);"],
+        ["{ isPlainObject }", "(x: string | object) => !isPlainObject(x);"],
+        [
+          "{ isNumber }",
+          `declare const isString: (x: unknown) => boolean; ${guarding("string | number")}`,
+        ],
+      ])("reports nothing with the import %j for %j", (names, code) => {
+        expect(
+          verifyTyped(`import ${names} from "@auaust/toolkit/guard";\n${code}`),
+        ).toEqual([]);
+      });
     });
 
     it("needs type information, unlike the other packs", () => {
@@ -758,6 +799,39 @@ class Own { map(fn: () => void) {} }
       "x instanceof TypeError",
       "class Error {}\nx instanceof Error",
       "Error in x",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("prefer-negate", () => {
+    const imports = 'import { negate } from "@auaust/toolkit/predicate";\n\n';
+
+    it.each([
+      "(...args) => !f(...args)",
+      "(...args) => { return !f(...args); }",
+    ])("only suggests `negate` for %j", (code) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([`${imports}negate(f)`]);
+    });
+
+    it("leaves the negation of `empty` to the rule on compositions", () => {
+      const ids = verify(
+        'import { empty } from "@auaust/toolkit/general";\n(...args) => !empty(...args);',
+      ).map(({ ruleId }) => ruleId);
+
+      expect(ids).toEqual(["toolkit/no-verbose-composition"]);
+    });
+
+    test.each([
+      "(x) => !f(x)",
+      "(...args) => !f(1, ...args)",
+      "(x, ...args) => !f(...args)",
+      "async (...args) => !f(...args)",
+      "(...args) => !a.f(...args)",
+      "(...args) => !f?.(...args)",
+      "(...args) => f(...args)",
+      "(...args) => !f(...others)",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });
