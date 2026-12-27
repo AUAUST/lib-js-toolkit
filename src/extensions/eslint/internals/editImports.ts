@@ -1,9 +1,11 @@
 import type { Scope, SourceCode } from "eslint";
 
 import { dropSpecifiers } from "#extensions/eslint/internals/dropSpecifiers.ts";
-import { insertImport } from "#extensions/eslint/internals/insertImport.ts";
-import { isTypeImport } from "#extensions/eslint/internals/isTypeImport.ts";
+import { findExtensibleImport } from "#extensions/eslint/internals/findExtensibleImport.ts";
+import { isRootExport } from "#extensions/eslint/internals/isRootExport.ts";
 import { listImports } from "#extensions/eslint/internals/listImports.ts";
+import { placeImport } from "#extensions/eslint/internals/placeImport.ts";
+import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import type {
   Edit,
@@ -47,66 +49,42 @@ function findUnused(sourceCode: SourceCode, edits: readonly Edit[]): Unused {
 }
 
 /**
- * Finds the import of values by name from `entry` that can take another name.
- */
-function findExtensible(
-  { ast }: SourceCode,
-  entry: string,
-): ImportDeclaration | undefined {
-  return ast.body
-    .filter((node) => node.type === "ImportDeclaration")
-    .find((declaration) => {
-      return (
-        declaration.source.value === entry &&
-        !isTypeImport(declaration) &&
-        declaration.specifiers.at(-1)?.type === "ImportSpecifier"
-      );
-    });
-}
-
-/**
  * Imports `helper` in the place of what `unused` lets go, where it can: returns
- * the edit with the specifiers it replaces.
+ * the edit with the specifiers it replaces. The import of the root the file has
+ * takes it when the root exports it, else its module's entry gives it.
  */
-function placeImport(
+function importHelper(
   sourceCode: SourceCode,
-  { helper, entry, name }: ImportedHelper,
+  helper: ImportedHelper,
   unused: Unused,
 ): { edit: Edit; replaced: readonly Specifier[] } {
-  const added = name === helper ? helper : `${helper} as ${name}`;
-  const extended = findExtensible(sourceCode, entry);
+  const { entry, helper: exported, name } = helper;
+  const added = name === exported ? exported : `${exported} as ${name}`;
 
-  if (extended) {
-    const { specifiers } = extended;
-    const replaced = specifiers.find((specifier) => unused.has(specifier));
+  const root = isRootExport(exported, readHelper(helper))
+    ? findExtensibleImport(sourceCode, __NAME__)
+    : undefined;
 
-    if (replaced) {
-      return {
-        edit: { range: sourceCode.getRange(replaced), text: added },
-        replaced: [replaced],
-      };
-    }
+  const extended = root ?? findExtensibleImport(sourceCode, entry);
+  const freed = extended?.specifiers.find((node) => unused.has(node));
 
-    const [, end] = sourceCode.getRange(specifiers.at(-1) ?? extended);
-
+  if (freed) {
     return {
-      edit: { range: [end, end], text: `, ${added}` },
-      replaced: [],
+      edit: { range: sourceCode.getRange(freed), text: added },
+      replaced: [freed],
     };
   }
 
-  const declaration = `import { ${added} } from ${JSON.stringify(entry)};`;
+  const emptied = extended
+    ? undefined
+    : [...unused.values()].find(({ specifiers }) => {
+        return specifiers.every((specifier) => unused.has(specifier));
+      });
 
-  const emptied = [...unused.values()].find(({ specifiers }) => {
-    return specifiers.every((specifier) => unused.has(specifier));
-  });
-
-  return emptied
-    ? {
-        edit: { range: sourceCode.getRange(emptied), text: declaration },
-        replaced: emptied.specifiers,
-      }
-    : { edit: insertImport(sourceCode, declaration), replaced: [] };
+  return {
+    edit: placeImport(sourceCode, added, entry, extended, emptied),
+    replaced: emptied?.specifiers ?? [],
+  };
 }
 
 /**
@@ -121,7 +99,7 @@ export function editImports(
   const unused = findUnused(sourceCode, edits);
 
   const placed = helper && !helper.specifier
-    ? placeImport(sourceCode, helper, unused)
+    ? importHelper(sourceCode, helper, unused)
     : undefined;
 
   const kept = new Set([helper?.specifier, ...(placed?.replaced ?? [])]);

@@ -254,6 +254,7 @@ describe("toolkitPlugin", () => {
       "toolkit/prefer-get-or-set": "error",
       "toolkit/prefer-is-error": "error",
       "toolkit/prefer-negate": "error",
+      "toolkit/prefer-root-import": "error",
       "toolkit/prefer-sleep": "error",
       "toolkit/prefer-to-deduplicated": "error",
       "toolkit/prefer-type-guard": "error",
@@ -676,7 +677,7 @@ class Own { map(fn: () => void) {} }
       expect(fix(code)).toBe(fixed);
     });
 
-    const testing = `${from("isObject", "object")}${from("isFunction", "function")}`;
+    const testing = from("isObject, isFunction", "guard");
     const containing = from("isContainer", "guard");
     const resolving = from("isCallable, call", "function");
 
@@ -710,7 +711,7 @@ class Own { map(fn: () => void) {} }
       ],
       [
         'import { empty } from "@auaust/toolkit";\n!empty(x);',
-        `${from("filled", "general")}filled(x);`,
+        'import { filled } from "@auaust/toolkit";\nfilled(x);',
       ],
     ])("only suggests a replacement for %j", (code, suggested) => {
       expect(fix(code)).toBe(code);
@@ -928,6 +929,78 @@ class Own { map(fn: () => void) {} }
       "class Set {}\n[...new Set(x)]",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("prefer-root-import", () => {
+    const from = (names: string, module?: string) => {
+      const entry = `@auaust/toolkit${module ? `/${module}` : ""}`;
+
+      return `import { ${names} } from "${entry}";\n`;
+    };
+
+    test.each([
+      [
+        `${from("isString", "string")}${from("isNumber as n", "number")}`,
+        from("isString, isNumber as n"),
+      ],
+      [
+        `${from("isString, trim", "string")}${from("isNumber", "number")}`,
+        `${from("trim", "string")}${from("isNumber").replace("isNumber", "isString, isNumber")}`,
+      ],
+      [
+        `${from("isString, trim", "string")}${from("clamp, isNumber", "number")}`,
+        `${from("trim", "string")}${from("clamp", "number")}${from("isString, isNumber")}`,
+      ],
+      [
+        `${from("isString", "string")}${from("isNumber")}`,
+        from("isNumber, isString"),
+      ],
+    ])("fixes %j", (code, fixed) => {
+      expect(fix(code)).toBe(fixed);
+    });
+
+    it("reports once per file, on the first import to move", () => {
+      const code = `${from("isNumber")}${from("isString", "string")}${from("isError", "error")}`;
+
+      expect(verify(code).map(({ line, ruleId }) => [ruleId, line])).toEqual([
+        ["toolkit/prefer-root-import", 2],
+      ]);
+    });
+
+    it("only suggests the merge of an import holding a comment", () => {
+      const code = `${from("/* why */ isString", "string")}${from("isNumber", "number")}`;
+
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([from("isString, isNumber")]);
+    });
+
+    test.each([
+      from("isString, isNotString", "string"),
+      `${from("trim", "string")}${from("max", "math")}`,
+      `${from("isString", "assert")}${from("isNumber", "number")}`,
+      `${from("type isString", "string")}${from("isNumber", "number")}`,
+      `import * as string from "@auaust/toolkit/string";\n${from("isNumber")}`,
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+
+    test.each([
+      [
+        `${from("isNumber")}Object.keys(x);`,
+        `${from("isNumber")}${from("keys", "object")}keys(x);`,
+      ],
+      [
+        `${from("isNumber")}Array.isArray(x);`,
+        `${from("isNumber, isArray")}isArray(x);`,
+      ],
+      [
+        `${from("isNumber", "number")}Array.isArray(x);`,
+        `${from("isNumber, isArray")}isArray(x);`,
+      ],
+    ])("leaves nothing to report once %j is fixed", (code, fixed) => {
+      expect(fix(code)).toBe(fixed);
+      expect(verify(fixed)).toEqual([]);
     });
   });
 });

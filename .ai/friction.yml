@@ -500,3 +500,8 @@ entries:
     tried: pnpm engrenage sync after adding an index.ts the toolkit relations extension imports
     stopped: the extension failed to load before the alias was written; added the package.json imports line by hand, then synced
     created: 2026-12-27T05:18:28Z
+  - id: FR-f9f90a
+    subject: thrown-errors lint on rule docs
+    tried: JSDoc of a lint rule naming the native error class or its guard
+    stopped: engrenage/thrown-errors flags any JSDoc holding the word Error; reworded without it
+    created: 2026-12-27T05:37:57Z

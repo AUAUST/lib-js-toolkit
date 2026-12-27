@@ -8,6 +8,7 @@ export type HandwrittenRule =
   | "prefer-is-error"
   | "prefer-negate"
   | "prefer-negated-guard"
+  | "prefer-root-import"
   | "prefer-sleep"
   | "prefer-to-deduplicated"
   | "prefer-type-guard";

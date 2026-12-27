@@ -10,7 +10,23 @@ type Specifier = ImportDeclaration["specifiers"][number];
 interface ToolkitImport {
   readonly declaration: ImportDeclaration;
   readonly specifier: Specifier;
+  readonly name: string | undefined;
   readonly value: unknown;
+}
+
+/**
+ * Reads the name a specifier imports, `undefined` for a namespace or a default.
+ */
+function readName(specifier: Specifier): string | undefined {
+  if (specifier.type !== "ImportSpecifier") {
+    return;
+  }
+
+  const { imported } = specifier;
+
+  return imported.type === "Identifier"
+    ? imported.name
+    : String(imported.value);
 }
 
 /**
@@ -22,29 +38,22 @@ function readImported(
   source: unknown,
   entry: object,
 ): unknown {
-  switch (specifier.type) {
-    case "ImportNamespaceSpecifier": {
-      const isFlat = source !== __NAME__ && entry === readEntry(__NAME__);
+  const name = readName(specifier);
 
-      return isFlat ? undefined : entry;
-    }
-
-    case "ImportSpecifier": {
-      const { imported } = specifier;
-
-      return getOwn(
-        entry,
-        imported.type === "Identifier" ? imported.name : String(imported.value),
-      );
-    }
-
-    default:
+  if (name !== undefined) {
+    return getOwn(entry, name);
   }
+
+  const isFlat = source !== __NAME__ && entry === readEntry(__NAME__);
+
+  return specifier.type === "ImportNamespaceSpecifier" && !isFlat
+    ? entry
+    : undefined;
 }
 
 /**
  * Lists what the file imports from toolkit's entries, type imports aside, each
- * specifier with the value it gives.
+ * specifier with the name it imports and the value it gives.
  */
 export function listImports(sourceCode: SourceCode): readonly ToolkitImport[] {
   return sourceCode.ast.body.flatMap((declaration) => {
@@ -64,6 +73,7 @@ export function listImports(sourceCode: SourceCode): readonly ToolkitImport[] {
             return {
               declaration,
               specifier,
+              name: readName(specifier),
               value: readImported(specifier, source, entry),
             };
           });
