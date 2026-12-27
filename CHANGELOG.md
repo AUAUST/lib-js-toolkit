@@ -1,5 +1,13 @@
 # @auaust/toolkit
 
+## 0.11.2
+
+### Patch Changes
+
+- Change helpers taking a callback or a member name, as `filter`, `find`, `map` and `value`, to weigh about 20 to 45% less when bundled alone, and `trim`, `trimStart` and `trimEnd` about half (5694d3f62)
+- Change the error of helpers given the name of a method an item lacks, as `map(items, "missing")`, to name that method (5694d3f62)
+- Fix the lint rules of `@auaust/toolkit/eslint` suggesting a helper that behaves differently for calls it does not take, as `remove(text, pattern, "_")` for `text.replaceAll(pattern, "_")` or `unaccent(text, "NFC")` for `text.normalize("NFC")` (7e86ff579)
+
 ## 0.11.1
 
 ### Patch Changes
