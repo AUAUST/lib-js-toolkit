@@ -4,6 +4,7 @@
 export type HandwrittenRule =
   | "no-redundant-to-promise"
   | "no-verbose-composition"
+  | "prefer-get-or-set"
   | "prefer-is-error"
   | "prefer-negate"
   | "prefer-negated-guard"

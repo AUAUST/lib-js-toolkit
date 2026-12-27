@@ -2,6 +2,7 @@ import type { ESLint, Linter, Rule } from "eslint";
 
 import { noRedundantToPromise } from "#extensions/eslint/rules/noRedundantToPromise.ts";
 import { noVerboseComposition } from "#extensions/eslint/rules/noVerboseComposition.ts";
+import { preferGetOrSet } from "#extensions/eslint/rules/preferGetOrSet.ts";
 import { preferIsError } from "#extensions/eslint/rules/preferIsError.ts";
 import { preferNegate } from "#extensions/eslint/rules/preferNegate.ts";
 import { preferNegatedGuard } from "#extensions/eslint/rules/preferNegatedGuard.ts";
@@ -24,6 +25,7 @@ interface Pack {
 const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
   "no-redundant-to-promise": noRedundantToPromise,
   "no-verbose-composition": noVerboseComposition,
+  "prefer-get-or-set": preferGetOrSet,
   "prefer-is-error": preferIsError,
   "prefer-negate": preferNegate,
   "prefer-negated-guard": preferNegatedGuard,
@@ -95,6 +97,7 @@ export const toolkitPlugin: ESLint.Plugin & {
     ]),
     "preferences": createPack([
       ...keys(nativeRules),
+      "prefer-get-or-set",
       "prefer-is-error",
       "prefer-negate",
       "prefer-sleep",

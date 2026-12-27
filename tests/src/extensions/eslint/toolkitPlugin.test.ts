@@ -251,6 +251,7 @@ describe("toolkitPlugin", () => {
     }
 
     expect(preferences.rules).toMatchObject({
+      "toolkit/prefer-get-or-set": "error",
       "toolkit/prefer-is-error": "error",
       "toolkit/prefer-negate": "error",
       "toolkit/prefer-sleep": "error",
@@ -832,6 +833,75 @@ class Own { map(fn: () => void) {} }
       "(...args) => !f?.(...args)",
       "(...args) => f(...args)",
       "(...args) => !f(...others)",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("prefer-get-or-set", () => {
+    const imports = 'import { getOrSet } from "@auaust/toolkit/maplike";\n\n';
+
+    test.each([
+      [
+        "const group = groups.get(key) ?? [];\n\ngroup.push(file);\ngroups.set(key, group);",
+        "const group = getOrSet(groups, key, () => []);\n\ngroup.push(file);",
+      ],
+      [
+        "{\n  const x = cache.get(k) ?? read(k);\n\n  cache.set(k, x);\n\n  f(x);\n}",
+        "{\n  const x = getOrSet(cache, k, () => read(k));\n\n  f(x);\n}",
+      ],
+      [
+        "let x = this.#cache.get('a') ?? 0;\nthis.log(x);\nthis.#cache.set('a', x);",
+        "let x = getOrSet(this.#cache, 'a', 0);\nthis.log(x);",
+      ],
+      [
+        "const x = a.b.get(c.id) ?? {}, y = c.id;\na.d = () => { return config.b; };\nf(c);\na.b.set(c.id, x);",
+        "const x = getOrSet(a.b, c.id, () => ({})), y = c.id;\na.d = () => { return config.b; };\nf(c);",
+      ],
+    ])("only suggests `getOrSet` for %j", (code, suggested) => {
+      const [before, after] = code.includes("#cache")
+        ? ["class A { #cache; static {\n", "\n} }"]
+        : ["", ""];
+
+      const source = `${before}${code}${after}`;
+
+      expect(fix(source)).toBe(source);
+
+      expect(suggest(source)).toEqual([
+        `${imports}${before}${suggested}${after}`,
+      ]);
+    });
+
+    it("reports a fallback awaited without a replacement", () => {
+      const [
+        message,
+        ...others
+      ] = verify("const x = map.get(k) ?? await read(k);\nmap.set(k, x);");
+
+      expect(others).toEqual([]);
+      expect(message?.ruleId).toBe("toolkit/prefer-get-or-set");
+      expect(message?.suggestions ?? []).toEqual([]);
+    });
+
+    test.each([
+      "const x = map.get(k) ?? [];",
+      "const x = map.get(k) ?? [];\nmap.set(other, x);",
+      "const x = map.get(k) ?? [];\nother.set(k, x);",
+      "const x = map.get(k) ?? 0;\nmap.set(k, x + 1);",
+      "const x = map.get(k) || [];\nmap.set(k, x);",
+      "const x = map.get(k()) ?? [];\nmap.set(k(), x);",
+      "const x = map.get(/a/) ?? [];\nmap.set(/a/, x);",
+      "let x = map.get(k) ?? [];\nx = [];\nmap.set(k, x);",
+      "const x = map.get(k) ?? [];\nif (a) { map.set(k, x); }",
+      "const x = map.get(k) ?? [];\nif (a) { throw a; }\nmap.set(k, x);",
+      "() => { const x = map.get(k) ?? []; if (a) return; map.set(k, x); }",
+      "async () => { const x = map.get(k) ?? []; await a; map.set(k, x); }",
+      "async () => { const x = map.get(k) ?? []; for await (const y of a); map.set(k, x); }",
+      "const x = map.get(k) ?? [], size = map.size;\nmap.set(k, x);",
+      "const x = map.get(k) ?? [];\nf(() => map);\nmap.set(k, x);",
+      "const x = a.map.get(k) ?? [];\nf(a);\na.map.set(k, x);",
+      "const x = map.get(k) ?? [];\nk = 1;\nmap.set(k, x);",
+      "const x = map.get(item.id) ?? [];\nitem.id++;\nmap.set(item.id, x);",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });

@@ -9,6 +9,7 @@ export type * from "#extensions/eslint/types/Native.ts";
 export type * from "#extensions/eslint/types/NativeUse.ts";
 export type * from "#extensions/eslint/types/NodeOf.ts";
 export type * from "#extensions/eslint/types/Offer.ts";
+export type * from "#extensions/eslint/types/Place.ts";
 export type * from "#extensions/eslint/types/Relation.ts";
 export type * from "#extensions/eslint/types/Replacement.ts";
 export type * from "#extensions/eslint/types/Rules.ts";
