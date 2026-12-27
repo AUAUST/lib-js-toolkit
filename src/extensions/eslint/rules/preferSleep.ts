@@ -12,26 +12,35 @@ import type { Helper, NodeOf } from "#extensions/eslint/types";
 
 type Promised = NodeOf<"NewExpression">;
 
-type Executor = NodeOf<"ArrowFunctionExpression" | "FunctionExpression">;
+type Argument = Promised["arguments"][number];
+
+type Executor = Argument &
+  NodeOf<"ArrowFunctionExpression" | "FunctionExpression">;
 
 const sleep: Helper = {
   helper: "sleep",
   entry: `${__NAME__}/async`,
 };
 
+/**
+ * Tells whether calling `node` only runs the body of a function written there.
+ */
+function isPlainFunction(node: Argument | undefined): node is Executor {
+  return (
+    (node?.type === "ArrowFunctionExpression" ||
+      node?.type === "FunctionExpression") &&
+    node.async !== true &&
+    node.generator !== true &&
+    node.params.every(({ type }) => type === "Identifier")
+  );
+}
+
 function readExecutor({ arguments: values }: Promised): Executor | undefined {
   const [executor, ...others] = values;
 
-  const isPlain = (
-    (executor?.type === "ArrowFunctionExpression" ||
-      executor?.type === "FunctionExpression") &&
-    others.length === 0 &&
-    executor.async !== true &&
-    executor.generator !== true &&
-    executor.params.every(({ type }) => type === "Identifier")
-  );
-
-  return isPlain ? (executor as Executor) : undefined;
+  return others.length === 0 && isPlainFunction(executor)
+    ? executor
+    : undefined;
 }
 
 /**
@@ -46,6 +55,22 @@ function readOnlyExpression({ body }: Executor): Rule.Node | undefined {
 
   return statement?.type === "ExpressionStatement" && others.length === 0
     ? (statement.expression as Rule.Node)
+    : undefined;
+}
+
+/**
+ * Reads what a timer calls without arguments: `callback`, or the function
+ * it only wraps.
+ */
+function readCalled(callback: Argument | undefined): Argument | undefined {
+  if (!isPlainFunction(callback)) {
+    return callback;
+  }
+
+  const call = readOnlyExpression(callback);
+
+  return call?.type === "CallExpression" && call.arguments.length === 0
+    ? (call.callee as Argument)
     : undefined;
 }
 
@@ -78,9 +103,10 @@ function readTimer(
     others.length === 0 &&
     delay?.type !== "SpreadElement" &&
     otherReferences.length === 0 &&
-    reference?.identifier === callback &&
+    reference !== undefined &&
+    reference.identifier === readCalled(callback) &&
     executor?.params[0]?.type === "Identifier" &&
-    reference?.resolved?.identifiers.includes(executor.params[0]) === true
+    reference.resolved?.identifiers.includes(executor.params[0]) === true
   );
 
   return isAlone ? { delay: delay as Rule.Node | undefined } : undefined;

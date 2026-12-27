@@ -441,6 +441,15 @@ class Own { map(fn: () => void) {} }
         "sleep(1_000)",
       ],
       ["new Promise(function (r) { window.setTimeout(r, 0); })", "sleep(0)"],
+      ["new Promise((resolve) => setTimeout(() => resolve(), 5))", "sleep(5)"],
+      [
+        "new Promise((resolve) => setTimeout(() => { resolve(); }, 5))",
+        "sleep(5)",
+      ],
+      [
+        "new Promise((resolve) => setTimeout(function () { resolve(); }, 5))",
+        "sleep(5)",
+      ],
     ])("fixes %j", (code, fixed) => {
       expect(fix(`await ${code};`)).toBe(`${imports}\n\nawait ${fixed};`);
     });
@@ -470,6 +479,10 @@ class Own { map(fn: () => void) {} }
       "new Promise((resolve) => { timer = setTimeout(resolve, 5); })",
       "new Promise((resolve) => setTimeout(resolve, 5, value))",
       "new Promise((resolve) => setTimeout(() => resolve(value), 5))",
+      "new Promise((resolve) => setTimeout(() => { log(); resolve(); }, 5))",
+      "new Promise((resolve) => setTimeout(async () => resolve(), 5))",
+      "new Promise((resolve, reject) => setTimeout(() => reject(), 5))",
+      "new Promise((resolve) => setTimeout((resolve) => resolve(), 5))",
       "new Promise((resolve) => setTimeout(resolve, wait(resolve)))",
       "new Promise(async (resolve) => setTimeout(resolve, await delay))",
       "new Promise((resolve) => setTimeout(other, 5))",
