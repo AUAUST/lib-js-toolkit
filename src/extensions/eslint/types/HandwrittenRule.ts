@@ -2,6 +2,7 @@
  * The names of the rules written by hand, derived from no tag.
  */
 export type HandwrittenRule =
+  | "no-bare-resolver"
   | "no-immediate-factory-call"
   | "no-redundant-to-promise"
   | "no-verbose-composition"

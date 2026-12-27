@@ -1,5 +1,6 @@
 import type { ESLint, Linter, Rule } from "eslint";
 
+import { noBareResolver } from "#extensions/eslint/rules/noBareResolver.ts";
 import { noImmediateFactoryCall } from "#extensions/eslint/rules/noImmediateFactoryCall.ts";
 import { noRedundantToPromise } from "#extensions/eslint/rules/noRedundantToPromise.ts";
 import { noVerboseComposition } from "#extensions/eslint/rules/noVerboseComposition.ts";
@@ -27,6 +28,7 @@ interface Pack {
 }
 
 const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
+  "no-bare-resolver": noBareResolver,
   "no-immediate-factory-call": noImmediateFactoryCall,
   "no-redundant-to-promise": noRedundantToPromise,
   "no-verbose-composition": noVerboseComposition,
@@ -100,6 +102,7 @@ export const toolkitPlugin: ESLint.Plugin & {
   },
   configs: {
     "recommended": createPack([
+      "no-bare-resolver",
       "no-immediate-factory-call",
       "no-redundant-to-promise",
       "no-verbose-composition",

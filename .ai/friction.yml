@@ -24,6 +24,8 @@ taps:
   - {id: FR-89c555, at: 2026-12-27T04:51:10Z, note: Word cap on numbered issue entries}
   - {id: FR-1390fe, at: 2026-12-27T05:10:10Z, note: gh issue view refused by hook}
   - {id: FR-484abe, at: 2026-12-27T05:21:18Z, note: Unquoted glob in a grep option under zsh}
+  - {id: FR-ca636a, at: 2026-12-27T08:04:41Z, note: unquoted glob in a grep option}
+  - {id: FR-5590df, at: 2026-12-27T08:09:24Z, note: zsh = expansion in echo separators}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -510,3 +512,8 @@ entries:
     tried: describing a function reporting `thrower` calls in JSDoc
     stopped: prose naming a throw or failure is taken for a thrown error; reworded twice
     created: 2026-12-27T05:47:55Z
+  - id: FR-6efbbf
+    subject: guessed names of toolkit root namespaces and dist files
+    tried: fn namespace and array.js in dist
+    stopped: the root exports function and dist holds .mjs; read src/entry.ts
+    created: 2026-12-27T08:08:44Z

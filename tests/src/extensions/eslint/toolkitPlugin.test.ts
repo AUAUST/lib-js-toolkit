@@ -240,6 +240,7 @@ describe("toolkitPlugin", () => {
     const { preferences, recommended } = plugin.configs;
 
     const rules = {
+      "toolkit/no-bare-resolver": "error",
       "toolkit/no-immediate-factory-call": "error",
       "toolkit/no-redundant-to-promise": "error",
       "toolkit/no-verbose-composition": "error",
@@ -849,6 +850,74 @@ class Own { map(fn: () => void) {} }
       `${from("filter, map")}${guarding}filter(map(items, "at", 0), isNotUndefined);`,
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("no-bare-resolver", () => {
+    const from = (names: string, entry = "array") => {
+      return `import { ${names} } from "@auaust/toolkit/${entry}";\n`;
+    };
+
+    const valuing = from("value", "general");
+    const calling = from("call", "function");
+
+    test.each([
+      [`${from("map")}${valuing}map(inputs, `, "value", ");"],
+      [`${from("map", "iterable")}${valuing}map(inputs, `, "value", ");"],
+      [`${valuing}inputs.map(`, "value", ");"],
+      [`${calling}inputs?.forEach(`, "call", ");"],
+      [
+        'import * as toolkit from "@auaust/toolkit";\ntoolkit.array.some(inputs, ',
+        "toolkit.function.tryCallAsync",
+        ");",
+      ],
+      [`${from("from")}${valuing}from(inputs, `, "value", ");"],
+      [
+        `${from("filterMap")}${calling}${from("isFunction", "guard")}filterMap(inputs, isFunction, `,
+        "call",
+        ");",
+      ],
+      [`${from("filterMap")}${valuing}filterMap(inputs, `, "value", ", f);"],
+    ])(
+      "only suggests passing the item alone in %j%s%s",
+      (before, name, after) => {
+        const code = `${before}${name}${after}`;
+
+        expect(fix(code)).toBe(code);
+
+        expect(suggest(code)).toEqual([
+          `${before}(item) => ${name}(item)${after}`,
+        ]);
+      },
+    );
+
+    it("names the parameter as nothing in scope", () => {
+      const code = `${valuing}items.map((item) => item.map(value));`;
+
+      expect(suggest(code)).toEqual([
+        `${valuing}items.map((item) => item.map((item2) => value(item2)));`,
+      ]);
+    });
+
+    test.each([
+      `${from("sortBy")}${valuing}sortBy(inputs, value);`,
+      `${from("map")}${valuing}map(inputs, (input) => value(input));`,
+      `${from("map")}${valuing}map(value, f);`,
+      `${from("map")}${valuing}map(...inputs, value);`,
+      `${from("map")}${from("isString", "guard")}map(inputs, isString);`,
+      `import { array, value } from "@auaust/toolkit";\narray.map(value);`,
+      `${valuing}pipe(value);`,
+      `${from("map")}const value = (f) => f();\nmap(inputs, value);`,
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+
+    it("leaves the native `from` to its own rule", () => {
+      const ids = verify(`${valuing}Array.from(inputs, value);`).map(
+        ({ ruleId }) => ruleId,
+      );
+
+      expect(ids).toEqual(["toolkit/no-native-array"]);
     });
   });
 

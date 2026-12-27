@@ -2,6 +2,7 @@ taps:
   - {id: IL-24b6c9, at: 2026-12-25T01:34:40Z, note: read issues with gh instead of planning issue read}
   - {id: IL-24b6c9, at: 2026-12-27T03:26:09Z, note: issue read through gh}
   - {id: IL-24b6c9, at: 2026-12-27T03:33:04Z, note: Reading issues with gh directly}
+  - {id: IL-edd700, at: 2026-12-27T08:01:57Z, note: a consultant's last report deleted before its successor was briefed with it}
 entries:
   - id: IL-8168d7
     subject: Compass draft with examples
