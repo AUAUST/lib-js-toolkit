@@ -16,6 +16,12 @@ export const relations = freeze({
   "Array.prototype.at": [
     {"relation":"nullsafe","helper":"at","entry":"@auaust/toolkit/array","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}]},
   ],
+  "Array.prototype.at(-1)": [
+    {"relation":"nullsafe","helper":"last","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}]},
+  ],
+  "Array.prototype.at(0)": [
+    {"relation":"nullsafe","helper":"first","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}]},
+  ],
   "Array.prototype.concat": [
     {"relation":"nullsafe","helper":"concat","entry":"@auaust/toolkit/array","signatures":[{"minimum":1,"maximum":null,"callbacks":{}}]},
   ],

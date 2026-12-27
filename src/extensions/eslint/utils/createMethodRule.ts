@@ -9,6 +9,8 @@ import { readMethodPath } from "#extensions/eslint/internals/readMethodPath.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { readTypeServices } from "#extensions/eslint/internals/readTypeServices.ts";
 import { replaceMethodCall } from "#extensions/eslint/internals/replaceMethodCall.ts";
+import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
+import { isNumber } from "#modules/number/guards/isNumber.ts";
 import type { Edit, Native, NodeOf } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
@@ -61,6 +63,28 @@ function hasInertArguments(
 }
 
 /**
+ * Writes the arguments of a call as a tag does, empty unless all are
+ * literal numbers.
+ */
+function readLiteralArguments({ arguments: values }: Call): string {
+  const written = values.map((value) => {
+    const isNegative = (
+      value.type === "UnaryExpression" && value.operator === "-"
+    );
+
+    const literal = isNegative ? value.argument : value;
+
+    return literal.type === "Literal" && isNumber(literal.value)
+      ? `${isNegative ? "-" : ""}${literal.value}`
+      : undefined;
+  });
+
+  return isNonEmptyArray(written) && !written.includes(undefined)
+    ? `(${written.join(", ")})`
+    : "";
+}
+
+/**
  * Creates the rule reporting the methods of one global, `natives`, called on
  * what its type says is an instance of it.
  *
@@ -82,8 +106,11 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
             return;
           }
 
-          const native = byPath.get(
-            readMethodPath(sourceCode, services, callee),
+          const path = readMethodPath(sourceCode, services, callee);
+
+          const native = (
+            byPath.get(`${path}${readLiteralArguments(call)}`) ??
+            byPath.get(path)
           );
 
           if (native === undefined) {
@@ -99,7 +126,13 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
             isNullable,
             write(name) {
               return [
-                ...replaceMethodCall(sourceCode, call, callee, name),
+                ...replaceMethodCall(
+                  sourceCode,
+                  call,
+                  callee,
+                  name,
+                  native.hasArguments,
+                ),
                 ...(continuation ? guardLink(sourceCode, continuation) : []),
               ];
             },
@@ -117,7 +150,11 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
                 isEquivalent &&
                 !call.optional &&
                 readTypeArguments(sourceCode, call) === undefined &&
-                fitsMethodCall(services, call, relation)
+                fitsMethodCall(
+                  services,
+                  native.hasArguments ? [] : call.arguments,
+                  relation,
+                )
               );
             },
           });

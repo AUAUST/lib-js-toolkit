@@ -5,6 +5,7 @@ import type { Maybe } from "#types";
  * reads as `undefined`. A nullish array returns `undefined`.
  *
  * @pure
+ * @native nullsafe Array.prototype.at(-1)
  */
 export function last<Items extends readonly unknown[]>(
   array: Maybe<Items>,

@@ -102,6 +102,23 @@ export function groupByToMap(): void {}
   );
 
   it(
+    "fails on a tag whose arguments are no literal numbers",
+    { timeout: 60_000 },
+    async () => {
+      const sync = syncRelations({
+        "src/modules/array/utils/nth.ts": createHelper(
+          "nth",
+          "equal Array.prototype.at(index)",
+        ),
+      });
+
+      await expect(sync).rejects.toThrow(
+        "src/modules/array/utils/nth.ts`: `@native`",
+      );
+    },
+  );
+
+  it(
     "fails on a tagged function no module entry exports, naming its file",
     { timeout: 60_000 },
     async () => {

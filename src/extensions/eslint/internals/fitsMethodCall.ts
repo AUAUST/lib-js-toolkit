@@ -10,6 +10,8 @@ import type { Signature } from "#extensions/relations/types";
 
 type Services = ParserServicesWithTypeInformation;
 
+type Arguments = NodeOf<"CallExpression">["arguments"];
+
 function countParameters({ parameters }: TypeSignature): number {
   const declaration = parameters.at(-1)?.valueDeclaration;
 
@@ -29,7 +31,7 @@ function countParameters({ parameters }: TypeSignature): number {
  */
 function fitsCallback(
   services: Services,
-  node: NodeOf<"CallExpression">["arguments"][number],
+  node: Arguments[number],
   passed: number | null,
 ): boolean {
   const signatures = readType(services, node).getCallSignatures();
@@ -44,19 +46,19 @@ function fitsCallback(
 
 /**
  * Tells whether a helper taking the object of a method call first surely takes
- * the call's arguments after it, wanting as much of a callback as the method.
+ * `values` after it, wanting as much of a callback as the method.
  */
 export function fitsMethodCall(
   services: Services,
-  call: NodeOf<"CallExpression">,
+  values: Arguments,
   relation: Relation,
 ): boolean {
   const signatures: readonly Signature[] = relation.signatures;
 
   return signatures.some((signature) => {
     return (
-      acceptsCount(signature, call, 1) &&
-      call.arguments.every((node, index) => {
+      acceptsCount(signature, values, 1) &&
+      values.every((node, index) => {
         const position = String(index + 1);
         const passed = getOwn(signature.callbacks, position);
 

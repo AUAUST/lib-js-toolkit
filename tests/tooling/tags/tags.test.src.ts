@@ -15,6 +15,23 @@ describe("native", () => {
     });
   });
 
+  it("accepts an instance method with literal numbers", () => {
+    const body = "nullsafe Array.prototype.fill(-1, 0, 2.5)";
+
+    expect(validate(native(), body)).toStrictEqual({ value: body });
+  });
+
+  it.each([
+    "Array.prototype.at()",
+    "Array.prototype.at(index)",
+    'Array.prototype.join("")',
+    "Array.prototype.at(+1)",
+    "Array.prototype.at(1.0)",
+    "Math.max(1)",
+  ])("rejects the arguments of %j", (path) => {
+    expect(validate(native(), `equal ${path}`)).toHaveProperty("issues");
+  });
+
   it("rejects a body without a modifier", () => {
     expect(validate(native(), "Array.prototype.map")).toHaveProperty("issues");
   });

@@ -54,7 +54,8 @@ export async function collectRelations(
             return [];
           }
 
-          const [relation = "", native = ""] = tag.value.split(" ");
+          const [relation = "", ...words] = tag.value.split(" ");
+          const native = words.join(" ");
           const declaration = `${file} declares \`@native ${tag.value}\` on ${exported.name}`;
 
           if (!isNative(native)) {

@@ -24,7 +24,9 @@ function isCallee(
 function fitsCall(node: Rule.Node, { signatures }: Relation): boolean {
   return (
     isCallee(node) &&
-    signatures.some((signature) => acceptsCount(signature, node.parent))
+    signatures.some((signature) => {
+      return acceptsCount(signature, node.parent.arguments);
+    })
   );
 }
 
