@@ -221,3 +221,10 @@ entries:
     leads:
       - Spanning src needed one barrels fix, and its boundary held (trial at 256698eb, 2026-12-27)
     created: 2026-12-27T02:15:27Z
+  - id: DS-e57fab
+    subject: separate helpers for naming a member instead of passing a callback
+    need: callback calls of find, filter or map not bundling the member reading
+    reason: breaks every call naming a member, for little once error naming left their path
+    facts:
+      - find bundled alone and minified weighs 753 bytes, 74 of them its own (esbuild, 2026-12-27)
+    created: 2026-12-27T16:28:33Z

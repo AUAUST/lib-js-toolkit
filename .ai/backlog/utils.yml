@@ -255,15 +255,3 @@ entries:
       - BL-2a8204
       - BL-c93215
     created: 2026-12-27T13:43:45Z
-  - id: BL-2239eb
-    title: Helpers taking a callback or a member name bundle both paths
-    sites:
-      - src/modules/internal/utils/toMemberReader.ts
-      - src/modules/internal/utils/toMethodCaller.ts
-    why: A call passing a callback still pays for reading members by name
-    want: Decide whether naming a member deserves helpers of its own, a breaking change
-    facts:
-      - find bundled alone and minified weighs 753 bytes, 74 of them its own (esbuild, 2026-12-27)
-    related:
-      - BL-433efb
-    created: 2026-12-27T15:40:56Z

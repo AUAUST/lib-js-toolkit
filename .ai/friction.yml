@@ -29,6 +29,7 @@ taps:
   - {id: FR-1792d1, at: 2026-12-27T08:19:26Z, note: metalbrain planning issue read}
   - {id: FR-5590df, at: 2026-12-27T08:25:20Z, note: echo separator of equal signs}
   - {id: FR-5590df, at: 2026-12-27T08:31:46Z, note: echo separator of equal signs again}
+  - {id: FR-a7b0bd, at: 2026-12-27T15:42:43Z, note: metalbrain command held in a shell variable or function}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -540,8 +541,3 @@ entries:
     tried: eslint run directly in a consumer copy, for JSON output
     stopped: asked for jiti; --flag unstable_native_nodejs_ts_config passed it
     created: 2026-12-27T13:45:25Z
-  - id: FR-45443f
-    subject: metalbrain command held in a shell variable or function
-    tried: adding several backlog entries through one shortcut
-    stopped: zsh does not split the variable and a hook refuses "$@"; wrote each command in full
-    created: 2026-12-27T15:41:06Z
