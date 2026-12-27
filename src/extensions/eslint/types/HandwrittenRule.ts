@@ -5,6 +5,7 @@ export type HandwrittenRule =
   | "no-immediate-factory-call"
   | "no-redundant-to-promise"
   | "no-verbose-composition"
+  | "no-wasted-list"
   | "prefer-get-or-set"
   | "prefer-is-error"
   | "prefer-negate"

@@ -3,6 +3,7 @@ import type { ESLint, Linter, Rule } from "eslint";
 import { noImmediateFactoryCall } from "#extensions/eslint/rules/noImmediateFactoryCall.ts";
 import { noRedundantToPromise } from "#extensions/eslint/rules/noRedundantToPromise.ts";
 import { noVerboseComposition } from "#extensions/eslint/rules/noVerboseComposition.ts";
+import { noWastedList } from "#extensions/eslint/rules/noWastedList.ts";
 import { preferGetOrSet } from "#extensions/eslint/rules/preferGetOrSet.ts";
 import { preferIsError } from "#extensions/eslint/rules/preferIsError.ts";
 import { preferNegate } from "#extensions/eslint/rules/preferNegate.ts";
@@ -29,6 +30,7 @@ const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
   "no-immediate-factory-call": noImmediateFactoryCall,
   "no-redundant-to-promise": noRedundantToPromise,
   "no-verbose-composition": noVerboseComposition,
+  "no-wasted-list": noWastedList,
   "prefer-get-or-set": preferGetOrSet,
   "prefer-is-error": preferIsError,
   "prefer-negate": preferNegate,
@@ -101,6 +103,7 @@ export const toolkitPlugin: ESLint.Plugin & {
       "no-immediate-factory-call",
       "no-redundant-to-promise",
       "no-verbose-composition",
+      "no-wasted-list",
     ]),
     "preferences": createPack([
       ...keys(nativeRules),

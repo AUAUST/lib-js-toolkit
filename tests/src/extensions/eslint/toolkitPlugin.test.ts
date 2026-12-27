@@ -243,6 +243,7 @@ describe("toolkitPlugin", () => {
       "toolkit/no-immediate-factory-call": "error",
       "toolkit/no-redundant-to-promise": "error",
       "toolkit/no-verbose-composition": "error",
+      "toolkit/no-wasted-list": "error",
     } satisfies Rules;
 
     expect(recommended.rules).toEqual(rules);
@@ -797,6 +798,55 @@ class Own { map(fn: () => void) {} }
       `${resolving}isCallable(x) ? call(x) : y;`,
       `${resolving}isCallable(x) ? call(x, a) : x;`,
       "const empty = (x) => !x;\n!empty(x);",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("no-wasted-list", () => {
+    const from = (names: string, entry = "array") => {
+      return `import { ${names} } from "@auaust/toolkit/${entry}";\n`;
+    };
+
+    const filtering = from("filter");
+    const guarding = from("isNotUndefined", "guard");
+
+    test.each([
+      [
+        `${from("filter, first")}first(filter(items, f));`,
+        `${from("find")}find(items, f);`,
+      ],
+      ...["> 0", "!== 0", ">= 1"].map((test) => {
+        return [
+          `${filtering}if (filter(items, f).length ${test}) {}`,
+          `${from("some")}if (some(items, f)) {}`,
+        ];
+      }),
+      ...["=== 0", "< 1"].map((test) => {
+        return [
+          `${filtering}(filter(items, f)["length"] ${test}).valueOf();`,
+          `${from("some")}(!some(items, f)).valueOf();`,
+        ];
+      }),
+      [
+        `${from("filter, map")}${guarding}filter(map(items, f), isNotUndefined);`,
+        `${from("filterMap")}filterMap(items, f);`,
+      ],
+      [
+        `${from("filter, first, map")}${guarding}first(filter(map(items, f), isNotUndefined));`,
+        `${from("find, map")}${guarding}find(map(items, f), isNotUndefined);`,
+      ],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([suggested]);
+    });
+
+    test.each([
+      `${filtering}filter(items, f).length > 1;`,
+      `${filtering}filter(items, f).length;`,
+      `${from("filter, first", "iterable")}first(filter(items, f));`,
+      `${from("filter, map")}${from("isNotNullish", "guard")}filter(map(items, f), isNotNullish);`,
+      `${from("filter, map")}${guarding}filter(map(items, "at", 0), isNotUndefined);`,
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });

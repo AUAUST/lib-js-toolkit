@@ -15,3 +15,4 @@
 - Add the lint rule `prefer-to-deduplicated`, in the `preferences` pack of `@auaust/toolkit/eslint`, suggesting `toDeduplicated(items)` instead of `[...new Set(items)]`
 - Add the lint rule `prefer-root-import`, in the `preferences` pack of `@auaust/toolkit/eslint`, merging the imports of helpers the root exports from several entries into one of the root; fixes add the helpers they need to an import of the root the file has, when it exports them
 - Add the lint rule `no-immediate-factory-call`, in the `recommended` pack of `@auaust/toolkit/eslint`, replacing a function made by a helper and called at once with its direct form, as `thrower(E)()` with `throw new E()` or `greaterThan(1)(x)` with `x > 1`
+- Add the lint rule `no-wasted-list`, in the `recommended` pack of `@auaust/toolkit/eslint`, suggesting `find`, `some` or `filterMap` where a filtered or mapped array is built only to be read, as `first(filter(items, f))`
