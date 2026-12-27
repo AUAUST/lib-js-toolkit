@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process";
-import { readFile, rm } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { createProject } from "#tests/helpers/createProject.ts";
 
@@ -47,14 +47,6 @@ const baseFiles: Record<string, string> = {
   "src/modules/ensure/utils/defined.ts": "/** @root */\nexport function defined<T>(value: T): T {\n  return value;\n}\n",
 };
 
-let fixture: string | undefined;
-
-async function createFixture(files: Record<string, string>): Promise<string> {
-  fixture = await createProject(files);
-
-  return fixture;
-}
-
 async function sync(directory: string, ...flags: string[]) {
   return run(engrenage, ["sync", "barrels", "blocks", ...flags], {
     cwd: directory,
@@ -65,20 +57,12 @@ async function readEntry(directory: string, file: string): Promise<string> {
   return readFile(join(directory, file), "utf-8");
 }
 
-afterEach(async () => {
-  if (fixture != null) {
-    await rm(fixture, { recursive: true, force: true });
-  }
-
-  fixture = undefined;
-});
-
 describe("createBarrelsExtension", () => {
   it(
     "contributes shorthands, parsers, guard variants and root names",
     { timeout: 60_000 },
     async () => {
-      const directory = await createFixture(baseFiles);
+      const directory = await createProject(baseFiles);
 
       await sync(directory);
 
@@ -127,7 +111,7 @@ describe("createBarrelsExtension", () => {
     "exports a shorthand repeated on overload signatures once",
     { timeout: 60_000 },
     async () => {
-      const directory = await createFixture({
+      const directory = await createProject({
         ...baseFiles,
         "src/modules/string/utils/toString.ts": "/** @shorthand s */\nexport function toString(value: string): string;\n/** @shorthand s */\nexport function toString(value: unknown): string;\nexport function toString(value: unknown): string {\n  return String(value);\n}\n",
       });
@@ -149,7 +133,7 @@ describe("createBarrelsExtension", () => {
     "fails when a shorthand collides with another export of its module",
     { timeout: 60_000 },
     async () => {
-      const directory = await createFixture({
+      const directory = await createProject({
         ...baseFiles,
         "src/modules/string/utils/toString.ts": "/** @shorthand parseString */\nexport function toString(value: unknown): string {\n  return String(value);\n}\n",
       });

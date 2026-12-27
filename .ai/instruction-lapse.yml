@@ -1,5 +1,7 @@
 taps:
   - {id: IL-24b6c9, at: 2026-12-25T01:34:40Z, note: read issues with gh instead of planning issue read}
+  - {id: IL-24b6c9, at: 2026-12-27T03:26:09Z, note: issue read through gh}
+  - {id: IL-24b6c9, at: 2026-12-27T03:33:04Z, note: Reading issues with gh directly}
 entries:
   - id: IL-8168d7
     subject: Compass draft with examples
@@ -86,8 +88,3 @@ entries:
     happened: a pnpm command run after cd into node_modules/@auaust/engrenage installed 410 packages there; the created files were removed
     expected: pnpm commands run from the project root only
     created: 2026-12-27T03:08:13Z
-  - id: IL-56c3f0
-    subject: issue read through gh
-    happened: called gh issue view, refused by a hook
-    expected: read issues with metalbrain planning issue read
-    created: 2026-12-27T03:25:13Z

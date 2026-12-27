@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process";
-import { readFile, rm } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { createProject } from "#tests/helpers/createProject.ts";
 
@@ -39,8 +39,6 @@ function createHelper(name: string, tag: string): string {
   return `/**\n * @native ${tag}\n */\nexport function ${name}(): void {}\n`;
 }
 
-let fixture: string | undefined;
-
 async function syncRelations(helpers: Record<string, string>): Promise<string> {
   const directory = await createProject({
     "package.json": `{ "name": "fixture", "version": "0.0.0", "type": "module", "private": true }\n`,
@@ -49,8 +47,6 @@ async function syncRelations(helpers: Record<string, string>): Promise<string> {
     "src/modules/iterable/.domain.json": `{ "purpose": "Iterables." }\n`,
     ...helpers,
   });
-
-  fixture = directory;
 
   await run(join(root, "node_modules/.bin/engrenage"), ["sync", "relations"], {
     cwd: directory,
@@ -61,14 +57,6 @@ async function syncRelations(helpers: Record<string, string>): Promise<string> {
     "utf-8",
   );
 }
-
-afterEach(async () => {
-  if (fixture != null) {
-    await rm(fixture, { recursive: true, force: true });
-  }
-
-  fixture = undefined;
-});
 
 describe("createRelationsExtension", () => {
   it(
@@ -123,6 +111,23 @@ describe("createRelationsExtension", () => {
 
       await expect(sync).rejects.toThrow(
         "src/modules/array/internals/map.ts declares `@native equal Array.prototype.map` on map, which no module entry exports",
+      );
+    },
+  );
+
+  it(
+    "fails on a tagged function its file does not export, naming the file",
+    { timeout: 60_000 },
+    async () => {
+      const sync = syncRelations({
+        "src/modules/array/utils/map.ts": `${createHelper(
+          "map",
+          "equal Array.prototype.map",
+        )}\n/** @native equal Array.prototype.at */\nfunction at(): void {}\n`,
+      });
+
+      await expect(sync).rejects.toThrow(
+        "src/modules/array/utils/map.ts declares `@native equal Array.prototype.at` on a function it does not export",
       );
     },
   );

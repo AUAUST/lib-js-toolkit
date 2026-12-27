@@ -90,3 +90,25 @@ entries:
     leads:
       - "Array methods pass index and array, which the resolver forwards: the cause of the leak in on (core audit B3, 2026-12-25)"
     created: 2026-12-25T01:56:18Z
+  - id: BL-306829
+    title: "preferences: a borrowed Object.prototype.toString call instead of getTag"
+    sites:
+      - AUAUST/lib-js-toolkit#360
+    want: "`getTag(x)` for `Object.prototype.toString.call(x)`, suggested from syntax alone"
+    leads:
+      - issue 360 leaves native methods borrowed through `.call` unreported, since the generated rule would offer callWith (planning, 59a1275d, 2026-12-27)
+    created: 2026-12-27T03:29:34Z
+  - id: BL-864b95
+    title: "preferences: nullsafe helpers autofixed only on optional calls"
+    sites:
+      - AUAUST/lib-js-toolkit#224
+      - AUAUST/lib-js-toolkit#360
+    why: Most array and string methods now relate as nullsafe, so an ordinary `items.map(f)` gets a suggestion only.
+    want: Autofix where types show a receiver that cannot be nullish, if accepted
+    facts:
+      - 38 of the 52 instance methods in the native map are nullsafe, 6 equal (src/extensions/relations/constants.ts, 59a1275d)
+    wait:
+      on: user
+      questions:
+        - May the lint autofix ordinary calls such as items.map(f) to a nullsafe helper where types show the receiver cannot be nullish?
+    created: 2026-12-27T03:29:36Z

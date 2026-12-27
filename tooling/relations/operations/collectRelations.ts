@@ -3,6 +3,7 @@ import type { LoadedConfig } from "@auaust/engrenage/extensions";
 import { isString } from "#modules/string/guards/isString.ts";
 import { createExportLocator } from "#tooling/relations/operations/createExportLocator.ts";
 import { createNativeMatcher } from "#tooling/relations/operations/createNativeMatcher.ts";
+import { listNativeTags } from "#tooling/relations/utils/listNativeTags.ts";
 import type { Relation } from "#tooling/relations/types";
 
 /**
@@ -24,7 +25,25 @@ export async function collectRelations(
 
   const relations = await Promise.all(
     files.map(async (file) => {
+      const tagged = listNativeTags((await filesystem.read(file)) ?? "");
+
+      if (tagged.length === 0) {
+        return [];
+      }
+
       const exports = await declarations.of(file);
+
+      const exportedTags = new Set(
+        exports.flatMap(({ tags }) => tags.map(({ value }) => value)),
+      );
+
+      const unexported = tagged.find((body) => !exportedTags.has(body));
+
+      if (unexported !== undefined) {
+        throw new Error(
+          `${file} declares \`@native ${unexported}\` on a function it does not export`,
+        );
+      }
 
       return exports.flatMap((exported) => {
         return exported.tags.flatMap((tag) => {

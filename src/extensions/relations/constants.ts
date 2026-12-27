@@ -85,6 +85,9 @@ export const relations = freeze({
   "Array.prototype.with": [
     {"relation":"nullsafe","helper":"put","entry":"@auaust/toolkit/array"},
   ],
+  "Boolean": [
+    {"relation":"equal","helper":"toBoolean","entry":"@auaust/toolkit/boolean"},
+  ],
   "Error.isError": [
     {"relation":"equal","helper":"isError","entry":"@auaust/toolkit/error"},
   ],
@@ -94,8 +97,14 @@ export const relations = freeze({
   "Iterator.prototype.every": [
     {"relation":"nullsafe","helper":"every","entry":"@auaust/toolkit/iterable"},
   ],
+  "Iterator.prototype.filter": [
+    {"relation":"variant","helper":"filter","entry":"@auaust/toolkit/iterable"},
+  ],
   "Iterator.prototype.find": [
     {"relation":"nullsafe","helper":"find","entry":"@auaust/toolkit/iterable"},
+  ],
+  "Iterator.prototype.flatMap": [
+    {"relation":"variant","helper":"flatMap","entry":"@auaust/toolkit/iterable"},
   ],
   "Iterator.prototype.map": [
     {"relation":"variant","helper":"map","entry":"@auaust/toolkit/iterable"},

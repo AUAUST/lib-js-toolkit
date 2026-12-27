@@ -4,3 +4,8 @@ entries:
     need: join and default sort order throwing on symbols
     instead: inline isSymbol check before String in iterable/utils/join.ts and array/internals/compareStringForms.ts
     created: 2026-12-06T17:48:58Z
+  - id: MI-87ea2c
+    subject: Report an export-scoped doc tag on a non-exported declaration
+    need: "`@native` on a private function was dropped by lint and `declarations`"
+    instead: Text scan in tooling/relations/utils/listNativeTags.ts
+    created: 2026-12-27T03:32:41Z

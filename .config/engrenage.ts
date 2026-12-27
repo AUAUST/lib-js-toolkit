@@ -87,11 +87,7 @@ export default defineConfig({
   generators: {
     relations: {
       command: "pnpm engrenage sync relations",
-      inputs: [
-        "src/modules/**/*.ts",
-        "tooling/relations/**",
-        "tooling/tags/**",
-      ],
+      inputs: ["src/**/*.ts", "tooling/**/*.ts"],
       outputs: ["src/extensions/relations/constants.ts"],
     },
   },

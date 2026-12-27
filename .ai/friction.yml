@@ -16,6 +16,7 @@ taps:
   - {id: FR-e1d099, at: 2026-12-25T22:47:41Z}
   - {id: FR-f4cf93, at: 2026-12-27T02:15:17Z, note: "again, wrapping lint in a planning trial; refused by the hook"}
   - {id: FR-ca636a, at: 2026-12-27T03:19:45Z, note: zsh glob in grep --include}
+  - {id: FR-e1d099, at: 2026-12-27T03:33:07Z, note: zsh expands words starting with =}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -442,3 +443,8 @@ entries:
     tried: grep -vE with an empty alternative
     stopped: built-in grep rejects empty subexpressions; used a node script
     created: 2026-12-27T03:24:20Z
+  - id: FR-030ea1
+    subject: zsh fails a command on an unmatched glob
+    tried: Listed `guards/*.ts` in modules without guards
+    stopped: No matches; listed those modules again with find
+    created: 2026-12-27T03:32:51Z

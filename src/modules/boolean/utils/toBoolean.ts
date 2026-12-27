@@ -4,6 +4,7 @@
  *
  * @pure
  * @shorthand b
+ * @native equal Boolean
  */
 export function toBoolean<Input extends boolean>(input: Input): Input;
 export function toBoolean(input: unknown): boolean;

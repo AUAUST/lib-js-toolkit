@@ -24,6 +24,7 @@ type FlattenedMember<Value> = Value extends string
  * @throws {TypeError} at call time when the source is not iterable or the mapper
  * is neither a function nor a property key.
  * @pure
+ * @native variant Iterator.prototype.flatMap
  */
 export function flatMap<Input, Output>(
   iterable: Iterable<Input>,
