@@ -1,6 +1,7 @@
 purpose: "`@auaust/engrenage` shared instructions, CLI commands and generated files."
 taps:
   - {id: BL-40c416, at: 2026-12-25T03:54:26Z, note: "JSDoc of the error classes and of pipe had to be reworded, #297"}
+  - {id: BL-9bb8de, at: 2026-12-27T03:57:55Z, note: "#352 landed without a guard: importHelper adds the import in any workspace (0fd456c6)"}
 entries:
   - id: BL-6ae807
     title: Dist tests reject tooling's source imports

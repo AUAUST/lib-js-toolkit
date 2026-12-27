@@ -12,7 +12,10 @@ const config = {
   plugins: {
     toolkit: plugin,
   },
-  rules: plugin.configs.preferences.rules,
+  rules: {
+    ...plugin.configs.recommended.rules,
+    ...plugin.configs.preferences.rules,
+  },
 } satisfies Linter.Config;
 
 function fix(code: string): string {
@@ -168,5 +171,143 @@ describe("toolkitPlugin", () => {
 
     expect(message?.ruleId).toBe("toolkit/no-native-math");
     expect(message?.fix).toBeUndefined();
+  });
+
+  it("groups each rule written by hand in its pack", () => {
+    const { preferences, recommended } = plugin.configs;
+
+    const rule = "toolkit/no-redundant-to-promise" satisfies keyof Rules;
+
+    expect(recommended.rules).toEqual({ [rule]: "error" });
+    expect(preferences.rules).not.toHaveProperty(rule);
+
+    expect(preferences.rules).toHaveProperty(
+      "toolkit/prefer-sleep" satisfies keyof Rules,
+      "error",
+    );
+  });
+
+  describe("prefer-sleep", () => {
+    const imports = 'import { sleep } from "@auaust/toolkit/async";';
+
+    test.each([
+      ["new Promise<void>((resolve) => setTimeout(resolve, 5))", "sleep(5)"],
+      [
+        "new Promise((done, _) => { setTimeout(done, 1_000,); })",
+        "sleep(1_000)",
+      ],
+      ["new Promise(function (r) { window.setTimeout(r, 0); })", "sleep(0)"],
+    ])("fixes %j", (code, fixed) => {
+      expect(fix(`await ${code};`)).toBe(`${imports}\n\nawait ${fixed};`);
+    });
+
+    test.each([
+      ["new Promise((resolve) => setTimeout(resolve, delay))", "sleep(delay)"],
+      [
+        "new Promise((resolve) => setTimeout(resolve, (a, b)))",
+        "sleep((a, b))",
+      ],
+      ["new Promise((resolve) => setTimeout(resolve, -1))", "sleep(-1)"],
+      [
+        "new Promise((resolve) => setTimeout(resolve, 2147483648))",
+        "sleep(2147483648)",
+      ],
+      ["new Promise((resolve) => setTimeout(resolve))", "sleep(0)"],
+      ["new Promise<string>((resolve) => setTimeout(resolve, 5))", "sleep(5)"],
+      ["new Promise((resolve) => setTimeout(resolve, /* ms */ 5))", "sleep(5)"],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([`${imports}\n\n${suggested}`]);
+    });
+
+    test.each([
+      "new Promise((resolve, reject) => setTimeout(reject, 5))",
+      "new Promise((resolve, reject) => { setTimeout(resolve, 5); on(reject); })",
+      "new Promise((resolve) => { timer = setTimeout(resolve, 5); })",
+      "new Promise((resolve) => setTimeout(resolve, 5, value))",
+      "new Promise((resolve) => setTimeout(() => resolve(value), 5))",
+      "new Promise((resolve) => setTimeout(resolve, wait(resolve)))",
+      "new Promise(async (resolve) => setTimeout(resolve, await delay))",
+      "new Promise((resolve) => setTimeout(other, 5))",
+      "const setTimeout = f; new Promise((resolve) => setTimeout(resolve, 5))",
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("no-redundant-to-promise", () => {
+    const imports = 'import { toPromise } from "@auaust/toolkit/async";\n';
+
+    test.each([
+      ["await toPromise(x);", "await x;"],
+      ["await toPromise(a ?? b);", "await (a ?? b);"],
+      ["await toPromise((a, b),);", "await (a, b);"],
+      ["await(toPromise)(x);", "await(x);"],
+      ["await toPromise(x);\nawait toPromise(y);", "await x;\nawait y;"],
+      ["await toPromise(await toPromise(x));", "await await x;"],
+      ["await toPromise(toPromise(x));", "await x;"],
+    ])("fixes %j", (code, fixed) => {
+      expect(fix(`${imports}\n${code}`)).toBe(fixed);
+    });
+
+    test.each([
+      ['import { awaitable as wrap } from "@auaust/toolkit/async";', "wrap"],
+      ['import * as async from "@auaust/toolkit/async";', "async.toPromise"],
+      ['import { async } from "@auaust/toolkit";', 'async["awaitable"]'],
+      [
+        'import * as toolkit from "@auaust/toolkit";',
+        "toolkit.async.toPromise",
+      ],
+    ])("recognises the import %j", (statement, name) => {
+      expect(fix(`import "x";\n${statement}\n\nawait ${name}(x);`)).toBe(
+        'import "x";\n\nawait x;',
+      );
+    });
+
+    test.each([
+      ["{ toPromise, sleep }", "{ sleep }"],
+      ["{ sleep, toPromise }", "{ sleep }"],
+      ["{\n  sleep,\n  toPromise,\n}", "{\n  sleep,\n}"],
+    ])("keeps the rest of the import %j", (specifiers, kept) => {
+      expect(
+        fix(
+          `import ${specifiers} from "@auaust/toolkit/async";\nawait toPromise(x);`,
+        ),
+      ).toBe(`import ${kept} from "@auaust/toolkit/async";\nawait x;`);
+    });
+
+    it("keeps an import still used", () => {
+      expect(fix(`${imports}await toPromise(x);\nf(toPromise);`)).toBe(
+        `${imports}await x;\nf(toPromise);`,
+      );
+    });
+
+    it("keeps an import another fix comes to use", () => {
+      const output = fix(
+        `${imports}await toPromise(x);\nf(Promise.resolve(y));`,
+      );
+
+      expect(output).toBe(
+        'import { toPromise } from "@auaust/toolkit/async";\n\nawait x;\nf(toPromise(y));',
+      );
+    });
+
+    test.each([
+      ["await toPromise<string>(x);", "await x;"],
+      ["await toPromise(/* why */ x);", "await x;"],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(`${imports}${code}`)).toBe(`${imports}${code}`);
+      expect(suggest(`${imports}${code}`)).toEqual([suggested]);
+    });
+
+    test.each([
+      `${imports}const promise = toPromise(x);\nawait promise;`,
+      `${imports}await toPromise(...x);`,
+      `${imports}(toPromise) => { f(async () => await toPromise(x)); }`,
+      "function toPromise(x) {}\nawait toPromise(x);",
+      'import { toPromise } from "./own";\nawait toPromise(x);',
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
   });
 });

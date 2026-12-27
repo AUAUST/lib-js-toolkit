@@ -1,7 +1,7 @@
 import { compose } from "#modules/composer/utils/compose.ts";
 import { methods } from "#modules/composer/utils/methods.ts";
-import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 
 /**

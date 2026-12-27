@@ -1,7 +1,8 @@
-import type { Rule, SourceCode } from "eslint";
+import type { SourceCode } from "eslint";
 
 import { isTypeImport } from "#extensions/eslint/internals/isTypeImport.ts";
 import { capitalize } from "#modules/string/utils/capitalize.ts";
+import type { Edit, Helper } from "#extensions/eslint/types";
 
 const attachedCommentPattern = /^\*|-next-line|^\s*@ts-(?:expect-error|ignore)/u;
 
@@ -61,14 +62,13 @@ function findStart(sourceCode: SourceCode): number {
 }
 
 /**
- * Adds an import of `helper` from `entry` to a module, under a name nothing in
- * the file uses; returns that name with the fix, `undefined` in a script.
+ * Adds an import of a helper to a module, under a name nothing in the file uses;
+ * returns that name with the edit, `undefined` in a script.
  */
 export function importHelper(
   sourceCode: SourceCode,
-  helper: string,
-  entry: string,
-): { name: string; fix(fixer: Rule.RuleFixer): Rule.Fix } | undefined {
+  { helper, entry }: Helper,
+): { name: string; edit: Edit } | undefined {
   const { body, sourceType } = sourceCode.ast;
 
   if (sourceType !== "module") {
@@ -79,6 +79,13 @@ export function importHelper(
   const specifier = name === helper ? helper : `${helper} as ${name}`;
   const declaration = `import { ${specifier} } from ${JSON.stringify(entry)};`;
 
+  function insert(position: number, text: string) {
+    return {
+      name,
+      edit: { range: [position, position], text },
+    } as const;
+  }
+
   const imports = body.filter((node) => node.type === "ImportDeclaration");
 
   const extended = imports
@@ -88,21 +95,13 @@ export function importHelper(
     .map(({ specifiers }) => specifiers.at(-1))
     .find((last) => last?.type === "ImportSpecifier");
 
+  if (extended) {
+    return insert(sourceCode.getRange(extended)[1], `, ${specifier}`);
+  }
+
   const lastImport = imports.at(-1);
 
-  return {
-    name,
-    fix(fixer) {
-      if (extended) {
-        return fixer.insertTextAfter(extended, `, ${specifier}`);
-      }
-
-      return lastImport
-        ? fixer.insertTextAfter(lastImport, `\n${declaration}`)
-        : fixer.insertTextBeforeRange(
-            [findStart(sourceCode), 0],
-            `${declaration}\n\n`,
-          );
-    },
-  };
+  return lastImport
+    ? insert(sourceCode.getRange(lastImport)[1], `\n${declaration}`)
+    : insert(findStart(sourceCode), `${declaration}\n\n`);
 }

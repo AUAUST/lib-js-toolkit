@@ -55,6 +55,14 @@ const plugins = role({
   public: false,
 });
 
+const rules = role({
+  name: "rules",
+  purpose: "Lint rules written by hand, one per module.",
+  exports: "named-match",
+  effects: { evaluation: "confined", invocation: "effectful" },
+  public: false,
+});
+
 export default defineConfig({
   preset: "library",
   visibility: "private",
@@ -143,6 +151,7 @@ export default defineConfig({
       symbols,
       internals,
       plugins,
+      rules,
     ],
     structure: {
       layers: ["modules", "extensions"],

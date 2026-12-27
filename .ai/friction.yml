@@ -453,3 +453,18 @@ entries:
     tried: "adding a decision to #224 and lengthening entries of #358 and #352"
     stopped: check refuses over 40 words an entry and 15 entries, caps the issue-drafts rule does not state; split entries and moved one to leaves
     created: 2026-12-27T03:36:06Z
+  - id: FR-93707a
+    subject: shell command reading an empty substitution
+    tried: cat on a find result that was empty, before engrenage sync
+    stopped: cat waited on stdin for 120s; killed it and closed stdin
+    created: 2026-12-27T03:53:21Z
+  - id: FR-2c6086
+    subject: dissolving a segment
+    tried: "closing #359 after moving its members to #224"
+    stopped: "issue check requires a sub-issue on a closed segment too, and publish refuses the move without #359; retyped it as a task to close it"
+    created: 2026-12-27T03:56:56Z
+  - id: FR-647089
+    subject: gh issue view refused by hook
+    tried: reading an issue with gh issue view
+    stopped: hook refuses it; used pnpm metalbrain planning issue read
+    created: 2026-12-27T04:04:42Z

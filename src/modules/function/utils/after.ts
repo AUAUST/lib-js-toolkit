@@ -1,5 +1,5 @@
-import { toTimerDelay } from "#modules/function/internals/toTimerDelay.ts";
 import { applyWith } from "#modules/function/utils/applyWith.ts";
+import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import type { MaybeAsyncCallee } from "#types";
 
 /**

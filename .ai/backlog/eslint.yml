@@ -112,3 +112,10 @@ entries:
       questions:
         - May the lint autofix ordinary calls such as items.map(f) to a nullsafe helper where types show the receiver cannot be nullish?
     created: 2026-12-27T03:29:36Z
+  - id: BL-e678aa
+    title: "preferences: prefer-sleep misses a resolver wrapped in a callback"
+    sites:
+      - src/extensions/eslint/rules/preferSleep.ts
+      - AUAUST/lib-js-toolkit#361
+    want: setTimeout(() => resolve(), delay) alone in a new promise is reported as the bare resolver is
+    created: 2026-12-27T04:04:46Z

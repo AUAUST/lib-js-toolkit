@@ -1,4 +1,4 @@
-import { toDelay } from "#modules/function/internals/toDelay.ts";
+import { toDelay } from "#modules/internal/utils/toDelay.ts";
 
 const maxTimerDelay = 2 ** 31 - 1;
 

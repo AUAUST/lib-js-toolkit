@@ -1,7 +1,7 @@
 import { compose } from "#modules/composer/utils/compose.ts";
 import { methods } from "#modules/composer/utils/methods.ts";
-import { toDelay } from "#modules/function/internals/toDelay.ts";
 import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { toDelay } from "#modules/internal/utils/toDelay.ts";
 import { max } from "#modules/math/utils/max.ts";
 import type { Callee, CallParameters, CallThisParameterType } from "#types";
 

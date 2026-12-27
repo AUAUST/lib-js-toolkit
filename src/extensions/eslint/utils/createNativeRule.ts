@@ -1,10 +1,9 @@
-import type { Rule, SourceCode } from "eslint";
+import type { Rule } from "eslint";
 
-import { findImportedName } from "#extensions/eslint/internals/findImportedName.ts";
-import { importHelper } from "#extensions/eslint/internals/importHelper.ts";
-import { readEntry } from "#extensions/eslint/internals/readEntry.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
-import { getOwn } from "#modules/object/utils/getOwn.ts";
+import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
+import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
+import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
 import { getPath } from "#modules/object/utils/getPath.ts";
 import type { Relation, StaticNative } from "#extensions/eslint/types";
 
@@ -19,10 +18,6 @@ function listClosest(covering: readonly Relation[]): readonly Relation[] {
   });
 
   return covering.filter(({ relation }) => relation === closest);
-}
-
-function readHelper({ entry, helper }: Relation): unknown {
-  return getOwn(readEntry(entry) ?? {}, helper);
 }
 
 /**
@@ -81,35 +76,8 @@ function fitsCall(node: Rule.Node, { parameters }: Relation): boolean {
   );
 }
 
-function hasTypeArguments({ parent }: Rule.Node): boolean {
-  return (
-    parent !== null && "typeArguments" in parent && parent.typeArguments != null
-  );
-}
-
 function readNative(path: string): unknown {
   return getPath(globalThis, path.split("."));
-}
-
-function createFix(
-  sourceCode: SourceCode,
-  node: Rule.Node,
-  relation: Relation,
-): Rule.ReportFixer | undefined {
-  const imported = findImportedName(sourceCode, node, readHelper(relation));
-
-  if (imported !== undefined) {
-    return (fixer) => fixer.replaceText(node, imported);
-  }
-
-  const added = importHelper(sourceCode, relation.helper, relation.entry);
-
-  return (
-    added &&
-    ((fixer) => {
-      return [added.fix(fixer), fixer.replaceText(node, added.name)];
-    })
-  );
 }
 
 /**
@@ -159,17 +127,24 @@ export function createNativeRule(
         const offers = node.type === "Property"
           ? []
           : closest.flatMap((relation) => {
-              const fix = createFix(sourceCode, node, relation);
+              const replacement = replaceWithHelper(
+                sourceCode,
+                node,
+                relation,
+                (name) => {
+                  return [{ range: sourceCode.getRange(node), text: name }];
+                },
+              );
 
-              return fix ? { relation, fix } : [];
+              return replacement ? { relation, ...replacement } : [];
             });
 
         const [offer] = offers;
 
         const isDropIn = (
           offer?.relation.relation === "equal" &&
-          !hasTypeArguments(node) &&
-          sourceCode.getCommentsInside(node).length === 0 &&
+          offer.isLossless &&
+          readTypeArguments(sourceCode, node.parent) === undefined &&
           (fitsCall(node, offer.relation) ||
             readHelper(offer.relation) === readNative(native.path))
         );

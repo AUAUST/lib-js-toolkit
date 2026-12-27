@@ -1,38 +1,10 @@
 import { findVariable } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
-import { isTypeImport } from "#extensions/eslint/internals/isTypeImport.ts";
-import { readEntry } from "#extensions/eslint/internals/readEntry.ts";
+import { listImports } from "#extensions/eslint/internals/listImports.ts";
 import { isObject } from "#modules/object/guards/isObject.ts";
 import { entries } from "#modules/object/utils/entries.ts";
-import { getOwn } from "#modules/object/utils/getOwn.ts";
 import { hasTag } from "#modules/object/utils/hasTag.ts";
-
-type ImportDeclaration = Extract<
-  SourceCode["ast"]["body"][number],
-  { type: "ImportDeclaration" }
->;
-
-type Specifier = ImportDeclaration["specifiers"][number];
-
-function readImported(specifier: Specifier, entry: object): unknown {
-  switch (specifier.type) {
-    case "ImportNamespaceSpecifier": {
-      return entry;
-    }
-
-    case "ImportSpecifier": {
-      const { imported } = specifier;
-
-      return getOwn(
-        entry,
-        imported.type === "Identifier" ? imported.name : String(imported.value),
-      );
-    }
-
-    default:
-  }
-}
 
 function listNames(value: unknown, helper: unknown, name: string): string[] {
   if (value === helper) {
@@ -58,30 +30,14 @@ export function findImportedName(
 ): string | undefined {
   const scope = sourceCode.getScope(node);
 
-  const names = sourceCode.ast.body.flatMap((statement) => {
-    const entry = (
-      statement.type === "ImportDeclaration" && !isTypeImport(statement)
-    )
-      ? readEntry(statement.source.value)
-      : undefined;
+  const names = listImports(sourceCode).flatMap(({ specifier, value }) => {
+    const { name } = specifier.local;
 
-    if (statement.type !== "ImportDeclaration" || entry === undefined) {
-      return [];
-    }
-
-    return statement.specifiers.flatMap((specifier) => {
-      const isVisible = findVariable(scope, specifier.local.name)?.defs.some(
-        (definition) => definition.node === specifier,
-      );
-
-      return isVisible === true && !isTypeImport(specifier)
-        ? listNames(
-            readImported(specifier, entry),
-            helper,
-            specifier.local.name,
-          )
-        : [];
+    const isVisible = findVariable(scope, name)?.defs.some((definition) => {
+      return definition.node === specifier;
     });
+
+    return isVisible === true ? listNames(value, helper, name) : [];
   });
 
   const depthOf = (name: string) => name.split(".").length;
