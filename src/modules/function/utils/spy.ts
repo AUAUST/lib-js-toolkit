@@ -1,5 +1,4 @@
-import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { toFunction } from "#modules/function/utils/toFunction.ts";
+import { resolveCallable } from "#modules/internal/utils/resolveCallable.ts";
 import type {
   Callee,
   CallParameters,
@@ -68,9 +67,9 @@ export function spy(
   before?: any,
   after?: any,
 ): (...args: any[]) => any {
-  closure = isCallable(closure) ? toFunction(closure) : undefined;
-  before = isCallable(before) ? toFunction(before) : undefined;
-  after = isCallable(after) ? toFunction(after) : undefined;
+  closure = resolveCallable(closure);
+  before = resolveCallable(before);
+  after = resolveCallable(after);
 
   return function spied(this: any, ...args: any[]): any {
     if (before) {

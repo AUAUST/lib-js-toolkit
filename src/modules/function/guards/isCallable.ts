@@ -1,5 +1,5 @@
 import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callableMethod } from "#modules/function/internals/callableMethod.ts";
+import { callableMethod } from "#modules/internal/utils/callableMethod.ts";
 import type { Callee } from "#types";
 
 /**

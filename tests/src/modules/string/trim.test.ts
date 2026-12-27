@@ -13,6 +13,8 @@ describe("trim", () => {
   test("treats the characters literally", () => {
     expect(trim("a.", { chars: "." })).toBe("a");
     expect(trim("ab", { chars: "." })).toBe("ab");
+    expect(trim("b", { chars: "a-c" })).toBe("b");
+    expect(trim(String.raw`^]\👋a👋\]^`, String.raw`^]\👋`)).toBe("a");
   });
 
   test("accepts the characters alone", () => {

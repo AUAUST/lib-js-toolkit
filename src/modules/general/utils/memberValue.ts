@@ -1,5 +1,4 @@
-import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { applyWith } from "#modules/function/utils/applyWith.ts";
+import { resolveCallable } from "#modules/internal/utils/resolveCallable.ts";
 import type {
   Callee,
   IsNever,
@@ -48,9 +47,7 @@ export function memberValue(
 
   const value = target[property];
 
-  if (isCallable(value)) {
-    return applyWith(value, target, args);
-  }
+  const method = resolveCallable(value);
 
-  return value;
+  return method ? Reflect.apply(method, target, args) : value;
 }

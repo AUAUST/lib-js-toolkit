@@ -75,3 +75,20 @@ entries:
     leads:
       - Running the fix again writes what is left (probe files, 2026-12-27)
     created: 2026-12-27T13:43:42Z
+  - id: BL-f5f866
+    title: Autofixing a file needing over 10 new toolkit imports takes several runs
+    sites:
+      - src/extensions/eslint/internals/editImports.ts
+    why: Each fix edits the same import, so ESLint applies one per pass and stops after 10
+    want: One run clears a file however many helpers it needs
+    facts:
+      - 13 distinct Math natives in one file leave 3 reports after verifyAndFix, 8 leave none (probe, 2026-12-27)
+    created: 2026-12-27T15:40:46Z
+  - id: BL-cb26a8
+    title: replaceAll with an empty replacement is not offered remove
+    sites:
+      - tooling/tags/utils/native.ts
+      - src/modules/string/utils/remove.ts
+    why: A native tag states only whole literal-number calls, so none says the replacement must be empty
+    want: text.replaceAll(pattern, "") offers remove(text, pattern), and no other replaceAll call does
+    created: 2026-12-27T15:40:51Z

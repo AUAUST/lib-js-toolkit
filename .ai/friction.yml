@@ -540,3 +540,8 @@ entries:
     tried: eslint run directly in a consumer copy, for JSON output
     stopped: asked for jiti; --flag unstable_native_nodejs_ts_config passed it
     created: 2026-12-27T13:45:25Z
+  - id: FR-45443f
+    subject: metalbrain command held in a shell variable or function
+    tried: adding several backlog entries through one shortcut
+    stopped: zsh does not split the variable and a hook refuses "$@"; wrote each command in full
+    created: 2026-12-27T15:41:06Z

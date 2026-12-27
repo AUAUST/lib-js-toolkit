@@ -1,5 +1,4 @@
-import { isCallable } from "#modules/function/guards/isCallable.ts";
-import { applyWith } from "#modules/function/utils/applyWith.ts";
+import { resolveCallable } from "#modules/internal/utils/resolveCallable.ts";
 import type { Callee, CallReturnType, CallSignature } from "#types";
 
 /**
@@ -87,5 +86,7 @@ export const value: ValueResolver = function value(
   input: unknown,
   ...args: unknown[]
 ): unknown {
-  return isCallable(input) ? applyWith(input, this, args) : input;
+  const resolved = resolveCallable(input);
+
+  return resolved ? Reflect.apply(resolved, this, args) : input;
 };

@@ -37,6 +37,8 @@ eslint:
     - BL-4c36d8
     - BL-c93215
     - BL-9f6b8f
+    - BL-f5f866
+    - BL-cb26a8
 issue-workflow:
   purpose: how GitHub issues record decisions and express readiness and blocking relations.
   entries:
@@ -85,3 +87,4 @@ utils:
     - BL-7e09ca
     - BL-2a8204
     - BL-5c63ba
+    - BL-2239eb

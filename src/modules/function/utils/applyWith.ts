@@ -1,6 +1,4 @@
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { callableMethod } from "#modules/function/internals/callableMethod.ts";
-import { toStringOrTag } from "#modules/string/utils/toStringOrTag.ts";
+import { toFunction } from "#modules/function/utils/toFunction.ts";
 import type {
   Callee,
   CallParameters,
@@ -27,23 +25,9 @@ export function applyWith<Target extends Callee>(
   args: CallParameters<Target>,
 ): CallReturnType<Target>;
 export function applyWith(
-  callback: unknown,
+  callback: Callee,
   thisArg: unknown,
   args: readonly unknown[] = [],
 ): unknown {
-  const method = callableMethod(callback);
-
-  if (method) {
-    return Reflect.apply(
-      method,
-      thisArg === undefined ? callback : thisArg,
-      args,
-    );
-  }
-
-  if (isFunction(callback)) {
-    return Reflect.apply(callback, thisArg, args);
-  }
-
-  throw new TypeError(`${toStringOrTag(callback)} is not callable`);
+  return Reflect.apply(toFunction(callback), thisArg, args);
 }
