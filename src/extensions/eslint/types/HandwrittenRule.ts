@@ -4,6 +4,7 @@
 export type HandwrittenRule =
   | "no-bare-resolver"
   | "no-immediate-factory-call"
+  | "no-redundant-conversion"
   | "no-redundant-to-promise"
   | "no-verbose-composition"
   | "no-wasted-list"

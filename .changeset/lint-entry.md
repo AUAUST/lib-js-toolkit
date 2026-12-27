@@ -17,3 +17,4 @@
 - Add the lint rule `no-immediate-factory-call`, in the `recommended` pack of `@auaust/toolkit/eslint`, replacing a function made by a helper and called at once with its direct form, as `thrower(E)()` with `throw new E()` or `greaterThan(1)(x)` with `x > 1`
 - Add the lint rule `no-wasted-list`, in the `recommended` pack of `@auaust/toolkit/eslint`, suggesting `find`, `some` or `filterMap` where a filtered or mapped array is built only to be read, as `first(filter(items, f))`
 - Add the lint rule `no-bare-resolver`, in the `recommended` pack of `@auaust/toolkit/eslint`, suggesting `map(items, (item) => value(item))` instead of `map(items, value)`, where `value` and its kin would forward the index
+- Add the lint rule `no-redundant-conversion`, in the `recommended` pack of `@auaust/toolkit/eslint`, suggesting the helper giving an array directly, as `map` of `array` instead of `toArray` around the lazy one, or `toSorted(items)` instead of `sort([...items])`

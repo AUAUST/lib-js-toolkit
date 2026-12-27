@@ -1,44 +1,16 @@
-import type { Rule, SourceCode } from "eslint";
+import type { Rule } from "eslint";
 
-import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
+import { isNewSet } from "#extensions/eslint/internals/isNewSet.ts";
+import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
+import { readOnlySpread } from "#extensions/eslint/internals/readOnlySpread.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
-import type { Helper, NodeOf } from "#extensions/eslint/types";
+import type { Helper } from "#extensions/eslint/types";
 
 const toDeduplicated: Helper = {
   helper: "toDeduplicated",
   entry: `${__NAME__}/array`,
 };
-
-/**
- * Reads the items an array holds once each, spreading alone a new `Set` made
- * from them, `undefined` for any other array.
- */
-function readItems(
-  sourceCode: SourceCode,
-  node: NodeOf<"ArrayExpression">,
-): Rule.Node | undefined {
-  const [spread, ...others] = node.elements;
-
-  if (
-    others.length > 0 ||
-    spread?.type !== "SpreadElement" ||
-    spread.argument.type !== "NewExpression"
-  ) {
-    return;
-  }
-
-  const { arguments: values, callee } = spread.argument;
-  const [items, ...otherValues] = values;
-
-  const isSet = (
-    readGlobalPath(callee as Rule.Node, sourceCode.getScope(node)) === "Set"
-  );
-
-  return isSet && items?.type !== "SpreadElement" && otherValues.length === 0
-    ? (items as Rule.Node | undefined)
-    : undefined;
-}
 
 /**
  * The rule reporting a new `Set` spread alone into an array, which
@@ -62,7 +34,11 @@ export const preferToDeduplicated: Rule.RuleModule = {
 
     return {
       ArrayExpression(node) {
-        const items = readItems(sourceCode, node);
+        const spread = readOnlySpread(node);
+
+        const items = spread && isNewSet(sourceCode, spread)
+          ? readOnlyArgument(spread)
+          : undefined;
 
         if (items === undefined) {
           return;

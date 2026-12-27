@@ -242,6 +242,7 @@ describe("toolkitPlugin", () => {
     const rules = {
       "toolkit/no-bare-resolver": "error",
       "toolkit/no-immediate-factory-call": "error",
+      "toolkit/no-redundant-conversion": "error",
       "toolkit/no-redundant-to-promise": "error",
       "toolkit/no-verbose-composition": "error",
       "toolkit/no-wasted-list": "error",
@@ -918,6 +919,72 @@ class Own { map(fn: () => void) {} }
       );
 
       expect(ids).toEqual(["toolkit/no-native-array"]);
+    });
+  });
+
+  describe("no-redundant-conversion", () => {
+    const from = (names: string, entry = "array") => {
+      return `import { ${names} } from "@auaust/toolkit/${entry}";\n`;
+    };
+
+    const lazy = (names: string) => from(names, "iterable");
+
+    test.each([
+      [
+        `${from("toArray")}${lazy("map")}toArray(map(set, f));`,
+        `${from("map as toolkitMap")}toolkitMap(set, f);`,
+      ],
+      [
+        `${lazy("filter")}x = [...filter(set, f)];`,
+        `${from("filter as toolkitFilter")}x = toolkitFilter(set, f);`,
+      ],
+      [
+        `${from("from")}${lazy("concat")}from(concat(a, set));`,
+        `${from("assemble")}assemble(a, set);`,
+      ],
+      [
+        `${from("toArray")}${lazy("concat")}toArray(concat(a, set));`,
+        `${from("assemble")}assemble(a, set);`,
+      ],
+      [
+        `${from("sort")}sort([...items], compare);`,
+        `${from("toSorted")}toSorted(items, compare);`,
+      ],
+      [
+        `${from("from, reverse")}reverse(from(items));`,
+        `${from("toReversed")}toReversed(items);`,
+      ],
+      [
+        `${from("sort")}${lazy("map")}sort([...map(set, f)]);`,
+        `${from("sort, map as toolkitMap")}sort(toolkitMap(set, f));`,
+      ],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([suggested]);
+    });
+
+    test.each([
+      `${from("toArray")}${lazy("chunk")}toArray(chunk(set, 2));`,
+      `${lazy("flat")}[...flat(sets)];`,
+      `${from("from")}${lazy("flatMap")}from(flatMap(items, f));`,
+      `${from("toArray")}${lazy("duplicates")}toArray(duplicates(set));`,
+      `${lazy("map")}[...map(a, f), b];`,
+      `${from("from")}${lazy("map")}from(map(a, f), g);`,
+      `${from("map, toArray")}toArray(map(items, f));`,
+      `${from("sort")}sort(items);`,
+      `${from("sort")}sort([...a, ...b]);`,
+      `${from("sort, toArray")}sort(toArray(items));`,
+      `${from("from, sort")}sort(from(new Set(a)));`,
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+
+    it("leaves a spread new `Set` to its own rule", () => {
+      const ids = verify(`${from("sort")}sort([...new Set(a)]);`).map(
+        ({ ruleId }) => ruleId,
+      );
+
+      expect(ids).toEqual(["toolkit/prefer-to-deduplicated"]);
     });
   });
 
