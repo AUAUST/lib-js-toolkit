@@ -150,8 +150,30 @@ describe("toolkitPlugin", () => {
     "({ a: Math.max, b: Math.min = f } = o)",
     "[1].map((x) => x)",
     "Math.PI",
+    'typeof Error.isError === "function"',
+    "if (Object.hasOwn) {}",
+    "while (a && !(b || Object.hasOwn)) {}",
+    "for (; Object.hasOwn;) {}",
+    "!!(Object.hasOwn as unknown)",
+    "Object.hasOwn !== undefined",
+    "null == Object?.hasOwn",
+    "Object.groupBy ?? fallback",
+    "Object.hasOwn?.(a, k)",
+    "structuredClone?.(a)",
   ])("reports nothing for %j", (code) => {
     expect(verify(code)).toEqual([]);
+  });
+
+  test.each([
+    ["Object.hasOwn ? Object.hasOwn(a, k) : other(a, k)", 16],
+    ["if (Object.hasOwn(a, k)) {}", 4],
+    ["!Number.isNaN(x)", 1],
+    ["Math.max(a, b) || c", 0],
+    ["a && Object.keys", 5],
+    ["if (a ?? Object.keys) {}", 9],
+    ["Object.keys === other", 0],
+  ])("reports only the use of a native in %j", (code, offset) => {
+    expect(verify(code).map(({ column }) => column - 1)).toEqual([offset]);
   });
 
   it("reports a destructured native without a replacement", () => {

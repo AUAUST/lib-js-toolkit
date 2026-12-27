@@ -2,6 +2,7 @@ import type { Rule } from "eslint";
 
 import { acceptsCount } from "#extensions/eslint/internals/acceptsCount.ts";
 import { defineNativeRule } from "#extensions/eslint/internals/defineNativeRule.ts";
+import { isExistenceTest } from "#extensions/eslint/internals/isExistenceTest.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
@@ -50,6 +51,7 @@ export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
         if (
           native === undefined ||
           isTarget(node) ||
+          isExistenceTest(node) ||
           (native.path === native.global && !isCallee(node))
         ) {
           return;

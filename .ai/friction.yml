@@ -19,6 +19,10 @@ taps:
   - {id: FR-e1d099, at: 2026-12-27T03:33:07Z, note: zsh expands words starting with =}
   - {id: FR-1390fe, at: 2026-12-27T04:05:36Z, note: gh issue view refused by hook}
   - {id: FR-1390fe, at: 2026-12-27T04:16:26Z, note: gh issue view refused}
+  - {id: FR-ca636a, at: 2026-12-27T04:46:19Z, note: zsh expansion of unquoted shell words}
+  - {id: FR-1390fe, at: 2026-12-27T04:46:21Z, note: reading an issue with gh}
+  - {id: FR-89c555, at: 2026-12-27T04:51:10Z, note: Word cap on numbered issue entries}
+  - {id: FR-1390fe, at: 2026-12-27T05:10:10Z, note: gh issue view refused by hook}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -480,13 +484,13 @@ entries:
     tried: creating and checking issue drafts from a loop, with a heredoc in the same command
     stopped: the hook refused the whole command, heredoc lost, twice; drove the commands from a Python file
     created: 2026-12-27T04:38:52Z
-  - id: FR-7a5327
-    subject: zsh expansion of unquoted shell words
-    tried: Separator echo starting with an equals sign, and grep with an unquoted glob option
-    stopped: zsh expanded both; quoted or dropped them
-    created: 2026-12-27T04:45:18Z
-  - id: FR-efaaa5
-    subject: reading an issue with gh
-    tried: gh issue view
-    stopped: A hook refuses it; used planning issue read
-    created: 2026-12-27T04:45:21Z
+  - id: FR-233b67
+    subject: GitHub API connect timeout
+    tried: dispatch a worker on 14 issues
+    stopped: the Agent hook could not check two issues; rechecked them and dispatched again
+    created: 2026-12-27T04:52:01Z
+  - id: FR-848aec
+    subject: Agent hook checking a brief with many issues hits GitHub rate limit
+    tried: one worker brief with 14 Issue lines, as the walk asks, three times
+    stopped: secondary rate limit from the parallel checks, though each issue checked alone passes; briefed five issues instead
+    created: 2026-12-27T04:59:19Z
