@@ -97,3 +97,15 @@ entries:
       - The rule reports a block matching /throw|raise/i or containing "Error" without a @throws tag (node_modules/@auaust/engrenage/dist/eslint--ICctcio.mjs)
       - isError's block names the Error.isError builtin in prose and its @native tag, throwing nothing; it needs an eslint-disable directive
     created: 2026-12-06T17:59:56Z
+  - id: BL-2ed2f7
+    title: No lint reports a module-level call lacking a pure annotation
+    want: A rule asking for `/* @__PURE__ */` before such a call in libraries, so bundlers can drop it
+    leads:
+      - expose and readonly lack it, their markers saying bundlers then keep the call (issue 324; core audit, 2026-12-25)
+    created: 2026-12-25T01:56:18Z
+  - id: BL-7c12ee
+    title: No lint reports an optional callback defaulted with ??
+    want: A test for undefined, so that null is not taken as omitted
+    leads:
+      - Cause of whenString("a", null) returning "a" (core audit B5, 2026-12-25)
+    created: 2026-12-25T01:56:17Z

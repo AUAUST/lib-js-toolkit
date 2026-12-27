@@ -5,3 +5,9 @@ entries:
     why: "design choice: effectful utils in own role vs effectful utils ceiling"
     owner: BL-0578df
     created: 2026-12-06T13:56:16Z
+  - id: PD-43b6bb
+    subject: depop skill installation
+    what: run agents skills add depop, then sync, once metalbrain installs it without failing fragment-files
+    why: metalbrain 0.3.0 skill names .ai/handoffs/depop.md, absent before a first run, which the check refuses
+    owner: AUAUST/lib-js-metalbrain
+    created: 2026-12-27T01:32:37Z

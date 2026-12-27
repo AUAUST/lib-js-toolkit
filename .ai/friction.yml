@@ -425,3 +425,8 @@ entries:
     tried: metalbrain --help and agents --help to find how to install a skill
     stopped: each prints the full contract of every command; searched the saved output
     created: 2026-12-27T01:18:13Z
+  - id: FR-2dde7c
+    subject: pnpm run inside an installed package
+    tried: cd into node_modules/@auaust/engrenage to read it, then pnpm metalbrain in the next call
+    stopped: the kept directory made pnpm install engrenage dependencies there; removed them and read by path since
+    created: 2026-12-27T01:36:35Z

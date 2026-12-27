@@ -1,12 +1,12 @@
 purpose: "lint rules of the plugin toolkit ships (#352): `recommended` rules remove overhead or indirection, `suggested` rules hold the toolkit style."
 entries:
   - id: BL-77fa09
-    title: "preferences: native namespace calls a toolkit helper covers"
+    title: "preferences: native namespace calls a toolkit helper covers, Math aside"
     sites:
       - AUAUST/lib-js-toolkit#352
       - AUAUST/lib-js-toolkit#183
       - AUAUST/lib-js-toolkit#184
-    want: One rule per native interface (`no-math`, …), each native call reported with its toolkit helper, as `min` for `Math.min`
+    want: "One rule per native interface after the `Math` one of #352, each native call reported with its toolkit helper"
     leads:
       - "The @native tags of #183 could generate the native-to-helper map instead of a handwritten one (issue bodies, 2026-12-25)"
       - About 55 Math calls in one client project, 53 Object calls in engrenage, 34 over the smaller projects; no type information needed (scans, 2026-12-25)
@@ -64,6 +64,7 @@ entries:
     title: "preferences: typeof and instanceof Error tests a guard covers"
     sites:
       - AUAUST/lib-js-toolkit#352
+      - AUAUST/lib-js-engrenage#1443
     want: The guard, as `isString(x)` and `isError(x)`; instanceof as a suggestion only, other realms differing
     leads:
       - Code loading no dependency, as engrenage hooks, needs an exemption; 16 typeof tests in smaller projects (scans, 2026-12-25)
@@ -75,14 +76,6 @@ entries:
     want: "`isNotString(x)` for `!isString(x)`, `negate(f)` for `(...a) => !f(...a)`; suggestion only"
     leads:
       - Narrowing of unknown differs for the guards; this and length differ for negate (core audit, 2026-12-25)
-    created: 2026-12-25T01:56:17Z
-  - id: BL-7c12ee
-    title: "preferences: an optional callback defaulted with ??"
-    sites:
-      - AUAUST/lib-js-toolkit#352
-    want: A test for undefined, so that null is not taken as omitted
-    leads:
-      - Cause of whenString("a", null) returning "a" (core audit B5, 2026-12-25)
     created: 2026-12-25T01:56:17Z
   - id: BL-3a89dd
     title: "recommended: a factory called where it is created"
@@ -123,14 +116,6 @@ entries:
     want: "`map(args, (arg) => value(arg))` for `map(args, value)`; suggestion only"
     leads:
       - "Array methods pass index and array, which the resolver forwards: the cause of the leak in on (core audit B3, 2026-12-25)"
-    created: 2026-12-25T01:56:18Z
-  - id: BL-2ed2f7
-    title: "recommended: a module-level call without a pure annotation"
-    sites:
-      - AUAUST/lib-js-toolkit#352
-    want: "`/* @__PURE__ */` before the call, in toolkit only"
-    leads:
-      - expose and readonly lack it, their markers saying bundlers then keep the call (issue 324; core audit, 2026-12-25)
     created: 2026-12-25T01:56:18Z
   - id: BL-b0877c
     title: "preferences: setTimeout alone in a new promise instead of sleep"
