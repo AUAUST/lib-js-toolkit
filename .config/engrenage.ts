@@ -15,6 +15,7 @@ import {
 } from "@auaust/engrenage/roles";
 
 import { createBarrelsExtension } from "#tooling/barrels";
+import { createRelationsExtension } from "#tooling/relations";
 import { native, relates, root, shorthand } from "#tooling/tags";
 
 const guards = role({
@@ -49,7 +50,7 @@ const internals = role({
 export default defineConfig({
   preset: "library",
   visibility: "private",
-  extensions: [createBarrelsExtension()],
+  extensions: [createBarrelsExtension(), createRelationsExtension()],
   agents: {
     preferred: ["claude"],
     attribution: false,
@@ -81,6 +82,17 @@ export default defineConfig({
         }),
         __LICENSE__: license,
       };
+    },
+  },
+  generators: {
+    relations: {
+      command: "pnpm engrenage sync relations",
+      inputs: [
+        "src/modules/**/*.ts",
+        "tooling/relations/**",
+        "tooling/tags/**",
+      ],
+      outputs: ["src/extensions/relations/constants.ts"],
     },
   },
   environments: {
@@ -128,6 +140,7 @@ export default defineConfig({
       internals,
     ],
     structure: {
+      layers: ["modules", "extensions"],
       namespaces: {
         modules: {
           domains: {

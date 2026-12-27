@@ -35,6 +35,8 @@
   "imports": {
     "#errors": "./src/errors/index.ts",
     "#errors/*": "./src/errors/*",
+    "#extensions/*": "./src/extensions/*",
+    "#extensions/relations/constants": "./src/extensions/relations/constants.ts",
     "#modules/*": "./src/modules/*",
     "#modules/array/types": "./src/modules/array/types/index.ts",
     "#modules/guard/constants": "./src/modules/guard/constants.ts",
@@ -50,6 +52,8 @@
     "#tests/*": "./tests/*",
     "#tooling/*": "./tooling/*",
     "#tooling/barrels": "./tooling/barrels/index.ts",
+    "#tooling/relations": "./tooling/relations/index.ts",
+    "#tooling/relations/types": "./tooling/relations/types/index.ts",
     "#tooling/tags": "./tooling/tags/index.ts",
     "#types": "./src/types/index.ts",
     "#types/*": "./src/types/*"

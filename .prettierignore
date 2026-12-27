@@ -58,4 +58,7 @@ bun.lockb
 # Build sources
 /.config/engrenage/build-sources.json
 
+# Codegen
+/src/extensions/relations/constants.ts
+
 # @end

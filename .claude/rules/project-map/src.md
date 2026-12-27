@@ -6,7 +6,9 @@ paths:
 # Project map: src
 
 ```
-src/  The library's published code.  (global roles: errors types *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json constants.ts symbols.ts)
+src/  modules < extensions  The library's published code.  (global roles: errors types *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json constants.ts symbols.ts)
+├─ extensions/  #extensions/…  What lets consumers keep to toolkit's canonical patterns, one domain per tool.
+│  └─ relations  Relations between helpers and the natives they cover.
 └─ modules/  #modules/…  [domains]  One module per kind of value, each a package entry, and the internals they share.
    ├─ array*  Helpers over arrays.
    ├─ assert*  Assertions throwing when a guard fails.

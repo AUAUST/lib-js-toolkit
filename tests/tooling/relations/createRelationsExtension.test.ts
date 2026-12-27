@@ -1,0 +1,107 @@
+import { execFile } from "node:child_process";
+import { readFile, rm } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { promisify } from "node:util";
+
+import { afterEach, describe, expect, it } from "vitest";
+
+import { createProject } from "#tests/helpers/createProject.ts";
+
+const run = promisify(execFile);
+const root = resolve(import.meta.dirname, "../../..");
+
+const config = `import { defineConfig } from "@auaust/engrenage/config";
+import { entry, index, utils } from "@auaust/engrenage/roles";
+import { createRelationsExtension } from ${JSON.stringify(join(root, "tooling/relations/index.ts"))};
+import { native } from ${JSON.stringify(join(root, "tooling/tags/index.ts"))};
+
+export default defineConfig({
+  preset: "library",
+  extensions: [createRelationsExtension()],
+  docs: { tags: { append: [native()] } },
+  src: {
+    roles: [entry(), index(), utils({ public: true, collected: true })],
+    structure: {
+      namespaces: {
+        modules: { children: "domains", purpose: "Modules.", domains: { "*": { public: true } } },
+      },
+    },
+  },
+});
+`;
+
+function createHelper(name: string, tag: string): string {
+  return `/**\n * @native ${tag}\n */\nexport function ${name}(): void {}\n`;
+}
+
+let fixture: string | undefined;
+
+async function syncRelations(helpers: Record<string, string>): Promise<string> {
+  const directory = await createProject({
+    "package.json": `{ "name": "fixture", "version": "0.0.0", "type": "module", "private": true }\n`,
+    "engrenage.config.ts": config,
+    "src/modules/array/.domain.json": `{ "purpose": "Arrays." }\n`,
+    "src/modules/iterable/.domain.json": `{ "purpose": "Iterables." }\n`,
+    ...helpers,
+  });
+
+  fixture = directory;
+
+  await run(join(root, "node_modules/.bin/engrenage"), ["sync", "relations"], {
+    cwd: directory,
+  });
+
+  return readFile(
+    join(directory, "src/extensions/relations/constants.ts"),
+    "utf-8",
+  );
+}
+
+afterEach(async () => {
+  if (fixture != null) {
+    await rm(fixture, { recursive: true, force: true });
+  }
+
+  fixture = undefined;
+});
+
+describe("createRelationsExtension", () => {
+  it(
+    "maps a native to every helper covering it",
+    { timeout: 60_000 },
+    async () => {
+      const map = await syncRelations({
+        "src/modules/array/utils/groupByToMap.ts": createHelper(
+          "groupByToMap",
+          "variant Map.groupBy",
+        ),
+        "src/modules/iterable/utils/groupByToMap.ts": createHelper(
+          "groupByToMap",
+          "variant Map.groupBy",
+        ),
+      });
+
+      expect(map).toContain(`  "Map.groupBy": [
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/array"},
+    {"relation":"variant","helper":"groupByToMap","entry":"fixture/iterable"},
+  ],`);
+    },
+  );
+
+  it(
+    "fails on a tag naming no native, naming its file",
+    { timeout: 60_000 },
+    async () => {
+      const sync = syncRelations({
+        "src/modules/array/utils/map.ts": createHelper(
+          "map",
+          "equal Array.prototype.mpa",
+        ),
+      });
+
+      await expect(sync).rejects.toThrow(
+        "src/modules/array/utils/map.ts declares `@native equal Array.prototype.mpa`",
+      );
+    },
+  );
+});

@@ -81,3 +81,8 @@ entries:
     happened: plan 224 put the lint plugin alone under src, as src/eslint
     expected: a home named for the concern, holding each later one
     created: 2026-12-27T02:15:31Z
+  - id: IL-b37477
+    subject: pnpm run inside an installed dependency
+    happened: a pnpm command run after cd into node_modules/@auaust/engrenage installed 410 packages there; the created files were removed
+    expected: pnpm commands run from the project root only
+    created: 2026-12-27T03:08:13Z

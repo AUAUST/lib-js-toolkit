@@ -2,6 +2,8 @@
   "package.json#imports": [
     "#errors",
     "#errors/*",
+    "#extensions/*",
+    "#extensions/relations/constants",
     "#modules/*",
     "#modules/array/types",
     "#modules/guard/constants",
@@ -17,6 +19,8 @@
     "#tests/*",
     "#tooling/*",
     "#tooling/barrels",
+    "#tooling/relations",
+    "#tooling/relations/types",
     "#tooling/tags",
     "#types",
     "#types/*"

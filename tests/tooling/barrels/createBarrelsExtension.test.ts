@@ -1,17 +1,11 @@
 import { execFile } from "node:child_process";
-import {
-  mkdir,
-  mkdtemp,
-  readFile,
-  rm,
-  symlink,
-  writeFile,
-} from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { readFile, rm } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
 import { afterEach, describe, expect, it } from "vitest";
+
+import { createProject } from "#tests/helpers/createProject.ts";
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, "../../..");
@@ -56,21 +50,9 @@ const baseFiles: Record<string, string> = {
 let fixture: string | undefined;
 
 async function createFixture(files: Record<string, string>): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), "barrels-"));
+  fixture = await createProject(files);
 
-  await symlink(join(root, "node_modules"), join(directory, "node_modules"));
-
-  for (const [file, content] of Object.entries(files)) {
-    const path = join(directory, file);
-
-    await mkdir(dirname(path), { recursive: true });
-
-    await writeFile(path, content);
-  }
-
-  fixture = directory;
-
-  return directory;
+  return fixture;
 }
 
 async function sync(directory: string, ...flags: string[]) {
