@@ -1,6 +1,7 @@
 import type { ESLint, Linter, Rule } from "eslint";
 
 import { noRedundantToPromise } from "#extensions/eslint/rules/noRedundantToPromise.ts";
+import { noVerboseComposition } from "#extensions/eslint/rules/noVerboseComposition.ts";
 import { preferSleep } from "#extensions/eslint/rules/preferSleep.ts";
 import { createMethodRule } from "#extensions/eslint/utils/createMethodRule.ts";
 import { createNativeRule } from "#extensions/eslint/utils/createNativeRule.ts";
@@ -18,6 +19,7 @@ interface Pack {
 
 const handwrittenRules: Readonly<Record<HandwrittenRule, Rule.RuleModule>> = {
   "no-redundant-to-promise": noRedundantToPromise,
+  "no-verbose-composition": noVerboseComposition,
   "prefer-sleep": preferSleep,
 };
 
@@ -79,7 +81,10 @@ export const toolkitPlugin: ESLint.Plugin & {
     ...handwrittenRules,
   },
   configs: {
-    "recommended": createPack(["no-redundant-to-promise"]),
+    "recommended": createPack([
+      "no-redundant-to-promise",
+      "no-verbose-composition",
+    ]),
     "preferences": createPack([...keys(nativeRules), "prefer-sleep"]),
     "preferences-type-checked": createPack(keys(methodRules)),
   },

@@ -1,8 +1,7 @@
 import type { Rule, SourceCode } from "eslint";
 
-import { findImportedName } from "#extensions/eslint/internals/findImportedName.ts";
-import { importHelper } from "#extensions/eslint/internals/importHelper.ts";
-import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
+import { findFreeName } from "#extensions/eslint/internals/findFreeName.ts";
+import { findImportedHelper } from "#extensions/eslint/internals/findImportedHelper.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
 import type { Edit, Helper, Replacement } from "#extensions/eslint/types";
 
@@ -17,13 +16,17 @@ export function replaceWithHelper(
   helper: Helper,
   write: (name: string) => readonly Edit[],
 ): Replacement | undefined {
-  const imported = findImportedName(sourceCode, node, readHelper(helper));
+  const imported = findImportedHelper(sourceCode, node, helper);
 
   if (imported !== undefined) {
-    return replaceCode(sourceCode, write(imported));
+    return replaceCode(sourceCode, write(imported.name), imported);
   }
 
-  const added = importHelper(sourceCode, helper);
+  if (sourceCode.ast.sourceType !== "module") {
+    return;
+  }
 
-  return added && replaceCode(sourceCode, [added.edit, ...write(added.name)]);
+  const name = findFreeName(sourceCode, helper.helper);
+
+  return replaceCode(sourceCode, write(name), { ...helper, name });
 }

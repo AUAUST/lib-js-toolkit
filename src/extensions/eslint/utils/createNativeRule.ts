@@ -2,45 +2,12 @@ import type { Rule } from "eslint";
 
 import { acceptsCount } from "#extensions/eslint/internals/acceptsCount.ts";
 import { defineNativeRule } from "#extensions/eslint/internals/defineNativeRule.ts";
+import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
 import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { getPath } from "#modules/object/utils/getPath.ts";
 import type { Native, NodeOf, Relation } from "#extensions/eslint/types";
-
-/**
- * Tells whether `node` is written to or deleted rather than read.
- */
-function isTarget(node: Rule.Node): boolean {
-  const { parent } = node;
-
-  switch (parent?.type) {
-    case "AssignmentExpression":
-    case "AssignmentPattern": {
-      return parent.left === node;
-    }
-
-    case "Property": {
-      return parent.value === node && parent.parent.type === "ObjectPattern";
-    }
-
-    case "UnaryExpression": {
-      return parent.operator === "delete";
-    }
-
-    case "ArrayPattern":
-    case "RestElement":
-    case "UpdateExpression":
-    case "ForInStatement":
-    case "ForOfStatement": {
-      return true;
-    }
-
-    default: {
-      return false;
-    }
-  }
-}
 
 function isCallee(
   node: Rule.Node,

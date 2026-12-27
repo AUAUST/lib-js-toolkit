@@ -119,3 +119,11 @@ entries:
     leads:
       - Packs apply to the whole project (engrenage issue 1348, Library choices, read 2026-12-27)
     created: 2026-12-27T02:15:29Z
+  - id: BL-0750f0
+    title: Nobody checked that a drift of `inlinedDependencies` is flagged
+    sites:
+      - package.json
+    want: A build bundling another dependency than the list states fails a check
+    leads:
+      - "Raised by the review of #224, never tried (a642bfbf, 2026-12-27)"
+    created: 2026-12-27T04:38:50Z

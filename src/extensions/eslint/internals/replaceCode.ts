@@ -1,9 +1,12 @@
 import type { SourceCode } from "eslint";
 
-import { dropImports } from "#extensions/eslint/internals/dropImports.ts";
-import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
+import { editImports } from "#extensions/eslint/internals/editImports.ts";
 import { max } from "#modules/math/utils/max.ts";
-import type { Edit, Replacement } from "#extensions/eslint/types";
+import type {
+  Edit,
+  ImportedHelper,
+  Replacement,
+} from "#extensions/eslint/types";
 
 /**
  * Adds the spaces keeping the words an edit brings side by side apart, as in
@@ -28,25 +31,27 @@ function separate({ text }: SourceCode, { range, text: added }: Edit): Edit {
 }
 
 /**
- * Replaces code by `edits`, which never overlap, dropping the imports of toolkit
- * they leave unused. As another fix of the same pass may come to use a dropped
- * import, a replacement dropping one spans the file, so ESLint applies it alone.
+ * Replaces code by `edits`, which never overlap, with the imports of toolkit
+ * they leave unused or, for `helper`, need. As another fix of the same pass may
+ * come to use a dropped import, a replacement dropping one spans the file.
  */
 export function replaceCode(
   sourceCode: SourceCode,
   edits: readonly Edit[],
+  helper?: ImportedHelper,
 ): Replacement {
   const { length } = sourceCode.text;
-  const dropped = dropImports(sourceCode, edits);
+  const imports = editImports(sourceCode, edits, helper);
+  const isDropping = imports.some(({ range: [start, end] }) => start < end);
 
-  const bounds: readonly Edit[] = isNonEmptyArray(dropped)
+  const bounds: readonly Edit[] = isDropping
     ? [
         { range: [0, 0], text: "" },
         { range: [length, length], text: "" },
       ]
     : [];
 
-  const all = [...edits, ...dropped, ...bounds].map((edit) => {
+  const all = [...edits, ...imports, ...bounds].map((edit) => {
     return separate(sourceCode, edit);
   });
 

@@ -6,6 +6,7 @@ import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { replaceCode } from "#extensions/eslint/internals/replaceCode.ts";
+import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
 import type { Edit, Helper } from "#extensions/eslint/types";
 
 type HelperUse = ReturnType<typeof findHelperUses>[number];
@@ -133,18 +134,25 @@ export const noRedundantToPromise: Rule.RuleModule = {
         );
 
         for (const use of uses) {
-          const { fix, isLossless } = replaceCode(
+          const replacement = replaceCode(
             sourceCode,
             listReplaced(use, uses).flatMap(({ edits }) => edits),
           );
 
-          context.report({
-            node: use.call,
-            messageId: "redundant",
-            ...(use.isDropIn && isLossless
-              ? { fix }
-              : { suggest: [{ messageId: "unwrap", fix }] }),
-          });
+          reportReplacement(
+            context,
+            {
+              node: use.call,
+              messageId: "redundant",
+            },
+            [
+              {
+                ...replacement,
+                isDropIn: use.isDropIn,
+                messageId: "unwrap",
+              },
+            ],
+          );
         }
       },
     };

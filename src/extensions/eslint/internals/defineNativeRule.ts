@@ -1,6 +1,7 @@
 import type { Rule } from "eslint";
 
 import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
+import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
 import type { Native, NativeUse, Relation } from "#extensions/eslint/types";
 
 const closeness = ["equal", "nullsafe", "variant"] as const;
@@ -27,34 +28,31 @@ function report(
       write && replaceWithHelper(context.sourceCode, node, relation, write)
     );
 
-    return replacement ? { relation, ...replacement } : [];
+    return replacement
+      ? {
+          ...replacement,
+          isDropIn: isDropIn(relation),
+          messageId: isNullable && relation.relation === "equal"
+            ? "unguarded"
+            : relation.relation,
+          data: { helper: relation.helper, entry: relation.entry },
+        }
+      : [];
   });
 
-  const [offer] = offers;
+  const helpers = closest
+    .map(({ helper, entry }) => `\`${helper}\` of \`${entry}\``)
+    .join(" or ");
 
-  context.report({
-    node,
-    messageId: "native",
-    data: {
-      native: native.path,
-      helpers: closest
-        .map(({ helper, entry }) => `\`${helper}\` of \`${entry}\``)
-        .join(" or "),
+  reportReplacement(
+    context,
+    {
+      node,
+      messageId: "native",
+      data: { native: native.path, helpers },
     },
-    ...(offer?.isLossless && isDropIn(offer.relation)
-      ? { fix: offer.fix }
-      : {
-          suggest: offers.map(({ relation, fix }) => {
-            return {
-              messageId: isNullable && relation.relation === "equal"
-                ? "unguarded"
-                : relation.relation,
-              data: { helper: relation.helper, entry: relation.entry },
-              fix,
-            };
-          }),
-        }),
-  });
+    offers,
+  );
 }
 
 /**

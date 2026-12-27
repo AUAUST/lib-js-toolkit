@@ -202,10 +202,16 @@ describe("toolkitPlugin", () => {
   it("groups each rule written by hand in its pack", () => {
     const { preferences, recommended } = plugin.configs;
 
-    const rule = "toolkit/no-redundant-to-promise" satisfies keyof Rules;
+    const rules = {
+      "toolkit/no-redundant-to-promise": "error",
+      "toolkit/no-verbose-composition": "error",
+    } satisfies Rules;
 
-    expect(recommended.rules).toEqual({ [rule]: "error" });
-    expect(preferences.rules).not.toHaveProperty(rule);
+    expect(recommended.rules).toEqual(rules);
+
+    for (const rule of Object.keys(rules)) {
+      expect(preferences.rules).not.toHaveProperty(rule);
+    }
 
     expect(preferences.rules).toHaveProperty(
       "toolkit/prefer-sleep" satisfies keyof Rules,
@@ -522,6 +528,98 @@ class Own { map(fn: () => void) {} }
       `${imports}(toPromise) => { f(async () => await toPromise(x)); }`,
       "function toPromise(x) {}\nawait toPromise(x);",
       'import { toPromise } from "./own";\nawait toPromise(x);',
+    ])("reports nothing for %j", (code) => {
+      expect(verify(code)).toEqual([]);
+    });
+  });
+
+  describe("no-verbose-composition", () => {
+    const from = (names: string, entry: string) => {
+      return `import { ${names} } from "@auaust/toolkit/${entry}";\n`;
+    };
+
+    const attempting = from("attempt", "function");
+    const trying = from("tryCall", "function");
+
+    test.each([
+      [`${attempting}attempt(f, a).result;`, `${trying}tryCall(f, a);`],
+      [
+        `${attempting}for (const x of (attempt<F>(f))["result"]);`,
+        `${trying}for (const x of (tryCall<F>(f)));`,
+      ],
+      [
+        `${attempting}attempt(attempt(f).result).result;`,
+        `${trying}tryCall(tryCall(f));`,
+      ],
+      [
+        `${attempting}attempt(f).result;\nattempt(g).error;`,
+        `${from("attempt, tryCall", "function")}tryCall(f);\nattempt(g).error;`,
+      ],
+      [
+        `${from("call, attempt, tryCall as run", "function")}call(attempt(f).result);`,
+        `${from("call, tryCall as run", "function")}call(run(f));`,
+      ],
+      [
+        'import * as fn from "@auaust/toolkit/function";\nfn.attempt(f).result;',
+        'import * as fn from "@auaust/toolkit/function";\nfn.tryCall(f);',
+      ],
+    ])("fixes %j", (code, fixed) => {
+      expect(fix(code)).toBe(fixed);
+    });
+
+    const testing = `${from("isObject", "object")}${from("isFunction", "function")}`;
+    const containing = from("isContainer", "guard");
+    const resolving = from("isCallable, call", "function");
+
+    test.each([
+      [`${attempting}attempt(f) /* why */.result;`, `${trying}tryCall(f);`],
+      [`${attempting}attempt(f).result();`, `${trying}tryCall(f)();`],
+      [`${attempting}attempt(f).result!();`, `${trying}tryCall(f)!();`],
+      [
+        `${testing}isObject(x) || isFunction(x) || y;`,
+        `${containing}isContainer(x) || y;`,
+      ],
+      [
+        `${testing}y || isFunction(x) || (isObject(x));`,
+        `${containing}y || isContainer(x);`,
+      ],
+      [
+        `${from("isObject, isFunction", "guard")}isObject(x) || isFunction(x);`,
+        `${containing}isContainer(x);`,
+      ],
+      [
+        `${from("isObject, isFunction, isString", "guard")}isObject(x) || isFunction(x) || isString(x);`,
+        `${from("isContainer, isString", "guard")}isContainer(x) || isString(x);`,
+      ],
+      [
+        `${resolving}isCallable(x) ? call(x) : x;`,
+        `${from("value", "general")}value(x);`,
+      ],
+      [
+        `${from("empty", "general")}() => { return!empty(x()) };`,
+        `${from("filled", "general")}() => { return filled(x()) };`,
+      ],
+      [
+        'import { empty } from "@auaust/toolkit";\n!empty(x);',
+        `${from("filled", "general")}filled(x);`,
+      ],
+    ])("only suggests a replacement for %j", (code, suggested) => {
+      expect(fix(code)).toBe(code);
+      expect(suggest(code)).toEqual([suggested]);
+    });
+
+    test.each([
+      `${attempting}attempt(f)?.result;`,
+      `${attempting}attempt(f).error;`,
+      `${attempting}attempt(f)[result];`,
+      `${attempting}delete attempt(f).result;`,
+      `${testing}isObject(a) || isFunction(b);`,
+      `${testing}isObject(a()) || isFunction(a());`,
+      `${testing}isObject(x) && isFunction(x);`,
+      `${testing}isObject(x) || y || isFunction(x);`,
+      `${resolving}isCallable(x) ? call(x) : y;`,
+      `${resolving}isCallable(x) ? call(x, a) : x;`,
+      "const empty = (x) => !x;\n!empty(x);",
     ])("reports nothing for %j", (code) => {
       expect(verify(code)).toEqual([]);
     });

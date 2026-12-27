@@ -4,6 +4,7 @@ import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
+import { reportReplacement } from "#extensions/eslint/internals/reportReplacement.ts";
 import { attempt } from "#modules/function/utils/attempt.ts";
 import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
@@ -151,31 +152,30 @@ export const preferSleep: Rule.RuleModule = {
         const typeArguments = readTypeArguments(sourceCode, node);
 
         const isDropIn = (
-          replacement?.isLossless === true &&
           isAccepted(delay) &&
           (typeArguments === undefined || typeArguments === "<void>")
         );
 
         const data = { ...sleep };
 
-        context.report({
-          node,
-          messageId: "timer",
-          data,
-          ...(isDropIn
-            ? { fix: replacement.fix }
-            : {
-                suggest: replacement
-                  ? [
-                      {
-                        messageId: "sleep",
-                        data,
-                        fix: replacement.fix,
-                      },
-                    ]
-                  : [],
-              }),
-        });
+        reportReplacement(
+          context,
+          {
+            node,
+            messageId: "timer",
+            data,
+          },
+          replacement
+            ? [
+                {
+                  ...replacement,
+                  isDropIn,
+                  messageId: "sleep",
+                  data,
+                },
+              ]
+            : [],
+        );
       },
     };
   },

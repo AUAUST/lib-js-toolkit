@@ -475,3 +475,18 @@ entries:
     tried: separating outputs with echo of an equals row
     stopped: the shell hook refused the unquoted word; used dashes
     created: 2026-12-27T04:27:01Z
+  - id: FR-9fec6f
+    subject: metalbrain hook refusing shell variables
+    tried: creating and checking issue drafts from a loop, with a heredoc in the same command
+    stopped: the hook refused the whole command, heredoc lost, twice; drove the commands from a Python file
+    created: 2026-12-27T04:38:52Z
+  - id: FR-7a5327
+    subject: zsh expansion of unquoted shell words
+    tried: Separator echo starting with an equals sign, and grep with an unquoted glob option
+    stopped: zsh expanded both; quoted or dropped them
+    created: 2026-12-27T04:45:18Z
+  - id: FR-efaaa5
+    subject: reading an issue with gh
+    tried: gh issue view
+    stopped: A hook refuses it; used planning issue read
+    created: 2026-12-27T04:45:21Z
