@@ -3,11 +3,7 @@ import type { SourceCode } from "eslint";
 import { isTypeImport } from "#extensions/eslint/internals/isTypeImport.ts";
 import { readEntry } from "#extensions/eslint/internals/readEntry.ts";
 import { getOwn } from "#modules/object/utils/getOwn.ts";
-
-type ImportDeclaration = Extract<
-  SourceCode["ast"]["body"][number],
-  { type: "ImportDeclaration" }
->;
+import type { ImportDeclaration } from "#extensions/eslint/types";
 
 type Specifier = ImportDeclaration["specifiers"][number];
 
@@ -17,10 +13,20 @@ interface ToolkitImport {
   readonly value: unknown;
 }
 
-function readImported(specifier: Specifier, entry: object): unknown {
+/**
+ * Reads the value a specifier of `source` gives, `undefined` when unknown, as for
+ * the namespace of a flat module, whose entry also holds what it does not export.
+ */
+function readImported(
+  specifier: Specifier,
+  source: unknown,
+  entry: object,
+): unknown {
   switch (specifier.type) {
     case "ImportNamespaceSpecifier": {
-      return entry;
+      const isFlat = source !== __NAME__ && entry === readEntry(__NAME__);
+
+      return isFlat ? undefined : entry;
     }
 
     case "ImportSpecifier": {
@@ -46,7 +52,9 @@ export function listImports(sourceCode: SourceCode): readonly ToolkitImport[] {
       return [];
     }
 
-    const entry = readEntry(declaration.source.value);
+    const { value: source } = declaration.source;
+
+    const entry = readEntry(source);
 
     return entry === undefined
       ? []
@@ -56,7 +64,7 @@ export function listImports(sourceCode: SourceCode): readonly ToolkitImport[] {
             return {
               declaration,
               specifier,
-              value: readImported(specifier, entry),
+              value: readImported(specifier, source, entry),
             };
           });
   });

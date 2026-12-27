@@ -67,11 +67,10 @@ function hasInertArguments(
  * @pure
  */
 export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
-  const byPath = new Map(natives.map((native) => [native.path, native]));
-
   const rule = defineNativeRule(
-    `Use toolkit's helpers instead of the methods of \`${natives[0]?.global}\` they cover.`,
-    ({ sourceCode }, report) => {
+    "methods",
+    natives,
+    ({ sourceCode }, byPath, report) => {
       const services = readTypeServices(sourceCode);
 
       return {
@@ -83,8 +82,9 @@ export function createMethodRule(natives: readonly Native[]): Rule.RuleModule {
             return;
           }
 
-          const path = readMethodPath(sourceCode, services, callee);
-          const native = path === undefined ? undefined : byPath.get(path);
+          const native = byPath.get(
+            readMethodPath(sourceCode, services, callee),
+          );
 
           if (native === undefined) {
             return;

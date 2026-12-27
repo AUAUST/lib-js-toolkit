@@ -1,10 +1,8 @@
-import type { Rule, Scope, SourceCode } from "eslint";
+import type { Scope, SourceCode } from "eslint";
 
 import { listImports } from "#extensions/eslint/internals/listImports.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
-import type { Edit } from "#extensions/eslint/types";
-
-type Identifier = Extract<Rule.Node, { type: "Identifier" }>;
+import type { Edit, NodeOf } from "#extensions/eslint/types";
 
 type ToolkitImport = ReturnType<typeof listImports>[number];
 
@@ -49,7 +47,10 @@ export function dropImports(
   edits: readonly Edit[],
 ): readonly Edit[] {
   function isDropped({ identifier }: Scope.Reference): boolean {
-    const [start, end] = sourceCode.getRange(identifier as Identifier);
+    const [
+      start,
+      end,
+    ] = sourceCode.getRange(identifier as NodeOf<"Identifier">);
 
     return edits.some(({ range }) => {
       return range[0] <= start && end <= range[1];

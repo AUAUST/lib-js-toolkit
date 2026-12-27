@@ -83,6 +83,18 @@ describe("toolkitPlugin", () => {
       "Math.random(); Reflect.apply(a, b, c);",
       'import { insecureRandom } from "@auaust/toolkit/random";\nimport { applyWith } from "@auaust/toolkit/function";\n\ninsecureRandom(); applyWith(a, b, c);',
     ],
+    [
+      'import x from "x"; // why\nMath.min(1);',
+      'import x from "x"; // why\nimport { min } from "@auaust/toolkit/math";\nmin(1);',
+    ],
+    [
+      "/** Doc. */\n// @ts-ignore\nexport const x = Math.min(1);",
+      'import { min } from "@auaust/toolkit/math";\n\n/** Doc. */\n// @ts-ignore\nexport const x = min(1);',
+    ],
+    [
+      '() => { return(Math)["min"]in x; };',
+      'import { min } from "@auaust/toolkit/math";\n\n() => { return min in x; };',
+    ],
   ])("fixes %j", (code, fixed) => {
     expect(fix(code)).toBe(fixed);
   });
@@ -101,6 +113,17 @@ describe("toolkitPlugin", () => {
 
     expect(fix(`${imports}\nNumber(x);`)).toBe(`${imports}\nn(x);`);
   });
+
+  it.each(["general", "errors"])(
+    "takes no helper from the namespace of the flat entry %j",
+    (entry) => {
+      const imports = `import * as flat from "@auaust/toolkit/${entry}";`;
+
+      expect(fix(`${imports}\nMath.min(1);`)).toBe(
+        `${imports}\nimport { min } from "@auaust/toolkit/math";\nmin(1);`,
+      );
+    },
+  );
 
   it("never refers to the file's own declaration of the name", () => {
     expect(fix("const min = 1;\nMath.min(min);")).toBe(
@@ -123,6 +146,8 @@ describe("toolkitPlugin", () => {
     "new Boolean(x)",
     "items.filter(Boolean)",
     "Math.random = () => 0",
+    "[Math.max, ...Math.min] = [f]",
+    "({ a: Math.max, b: Math.min = f } = o)",
     "[1].map((x) => x)",
     "Math.PI",
   ])("reports nothing for %j", (code) => {

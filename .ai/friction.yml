@@ -18,6 +18,7 @@ taps:
   - {id: FR-ca636a, at: 2026-12-27T03:19:45Z, note: zsh glob in grep --include}
   - {id: FR-e1d099, at: 2026-12-27T03:33:07Z, note: zsh expands words starting with =}
   - {id: FR-1390fe, at: 2026-12-27T04:05:36Z, note: gh issue view refused by hook}
+  - {id: FR-1390fe, at: 2026-12-27T04:16:26Z, note: gh issue view refused}
 entries:
   - id: FR-db86c0
     subject: engrenage tsdown export listing
@@ -469,8 +470,8 @@ entries:
     tried: import type from `estree` in the ESLint plugin
     stopped: "`estree` is no direct dependency; derived node types from `Rule.Node` instead"
     created: 2026-12-27T04:15:14Z
-  - id: FR-2f399c
-    subject: gh issue view refused
-    tried: gh issue view 360
-    stopped: hook refuses it; used `metalbrain planning issue read`
-    created: 2026-12-27T04:15:18Z
+  - id: FR-5590df
+    subject: zsh equals expansion
+    tried: separating outputs with echo of an equals row
+    stopped: the shell hook refused the unquoted word; used dashes
+    created: 2026-12-27T04:27:01Z

@@ -1,9 +1,4 @@
-import type { SourceCode } from "eslint";
-
-type ImportDeclaration = Extract<
-  SourceCode["ast"]["body"][number],
-  { type: "ImportDeclaration" }
->;
+import type { ImportDeclaration } from "#extensions/eslint/types";
 
 type Specifier = ImportDeclaration["specifiers"][number];
 

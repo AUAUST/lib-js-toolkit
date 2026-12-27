@@ -3,14 +3,13 @@ import type { ParserServicesWithTypeInformation } from "@typescript-eslint/parse
 import type { SourceCode } from "eslint";
 import type { Declaration, Symbol as TypeSymbol } from "typescript";
 
+import { readType } from "#extensions/eslint/internals/readType.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { getOwn } from "#modules/object/utils/getOwn.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 import type { NodeOf } from "#extensions/eslint/types";
 
 type Services = ParserServicesWithTypeInformation;
-
-type TypeNode = Parameters<Services["getTypeAtLocation"]>[0];
 
 const globals = {
   CallableFunction: "Function",
@@ -67,9 +66,7 @@ export function readMethodPath(
     return;
   }
 
-  const type = services
-    .getTypeAtLocation(node.object as TypeNode)
-    .getNonNullableType();
+  const type = readType(services, node.object).getNonNullableType();
 
   if (readNativeGlobal(services, type.getSymbol()) !== undefined) {
     return;

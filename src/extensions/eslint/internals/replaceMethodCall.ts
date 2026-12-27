@@ -25,15 +25,13 @@ export function replaceMethodCall(
   const [start] = sourceCode.getRange(call);
   const [, end] = opening?.range ?? sourceCode.getRange(callee);
 
-  const isGlued = /[$\p{ID_Continue}]$/u.test(text.slice(0, start));
-
   const separator = /^\s/u.test(text.slice(end)) ? "," : ", ";
 
   return replaceAround(
     sourceCode,
     [start, end],
     callee.object as Rule.Node,
-    `${isGlued ? " " : ""}${name}(`,
+    `${name}(`,
     call.arguments.length === 0 ? "" : separator,
   );
 }

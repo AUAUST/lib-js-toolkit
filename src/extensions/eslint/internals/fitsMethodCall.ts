@@ -2,14 +2,13 @@ import type { ParserServicesWithTypeInformation } from "@typescript-eslint/parse
 import type { Signature as TypeSignature } from "typescript";
 
 import { acceptsCount } from "#extensions/eslint/internals/acceptsCount.ts";
+import { readType } from "#extensions/eslint/internals/readType.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { getOwn } from "#modules/object/utils/getOwn.ts";
 import type { NodeOf, Relation } from "#extensions/eslint/types";
 import type { Signature } from "#extensions/relations/types";
 
 type Services = ParserServicesWithTypeInformation;
-
-type TypeNode = Parameters<Services["getTypeAtLocation"]>[0];
 
 function countParameters({ parameters }: TypeSignature): number {
   const declaration = parameters.at(-1)?.valueDeclaration;
@@ -33,9 +32,7 @@ function fitsCallback(
   node: NodeOf<"CallExpression">["arguments"][number],
   passed: number | null,
 ): boolean {
-  const signatures = services
-    .getTypeAtLocation(node as TypeNode)
-    .getCallSignatures();
+  const signatures = readType(services, node).getCallSignatures();
 
   return (
     isNonEmptyArray(signatures) &&

@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelper.ts";
-import type { NativeUse, Relation } from "#extensions/eslint/types";
+import type { Native, NativeUse, Relation } from "#extensions/eslint/types";
 
 const closeness = ["equal", "nullsafe", "variant"] as const;
 
@@ -58,23 +58,28 @@ function report(
 }
 
 /**
- * Defines a rule reporting uses of natives with the helpers closest to them:
- * `listen` creates its listeners, given the function reporting a use.
+ * Defines a rule reporting uses of `natives`, the `kind` of one global, with the
+ * helpers closest to them: `listen` creates its listeners, given the natives by
+ * path and the function reporting a use.
  *
  * @pure
  */
 export function defineNativeRule(
-  description: string,
+  kind: "methods" | "natives",
+  natives: readonly Native[],
   listen: (
     context: Rule.RuleContext,
+    byPath: ReadonlyMap<string | undefined, Native>,
     reportUse: (use: NativeUse) => void,
   ) => Rule.RuleListener,
 ): Rule.RuleModule {
+  const byPath = new Map(natives.map((native) => [native.path, native]));
+
   return {
     meta: {
       type: "suggestion",
       docs: {
-        description,
+        description: `Use toolkit's helpers instead of the ${kind} of \`${natives[0]?.global}\` they cover.`,
       },
       fixable: "code",
       hasSuggestions: true,
@@ -88,7 +93,7 @@ export function defineNativeRule(
       schema: [],
     },
     create(context) {
-      return listen(context, (use) => {
+      return listen(context, byPath, (use) => {
         report(context, use);
       });
     },

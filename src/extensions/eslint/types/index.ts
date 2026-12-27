@@ -3,6 +3,7 @@
 export type * from "#extensions/eslint/types/Edit.ts";
 export type * from "#extensions/eslint/types/HandwrittenRule.ts";
 export type * from "#extensions/eslint/types/Helper.ts";
+export type * from "#extensions/eslint/types/ImportDeclaration.ts";
 export type * from "#extensions/eslint/types/Native.ts";
 export type * from "#extensions/eslint/types/NativeUse.ts";
 export type * from "#extensions/eslint/types/NodeOf.ts";

@@ -2,7 +2,30 @@ import type { SourceCode } from "eslint";
 
 import { dropImports } from "#extensions/eslint/internals/dropImports.ts";
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
+import { max } from "#modules/math/utils/max.ts";
 import type { Edit, Replacement } from "#extensions/eslint/types";
+
+/**
+ * Adds the spaces keeping the words an edit brings side by side apart, as in
+ * `return(Math).max()`.
+ */
+function separate({ text }: SourceCode, { range, text: added }: Edit): Edit {
+  const [start, end] = range;
+
+  const before = text.slice(max(start - 2, 0), start);
+  const after = text.slice(end, end + 2);
+
+  const isGlued = (left: string, right: string) => {
+    return (
+      /[$\p{ID_Continue}]$/u.test(left) && /^[$\p{ID_Continue}]/u.test(right)
+    );
+  };
+
+  const leading = isGlued(before, added || after) ? " " : "";
+  const trailing = isGlued(added, after) ? " " : "";
+
+  return { range, text: `${leading}${added}${trailing}` };
+}
 
 /**
  * Replaces code by `edits`, which never overlap, dropping the imports of toolkit
@@ -23,7 +46,9 @@ export function replaceCode(
       ]
     : [];
 
-  const all = [...edits, ...dropped, ...bounds];
+  const all = [...edits, ...dropped, ...bounds].map((edit) => {
+    return separate(sourceCode, edit);
+  });
 
   return {
     isLossless: !sourceCode.getAllComments().some((comment) => {

@@ -22,7 +22,7 @@ entries:
       - AUAUST/lib-js-toolkit#352
     want: last(x), reported with type information
     leads:
-      - Syntax cannot tell a string receiver, which last refuses by type; needs the typed rules of issue 360 first (planning, 2026-12-27)
+      - Syntax cannot tell a string receiver, which last refuses by type; the typed rules of issue 360 can (4bec0e89, 2026-12-27)
       - "About 75 uses over three projects: 43 engrenage, 23 a client project, 8 extendo; strings also have at (scans, 2026-12-25)"
     created: 2026-12-25T01:54:38Z
   - id: BL-3cac8e
@@ -119,3 +119,34 @@ entries:
       - AUAUST/lib-js-toolkit#361
     want: setTimeout(() => resolve(), delay) alone in a new promise is reported as the bare resolver is
     created: 2026-12-27T04:04:46Z
+  - id: BL-12e9eb
+    title: "preferences: a native only tested for existence is replaced by its helper"
+    sites:
+      - src/extensions/eslint/utils/createNativeRule.ts
+    want: Nothing is reported for a feature test, as `typeof Error.isError === "function"` or `if (Object.hasOwn)`
+    leads:
+      - On a Node.js holding `Error.isError`, the fix wrote `typeof isError`, true wherever the helper exists (probe on the built plugin, 4bec0e89, 2026-12-27)
+    created: 2026-12-27T04:24:10Z
+  - id: BL-dcc5f4
+    title: "preferences-type-checked: tagged methods read from an interface not named after its global go unreported"
+    sites:
+      - src/extensions/eslint/internals/readMethodPath.ts
+      - tooling/relations/operations/createNativeMatcher.ts
+      - AUAUST/lib-js-toolkit#224
+    why: The interfaces standing for another global are listed by hand, and nothing flags a missing one.
+    want: Tagging such a method reports it on every receiver type, or fails the generation
+    facts:
+      - All 54 instance methods of the map resolve to their global through that list (TypeScript 6.0.3 esnext and webworker libraries, 4bec0e89).
+      - TypeScript declares Map.prototype.get again in ReadonlyMap and Set.prototype.has in ReadonlySet, neither listed (TypeScript 6.0.3 libraries).
+    leads:
+      - "Failing only when no listed interface declares the method would miss ReadonlyMap, since Map declares it too (consultation on #224, 4bec0e89, 2026-12-27)."
+    created: 2026-12-27T04:26:12Z
+  - id: BL-4c4c69
+    title: "preferences-type-checked: x.toString() on a plain object suggests getTag"
+    sites:
+      - src/extensions/eslint/utils/createMethodRule.ts
+      - AUAUST/lib-js-toolkit#360
+    want: Measured on a consumer, then kept or left unreported
+    leads:
+      - "Reported as the map relates getTag to Object.prototype.toString as variant; suspected noisy, no consumer measured (review of #224, 4bec0e89, 2026-12-27)."
+    created: 2026-12-27T04:26:14Z

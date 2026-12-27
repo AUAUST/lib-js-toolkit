@@ -7,14 +7,11 @@ import { replaceWithHelper } from "#extensions/eslint/internals/replaceWithHelpe
 import { attempt } from "#modules/function/utils/attempt.ts";
 import { toTimerDelay } from "#modules/internal/utils/toTimerDelay.ts";
 import { isNumber } from "#modules/number/guards/isNumber.ts";
-import type { Helper } from "#extensions/eslint/types";
+import type { Helper, NodeOf } from "#extensions/eslint/types";
 
-type Promised = Extract<Rule.Node, { type: "NewExpression" }>;
+type Promised = NodeOf<"NewExpression">;
 
-type Executor = Extract<
-  Rule.Node,
-  { type: "ArrowFunctionExpression" | "FunctionExpression" }
->;
+type Executor = NodeOf<"ArrowFunctionExpression" | "FunctionExpression">;
 
 const sleep: Helper = {
   helper: "sleep",

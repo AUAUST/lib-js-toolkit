@@ -6,7 +6,7 @@ import { readGlobalPath } from "#extensions/eslint/internals/readGlobalPath.ts";
 import { readHelper } from "#extensions/eslint/internals/readHelper.ts";
 import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
 import { getPath } from "#modules/object/utils/getPath.ts";
-import type { Native, Relation } from "#extensions/eslint/types";
+import type { Native, NodeOf, Relation } from "#extensions/eslint/types";
 
 /**
  * Tells whether `node` is written to or deleted rather than read.
@@ -15,14 +15,21 @@ function isTarget(node: Rule.Node): boolean {
   const { parent } = node;
 
   switch (parent?.type) {
-    case "AssignmentExpression": {
+    case "AssignmentExpression":
+    case "AssignmentPattern": {
       return parent.left === node;
+    }
+
+    case "Property": {
+      return parent.value === node && parent.parent.type === "ObjectPattern";
     }
 
     case "UnaryExpression": {
       return parent.operator === "delete";
     }
 
+    case "ArrayPattern":
+    case "RestElement":
     case "UpdateExpression":
     case "ForInStatement":
     case "ForOfStatement": {
@@ -35,7 +42,9 @@ function isTarget(node: Rule.Node): boolean {
   }
 }
 
-function isCallee(node: Rule.Node): boolean {
+function isCallee(
+  node: Rule.Node,
+): node is Rule.Node & { parent: NodeOf<"CallExpression"> } {
   const { parent } = node;
 
   return parent?.type === "CallExpression" && parent.callee === node;
@@ -45,12 +54,9 @@ function isCallee(node: Rule.Node): boolean {
  * Tells whether the call of `node` shows arguments the helper takes.
  */
 function fitsCall(node: Rule.Node, { signatures }: Relation): boolean {
-  const { parent } = node;
-
   return (
-    parent?.type === "CallExpression" &&
-    parent.callee === node &&
-    signatures.some((signature) => acceptsCount(signature, parent))
+    isCallee(node) &&
+    signatures.some((signature) => acceptsCount(signature, node.parent))
   );
 }
 
@@ -65,14 +71,14 @@ function readNative(path: string): unknown {
  * @pure
  */
 export function createNativeRule(natives: readonly Native[]): Rule.RuleModule {
-  const byPath = new Map(natives.map((native) => [native.path, native]));
-
   return defineNativeRule(
-    `Use toolkit's helpers instead of the natives of \`${natives[0]?.global}\` they cover.`,
-    ({ sourceCode }, report) => {
+    "natives",
+    natives,
+    ({ sourceCode }, byPath, report) => {
       function check(node: Rule.Node): void {
-        const path = readGlobalPath(node, sourceCode.getScope(node));
-        const native = path === undefined ? undefined : byPath.get(path);
+        const native = byPath.get(
+          readGlobalPath(node, sourceCode.getScope(node)),
+        );
 
         if (
           native === undefined ||

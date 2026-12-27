@@ -2,7 +2,9 @@ import type { SourceCode } from "eslint";
 
 import { isTypeImport } from "#extensions/eslint/internals/isTypeImport.ts";
 import { capitalize } from "#modules/string/utils/capitalize.ts";
-import type { Edit, Helper } from "#extensions/eslint/types";
+import type { Edit, Helper, ImportDeclaration } from "#extensions/eslint/types";
+
+type Located = Parameters<SourceCode["getLoc"]>[0];
 
 const attachedCommentPattern = /^\*|-next-line|^\s*@ts-(?:expect-error|ignore)/u;
 
@@ -49,16 +51,36 @@ function findStart(sourceCode: SourceCode): number {
     return range[1];
   }
 
-  const comment = sourceCode.getCommentsBefore(first).at(-1);
+  let start: Located = first;
 
-  const isAttached = (
-    comment?.loc != null &&
-    first.loc != null &&
-    comment.loc.end.line + 1 >= first.loc.start.line &&
-    attachedCommentPattern.test(comment.value)
-  );
+  for (const comment of sourceCode.getCommentsBefore(first).toReversed()) {
+    const isAttached = (
+      sourceCode.getLoc(comment).end.line + 1 >=
+        sourceCode.getLoc(start).start.line &&
+      attachedCommentPattern.test(comment.value)
+    );
 
-  return (isAttached ? comment.range : first.range)?.[0] ?? range[0];
+    if (!isAttached) {
+      break;
+    }
+
+    start = comment;
+  }
+
+  return sourceCode.getRange(start)[0];
+}
+
+/**
+ * Finds where the line of an import ends, the comments beside it included.
+ */
+function findEnd(sourceCode: SourceCode, node: ImportDeclaration): number {
+  const { line } = sourceCode.getLoc(node).end;
+
+  const comment = sourceCode.getCommentsAfter(node).findLast((candidate) => {
+    return sourceCode.getLoc(candidate).start.line === line;
+  });
+
+  return sourceCode.getRange(comment ?? node)[1];
 }
 
 /**
@@ -102,6 +124,6 @@ export function importHelper(
   const lastImport = imports.at(-1);
 
   return lastImport
-    ? insert(sourceCode.getRange(lastImport)[1], `\n${declaration}`)
+    ? insert(findEnd(sourceCode, lastImport), `\n${declaration}`)
     : insert(findStart(sourceCode), `${declaration}\n\n`);
 }

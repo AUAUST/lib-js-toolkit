@@ -88,3 +88,8 @@ entries:
     happened: a pnpm command run after cd into node_modules/@auaust/engrenage installed 410 packages there; the created files were removed
     expected: pnpm commands run from the project root only
     created: 2026-12-27T03:08:13Z
+  - id: IL-edd700
+    subject: report deleted before a due brief
+    happened: walker deleted a segment's review report before briefing the next boundary reviewer with it
+    expected: kept until the next boundary review is briefed
+    created: 2026-12-27T04:17:11Z
