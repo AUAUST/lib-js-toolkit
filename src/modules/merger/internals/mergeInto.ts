@@ -1,3 +1,6 @@
+import { absent } from "#modules/merger/internals/absent.ts";
+import { mergeByRule } from "#modules/merger/internals/mergeByRule.ts";
+import { takeUnseenSources } from "#modules/merger/internals/takeUnseenSources.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
 import { hasOwn } from "#modules/object/utils/hasOwn.ts";
 import { ownEnumerableKeys } from "#modules/object/utils/ownEnumerableKeys.ts";
@@ -11,7 +14,6 @@ interface MergeState {
   readonly rule: MergeRule | undefined;
 }
 
-const absent = Symbol("absent");
 const unchanged = Symbol("unchanged");
 
 function copyOf(
@@ -31,32 +33,6 @@ function copyOf(
   mergeSources(copy, [source], path, state);
 
   return copy;
-}
-
-function unseenSources(
-  target: Mergeable,
-  sources: readonly unknown[],
-  state: MergeState,
-): Mergeable[] {
-  let seen = state.pairs.get(target);
-
-  if (!seen) {
-    seen = new WeakSet();
-    state.pairs.set(target, seen);
-  }
-
-  const unseen: Mergeable[] = [];
-
-  for (const source of sources) {
-    if (!isPlainObject(source) || seen.has(source)) {
-      continue;
-    }
-
-    seen.add(source);
-    unseen.push(source);
-  }
-
-  return unseen;
 }
 
 function combine(
@@ -99,60 +75,6 @@ function foldValues(
   return result;
 }
 
-function mergeKeyByRule(
-  target: Mergeable,
-  key: PropertyKey,
-  sources: readonly Mergeable[],
-  path: readonly PropertyKey[],
-  rule: MergeRule,
-  state: MergeState,
-): void {
-  const held = hasOwn(target, key);
-  const current = held ? target[key] : absent;
-  const values: unknown[] = held ? [current] : [];
-
-  for (const source of sources) {
-    if (hasOwn(source, key)) {
-      values.push(source[key]);
-    }
-  }
-
-  const keyPath = [...path, key];
-
-  target[key] = rule(values, {
-    key,
-    path: keyPath,
-    target,
-    merge: (merged) => {
-      return held && merged[0] === current
-        ? foldValues(merged.slice(1), current, keyPath, state)
-        : foldValues(merged, absent, keyPath, state);
-    },
-  });
-}
-
-function mergeSourcesByRule(
-  target: Mergeable,
-  sources: readonly Mergeable[],
-  path: readonly PropertyKey[],
-  rule: MergeRule,
-  state: MergeState,
-): void {
-  const keys = new Set<PropertyKey>();
-
-  for (const source of sources) {
-    for (const key of ownEnumerableKeys(source)) {
-      keys.add(key);
-    }
-  }
-
-  keys.delete("__proto__");
-
-  for (const key of keys) {
-    mergeKeyByRule(target, key, sources, path, rule, state);
-  }
-}
-
 function mergeSource(
   target: Mergeable,
   source: Mergeable,
@@ -179,10 +101,18 @@ function mergeSources(
   path: readonly PropertyKey[],
   state: MergeState,
 ): void {
-  const unseen = unseenSources(target, sources, state);
+  const unseen = takeUnseenSources(target, sources, state.pairs);
 
   if (state.rule) {
-    return void mergeSourcesByRule(target, unseen, path, state.rule, state);
+    return void mergeByRule(
+      target,
+      unseen,
+      path,
+      state.rule,
+      (values, start, keyPath) => {
+        return foldValues(values, start, keyPath, state);
+      },
+    );
   }
 
   for (const source of unseen) {

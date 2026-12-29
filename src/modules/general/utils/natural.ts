@@ -1,6 +1,8 @@
 import { valueOf } from "#modules/general/utils/valueOf.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 
+const leadingZerosPattern = /^0+(?=\d)/;
+
 function isDigitAt(string: string, index: number): boolean {
   const code = string.charCodeAt(index);
 
@@ -17,16 +19,6 @@ function digitRunEnd(string: string, start: number): number {
   return end;
 }
 
-function significantStart(string: string, start: number, end: number): number {
-  let index = start;
-
-  while (index < end - 1 && string.charCodeAt(index) === 48) {
-    index++;
-  }
-
-  return index;
-}
-
 function orderOf(left: number | string, right: number | string): -1 | 0 | 1 {
   if (left === right) {
     return 0;
@@ -35,23 +27,9 @@ function orderOf(left: number | string, right: number | string): -1 | 0 | 1 {
   return left < right ? -1 : 1;
 }
 
-function orderDigitRuns(
-  left: string,
-  leftStart: number,
-  leftEnd: number,
-  right: string,
-  rightStart: number,
-  rightEnd: number,
-): -1 | 0 | 1 {
-  const leftDigits = left.slice(
-    significantStart(left, leftStart, leftEnd),
-    leftEnd,
-  );
-
-  const rightDigits = right.slice(
-    significantStart(right, rightStart, rightEnd),
-    rightEnd,
-  );
+function orderDigitRuns(left: string, right: string): -1 | 0 | 1 {
+  const leftDigits = left.replace(leadingZerosPattern, "");
+  const rightDigits = right.replace(leadingZerosPattern, "");
 
   return (
     orderOf(leftDigits.length, rightDigits.length) ||
@@ -85,12 +63,8 @@ function orderStrings(left: string, right: string): -1 | 0 | 1 {
     }
 
     const order = orderDigitRuns(
-      left,
-      leftIndex,
-      leftEnd,
-      right,
-      rightIndex,
-      rightEnd,
+      left.slice(leftIndex, leftEnd),
+      right.slice(rightIndex, rightEnd),
     );
 
     if (order !== 0) {

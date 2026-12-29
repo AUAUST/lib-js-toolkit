@@ -1,5 +1,7 @@
 import { isNaN } from "#modules/number/guards/isNaN.ts";
 import { isString } from "#modules/string/guards/isString.ts";
+import { inherits } from "#modules/string/internals/inherits.ts";
+import { inspectError } from "#modules/string/internals/inspectError.ts";
 import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
 import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";
 import { ownGetter } from "#modules/string/internals/ownGetter.ts";
@@ -100,44 +102,4 @@ function inspectOpaque(value: object) {
   }
 
   return inherits(value, Promise.prototype) ? "Promise" : undefined;
-}
-
-function inspectError(value: object) {
-  if (!inherits(value, Error.prototype)) {
-    return;
-  }
-
-  const name = inheritedDataValue(value, "name");
-  const message = inheritedDataValue(value, "message");
-  const label = isString(name) && name ? name : "Error";
-
-  return isString(message) && message ? `${label}: ${message}` : label;
-}
-
-function inherits(value: object, prototype: object) {
-  for (
-    let current = Reflect.getPrototypeOf(value);
-    current !== null;
-    current = Reflect.getPrototypeOf(current)
-  ) {
-    if (current === prototype) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-function inheritedDataValue(value: object, key: PropertyKey) {
-  for (
-    let current: object | null = value;
-    current !== null;
-    current = Reflect.getPrototypeOf(current)
-  ) {
-    const descriptor = Reflect.getOwnPropertyDescriptor(current, key);
-
-    if (descriptor) {
-      return "value" in descriptor ? descriptor.value : undefined;
-    }
-  }
 }

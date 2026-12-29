@@ -1,8 +1,11 @@
-import ts from "typescript";
+import type ts from "typescript";
 
 import { isNonEmptyArray } from "#modules/array/guards/isNonEmptyArray.ts";
 import { deduplicateBy } from "#modules/array/utils/deduplicateBy.ts";
 import { fromEntries } from "#modules/object/utils/fromEntries.ts";
+import { findParameterDeclaration } from "#tooling/relations/utils/findParameterDeclaration.ts";
+import { isRest } from "#tooling/relations/utils/isRest.ts";
+import { refusesNative } from "#tooling/relations/utils/refusesNative.ts";
 import type { Signature } from "#extensions/relations/types";
 
 /**
@@ -12,18 +15,6 @@ import type { Signature } from "#extensions/relations/types";
 interface CoveredNative {
   readonly type: ts.Type;
   readonly leading: number;
-}
-
-function findDeclaration({
-  valueDeclaration,
-}: ts.Symbol): ts.ParameterDeclaration | undefined {
-  return valueDeclaration !== undefined && ts.isParameter(valueDeclaration)
-    ? valueDeclaration
-    : undefined;
-}
-
-function isRest(parameter: ts.Symbol): boolean {
-  return findDeclaration(parameter)?.dotDotDotToken !== undefined;
 }
 
 function readMaximum({ parameters }: ts.Signature): number | null {
@@ -55,49 +46,6 @@ function readPassed(
   return bounded.length < maximums.length ? null : Math.max(...bounded);
 }
 
-/**
- * Reads the widest type `parameter` takes, whatever its type parameters.
- */
-function readTaken(checker: ts.TypeChecker, parameter: ts.Symbol): ts.Type {
-  const type = checker.getTypeOfSymbol(parameter);
-
-  return checker.getBaseConstraintOfType(type) ?? type;
-}
-
-/**
- * Tells whether `parameter` takes nothing a native accepts there, `position`
- * counting the arguments of the native; `false` when it accepts none, or either
- * takes a list of arguments.
- */
-function refusesNative(
-  checker: ts.TypeChecker,
-  parameter: ts.Symbol,
-  native: ts.Type,
-  position: number,
-): boolean {
-  if (isRest(parameter)) {
-    return false;
-  }
-
-  const taken = readTaken(checker, parameter);
-
-  const counterparts = native.getCallSignatures().flatMap((signature) => {
-    const counterpart = signature.parameters[position];
-
-    return counterpart ? [counterpart] : [];
-  });
-
-  return (
-    isNonEmptyArray(counterparts) &&
-    !counterparts.some((counterpart) => {
-      return (
-        isRest(counterpart) ||
-        checker.isTypeAssignableTo(readTaken(checker, counterpart), taken)
-      );
-    })
-  );
-}
-
 function readSignature(
   checker: ts.TypeChecker,
   signature: ts.Signature,
@@ -106,7 +54,7 @@ function readSignature(
   const { parameters } = signature;
 
   const required = parameters.findIndex((parameter) => {
-    const declaration = findDeclaration(parameter);
+    const declaration = findParameterDeclaration(parameter);
 
     return (
       declaration !== undefined &&

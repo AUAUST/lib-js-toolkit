@@ -1,30 +1,23 @@
-import { isParenthesized } from "@eslint-community/eslint-utils";
 import type { Rule, SourceCode } from "eslint";
 
 import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findHelperCalls } from "#extensions/eslint/internals/findHelperCalls.ts";
-import { isDelimited } from "#extensions/eslint/internals/isDelimited.ts";
 import { isOperand } from "#extensions/eslint/internals/isOperand.ts";
+import { isPath } from "#extensions/eslint/internals/isPath.ts";
 import { readOnlyArgument } from "#extensions/eslint/internals/readOnlyArgument.ts";
 import { readOuterRange } from "#extensions/eslint/internals/readOuterRange.ts";
 import { readSpan } from "#extensions/eslint/internals/readSpan.ts";
-import { readTypeArguments } from "#extensions/eslint/internals/readTypeArguments.ts";
+import { readThrow } from "#extensions/eslint/internals/readThrow.ts";
 import { reduceToCall } from "#extensions/eslint/internals/reduceToCall.ts";
-import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
+import { reportOperation } from "#extensions/eslint/internals/reportOperation.ts";
 import { reportUses } from "#extensions/eslint/internals/reportUses.ts";
 import { rewriteCode } from "#extensions/eslint/internals/rewriteCode.ts";
+import { writeOperand } from "#extensions/eslint/internals/writeOperand.ts";
 import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
-import type {
-  Edit,
-  Helper,
-  NodeOf,
-  ReplacedUse,
-} from "#extensions/eslint/types";
+import type { Helper, NodeOf, ReplacedUse } from "#extensions/eslint/types";
 
 type Call = NodeOf<"CallExpression">;
-
-type Part = string | Edit["range"];
 
 const thrower = defineHelper("thrower", "function");
 
@@ -44,31 +37,6 @@ const comparisons: readonly (readonly [helper: Helper, operator: string])[] = [
 ];
 
 /**
- * Tells whether `node` is a name or a plain member under one, which `new` or a
- * call takes without parentheses.
- */
-function isPath(node: Rule.Node): boolean {
-  return node.type === "MemberExpression"
-    ? !node.optional && isPath(node.object as Rule.Node)
-    : node.type === "Identifier";
-}
-
-/**
- * Writes `node` as it stands, between parentheses unless it `isBare`.
- */
-function writeOperand(
-  sourceCode: SourceCode,
-  node: Rule.Node,
-  isBare: boolean,
-): readonly Part[] {
-  const range = readOuterRange(sourceCode, node);
-
-  return isBare || isParenthesized(node, sourceCode)
-    ? [range]
-    : ["(", range, ")"];
-}
-
-/**
  * Tells whether `node` stands beside an operator without parentheses, wherever
  * the operation does.
  */
@@ -77,90 +45,6 @@ function isBareOperand(sourceCode: SourceCode, node: Rule.Node): boolean {
     isOperand(node) &&
     !/^(?:\{|(?:class|function)\b)/u.test(sourceCode.getText(node))
   );
-}
-
-/**
- * Reports `node` with the operation `syntax`, written as `parts`, offered
- * in its place.
- */
-function reportOperation(
-  context: Rule.RuleContext,
-  node: Rule.Node,
-  syntax: string,
-  offerId: string,
-  parts: readonly Part[],
-): void {
-  const { sourceCode } = context;
-
-  const edit = rewriteCode(
-    sourceCode,
-    node,
-    isDelimited(sourceCode, node) ? parts : ["(", ...parts, ")"],
-  );
-
-  reportUses(
-    context,
-    [
-      {
-        node,
-        isDropIn: false,
-        rewrite: { edits: [edit] },
-      },
-    ],
-    {
-      messageId: "syntax",
-      offerId,
-      data: { syntax },
-    },
-  );
-}
-
-/**
- * Reads a call standing as a statement with the statement replacing it,
- * `undefined` for an expression or where the class of the error is unknown.
- */
-function readThrow(
-  sourceCode: SourceCode,
-  node: Call,
-  factory: Call,
-): ReplacedUse | undefined {
-  const [thrown, ...args] = factory.arguments;
-
-  if (
-    thrown === undefined ||
-    thrown.type === "SpreadElement" ||
-    node.parent.type !== "ExpressionStatement" ||
-    isParenthesized(node, sourceCode)
-  ) {
-    return;
-  }
-
-  const errorClass = thrown as Rule.Node;
-  const [start, end] = sourceCode.getRange(node);
-  const span = isEmptyArray(args) ? [end, end] : readSpan(sourceCode, args);
-  const [argsStart, argsEnd] = span;
-
-  const isBare = isPath(errorClass) || isParenthesized(errorClass, sourceCode);
-
-  return {
-    node,
-    isDropIn: (
-      isEmptyArray(node.arguments) &&
-      readTypeArguments(sourceCode, factory) === undefined
-    ),
-    rewrite: {
-      edits: [
-        ...replaceAround(
-          sourceCode,
-          [start, argsStart],
-          errorClass,
-          isBare ? "throw new " : "throw new (",
-          isBare ? "(" : ")(",
-        ),
-        { range: [argsEnd, end], text: ")" },
-      ],
-    },
-  };
 }
 
 /**

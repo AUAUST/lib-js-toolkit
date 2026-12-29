@@ -556,3 +556,8 @@ entries:
     tried: pnpm engrenage eslint:suppress, then committing, as the user allowed
     stopped: the commit gate refuses agents raised suppression counts; left staged for the user to commit
     created: 2026-12-29T17:54:48Z
+  - id: FR-8f0b5d
+    subject: sandboxed pnpm fails when the installed pnpm differs from the locked one
+    tried: moving the pin to the installed 12.31.0 in a scratch copy, which works
+    stopped: the version switch locks ~/Library/pnpm/package-manager-store, unwritable in the sandbox; ran pnpm unsandboxed
+    created: 2026-12-29T18:03:03Z

@@ -3,13 +3,9 @@ import { isArray } from "#modules/array/guards/isArray.ts";
 import { join } from "#modules/array/utils/join.ts";
 import { compose } from "#modules/composer/utils/compose.ts";
 import { methods } from "#modules/composer/utils/methods.ts";
-import { isFunction } from "#modules/function/guards/isFunction.ts";
-import { otherObjectsLeaf, typeParents } from "#modules/guard/constants";
-import { create } from "#modules/object/utils/create.ts";
-import { entries } from "#modules/object/utils/entries.ts";
-import { hasOwn } from "#modules/object/utils/hasOwn.ts";
+import { resolveTraps } from "#modules/function/internals/resolveTraps.ts";
+import { otherObjectsLeaf, type typeParents } from "#modules/guard/constants";
 import { keys } from "#modules/object/utils/keys.ts";
-import { values } from "#modules/object/utils/values.ts";
 import type {
   TypeLeaf,
   TypeLeafTypes,
@@ -204,21 +200,8 @@ export interface Overloaded<Traps> {
   handles(value: unknown): value is OverloadInput<Traps>;
 }
 
-type TrapFn = (this: unknown, ...args: unknown[]) => unknown;
-
-type TrapNodes = Partial<Record<TypeNode, TrapFn>>;
-
-type TrapTable = Partial<Record<TypeLeaf, TrapFn>>;
-
 function nameOf(node: TypeNode) {
   return node === otherObjectsLeaf ? "object" : node;
-}
-
-function isTrapName(name: string): name is TrapName {
-  return (
-    name === "default" ||
-    (name !== otherObjectsLeaf && hasOwn(typeParents, name))
-  );
 }
 
 function typeLeafOf(value: unknown): TypeLeaf {
@@ -233,85 +216,6 @@ function typeLeafOf(value: unknown): TypeLeaf {
   }
 
   return isArray(value) ? "array" : otherObjectsLeaf;
-}
-
-function typeLeaves() {
-  const parents = new Set<TypeNode | null>(values(typeParents));
-
-  return keys(typeParents).filter((node): node is TypeLeaf => {
-    return !parents.has(node);
-  });
-}
-
-function collectTraps(traps: Readonly<Record<string, unknown>>) {
-  const nodes = create<TrapNodes>(null);
-
-  for (const [name, trap] of entries(traps)) {
-    if (!isTrapName(name)) {
-      throw new TypeError(
-        `Expected a type name or "default", received "${name}".`,
-      );
-    }
-
-    if (!isFunction(trap)) {
-      throw new TypeError(`Expected the "${name}" trap to be a function.`);
-    }
-
-    const node = name === "default" ? "unknown" : name;
-
-    if (nodes[node] !== undefined) {
-      throw new TypeError(`Expected "default" or "unknown", received both.`);
-    }
-
-    nodes[node] = trap;
-  }
-
-  return nodes;
-}
-
-function deepestTrap(leaf: TypeLeaf, nodes: TrapNodes) {
-  for (
-    let node: TypeNode | null = leaf;
-    node !== null;
-    node = typeParents[node]
-  ) {
-    const trap = nodes[node];
-
-    if (trap !== undefined) {
-      return {
-        node,
-        trap,
-      };
-    }
-  }
-}
-
-function resolveTraps(traps: Readonly<Record<string, unknown>>): TrapTable {
-  const nodes = collectTraps(traps);
-  const table = create<TrapTable>(null);
-  const reached = new Set<string>();
-
-  for (const leaf of typeLeaves()) {
-    const deepest = deepestTrap(leaf, nodes);
-
-    if (deepest === undefined) {
-      continue;
-    }
-
-    table[leaf] = deepest.trap;
-
-    reached.add(deepest.node);
-  }
-
-  for (const node of keys(nodes)) {
-    if (!reached.has(node)) {
-      throw new TypeError(
-        `Expected the "${node}" trap to be reachable, but deeper traps cover all its types.`,
-      );
-    }
-  }
-
-  return table;
 }
 
 /**

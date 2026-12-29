@@ -3,9 +3,11 @@ import type { Rule, SourceCode } from "eslint";
 
 import { defineHelper } from "#extensions/eslint/internals/defineHelper.ts";
 import { findUses } from "#extensions/eslint/internals/findUses.ts";
+import { isInterrupting } from "#extensions/eslint/internals/isInterrupting.ts";
 import { isPlace } from "#extensions/eslint/internals/isPlace.ts";
+import { isReassigned } from "#extensions/eslint/internals/isReassigned.ts";
 import { isTarget } from "#extensions/eslint/internals/isTarget.ts";
-import { listNodes } from "#extensions/eslint/internals/listNodes.ts";
+import { listSiblings } from "#extensions/eslint/internals/listSiblings.ts";
 import { replaceAround } from "#extensions/eslint/internals/replaceAround.ts";
 import { reportHelper } from "#extensions/eslint/internals/reportHelper.ts";
 import { isEmptyArray } from "#modules/array/guards/isEmptyArray.ts";
@@ -31,15 +33,6 @@ interface Lookup {
 
 const getOrSet = defineHelper("getOrSet", "maplike");
 
-const interruptions: ReadonlySet<string> = new Set([
-  "AwaitExpression",
-  "BreakStatement",
-  "ContinueStatement",
-  "ReturnStatement",
-  "ThrowStatement",
-  "YieldExpression",
-]);
-
 function readMethodCall(
   node: Rule.Node,
   method: "get" | "set",
@@ -64,20 +57,6 @@ function readMethodCall(
   return isCalled
     ? { map: object as Rule.Node, values: node.arguments as Rule.Node[] }
     : undefined;
-}
-
-/**
- * Tells whether anything after its declaration assigns the variable of `node`.
- */
-function isReassigned(sourceCode: SourceCode, node: Declarator): boolean {
-  return sourceCode.getDeclaredVariables(node).some(({ defs, references }) => {
-    return (
-      defs.length > 1 ||
-      references.some((reference) => {
-        return reference.isWrite() && reference.init !== true;
-      })
-    );
-  });
 }
 
 function readLookup(
@@ -132,36 +111,6 @@ function isStore(
     written.length === expected.length &&
     expected.every((text, index) => text === written[index])
   );
-}
-
-/**
- * Tells whether running `node` may leave or suspend the block it stands in, what
- * the functions it only defines do aside.
- */
-function isInterrupting(sourceCode: SourceCode, node: Rule.Node): boolean {
-  const nodes = listNodes(sourceCode, node, ({ type }) => {
-    return !type.includes("Function");
-  });
-
-  return nodes.some((candidate) => {
-    return (
-      interruptions.has(candidate.type) ||
-      (candidate.type === "ForOfStatement" && candidate.await) ||
-      (candidate.type === "VariableDeclaration" &&
-        candidate.kind === "await using")
-    );
-  });
-}
-
-/**
- * Lists the statements of the block `node` stands directly in.
- */
-function listSiblings({ parent }: Rule.Node): readonly Rule.Node[] {
-  return parent?.type === "BlockStatement" ||
-    parent?.type === "Program" ||
-    parent?.type === "StaticBlock"
-    ? (parent.body as Rule.Node[])
-    : [];
 }
 
 /**
