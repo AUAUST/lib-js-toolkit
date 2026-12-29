@@ -93,14 +93,6 @@ entries:
     leads:
       - Return types built through EntriesWithout's key remapping and Simplify likely block inference from the contextual type; observed 2026-12-07
     created: 2026-12-07T14:38:28Z
-  - id: BL-eb2f07
-    title: No helper reads the code of an error
-    sites:
-      - src/modules/error
-    want: a typed read or test of an error code, naming no runtime code
-    leads:
-      - engrenage repeats an ENOENT test in three files, about 20 uses; the gain over isError with propertyEquals is small (project scan, 2026-12-25)
-    created: 2026-12-25T01:54:35Z
   - id: BL-aa2fac
     title: No helper reads an id from an id or an object holding it
     sites:
