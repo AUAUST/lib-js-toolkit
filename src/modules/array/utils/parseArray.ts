@@ -26,7 +26,7 @@ export function parseArray(input: unknown): readonly unknown[] | undefined {
   }
 
   if (isIterable(input)) {
-    return from(input);
+    return [...input];
   }
 
   return isArrayLike(input) ? from(input) : undefined;

@@ -1,5 +1,6 @@
 import { flag } from "#modules/general/utils/flag.ts";
-import { charRunPattern } from "#modules/string/internals/charRunPattern.ts";
+import { charClassPattern } from "#modules/string/internals/charClassPattern.ts";
+import { trailingRunPattern } from "#modules/string/internals/trailingRunPattern.ts";
 import type { TrimOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -38,7 +39,8 @@ export function trim(
     return string.trim();
   }
 
-  const charRun = charRunPattern(chars);
+  const charClass = charClassPattern(chars);
+  const trailingRun = trailingRunPattern(charClass);
 
-  return string.replace(new RegExp(`^${charRun}|${charRun}$`, "gu"), "");
+  return string.replace(new RegExp(`^${charClass}+|${trailingRun}`, "gu"), "");
 }

@@ -228,3 +228,31 @@ entries:
     facts:
       - find bundled alone and minified weighs 753 bytes, 74 of them its own (esbuild, 2026-12-27)
     created: 2026-12-27T16:28:33Z
+  - id: DS-04c7a0
+    subject: lint replacing eager helper chains with lazy iterable ones
+    need: fewer intermediate arrays in chains as filter(toDeduplicated(x))
+    reason: slower than the arrays it saves, at 8 and 200 items
+    facts:
+      - filter(unique(x)) takes 1.4 to 3.2 times filter(toDeduplicated(x)), map(iterable.filter(x)) 2.8 to 4.2 times map(filter(x)) (Node 24.24.0 benchmark, 2026-12-29)
+    created: 2026-12-29T18:50:13Z
+  - id: DS-c9a801
+    subject: lint replacing toSorted of a fresh list with sort
+    need: no second array when sorting a list a helper just built
+    reason: no time gained, and it trades a pure helper for a mutating one
+    facts:
+      - "toSorted(map(x)) against sort(map(x)): 284 and 281 ns at 8 items, 4706 and 5021 ns at 200 (Node 24.24.0 benchmark, 2026-12-29)"
+    created: 2026-12-29T18:50:17Z
+  - id: DS-9699e7
+    subject: replacing native map in the array map helper with an index loop
+    need: array map as fast as native
+    reason: slower once the helper has seen several kinds of arrays
+    facts:
+      - After mixed use, map of 1000 takes 10058 ns, the loop 13086 (Node 24.24.0 benchmark at 3ce8113b, 2026-12-29)
+    created: 2026-12-29T20:09:04Z
+  - id: DS-1ad32f
+    subject: toDeduplicated filter on Set size growth
+    need: faster toDeduplicated keeping Array subclass results
+    reason: gains 12% at 1000 items, an index loop 45%
+    facts:
+      - "On 1000 numbers: filter 35.5 us, index loop 21.7 us, previous 40.2 us (Node 24.24.0, 2026-12-29)"
+    created: 2026-12-29T20:19:06Z

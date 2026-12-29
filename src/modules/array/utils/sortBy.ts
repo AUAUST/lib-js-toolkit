@@ -71,11 +71,13 @@ export function sortBy(
     options,
   );
 
-  for (const [index, element] of sorted.entries()) {
-    array[index] = element;
+  let index = 0;
+
+  for (const element of sorted) {
+    array[index++] = element;
   }
 
-  for (let index = sorted.length; index < array.length; index++) {
+  for (; index < array.length; index++) {
     Reflect.deleteProperty(array, index);
   }
 

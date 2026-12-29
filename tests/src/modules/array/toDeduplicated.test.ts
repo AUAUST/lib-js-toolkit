@@ -33,4 +33,8 @@ describe("toDeduplicated", () => {
 
     expect(toDeduplicated(sparse)).toEqual([1, 2]);
   });
+
+  test("keeps the first zero with its sign", () => {
+    expect(toDeduplicated([-0, 0, 1])).toEqual([-0, 1]);
+  });
 });

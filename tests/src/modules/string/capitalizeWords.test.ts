@@ -15,4 +15,8 @@ describe("capitalizeWords", () => {
   test("returns undefined for nullish input", () => {
     expect(capitalizeWords(null)).toBeUndefined();
   });
+
+  test("keeps an astral initial whole", () => {
+    expect(capitalizeWords("𐐨a ßa")).toBe("𐐀a SSa");
+  });
 });

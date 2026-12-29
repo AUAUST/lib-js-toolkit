@@ -1,7 +1,7 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
 import { setOwn } from "#modules/object/internals/setOwn.ts";
-import { entries } from "#modules/object/utils/entries.ts";
+import { keys } from "#modules/object/utils/keys.ts";
 
 /**
  * Options of `clone`.
@@ -39,8 +39,8 @@ export function clone(value: unknown, options: CloneOptions = {}): unknown {
 
   const copy: Record<string, unknown> = {};
 
-  for (const [key, item] of entries(value)) {
-    setOwn(copy, key, clone(item, options));
+  for (const key of keys(value)) {
+    setOwn(copy, key, clone(value[key], options));
   }
 
   return copy;

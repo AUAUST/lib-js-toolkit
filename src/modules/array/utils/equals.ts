@@ -15,8 +15,10 @@ export function equals(
     return false;
   }
 
-  for (const [index, element] of array.entries()) {
-    if (!sameValueZero(element, other[index])) {
+  let index = 0;
+
+  for (const element of array) {
+    if (!sameValueZero(element, other[index++])) {
       return false;
     }
   }

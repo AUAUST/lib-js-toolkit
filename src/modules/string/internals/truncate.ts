@@ -5,7 +5,8 @@ import type { Maybe } from "#types";
 /**
  * Shortens the string to `length` code points by cutting the given side, replacing
  * the cut part with `ellipsis`. A string within the length is returned unchanged;
- * a nullish string returns `undefined`.
+ * a nullish string returns `undefined`. Only the code units that `length + 1`
+ * code points may span are read, so the cost follows `length`.
  *
  * @throws {RangeError} when the length is not a non-negative safe integer, or a
  * non-empty ellipsis is not shorter than it.
@@ -27,7 +28,11 @@ export function truncate(
     return string;
   }
 
-  const codePoints = [...string];
+  const reach = 2 * (length + 1);
+
+  const codePoints = [
+    ...(side === "start" ? string.slice(-reach) : string.slice(0, reach)),
+  ];
 
   if (codePoints.length <= length) {
     return string;

@@ -1,5 +1,4 @@
 import { isArray } from "#modules/array/guards/isArray.ts";
-import { from } from "#modules/array/utils/from.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 
@@ -47,7 +46,7 @@ export function toArray(input: unknown): readonly unknown[] {
   }
 
   if (!isString(input) && isIterable(input)) {
-    return from(input);
+    return [...input];
   }
 
   return [input];

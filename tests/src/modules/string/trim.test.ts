@@ -21,4 +21,10 @@ describe("trim", () => {
     expect(trim("//a//", "/")).toBe("a");
     expect(trim("//a//", "/")).toBe(trim("//a//", { chars: "/" }));
   });
+
+  test("keeps a run inside the string, however long", () => {
+    const inner = `a${"-".repeat(100_000)}a`;
+
+    expect(trim(`--${inner}--`, "-")).toBe(inner);
+  });
 });

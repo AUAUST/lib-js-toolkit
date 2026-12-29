@@ -1,4 +1,3 @@
-import { from } from "#modules/array/utils/from.ts";
 import { assertNonStringIterable } from "#modules/internal/utils/assertNonStringIterable.ts";
 
 /**
@@ -8,5 +7,5 @@ import { assertNonStringIterable } from "#modules/internal/utils/assertNonString
 export function copyIterable<Item>(iterable: Iterable<Item> & object): Item[] {
   assertNonStringIterable(iterable);
 
-  return from(iterable);
+  return [...iterable];
 }

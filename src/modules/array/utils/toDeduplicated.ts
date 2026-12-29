@@ -1,4 +1,3 @@
-import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
 import { asArray } from "#modules/array/utils/asArray.ts";
 import type { Maybe } from "#types";
 
@@ -27,7 +26,22 @@ export function toDeduplicated(
     return;
   }
 
-  const isFirst = createFirstSeen();
+  const seen = new Set<unknown>();
+  const distinct: unknown[] = [];
 
-  return asArray(iterable).filter((item) => isFirst(item));
+  const items = asArray(iterable);
+
+  for (let index = 0; index < items.length; index++) {
+    if (!(index in items)) {
+      continue;
+    }
+
+    const item = items[index];
+
+    if (seen.size < seen.add(item).size) {
+      distinct.push(item);
+    }
+  }
+
+  return distinct;
 }

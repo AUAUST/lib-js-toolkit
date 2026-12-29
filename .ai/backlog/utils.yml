@@ -255,3 +255,20 @@ entries:
       - BL-2a8204
       - BL-c93215
     created: 2026-12-27T13:43:45Z
+  - id: BL-baeea2
+    title: "`randomUint32` asks the host for randomness on every draw"
+    sites:
+      - src/modules/random/utils/randomUint32.ts
+    why: It slows randomInteger, random, shuffle, toShuffled, sample and array random
+    want: Words drawn in batches, as randomIntegerIterator does
+    facts:
+      - randomInteger takes 496 ns, 7.6 ns with a fill of 256; shuffling 1000 items 537 us, then 111 us (Node 24.24.0, 3ce8113b)
+    leads:
+      - A restored process snapshot would replay the words left in the buffer (reasoning, 2026-12-29)
+      - Tests mocking getRandomValues word by word rely on one word per fill (tests/doubles/mockRandomWords.ts, 2026-12-29)
+    wait:
+      on: user
+      questions:
+        - Should `randomUint32` fetch 256 random values at a time, keeping upcoming ones in memory, for much faster draws?
+      read: 3ce8113befd3
+    created: 2026-12-29T20:08:59Z

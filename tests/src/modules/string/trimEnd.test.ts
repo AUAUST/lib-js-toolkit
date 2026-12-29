@@ -12,4 +12,10 @@ describe("trimEnd", () => {
     expect(trimEnd("//a//", "/")).toBe("//a");
     expect(trimEnd("//a//", "/")).toBe(trimEnd("//a//", { chars: "/" }));
   });
+
+  test("keeps a run inside the string, however long", () => {
+    const inner = `${"-".repeat(100_000)}a`;
+
+    expect(trimEnd(`${inner}--`, "-")).toBe(inner);
+  });
 });

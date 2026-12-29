@@ -38,8 +38,9 @@ export const wordBoundaryPattern = /* @__PURE__ */ freeze(
 export const apostrophePattern = /* @__PURE__ */ freeze(/['’]/u);
 
 /**
- * Matches the run of ASCII digits ending a string.
+ * Matches the run of ASCII digits ending a string, tried only from a run's first
+ * digit so a long run elsewhere costs linear time.
  *
  * @pure
  */
-export const trailingDigitsPattern = /* @__PURE__ */ freeze(/\d+$/u);
+export const trailingDigitsPattern = /* @__PURE__ */ freeze(/(?<!\d)\d+$/u);

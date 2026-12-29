@@ -11,4 +11,11 @@ describe("equals", () => {
   test("treats arrays of different lengths as unequal", () => {
     expect(equals([1], [1, 2])).toBe(false);
   });
+
+  test("reads holes as undefined", () => {
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    expect(equals([, 1], [undefined, 1])).toBe(true);
+    // eslint-disable-next-line no-sparse-arrays -- holes are the subject
+    expect(equals([, 1], [2, 1])).toBe(false);
+  });
 });

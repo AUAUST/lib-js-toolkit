@@ -58,8 +58,10 @@ function compareElements(
     return false;
   }
 
-  for (const [index, element] of a.entries()) {
-    if (!compareDeeply(element, b[index], pairs)) {
+  let index = 0;
+
+  for (const element of a) {
+    if (!compareDeeply(element, b[index++], pairs)) {
       return false;
     }
   }

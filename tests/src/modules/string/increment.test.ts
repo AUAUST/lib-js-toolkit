@@ -14,4 +14,10 @@ describe("increment", () => {
   test("is exact past 2^53", () => {
     expect(increment("n9007199254740993")).toBe("n9007199254740994");
   });
+
+  test("leaves digits inside the string, however many", () => {
+    const inner = `${"1".repeat(100_000)}a`;
+
+    expect(increment(`${inner}9`)).toBe(`${inner}10`);
+  });
 });

@@ -551,3 +551,8 @@ entries:
     tried: pnpm engrenage eslint:suppress, then committing, as the user allowed
     stopped: the commit gate refuses agents raised suppression counts; left staged for the user to commit
     created: 2026-12-29T17:54:48Z
+  - id: FR-de3d2c
+    subject: eslint:fix rewrites forEach and index loops to for-of
+    tried: hole-skipping forEach, index loops over arrays
+    stopped: Fix made toDeduplicated keep holes and restored entries(); used index-in loop and for-of with counter
+    created: 2026-12-29T20:19:03Z

@@ -14,4 +14,10 @@ describe("truncateEnd", () => {
     expect(() => truncateEnd("abc", 1, "…")).toThrow(RangeError);
     expect(() => truncateEnd("abc", -1)).toThrow(RangeError);
   });
+
+  test("keeps whole code points where the string mixes widths", () => {
+    expect(truncateEnd("a😀😀😀😀", 2)).toBe("a😀");
+    expect(truncateEnd("a😀", 2)).toBe("a😀");
+    expect(truncateEnd("abc", 0)).toBe("");
+  });
 });

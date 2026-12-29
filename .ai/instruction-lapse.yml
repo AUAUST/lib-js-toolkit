@@ -94,3 +94,8 @@ entries:
     happened: walker deleted a segment's review report before briefing the next boundary reviewer with it
     expected: kept until the next boundary review is briefed
     created: 2026-12-27T04:17:11Z
+  - id: IL-0b3d9e
+    subject: directory changed outside a subshell
+    happened: cd run in the main shell moved later calls to another directory
+    expected: cd only inside a subshell
+    created: 2026-12-29T18:50:20Z
