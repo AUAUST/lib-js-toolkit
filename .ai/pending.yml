@@ -11,3 +11,9 @@ entries:
     why: metalbrain 0.3.0 skill names .ai/handoffs/depop.md, absent before a first run, which the check refuses
     owner: AUAUST/lib-js-metalbrain
     created: 2026-12-27T01:32:37Z
+  - id: PD-8cf0e2
+    subject: publish `setlike.addIfAbsent` and `object.inherits`
+    what: Dispatch a worker on .ai/reports/private-helpers/analyser-publishable-helpers.md sections 1 to 3, `charClassPattern` cleanup included, once the inspect work is committed
+    why: inherits is imported by the inspect internals the running worker changes
+    owner: shape session, helper performance
+    created: 2026-12-29T20:32:01Z

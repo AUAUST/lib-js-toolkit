@@ -70,6 +70,24 @@ test("never fails", () => {
   expect(inspect(throwing)).toBe("[Uninspectable]");
 });
 
+test("renders a proxy that rejects unknown reads by its fields", () => {
+  const strict = new Proxy(
+    {
+      a: 1,
+    },
+    {
+      get() {
+        throw new Error("unknown");
+      },
+      has() {
+        throw new Error("unknown");
+      },
+    },
+  );
+
+  expect(inspect(strict)).toBe("{ a: 1 }");
+});
+
 test("skips items past the limit", () => {
   expect(inspect(["a", 1, new Map(), 4, 5], { maxItems: 3 })).toBe(
     '["a", 1, Map(0) {}, ...skipped 2]',

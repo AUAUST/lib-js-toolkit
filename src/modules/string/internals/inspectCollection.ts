@@ -2,6 +2,7 @@ import { min } from "#modules/math/utils/min.ts";
 import { isString } from "#modules/string/guards/isString.ts";
 import { inspectList } from "#modules/string/internals/inspectList.ts";
 import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";
+import { isUntagged } from "#modules/string/internals/isUntagged.ts";
 import { ownGetter } from "#modules/string/internals/ownGetter.ts";
 import type { InspectContext } from "#modules/string/internals/InspectContext.ts";
 
@@ -17,6 +18,10 @@ export function inspectCollection(
   collapsed: boolean,
   context: InspectContext,
 ): string | undefined {
+  if (isUntagged(value)) {
+    return;
+  }
+
   return (
     inspectKeyed(value, Map.prototype, "Map", level, collapsed, context) ??
     inspectKeyed(value, Set.prototype, "Set", level, collapsed, context) ??

@@ -556,3 +556,8 @@ entries:
     tried: hole-skipping forEach, index loops over arrays
     stopped: Fix made toDeduplicated keep holes and restored entries(); used index-in loop and for-of with counter
     created: 2026-12-29T20:19:03Z
+  - id: FR-193701
+    subject: engrenage/thrown-errors flags prose naming the Error tag
+    tried: documenting a returned false and an [object Error] tag in JSDoc
+    stopped: the rule reads it as a thrown error; reworded twice
+    created: 2026-12-29T20:35:51Z

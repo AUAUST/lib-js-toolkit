@@ -4,6 +4,7 @@ import { inherits } from "#modules/string/internals/inherits.ts";
 import { inspectError } from "#modules/string/internals/inspectError.ts";
 import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
 import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";
+import { isUntagged } from "#modules/string/internals/isUntagged.ts";
 import { ownGetter } from "#modules/string/internals/ownGetter.ts";
 
 const regExpFlags = [
@@ -29,6 +30,10 @@ export function inspectLeaf(
   value: object,
   maxStringLength: number,
 ): string | undefined {
+  if (isUntagged(value)) {
+    return inspectError(value);
+  }
+
   return (
     inspectDate(value) ??
     inspectRegExp(value) ??

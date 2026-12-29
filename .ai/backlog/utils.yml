@@ -215,10 +215,13 @@ entries:
       - No consumer seen passing capitalized or unaccent; the storefront calls replaceEach once, options unread (string types audit, 98d35912)
     created: 2026-12-25T02:18:23Z
   - id: BL-37a5c0
-    title: error.toError pulls inspect into every bundle importing it
+    title: "`toMessage` and `toError` pull `inspect` into every bundle importing them"
     sites:
       - src/modules/error/utils/toMessage.ts
-    want: Decide whether naming thrown objects is worth the size
+    why: Nearly every caller handles an actual error, and `toError` keeps the value as `cause`, so inspecting it earns little
+    want:
+      - A thrown object gives its own `message` when a string, else its `String` form with a fallback that never throws, without `inspect`
+      - Released as a breaking change
     facts:
       - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
       - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
@@ -255,14 +258,3 @@ entries:
       - BL-2a8204
       - BL-c93215
     created: 2026-12-27T13:43:45Z
-  - id: BL-f2afc9
-    title: "`inspect` takes about 30 microseconds per plain object or class instance"
-    sites:
-      - src/modules/string/utils/inspect.ts
-      - src/modules/string/internals/inspectLeaf.ts
-    why: It finds the kind by calling built-in methods that throw on any other kind; failed asserts, toError and toMessage pay it
-    want: Objects without a `Symbol.toStringTag` whose tag is Object or Error skip those probes
-    facts:
-      - "Object holding one object: 65075 to 1364 ns; failed assertArray: 63206 to 3708 ns (Node 24.24.0, prototype at 7bc1572, 2026-12-29)"
-      - Maps and typed arrays given a null prototype would then render as plain fields (prototype at 7bc1572, 2026-12-29)
-    created: 2026-12-29T20:27:24Z
