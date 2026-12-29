@@ -1,5 +1,28 @@
 # @auaust/toolkit
 
+## 0.12.0
+
+### Minor Changes
+
+- Change! `toMessage` and `toError` to describe a thrown object by its own string `message`, otherwise by its `String` form, no longer by what `inspect` writes, making both several times smaller in a bundle (33e8cb457)
+  - Migrate: where a message must show the fields of a thrown object without a `message`, call `inspect` from `@auaust/toolkit/string` on it.
+- Fix `toMessage` and `toError` throwing on an error whose `message` accessor throws, and `isError` throwing on an unreadable object where the runtime lacks `Error.isError` (33e8cb457)
+
+### Patch Changes
+
+- Add `error.hasErrorCode`, which tells whether a value is an error whose `code` is one of the given strings, and narrows `code` to them (7906b1680)
+- Fix `trim` and `trimEnd` with characters, `increment` and `decrement` taking quadratic time on a long run inside the string (7bc157261)
+- Change `toArray`, `parseArray` and the array helpers taking any iterable to read sets and map iterators faster (7bc157261)
+- Change `toDeduplicated`, `clone`, `equals`, `deepEquals`, `sortBy`, `capitalizeWords`, `uncapitalizeWords`, `truncateEnd` and `truncateStart` to run faster (7bc157261)
+- Change `toDeduplicated` to return a plain array for an instance of an `Array` subclass (7bc157261)
+- Change `inspect`, and through it the failure messages of the `assert` and `ensure` helpers, to render plain objects, class instances and errors faster (a59e2d68a)
+- Change `inspect` to render as plain fields a map, set, typed array, weak collection or boxed symbol or bigint whose prototype was replaced by one without a `Symbol.toStringTag` (a59e2d68a)
+- Change `randomUint32`, and through it `random`, `randomInteger`, `randomFloat`, `shuffle`, `toShuffled` and `sample`, to draw 256 words from the host at a time: a test mocking `crypto.getRandomValues` one word at a time must fill the whole array (4cfe510db)
+- Fix `randomUint32` returning `0` once after the host's generator failed on its first draw (4cfe510db)
+- Add `setlike.addIfAbsent`, which adds a value to a set and tells whether it was absent (d0dbb5b22)
+- Add `object.inherits`, which tells whether a prototype is on an object's prototype chain; it takes the prototype, as `Animal.prototype`, and refuses the class (d0dbb5b22)
+- Change `trim`, `trimStart` and `trimEnd` with characters to run faster where the runtime has `RegExp.escape` (d0dbb5b22)
+
 ## 0.11.2
 
 ### Patch Changes
