@@ -33,7 +33,7 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before adding, keeping or removing code serving only a former release, read this file, which decides it:
 
 `.claude/skills/reviewing/compatibility.md`
 
@@ -83,7 +83,7 @@ Edit only your fixes, the backlog and the agent records; never edit an issue or 
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
 
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
@@ -92,13 +92,21 @@ On a thoroughness warning, or once the material shows the work you have begun, n
 
 ### Report
 
-Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
+Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message.
 
+- Order it by your brief's findings wanted.
+- Give a recorded finding by ID and gist.
 - Send one final message, once every command you started has finished.
-- Name each file repo-relative in each point about it, never in a closing list.
+- Name files repo-relative, in the points about them.
 - In a walk or a run, or as a reviewer: one line per point, without the commands you ran, checks that passed or commit hashes.
-- Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 
-In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.
+Open a report file, after any opening marker, with these lines, each part then under a `## ` heading:
+
+```
+Work: <issue, entry or topic>, <done, or the work left and its kind>
+Only here: <what deleting this file would lose, or `nothing`>
+```
+
+Your final message then opens with the marker, if any, and names only, in at most three sentences, the file, its headings with who acts on each, and what comes next.
 
 <!-- @end -->

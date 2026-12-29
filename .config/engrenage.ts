@@ -184,8 +184,8 @@ export default defineConfig({
       }),
     ],
   },
-  format: {
-    maxCognitiveComplexity: 10,
+  limits: {
+    cognitiveComplexity: 10,
   },
   docs: {
     tags: {

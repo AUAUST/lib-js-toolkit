@@ -43,7 +43,7 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before adding, keeping or removing code serving only a former release, read this file, which decides it:
 
 `.claude/skills/shape/compatibility.md`
 

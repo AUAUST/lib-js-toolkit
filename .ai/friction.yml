@@ -541,3 +541,18 @@ entries:
     tried: eslint run directly in a consumer copy, for JSON output
     stopped: asked for jiti; --flag unstable_native_nodejs_ts_config passed it
     created: 2026-12-27T13:45:25Z
+  - id: FR-55d1f5
+    subject: pnpm in the Claude Code sandbox
+    tried: pnpm engrenage typecheck after sync enabled the sandbox, Homebrew pnpm 12.31.0 against the pinned 12.16.1
+    stopped: ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK despite the global store-dir set; ran pnpm unsandboxed
+    created: 2026-12-29T17:53:17Z
+  - id: FR-bb5bb9
+    subject: metalbrain upgrade apart from engrenage
+    tried: metalbrain 0.6.5 beside engrenage 0.35.0
+    stopped: sync needs its removed `commands/constants` entry; upgraded both together
+    created: 2026-12-29T17:53:22Z
+  - id: FR-522cee
+    subject: suppressing lint errors a rule upgrade adds
+    tried: pnpm engrenage eslint:suppress, then committing, as the user allowed
+    stopped: the commit gate refuses agents raised suppression counts; left staged for the user to commit
+    created: 2026-12-29T17:54:48Z

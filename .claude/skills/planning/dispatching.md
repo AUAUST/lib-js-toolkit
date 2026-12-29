@@ -30,10 +30,10 @@ Thoroughness: <level>
 
 Then what Writing › Transfer texts sets and the findings wanted back, never what the agent works out cheaply:
 
-- A fact only once verified at HEAD, with IDs and paths that exist; anything else as a lead.
+- Each hash, ID, path and count copied from the output of the command that gives it, run for this brief.
 - No change to what its issue states, narrowing, extending or rewording it, a report's correction included: the issue records it first, by its owner's rule. None to what the agent's skill sets.
 - Each decision the work rests on, with its premise, unless the briefed issue or draft holds it.
-- No commit order your skill does not set, and no limit barring the agent records or report file.
+- No commit order your skill does not set, and no limit barring the agent records, the backlog or the report file.
 
 ## Thoroughness levels
 
@@ -53,17 +53,13 @@ Let an agent you dispatched finish its brief: what arises on its work meanwhile 
 
 ## Reports
 
-- **Briefing.** A `Report: <path>` line under `.ai/reports/`, naming task and agent, for each report you forward or read by part.
+- **Briefing.** A `Report: .ai/reports/<work>/<agent>-<task>.md` line, `<work>` being the walked issue, the run or the topic, for each report you forward or read by part, serving the work's later agents outside your context.
 - **Reading.** Forward a report by its absolute path; read only the `## ` parts you act on.
-- **Deleting.** Unless read-only, once a report you briefed is handled and no agent in flight or brief still due cites it: record what it holds beyond your task, then delete it.
+- **Deleting.** As the main session, delete a work's report directory in the step that ends the work, once each `Only here:` line names nothing later work needs, recording what does, and no handoff cites a file there.
 - **A writer ending with `Review suggested:`.** Only then, its work committed, dispatch one writer, `Thoroughness: scoped`, to review the range from the parent of the change's first commit, or its series' when the line names one, to its last, against the requests served, applying each fix it is confident is necessary and reporting the rest; no other round follows unless the user asks.
 
 ## Pending work
 
 As a main session, log `pending` each follow-up a later step owes that nothing else holds; close it once handled.
-
-## Backlog
-
-File each finding a report names once that agent's work is committed or dropped, or at once when it changed no file.
 
 <!-- @end -->

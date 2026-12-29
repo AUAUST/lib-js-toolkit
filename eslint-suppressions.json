@@ -1,2 +1,47 @@
 {
+  "src/extensions/eslint/rules/noImmediateFactoryCall.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/extensions/eslint/rules/preferGetOrSet.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/function/utils/overload.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/general/utils/natural.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/merger/internals/mergeInto.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/string/internals/inspectLeaf.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/string/utils/inspect.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/modules/string/utils/md5.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "tooling/relations/utils/listSignatures.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  }
 }

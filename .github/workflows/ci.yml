@@ -64,3 +64,80 @@ jobs:
 
       - name: Build
         run: pnpm run ci:build
+
+      - name: Set up the minimum Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.0.0"
+          package-manager-cache: false
+
+      - name: Import the published entries
+        run: |
+          status=0
+          for entry in $ENTRIES; do
+            if ! node --input-type=module --eval 'await import(process.argv[1]); process.exit()' "$entry"; then
+              echo "::error::Cannot import $entry on Node $(node --version)"
+              status=1
+            fi
+          done
+          exit $status
+        env:
+          ENTRIES: "@auaust/toolkit
+
+            @auaust/toolkit/errors
+
+            @auaust/toolkit/types
+
+            @auaust/toolkit/eslint
+
+            @auaust/toolkit/array
+
+            @auaust/toolkit/assert
+
+            @auaust/toolkit/async
+
+            @auaust/toolkit/boolean
+
+            @auaust/toolkit/composer
+
+            @auaust/toolkit/ensure
+
+            @auaust/toolkit/error
+
+            @auaust/toolkit/function
+
+            @auaust/toolkit/general
+
+            @auaust/toolkit/guard
+
+            @auaust/toolkit/guard/constants
+
+            @auaust/toolkit/iterable
+
+            @auaust/toolkit/maplike
+
+            @auaust/toolkit/math
+
+            @auaust/toolkit/merger
+
+            @auaust/toolkit/number
+
+            @auaust/toolkit/object
+
+            @auaust/toolkit/parse
+
+            @auaust/toolkit/predicate
+
+            @auaust/toolkit/protocol
+
+            @auaust/toolkit/random
+
+            @auaust/toolkit/setlike
+
+            @auaust/toolkit/string
+
+            @auaust/toolkit/string/constants
+
+            @auaust/toolkit/time
+
+            @auaust/toolkit/when"

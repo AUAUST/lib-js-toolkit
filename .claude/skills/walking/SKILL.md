@@ -64,7 +64,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 
 ## Walk record
 
-Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, adding each decision the consultant settled or revised, with premise, alternative and defeated premise; each other point sent to it, with where it went; each accepted deviation; each point named for a second look; each fact the walk revealed worth knowing.
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, opening, in product terms, with **Handled differently**, what differs from the plan, and why; **To check**, what to try and the result to expect. Then each decision the consultant settled or revised, by issue, gist and premise; each point named for a second look.
 
 ## Housekeeping
 
@@ -96,7 +96,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 - Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a large issue, a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
 - Send it every issue routed to it, in tree order, a foreign one with its checkout path. When it returns, dispatch what it made ready, then resume it for those routed since.
 - Resume a blocked agent with what it settles, answering nothing from code yourself; batch what it returns for the user with its findings and recommendations.
-- Resume the same consultant, once it returns. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
+- Resume the same consultant, once it returns. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus the walk record's and reports' paths.
 
 ## Agent limits
 
@@ -116,12 +116,12 @@ Before a walk's first dispatch, holding a leaf's work, and stopping with leaves 
 
 ## Context
 
-- Read only `walk check` output, final messages, the report parts you act on, **Housekeeping** and what its steps name, the listings `stops.md` names, the walk record and the pending log.
+- Read only `walk check` output, final messages, the report parts you act on, **Housekeeping** and what its steps name, the listings `stops.md` names, walk record and pending log.
 - Message the user only commit lines, held work, set-aside issues, questions and the final report.
-- After a compaction, rebuild your state from `walk check`, the commits, the walk record, the hold branches, the pending log and each latest consultant and reviewer report.
+- After a compaction, rebuild your state from `walk check`, the commits, walk record, hold branches, pending log and latest reports.
 
 ## Report
 
-Once no leaf is in flight and the ready set is empty: the table of walked leaves from the walk's commits; each review's findings and where they went; what is set aside, pending or blocked, and why, with each hold branch; the walk's runs from `pnpm metalbrain agents stats`; the walk record's path.
+With no leaf in flight and the ready set empty, give the walk record's path and two lists; the table of walked leaves from the walk's commits; each review's findings and where they went; what is set aside, pending or blocked, and why, with each hold branch; the walk's runs from `pnpm metalbrain agents stats`. Then delete the walk's reports.
 
 <!-- @end -->

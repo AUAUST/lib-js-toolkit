@@ -44,10 +44,10 @@ bun.lockb
 /.ai/instruction-lapse.yml
 
 # Agent rules
-/.claude/rules/project-map.md
-/.claude/rules/project-map/**/*.md
 /.claude/rules/planning-sheet.md
 /.claude/rules/planning-sheet/**/*.md
+/.claude/rules/project-map.md
+/.claude/rules/project-map/**/*.md
 
 # pnpm
 /pnpm-lock.yaml

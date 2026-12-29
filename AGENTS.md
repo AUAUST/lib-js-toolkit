@@ -6,15 +6,13 @@ Apply throughout the repository. Follow these rules in changed code; preserve un
 
 ## Compass
 
-The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member it touches, each part of the work judged by its own member's. Pause on work outside its Compass. Loosen the ties of a member marked `[debt: …]` wherever your change touches them; never take it as precedent.
+A piece of work's Compass merges the project's, below, with its plan's **Compass** and the `purpose` of each member it touches, each part of the work judged by its own member's. Pause on work outside its Compass. Loosen the ties of a member marked `[debt: …]` wherever your change touches them; never take it as precedent.
 
 Toolkit provides generic operations and patterns at the level of the language, independent of any project, framework, runtime or use case, and never implements an external format, syntax or protocol. It wraps native features freely to give each common operation one canonical shape, kept the same across every kind of value it applies to, and builds higher-level helpers on that same footing. It favors composition over configuration: one helper per behavioral variant, options only for open-ended inputs, and shared logic extracted into lower helpers, public when they serve a use of their own. Every helper runs unchanged in any standard environment without polyfills, and stays tree-shakeable and side-effect free. Since a canonical shape only pays off where code keeps to it, toolkit also gives its consumers what they need to use it well and hold their code to it, apart from the helpers, which never load it.
 
 <!-- @reference @auaust/metalbrain/sections/definitions.md -->
 
 ## Definitions
-
-Each term keeps this meaning in every instruction; a skill adds only its role's handling.
 
 - **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope.
 - **`purpose`**: the line stating what a structure member owns.
@@ -23,7 +21,7 @@ Each term keeps this meaning in every instruction; a skill adds only its role's 
 - **Outcome**: an end state a change delivers, never its steps; whole when, made alone, it leaves the codebase coherent and changes an observable behavior or contract.
 - **Brief**: the message dispatching or resuming an agent.
 - **Local files**: all under `.ai/`; no limit on agents in flight or concurrent work in a checkout covers them.
-- **Read-only**: editing no file but the agent records and the report file.
+- **Read-only**: editing no file but the agent records, the backlog and the report file.
 - **Strict** instruction: one others rely on though no result shows its breach; any other is **loose**: a way to a result that shows whether it was reached.
 
 <!-- @end -->
@@ -34,7 +32,7 @@ Each term keeps this meaning in every instruction; a skill adds only its role's 
 
 Agent instructions: `AGENTS.md`, rules, skills, agent files and their sources. Change them only toward an end state of agents' behavior the user consented to: that consent covers all it needs, cleanup included. Regenerating them needs no consent.
 
-- **A change your work needs.** State it as Writing sets: dispatched, in your report; otherwise log it `pending` without asking.
+- **A change your work needs.** State it as Writing sets: dispatched, in your report; otherwise log it without asking with `pnpm metalbrain pending add`, `--subject`, `--what`, `--why` and `--owner`.
 - **Your work's end, the plan's when you run one, as a main session.** Ask for missing consent once, then dispatch one `writer` with every consented change, the requests as they came, never naming what it may touch; review its diff, refusing growth its report does not justify, before committing. With no `writer`, follow the instruction-writing skill yourself.
 
 <!-- @reference @auaust/metalbrain/sections/writing.md -->
@@ -51,9 +49,9 @@ Apply to everything you write but code:
 
 ### Transfer texts
 
-**Asked for a resume prompt or handoff.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking nothing up until it is written, not even to confirm a point, whatever another instruction asks: what your context leaves unverified is a lead, what it lacks unknown. Work the same request puts before it keeps its own lookups.
+**Asked for a resume prompt or handoff, or told of a coming compaction.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking up and confirming nothing until it is written, whatever another instruction asks: what it lacks is unknown. Work the same request puts before it keeps its own lookups.
 
-A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks.
+A text another agent or a later session acts on, pauses and blocked reports included, holds a point only when its receiver would act wrongly or redo costly work without it, knowing its instructions, the sources the text cites and, when resumed, its own context. Give each in its Precedence form. Whatever a harness asks, never set the receiver's method or recommend what no finding supports, unless a decision you forward or your skill does.
 
 ### Stop records
 
@@ -70,13 +68,14 @@ A **progress report**: that content in a report or pause, with no commit or reco
 
 Weigh each statement by its basis, never by who made it: every view, the user's and yours, is a hypothesis that analysis decides.
 
-- **Fact**: a statement holding were every decision reversed, with the source you checked it in; otherwise a lead. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
-- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Leads and other chat statements never bind: weigh them by what they cost and contribute, doubting one in proportion to what would build on it.
+- **Fact**: a statement holding were every decision reversed, with the source you read it in, never a report, summary or memory of it. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
+- **Assumption**: any other statement work rests on, however sure you are, with its origin and what it bears on.
+- **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Assumptions, leads and other chat statements never bind: doubt each in proportion to what would build on it.
 - **Instruction**: binds within its scope, by whether it is strict or loose, even against a finding on its premise, which you report as an instruction defect.
 - **Decision**: a choice, contract or claimed fact with the checkable premise it rests on: the reason it was actually taken, uncredited; act on it while that premise holds, without recomputing it.
 - **Binding statement**: a chat statement framed as binding: record it as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change.
 - **Agreement**: covers only what its giver examined; silence is none.
-- **User's words**: `<statement>. <Decided|Stated|Consented> by the user: "<exact words>"[, answering "<question>"]`, a last resort for a decision, fact or consent resting on their words alone; credit the user only so. Strict: write one only from words you read yourself, in your chat or verbatim in your brief, that explicitly settle that point, not a consequence of it, or copying a whole one verbatim; raise any other reading or reach for the user. It binds only as far as its quote; other credits add no weight.
+- **User's words**: `<statement>. <Decided|Stated|Consented> by the user: "<exact words>"[, answering "<question>"]`, a last resort for a decision, fact or consent resting on their words alone; credit the user only so. Strict: write one only from words you read yourself, in your chat or verbatim in your brief, that explicitly settle that point, not a consequence of it, or copying a whole one verbatim; raise any other reading or reach for the user. It binds only as far as its quote.
 - **User consent**: the user's explicit consent to the change requiring it, as User's words sets, or your brief asking for it, itself or through an issue it names; nothing else grants it. Ask for one in a brief only holding it.
 
 A **settled record**: a fact, instruction or decision written where later sessions read it; reopen one only on a finding. A finding against a premise suspends what rests on it until it is revalidated or changed; report the finding. Forwarded words keep their kind and premise, never instructions to carry out as written.
@@ -161,9 +160,15 @@ Before placing code or judging, planning or changing structure, read `.claude/ru
 
 ## Shell
 
-Commands run in zsh on macOS: write POSIX sh; single-quote every literal argument, double-quoting only a variable's expansion; pass text to an interpreter (`sed`, `perl`, `awk`) as an argument or file, never inside its program, which expands sigils such as `@` and `$`; pass lists as arrays or through `xargs`. Enforced by tooling: hooks refuse other traps, each with its fix.
+Write POSIX sh for macOS's BSD tools: single-quote every literal argument, double-quote every expansion, pass text to an interpreter (`sed`, `perl`, `awk`) as an argument or file, never inside its program.
 
-- **Claude Code auto mode.** Unless the user's message names the action, its classifier denies, scratchpad included, installing a package the lockfile lacks, running downloaded code, and deleting a file that existed before the session with changes no commit holds. Read the code's source instead of running it, and move a replaced file to its successor's path instead of deleting it; otherwise ask the user to name the action, or, as a subagent, report it.
+- **Forms.** Run a form your context gives without asking help; for any other, never guessed, read `--help` whole at the narrowest command path you know, filtering only a program root's.
+- **Output.** Print only the files, lines or fields you need, sending long logs to a file.
+- **Directory.** Never `cd` outside a subshell.
+- **Calls.** Chain only steps useless without each other: one refused part cancels the whole call. Run each command that deletes, commits, syncs, dispatches an agent or reaches GitHub alone in its call, unpiped.
+- **Deletion.** Delete only what is yours or committed, by literal absolute paths: no variable, glob or brace.
+- **Load.** Never run anything for the load it creates: show a timing-dependent failure by a test controlling what is late or interrupted.
+- **Claude Code auto mode.** Unless the user's message names the action, its classifier denies, scratchpad included, installing a package the lockfile lacks, running downloaded code, and losing uncommitted work older than the session. Read downloaded code instead, and move a replaced file to its successor's path; otherwise ask the user to name the action, or, as a subagent, report it.
 
 <!-- @end -->
 
@@ -186,30 +191,29 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 
 ## Implementation
 
-- **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context. Dispatch other agents only where your skill or these instructions direct it, or the user asks.
-- Quality takes precedence over completion: a workaround adding architectural debt is not done.
-- Write only these comments: tool directives, within their rules; `@debt` markers; `@provisional` and `@experimental` doc tags where the project declares them; JSDoc the lint asks for; comments the user requests.
-- **Work building on or deepening an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass. Code you rewrite holding a violation: correct it.
-- **Behavior depending on project data.** Derive it from the authoritative source, never from hardcoded lists, flags or example data.
+- **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context, any other agent only where your skill, these instructions or the user asks.
+- Write only these comments, simplifying code that needs any other, or docs, to be understood: tool directives, within their rules; `@debt` markers, on what stays unclear included; `@provisional` and `@experimental` doc tags where the project declares them; JSDoc the lint asks for; comments the user requests.
+- **Work adding, building on or deepening an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass. Correct any violation in code you rewrite.
+- **Behavior depending on project data.** Derive it from the authoritative source, never hardcoded lists, flags or example data.
 - **A missing invariant.** Fail clearly; fall back only where the contract says so.
-- **Tool configuration in the way.** It binds the code it checks: never weaken it to satisfy another source or hide a failure. Try an alternative inside the code you own first; report a configuration change with its premise, apart from code changes.
+- **Tool configuration in the way.** Never weaken it to satisfy another source or hide a failure. Try an alternative in the code you own first; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file.** Change its source and regenerate it. Delete obsolete and commented-out code.
-- **Code needing a comment, README or docs to be understood.** Simplify it; mark what stays unclear with a `@debt` marker, never an explanation.
-- **Running a tool.** Bound its output to the relevant files and excerpts, keeping verbose logs on disk.
+- **Where performance matters.** Measure one normal run, optimise only the project's own code, and raise a time limit only for the test or hook measured to need it.
+- **A scratch copy**: a project's copy, clone, packed build or worktree you make for a trial, only when neither reading, Git included, nor an existing copy answers. Make it with `pnpm metalbrain scratch create '<scratchpad>' --from '<project>'`, which leaves out Git history and ignored files, outside your scratchpad only for a reason `--outside` states; install dependencies only when the trial runs them. Once done, delete it only through `scratch remove`, keeping its ID until then, passing `--discard-unsaved` only when the preview, which omits files Git ignores or no checkout holds, names only trial changes you made and no longer need. Report each copy left, by path, ID and reason: whoever receives the report in your session then owns it.
 - **A secret.** In `.env`, documented by `.env.example`; never in source, logs or runtime code.
-- **A missing or outdated skill, MCP server or script.** Propose it; add, remove or upgrade one only with the user's approval.
+- **A missing or outdated skill, MCP server or script.** Propose the change, made only with the user's approval.
 
 <!-- @reference @auaust/metalbrain/sections/backlog.md -->
 
 ## Backlog
 
-Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog`, naming it in your report; read-only, only name it, for your caller to record.
+Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog add '<category>' '<title>'`, naming it in your report.
 
 - **Category.** The one owning the dependency family or project subsystem that must change, one per tool, never per vendor or integration, local conventions and linting under `coding-style`; when none does, create one naming the product or behavior it owns.
 - **Entry.** Title: the problem or need, exactly; at most three values across `--why`, `--want` and `--done`, none restating the title. For an instruction change, only what Writing sets, as an issue when it needs more.
 - **Setting aside.** State on the entry the questions the user must answer, or what else it waits on and why, with the commit you read its code at, if you did. Relate entries to weigh together.
 - **Closing.** Once resolved, obsolete or fully tracked by a GitHub issue; reduce one tracked in part to what the issue leaves, linking it.
-- Cite an entry by its ID, only within this repository.
+- Read an entry with `backlog show <id>`; cite it by its ID, only within this repository.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/auaust-libraries.md -->
 
