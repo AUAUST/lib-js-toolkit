@@ -97,3 +97,14 @@ entries:
     why: 24 files of five AUAUST repositories hand-write it
     want: A rule modelled on `preferGetOrSet`, once the helper is released
     created: 2026-12-29T20:37:23Z
+  - id: BL-2b0e9c
+    title: Layered helper calls with a simpler single form are not all reported
+    want:
+      - Suggest `map(x, f)` over `map([...x], f)`, `toDeduplicated(x)` over `toArray(unique(x))`, `mapValues` over `fromEntries(map(entries(x)))`
+      - Suggest `keyByToMap` over `new Map(map(...))`, and `freeze` over `constant` on shallow literals
+    done: Not `map([...x], f)` before the release holding 7bc15726
+    facts:
+      - On a set of 200, `map(x, f)` is as fast as `map([...x], f)` since 7bc15726, 2.5 times slower before (Node 24.24.0)
+    leads:
+      - Moving `filter` inside `toDeduplicated` is about 1.8 times faster but changes the index its callback receives (analysis, 2026-12-29)
+    created: 2026-12-29T20:47:30Z

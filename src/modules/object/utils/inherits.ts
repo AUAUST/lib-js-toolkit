@@ -1,3 +1,9 @@
+type RefuseClass<Prototype> = Prototype extends abstract new (
+  ...args: never
+) => unknown
+  ? never
+  : Prototype;
+
 /**
  * Tells whether `prototype`, such as `Animal.prototype`, never the class,
  * is on the prototype chain of `candidate`. Unlike `instanceof`, it ignores
@@ -8,14 +14,14 @@
  */
 export function inherits<Prototype extends object>(
   candidate: NoInfer<Prototype>,
-  prototype: Prototype,
+  prototype: RefuseClass<Prototype>,
 ): boolean;
 /**
  * Narrows a candidate not already typed as the prototype.
  */
 export function inherits<Prototype extends object>(
   candidate: unknown,
-  prototype: Prototype,
+  prototype: RefuseClass<Prototype>,
 ): candidate is Prototype;
 export function inherits(candidate: unknown, prototype: object): boolean {
   return Reflect.apply(Object.prototype.isPrototypeOf, prototype, [candidate]);

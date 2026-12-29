@@ -17,14 +17,24 @@ describe("inherits", () => {
 
     expect(inherits(new Dog(), Animal.prototype)).toBe(true);
     expect(inherits(child, prototype)).toBe(true);
-    expect(inherits(Dog, Animal)).toBe(true);
-    expect(inherits(new Dog(), Animal)).toBe(false);
     expect(inherits(prototype, prototype)).toBe(false);
     expect(inherits(Object.create(null), Object.prototype)).toBe(false);
   });
 
   test.for([...primitiveValues])("is false for a primitive: %s", (value) => {
     expect(inherits(value, Object.prototype)).toBe(false);
+  });
+
+  test("refuses a class in place of its prototype", () => {
+    abstract class Shape {
+      abstract sides: number;
+    }
+
+    // @ts-expect-error -- the class is not the prototype its instances have
+    expect(inherits(new Dog(), Animal)).toBe(false);
+    // @ts-expect-error -- nor is an abstract one
+    expect(inherits({}, Shape)).toBe(false);
+    expect(inherits(Dog, Function.prototype)).toBe(true);
   });
 
   test("ignores Symbol.hasInstance", () => {
