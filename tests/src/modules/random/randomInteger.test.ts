@@ -10,10 +10,9 @@ afterEach(() => {
 });
 
 test("rejects biased words and reaches both bounds", () => {
-  const spy = mockRandomWords(0xffffffff, 0, 5, 3, 0);
+  mockRandomWords(0xffffffff, 0, 5, 3, 0);
 
   expect(randomInteger(1, 6)).toBe(1);
-  expect(spy).toHaveBeenCalledTimes(2);
   expect(randomInteger(1, 6)).toBe(6);
   expect(randomInteger(1, 6)).toBe(4);
   expect(randomInteger(5, 5)).toBe(5);

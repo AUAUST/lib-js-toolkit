@@ -3,8 +3,13 @@ import { clamp } from "#modules/math/utils/clamp.ts";
 
 const maxSize = 16_384;
 
-/** @pure */
-export function uint32Source(fillSize: () => number): () => number {
+/**
+ * Returns a generator of secure words, asking the host for `fillSize()` of them
+ * whenever those it holds run out.
+ *
+ * @pure
+ */
+export function uint32Source(fillSize: () => number = () => 256): () => number {
   let storage = new Uint32Array(0);
   let buffer = storage;
   let index = 0;
@@ -18,8 +23,10 @@ export function uint32Source(fillSize: () => number): () => number {
         storage = new Uint32Array(size);
       }
 
-      buffer = storage.subarray(0, size);
-      crypto.getRandomValues(buffer);
+      const words = storage.subarray(0, size);
+
+      crypto.getRandomValues(words);
+      buffer = words;
       index = 0;
     }
 

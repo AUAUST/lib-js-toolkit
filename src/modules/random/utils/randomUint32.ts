@@ -1,11 +1,11 @@
 import { uint32Source } from "#modules/random/internals/uint32Source.ts";
 
-const draw = /* @__PURE__ */ uint32Source(() => 1);
+const draw = /* @__PURE__ */ uint32Source();
 
 /**
- * Returns an integer in [0, 2 ** 32). Draws from the host's cryptographically
- * secure generator (`crypto.getRandomValues`), with no guarantee beyond
- * the host's.
+ * Returns an integer in [0, 2 ** 32), from buffered `crypto.getRandomValues`
+ * fills and as secure as the host's. A process restored from a snapshot replays
+ * the words its buffer held.
  *
  * @observing
  */

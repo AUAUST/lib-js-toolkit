@@ -19,7 +19,7 @@ export function randomIntegerIterator(
 }
 
 function* generate(min: number, max: number): Generator<number, never> {
-  const nextUint32 = uint32Source(() => 256);
+  const nextUint32 = uint32Source();
 
   while (true) {
     yield uniformInteger(min, max, nextUint32);
