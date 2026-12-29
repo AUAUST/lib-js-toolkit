@@ -1,6 +1,6 @@
-import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
 import { asArray } from "#modules/array/utils/asArray.ts";
 import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -39,7 +39,7 @@ export function toDeduplicatedBy(
 
   const array = asArray(iterable);
   const read = toMemberReader(keyer);
-  const isFirst = createFirstSeen();
+  const seen = new Set<unknown>();
 
-  return array.filter((item, index) => isFirst(read(item, index)));
+  return array.filter((item, index) => addIfAbsent(seen, read(item, index)));
 }

@@ -1,5 +1,6 @@
 import { getOrSet } from "#modules/maplike/utils/getOrSet.ts";
 import { isPlainObject } from "#modules/object/guards/isPlainObject.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 
 type Mergeable = Record<PropertyKey, unknown>;
 
@@ -21,12 +22,9 @@ export function takeUnseenSources(
   const unseen: Mergeable[] = [];
 
   for (const source of sources) {
-    if (!isPlainObject(source) || seen.has(source)) {
-      continue;
+    if (isPlainObject(source) && addIfAbsent(seen, source)) {
+      unseen.push(source);
     }
-
-    seen.add(source);
-    unseen.push(source);
   }
 
   return unseen;

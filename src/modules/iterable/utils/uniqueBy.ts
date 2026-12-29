@@ -1,5 +1,6 @@
 import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -45,12 +46,8 @@ function* uniqueValuesBy<Input>(
   for (const value of iterable) {
     const key = keyOf(value, index++);
 
-    if (seen.has(key)) {
-      continue;
+    if (addIfAbsent(seen, key)) {
+      yield value;
     }
-
-    seen.add(key);
-
-    yield value;
   }
 }

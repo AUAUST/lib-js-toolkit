@@ -1,5 +1,5 @@
+import { inherits } from "#modules/object/utils/inherits.ts";
 import { isString } from "#modules/string/guards/isString.ts";
-import { inherits } from "#modules/string/internals/inherits.ts";
 
 /**
  * Renders an error for `inspect` by its name and message, never calling an

@@ -1,4 +1,5 @@
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -35,12 +36,8 @@ function* uniqueValues<Input>(
   const seen = new Set<Input>();
 
   for (const value of iterable) {
-    if (seen.has(value)) {
-      continue;
+    if (addIfAbsent(seen, value)) {
+      yield value;
     }
-
-    seen.add(value);
-
-    yield value;
   }
 }

@@ -1,5 +1,6 @@
 import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -47,11 +48,7 @@ function* duplicateValuesBy<Input>(
   for (const value of iterable) {
     const key = keyOf(value, index++);
 
-    if (!seen.has(key)) {
-      seen.add(key);
-    } else if (!repeated.has(key)) {
-      repeated.add(key);
-
+    if (!addIfAbsent(seen, key) && addIfAbsent(repeated, key)) {
       yield value;
     }
   }

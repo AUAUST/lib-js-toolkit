@@ -1,4 +1,4 @@
-import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -19,7 +19,7 @@ export function hasDuplicates(
     return;
   }
 
-  const isFirst = createFirstSeen();
+  const seen = new Set<unknown>();
 
-  return array.some((item) => !isFirst(item));
+  return array.some((item) => !addIfAbsent(seen, item));
 }

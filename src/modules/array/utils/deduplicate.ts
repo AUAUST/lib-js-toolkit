@@ -1,5 +1,5 @@
-import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
 import { retain } from "#modules/array/utils/retain.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -17,7 +17,7 @@ export function deduplicate(array: Maybe<unknown[]>): unknown[] | undefined {
     return;
   }
 
-  const isFirst = createFirstSeen();
+  const seen = new Set<unknown>();
 
-  return retain(array, (item) => isFirst(item));
+  return retain(array, (item) => addIfAbsent(seen, item));
 }

@@ -1,5 +1,5 @@
 import { flag } from "#modules/general/utils/flag.ts";
-import { charClassPattern } from "#modules/string/internals/charClassPattern.ts";
+import { escapeRegExp } from "#modules/string/utils/escapeRegExp.ts";
 import type { TrimOptions } from "#modules/string/types";
 import type { Maybe, OptionsOrField } from "#types";
 
@@ -38,5 +38,5 @@ export function trimStart(
     return string.trimStart();
   }
 
-  return string.replace(new RegExp(`^${charClassPattern(chars)}+`, "gu"), "");
+  return string.replace(new RegExp(`^[${escapeRegExp(chars)}]+`, "gu"), "");
 }

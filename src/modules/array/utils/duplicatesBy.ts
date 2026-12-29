@@ -1,5 +1,5 @@
-import { createFirstSeen } from "#modules/array/internals/createFirstSeen.ts";
 import { toMemberReader } from "#modules/internal/utils/toMemberReader.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -31,12 +31,12 @@ export function duplicatesBy(
   }
 
   const keyOf = toMemberReader(keyer);
-  const isFirst = createFirstSeen();
-  const isFirstRepeat = createFirstSeen();
+  const seen = new Set<unknown>();
+  const repeated = new Set<unknown>();
 
   return array.filter((item, index) => {
     const key = keyOf(item, index);
 
-    return !isFirst(key) && isFirstRepeat(key);
+    return !addIfAbsent(seen, key) && addIfAbsent(repeated, key);
   });
 }

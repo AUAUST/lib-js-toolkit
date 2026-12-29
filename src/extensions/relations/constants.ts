@@ -319,6 +319,9 @@ export const relations = freeze({
   "Object.preventExtensions": [
     {"relation":"equal","helper":"preventExtensions","entry":"@auaust/toolkit/object","signatures":[{"minimum":1,"maximum":1,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],
+  "Object.prototype.isPrototypeOf": [
+    {"relation":"variant","helper":"inherits","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":true,"isConst":false},
+  ],
   "Object.prototype.propertyIsEnumerable": [
     {"relation":"equal","helper":"isEnumerable","entry":"@auaust/toolkit/object","signatures":[{"minimum":2,"maximum":2,"callbacks":{}}],"isRefined":false,"isConst":false},
   ],

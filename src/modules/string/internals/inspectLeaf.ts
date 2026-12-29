@@ -1,6 +1,6 @@
 import { isNaN } from "#modules/number/guards/isNaN.ts";
+import { inherits } from "#modules/object/utils/inherits.ts";
 import { isString } from "#modules/string/guards/isString.ts";
-import { inherits } from "#modules/string/internals/inherits.ts";
 import { inspectError } from "#modules/string/internals/inspectError.ts";
 import { inspectPrimitive } from "#modules/string/internals/inspectPrimitive.ts";
 import { inspectProbe } from "#modules/string/internals/inspectProbe.ts";

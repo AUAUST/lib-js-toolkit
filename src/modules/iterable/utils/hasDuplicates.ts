@@ -1,4 +1,5 @@
 import { isIterable } from "#modules/iterable/guards/isIterable.ts";
+import { addIfAbsent } from "#modules/setlike/utils/addIfAbsent.ts";
 import type { Maybe } from "#types";
 
 /**
@@ -27,11 +28,9 @@ export function hasDuplicates(
   const seen = new Set<unknown>();
 
   for (const value of iterable) {
-    if (seen.has(value)) {
+    if (!addIfAbsent(seen, value)) {
       return true;
     }
-
-    seen.add(value);
   }
 
   return false;
