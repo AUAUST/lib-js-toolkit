@@ -256,3 +256,10 @@ entries:
     facts:
       - "On 1000 numbers: filter 35.5 us, index loop 21.7 us, previous 40.2 us (Node 24.24.0, 2026-12-29)"
     created: 2026-12-29T20:19:06Z
+  - id: DS-f96103
+    subject: "`attempt` for a guarded read or conversion in `toMessage` and `isError`"
+    need: Never throw in small helpers
+    reason: Pulls `apply` and the callable protocol into the bundle; plain try/catch instead
+    facts:
+      - "Bundled alone, minified: toMessage 1219 bytes against 326, isError 1133 against 192 (esbuild, 2026-12-29)"
+    created: 2026-12-29T20:44:41Z

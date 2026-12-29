@@ -40,3 +40,49 @@ export function createValueTransformer() {
     [callable]: transform,
   };
 }
+
+/**
+ * Lists objects, each with a label, whose every read, conversion hook or
+ * proxy trap throws.
+ */
+export function createHostileObjects(): [label: string, input: object][] {
+  function fail(): never {
+    throw new RangeError("hostile");
+  }
+
+  const { proxy: revoked, revoke } = Proxy.revocable({}, {});
+
+  revoke();
+
+  return [
+    [
+      "accessors",
+      {
+        get message() {
+          return fail();
+        },
+        get toString() {
+          return fail();
+        },
+        get [Symbol.toStringTag]() {
+          return fail();
+        },
+      },
+    ],
+    [
+      "conversion hook",
+      {
+        toString: fail,
+      },
+    ],
+    [
+      "hook returning an object",
+      {
+        [Symbol.toPrimitive]: () => ({}),
+      },
+    ],
+    ["null prototype", Object.create(null)],
+    ["proxy traps", new Proxy({}, { get: fail, getPrototypeOf: fail })],
+    ["revoked proxy", revoked],
+  ];
+}

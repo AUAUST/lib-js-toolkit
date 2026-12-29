@@ -92,3 +92,8 @@ entries:
     why: A native tag states only whole literal-number calls, so none says the replacement must be empty
     want: text.replaceAll(pattern, "") offers remove(text, pattern), and no other replaceAll call does
     created: 2026-12-27T15:40:51Z
+  - id: BL-9701a1
+    title: No lint rule steers a `has` test followed by `add` to `setlike.addIfAbsent`
+    why: 24 files of five AUAUST repositories hand-write it
+    want: A rule modelled on `preferGetOrSet`, once the helper is released
+    created: 2026-12-29T20:37:23Z

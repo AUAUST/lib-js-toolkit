@@ -1,17 +1,34 @@
-import { isError } from "#modules/error/guards/isError.ts";
+import { isContainer } from "#modules/guard/guards/isContainer.ts";
 import { isString } from "#modules/string/guards/isString.ts";
-import { inspect } from "#modules/string/utils/inspect.ts";
 
 /**
- * Describes any input a `catch` or a rejection gives: an error by its message,
- * a string as is, any other value as `inspect` writes it.
+ * Gives the string `message` of an error or any other object, own or inherited;
+ * otherwise what `String` returns, or `"[object Object]"` when conversion fails.
  *
  * @pure
  */
 export function toMessage(input: unknown): string {
-  if (isError(input)) {
-    return input.message;
+  return readMessage(input) ?? toText(input);
+}
+
+function readMessage(input: unknown): string | undefined {
+  if (!isContainer(input)) {
+    return;
   }
 
-  return isString(input) ? input : inspect(input);
+  try {
+    const message: unknown = Reflect.get(input, "message");
+
+    return isString(message) ? message : undefined;
+  } catch {
+    return;
+  }
+}
+
+function toText(input: unknown): string {
+  try {
+    return String(input);
+  } catch {
+    return "[object Object]";
+  }
 }

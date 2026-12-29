@@ -214,18 +214,6 @@ entries:
     leads:
       - No consumer seen passing capitalized or unaccent; the storefront calls replaceEach once, options unread (string types audit, 98d35912)
     created: 2026-12-25T02:18:23Z
-  - id: BL-37a5c0
-    title: "`toMessage` and `toError` pull `inspect` into every bundle importing them"
-    sites:
-      - src/modules/error/utils/toMessage.ts
-    why: Nearly every caller handles an actual error, and `toError` keeps the value as `cause`, so inspecting it earns little
-    want:
-      - A thrown object gives its own `message` when a string, else its `String` form with a fallback that never throws, without `inspect`
-      - Released as a breaking change
-    facts:
-      - Bundled alone and minified, toError grows from 554 bytes in 0.10.0 to 5174 at 97a134de (esbuild, 2026-12-25)
-      - The toolkit chunk of the extendo build grows from 7982 to 12164 bytes, 2964 to 4204 gzipped (tsdown, 2026-12-25)
-    created: 2026-12-25T03:24:00Z
   - id: BL-7e09ca
     title: comparator and pipeComparator return unnamed functions
     sites:

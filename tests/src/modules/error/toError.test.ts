@@ -1,7 +1,9 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { toError } from "@auaust/toolkit/error";
-import { inspect } from "@auaust/toolkit/string";
+
+import { createHostileObjects } from "#tests/fixtures/objects.ts";
+import { importWithout } from "#tests/helpers/importWithout.ts";
 
 describe("toError", () => {
   test("returns errors unchanged", () => {
@@ -18,19 +20,29 @@ describe("toError", () => {
     expect(error.cause).toBe("boom");
   });
 
-  test("inspects other values, never calling their conversion hooks", () => {
-    const input = {
-      code: 1,
-      toString() {
-        throw new RangeError("hook");
-      },
-    };
-
+  test("wraps other values with the message toMessage gives them", () => {
+    const input = { message: "own" };
     const error = toError(input);
 
-    expect(error.message).toBe(inspect(input));
+    expect(error.message).toBe("own");
     expect(error.cause).toBe(input);
+    expect(toError({ code: 1 }).message).toBe("[object Object]");
     expect(toError(undefined).message).toBe("undefined");
+  });
+
+  describe("without Error.isError", () => {
+    test("wraps an object whose every read throws", async () => {
+      const errors = await importWithout(Error, "isError", async () => {
+        return import("@auaust/toolkit/error");
+      });
+
+      for (const [, input] of createHostileObjects()) {
+        const error = errors.toError(input);
+
+        expect(error.message).toBe("[object Object]");
+        expect(error.cause === input).toBe(true);
+      }
+    });
   });
 
   test("types every result as Error, an error-shaped object type included", () => {
